@@ -16,21 +16,22 @@ If the argument relativizes, as it appears to, it would also give polynomial-siz
 
 | File | Contents |
 |---|---|
-| `idelta0-primes-proof.pdf` / `.md` | Main draft (21 pages): the full proposed proof |
-| `idelta0-depth-and-mixing.md` | Supplement: why the formula depth must grow with the accuracy (consistency with the Buresh-Oppenheim–Beame–Pitassi–Raz–Sabharwal lower bound), and a more explicit version of the walk induction in §§7–8 |
-| `earlier-sieve-note/` | An earlier, superseded approach: a Brun-type sieve in IΔ₀ under a local power assumption, with finite computational checks |
+| `idelta0-primes-simplified.pdf` / `.md` | **Current version** (15 pages). Same theorem, with a much shorter argument after the counting lemma: one induction on target intervals, and an elementary expander built from four shears and four flips |
+| `idelta0-primes-proof.pdf` / `.md` | Earlier, longer version (21 pages): relative estimates by hashing, a zig-zag expander and derandomized squaring |
+| `idelta0-depth-and-mixing.md` | Supplement to the earlier version: why the formula depth must grow with the accuracy (consistency with the Buresh-Oppenheim–Beame–Pitassi–Raz–Sabharwal lower bound), and a more explicit walk induction |
+| `earlier-sieve-note/` | A superseded approach: a Brun-type sieve in IΔ₀ under a local power assumption, with finite computational checks |
 
-## Outline of the argument
+## Outline of the argument (current version)
 
 1. A prime gap gives a bounded-definable injection [9aH] → [8aH] (§1.2, after Paris–Wilkie–Woods).
 2. **Update lemma (§4):** no bounded-definable decoder of b-bit descriptions is closed under one-word changes of its rows. Otherwise the descriptions would store transcripts and the Paris–Wilkie–Woods diagonal argument applies.
 3. The missed update is a message that is hard for a fixed decoder. A Nisan–Wigderson generator together with local list decoding of Reed–Muller codes turns this into approximate averaging trees for every bounded predicate (§§5–6).
-4. Mixing shifts (derandomized squaring, §8) and linear hashing (§9) turn the additive estimates into relative size estimates that are additive on disjoint unions.
-5. Partitioning the domain by input intervals and by preimages of output intervals gives m ≲ b (§10).
+4. A lazy walk on pairs of binary words using four XOR shears and four bit flips has a spectral gap bounded below uniformly in the word length (§7). Pairwise independent walks give projections that discard one block of bits at a time while keeping sparse sets nearly intact (§8).
+5. An induction on intervals of the target shows that the projected preimage of an interval of length at most q^j has density at most about |I|/(Dq^j). At the root the projection is the identity, which gives m ≲ b (§9).
 
 ## Known weak points
 
-The draft itself flags §6.3 (order of definitions), §8.2 (expander coding bounds), §8.5 (induction on test descriptions) and §9.3 (existence of a successful hash level). The main remaining risk is the line-by-line formalization: the many claims that a formula is uniform and bounded, or that a sum is short.
+Everything after §6 assumes the uniform averaging-tree lemma (9). The draft singles out the order of definitions in §6.3 (the decoder must be fixed before the message is chosen), the sign cancellations in (12), and the bounded evaluation of long compositions of projections in (15). The main remaining risk is the line-by-line formalization: the many claims that a formula is uniform and bounded, or that a sum is short. As a numerical sanity check, the exact spectral gap of the eight-move walk was computed for word lengths 2 to 10. It decreases from 0.25 to about 0.064, staying well above the 1/128 required by (12).
 
 ## How this was produced
 
