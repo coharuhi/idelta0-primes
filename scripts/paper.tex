@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=21pt,headsep=17pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,fontspec,unicode-math}
+\usepackage{titlesec,needspace,fancyhdr,lastpage}
+\usepackage{longtable,booktabs,calc,array,etoolbox}
+\usepackage[table]{xcolor}
+\setmathfont{Latin Modern Math}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono Light Cond}[Scale=1.08]
+\newfontfamily\tablemono{Latin Modern Mono}[Scale=0.93]
+\definecolor{navy}{HTML}{123D5B}
+\definecolor{sea}{HTML}{146460}
+\definecolor{slate}{HTML}{394F63}
+\definecolor{ruleink}{HTML}{9EBCB8}
+\usepackage[unicode,colorlinks,linkcolor=navy,urlcolor=sea,
+  pdftitle={$paper-title$},pdfauthor={},bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\fontsize{8}{10}\selectfont\color{sea}BOUNDED ARITHMETIC}
+\fancyhead[R]{\sffamily\fontsize{8.5}{10}\selectfont\color{slate}$paper-title$}
+\fancyfoot[L]{\sffamily\fontsize{8.5}{10}\selectfont\color{slate}Research draft\quad/\quad{}$revision$}
+\fancyfoot[R]{\sffamily\bfseries\fontsize{9}{10}\selectfont\color{slate}\thepage\quad/\quad\pageref*{LastPage}}
+\renewcommand{\headrule}{\hbox{\color{ruleink}\rule{\headwidth}{.5pt}}}
+\renewcommand{\footrule}{\hbox{\color{ruleink}\rule{\headwidth}{.5pt}}\vskip 6pt}
+\titleformat{\section}{\raggedright\sffamily\bfseries\color{navy}\fontsize{21}{24}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\raggedright\sffamily\bfseries\color{navy}\fontsize{15}{17.5}\selectfont}{}{0pt}{}
+\titleformat{\subsubsection}{\raggedright\sffamily\bfseries\color{sea}\fontsize{12}{14}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{7pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{11pt}{4pt}
+% Let hyperref anchor each heading at its printed position. Labels are in the source.
+\setlength{\parskip}{4pt plus 1pt minus .5pt}
+\setlength{\parindent}{0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+% Preserve identifiers when copying Lean names from the PDF.
+\let\originaltexttt\texttt
+\renewcommand{\texttt}[1]{\mbox{\originaltexttt{#1}}}
+\AtBeginEnvironment{longtable}{%
+  \small\let\ttfamily\tablemono\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.35}%
+  \arrayrulecolor{ruleink}\rowcolors{2}{sea!5}{white}}
+\clubpenalty=10000 \widowpenalty=10000
+\allowdisplaybreaks[2]
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+$body$
+\end{document}

@@ -1,38 +1,50 @@
-# A proposed proof of unbounded primes in IΔ₀
+# Unbounded primes by bounded induction
 
-> **Status: research draft with a claimed complete Lean formalization.** The Lean project in [`lean/`](lean/) states the main results in Foundation's first-order arithmetic (`𝗜𝚫₀ ⊢ ∀x ∃p (x < p ∧ Prime p)` and the weak pigeonhole schema), and the authors report that it builds with no `sorry` and only Lean's standard axioms. The [Lean check](../../actions/workflows/lean.yml) workflow rebuilds it from source on every push and audits the axioms of the principal theorems. No human expert has reviewed the argument or confirmed that the formal statements match the intended mathematics. Treat the result as unconfirmed until that happens.
+**[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Formal statements](lean/STATEMENTS.md)
 
-## The claim
+**Research draft · Revision 15 · 13 December 2026**
 
-For each fixed bounded formula, IΔ₀ proves that it defines no injection [2X] → [X]. More precisely, for every fixed a, an injection [m] → [b] forces m ≤ (1 + H^(−a)) b, where H = ⌊log₂ X⌋. This is the weak pigeonhole principle for Δ₀-definable maps, open since Paris, Wilkie and Woods (1988).
+The paper gives a proposed proof in $I\Delta_0$ that for every $x\ge 6$ there is a prime $p$ with $x<p\le x^{11}$. In particular,
 
-Combined with Paris–Wilkie–Woods' reduction of a prime gap to a 9-to-8 compression, it would give
+$$
+I\Delta_0 \vdash \forall x\,\exists p\,(x<p\land \operatorname{Prime}(p)).
+$$
 
-  IΔ₀ ⊢ ∀x ∃p > x Prime(p).
+The main step is a weak pigeonhole principle. Write $[m]=\{0,\ldots,m-1\}$. For each fixed bounded formula with parameters, $I\Delta_0$ proves that it cannot define an injection $[2X]\to[X]$ for $X>0$. More generally, fix a natural number $a$ and put $H=\lfloor\log_2 X\rfloor$ for $X\ge 2$. If the formula defines an injection $[m]\to[b]$, then
 
-If the argument relativizes, as it appears to, it would also give polynomial-size bounded-depth Frege proofs of the weak pigeonhole principle, which is an open problem in proof complexity.
+$$
+H^a m\le (H^a+1)b.
+$$
 
-## Files
+There is no further restriction on $m$ or $b$. The formula and $a$ index the schema externally.
 
-| File | Contents |
-|---|---|
-| `idelta0-primes-simplified.pdf` / `.md` | **Current version** (revision 15). Proof of the weak pigeonhole bound and the prime theorem, with a final section mapping each statement to its Lean declaration |
-| `lean/` | Lean 4 formalization on top of [Foundation](https://github.com/FormalizedFormalLogic/Foundation) (pinned commit). Principal theorems: `unbounded_primes_idelta0`, `primes_expanded`, `prime_bound_idelta0`, `pigeon_idelta0`, `double_pigeonhole_idelta0`. `lean/CI/MainAxioms.lean` prints their statements and axioms |
-| `idelta0-primes-proof.pdf` / `.md` | Earlier, longer version (21 pages): relative estimates by hashing, a zig-zag expander and derandomized squaring |
-| `idelta0-depth-and-mixing.md` | Supplement to the earlier version: why the formula depth must grow with the accuracy (consistency with the Buresh-Oppenheim–Beame–Pitassi–Raz–Sabharwal lower bound), and a more explicit walk induction |
-| `earlier-sieve-note/` | A superseded approach: a Brun-type sieve in IΔ₀ under a local power assumption, with finite computational checks |
+## What Lean checks
 
-## Outline of the argument (current version)
+The proof works in arbitrary models of bounded induction, then uses [Foundation](https://github.com/FormalizedFormalLogic/Foundation)'s formalized completeness theorem to establish first-order provability. Section 10 of the paper gives the correspondence with Lean.
 
-1. A prime gap gives a bounded-definable injection [9aH] → [8aH] (§1.2, after Paris–Wilkie–Woods).
-2. **Update lemma (§4):** no bounded-definable decoder of b-bit descriptions is closed under one-word changes of its rows. Otherwise the descriptions would store transcripts and the Paris–Wilkie–Woods diagonal argument applies.
-3. The missed update is a message that is hard for a fixed decoder. A Nisan–Wigderson generator together with local list decoding of Reed–Muller codes turns this into approximate averaging trees for every bounded predicate (§§5–6).
-4. A lazy walk on pairs of binary words using four XOR shears and four bit flips has a spectral gap bounded below uniformly in the word length (§7). Pairwise independent walks give projections that discard one block of bits at a time while keeping sparse sets nearly intact (§8).
-5. An induction on intervals of the target shows that the projected preimage of an interval of length at most q^j has density at most about |I|/(Dq^j). At the root the projection is the identity, which gives m ≲ b (§9).
+| Result | Lean declaration |
+| --- | --- |
+| Unbounded primes | [`unbounded_primes_idelta0`](lean/BoundedPrimes/UnboundedPrimes.lean) |
+| The same sentence with primality expanded | [`primes_expanded`](lean/BoundedPrimes/PrimeStatements.lean) |
+| A prime in $(x,x^{11}]$ for $x\ge 6$ | [`prime_bound_idelta0`](lean/BoundedPrimes/PrimeStatements.lean) |
+| Quantitative weak pigeonhole schema | [`pigeon_idelta0`](lean/BoundedPrimes/PigeonSchema.lean) |
+| A collision for a total bounded relation from $[2b]$ into $[b]$ for $b>0$ | [`double_pigeonhole_idelta0`](lean/BoundedPrimes/PigeonSchema.lean) |
 
-## Known weak points
+The [Lean workflow](.github/workflows/lean.yml) builds the project for changes under `lean/` and [audits the principal theorems](lean/CI/MainAxioms.lean). The [verification log](lean/verification.txt) records the kernel replay and axiom checks. Independent review is still needed to check the definitions against the intended mathematics and the exposition against the formal proof. In particular, the project makes no formal claim about relativization or bounded-depth Frege proofs.
 
-Everything after §6 assumes the uniform averaging-tree lemma (9). The draft singles out the order of definitions in §6.3 (the decoder must be fixed before the message is chosen), the sign cancellations in (12), and the bounded evaluation of long compositions of projections in (15). The main remaining risk is the line-by-line formalization: the many claims that a formula is uniform and bounded, or that a sum is short. As a numerical sanity check, the exact spectral gap of the eight-move walk was computed for word lengths 2 to 10. It decreases from 0.25 to about 0.064, staying well above the 1/128 required by (12).
+## Reading the argument
+
+1. **Prime gaps (§1.2).** The [Paris–Wilkie–Woods reduction](lean/BoundedPrimes/PrimeCompression.lean) turns the absence of primes in $(a,a^{11}]$ for $a\ge 6$ into an injection of $9aH$ objects into $8aH$ slots, where $H=\lfloor\log_2 a\rfloor$.
+2. **The missed update (§4).** The [update lemma](lean/BoundedPrimes/Update.lean) shows that a bounded-definable decoder cannot support every one-word change. A change it misses supplies a message that the decoder cannot represent.
+3. **Approximate averages (§§5–6).** Local list decoding and a Nisan–Wigderson generator turn this message into [averaging trees](lean/BoundedPrimes/UniformCounting.lean). The [decoder](lean/BoundedPrimes/SingleDecoder.lean) must be fixed before the message is chosen.
+4. **Mixing and projection (§§7–8).** A walk using four XOR shears and four bit flips has a [uniform spectral gap](lean/BoundedPrimes/SpectralGap.lean). [Projections](lean/BoundedPrimes/ProjectionTotal.lean) discard one block of bits at a time.
+5. **Target intervals (§9).** [Induction on intervals](lean/BoundedPrimes/IntervalInduction.lean) bounds the density of each projected inverse image. At the root the projection is the identity, which gives the [pigeonhole bound](lean/BoundedPrimes/WeakPigeonhole.lean).
+
+## Rebuilding the paper
+
+Run `bash scripts/build-paper.sh` from the repository root with Pandoc 3, XeLaTeX, the Latin Modern fonts and the standard TeX Live LaTeX extras installed. The script typesets [the Markdown source](idelta0-primes-proof.md) twice to resolve page references. It requires no Lean build.
+
+The [earlier sieve note](earlier-sieve-note/) records a preliminary approach. The superseded hashing proof and its depth and mixing supplement remain in the Git history at `8bda35f`.
 
 ## How this was produced
 
