@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Formal statements](lean/STATEMENTS.md) · [Verification](lean/verification.txt)
 
-**Research draft · Revision 16 · 13 December 2026**
+**Research draft · Revision 16, citation update · 13 December 2026**
 
 The main theorem concerns a binary predicate $R$ in bounded arithmetic. The theory $I\Delta_0(R)$ allows $R$ in bounded induction with parameters. Its interpretation need not have an arithmetic definition.
 
@@ -46,7 +46,7 @@ Independent review of the statements and exposition is welcome. The Lean results
 
 ## Rebuilding and earlier versions
 
-Run `bash scripts/build-paper.sh` in the repository root with Pandoc 3, XeLaTeX, Latin Modern and the standard TeX Live LaTeX extras installed. The [Markdown paper](idelta0-primes-proof.md) is the sole source for the PDF. For Lean, see the [build and verification instructions](lean/README.md).
+Run `bash scripts/build-paper.sh` in the repository root with Pandoc 3, pdfLaTeX, Latin Modern and the standard TeX Live LaTeX extras installed. The [Markdown paper](idelta0-primes-proof.md) is the sole source for the PDF. For Lean, see the [build and verification instructions](lean/README.md).
 
 The [arithmetic development at revision 15](https://github.com/coharuhi/idelta0-primes/tree/407e1e2a7ff02eb3468795e101c63779f3cce069) and the [separate relativized draft](https://github.com/coharuhi/idelta0-primes/blob/d229beb49a72dd037a1f838cb9b1bbb6527f63ca/relativized-wphp.pdf) remain available in the history. The [earlier sieve note](earlier-sieve-note/) records a preliminary approach.
 
@@ -54,7 +54,9 @@ The [arithmetic development at revision 15](https://github.com/coharuhi/idelta0-
 
 The drafts were written by an AI model (OpenAI GPT-6.3 Astra) over a long autonomous session, with review rounds by another AI model (Anthropic's Claude) relayed by the repository owner. The project welcomes independent human review.
 
-## References
+## Selected references
+
+The [full bibliography](idelta0-primes-proof.md#references) includes the mathematical sources and the software used to formalize and check the proof.
 
 - J. B. Paris, A. J. Wilkie, A. R. Woods. *Provability of the pigeonhole principle and the existence of infinitely many primes.* JSL 53 (1988).
 - A. Atserias. *Improved bounds on the weak pigeonhole principle and infinitely many primes from weaker axioms.* TCS 295 (2003).

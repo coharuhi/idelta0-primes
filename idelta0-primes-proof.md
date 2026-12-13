@@ -1,6 +1,6 @@
 # The relativized weak pigeonhole principle and unbounded primes
 
-Revision 16, 13 December 2026
+Revision 16, citation update, 13 December 2026
 
 **Abstract.** We prove the weak pigeonhole principle for a free binary relation in bounded arithmetic. A decoder with a short description cannot realize every one-word change. A change that it misses supplies the message for a pseudorandom generator. Two applications of this construction give approximate averages for bounded predicates that may query the relation. Mixing on pairs of binary words then allows a single induction on target intervals. Specializing the relation to bounded arithmetic formulas gives unbounded primes and the four-square theorem in $I\Delta_0$. We formalize the first-order results in Lean. We discuss the propositional consequences separately.
 
@@ -39,7 +39,7 @@ $$
 $$
 Here $\mathrm{Prime}(p)$ says that $1<p$ and every divisor of $p$ at most $p$ is $1$ or $p$. Section 1.2 adapts the argument of Paris, Wilkie and Woods [1, Theorem 11]. A gap on $(x,x^{11}]$ gives a compression of $9x\lfloor\log_2 x\rfloor$ objects into $8x\lfloor\log_2 x\rfloor$ slots. Even the fixed precision $H^a=9$ in (A) precludes it.
 
-**Corollary (four squares).** The theory $I\Delta_0$ proves that every natural number is a sum of four squares. Section 9.5 uses (A) with $H^a=6$ in the modular step, followed by bounded descent.
+**Corollary (four squares).** The theory $I\Delta_0$ proves that every natural number is a sum of four squares. Berarducci and Intrigila [10] derived this conclusion with a weak pigeonhole principle. Section 9.5 uses (A) with $H^a=6$ in the modular step, followed by bounded descent.
 
 ## Proof map
 
@@ -55,13 +55,15 @@ This defines a total function by bounded minimization. The default $b$ is never 
 
 **How to audit the proof.** One can first assume the averaging-tree lemma (9) in §6 and read §§7–9. The key checks are the sign cancellations in (12) and the bounded definition of successive projections in §8.1. Then check §§2–6 for (9). The most sensitive dependency is that the decoder in §6.2 must be fixed before the choice of message. The two passes of the generator are separate formula constructions. No arithmetic assertion quantifies over bounded formulas. Section 6.4 gives the formula to be substituted in the interval induction. Section 10 identifies the Lean statements. Section 11 treats the propositional translation.
 
-The short computations and the diagonal argument draw on Paris, Wilkie and Woods [1]. The approach to counting is motivated by [2–5,7,8].
+**Prior work.** Woods [15] studied the use of pigeonhole principles in elementary number theory. Paris, Wilkie and Woods [1, Problem 1 and Corollary 8] asked about unbounded primes in $I\Delta_0$ and obtained a result conditional on the existence of a large power. Atserias [2] weakened the power assumption and improved the tradeoff between proof size and depth for weak pigeonhole. Woods and Cornaros [31] obtained unbounded primes under a different assumption allowing certain sets of primes to be counted. We use the short computations and binary tree argument of [1]. The additional step in §4 is to obtain a missing update for one specified decoder.
+
+Jeřábek [20] used the dual weak pigeonhole principle to obtain hard Boolean functions and formalized the Nisan–Wigderson generator in bounded arithmetic. He developed approximate counting for sets defined by circuits [4] and a further method using hashing [5]. Here the missing update supplies the message needed for two applications of the Nisan–Wigderson generator [3]. We estimate the averages at the nodes of a tree and use the projections of §§7–9 to pass from additive errors to the required inequality.
 
 ## 1. Sizes, witnesses and basic operations
 
 **Definitions with the predicate.** Throughout the argument a bounded formula means a fixed $\Delta_0(\mathsf R)$ formula, with arbitrary numerical parameters. A family is given by one formula with additional number arguments. A function used in a bounded formula has a bounded graph and an arithmetic term bound on its values in the relevant range. Substituting it amounts to binding a witness below that bound and asserting the graph. Totality and uniqueness justify this operation, including inside negations. A call to $\mathsf R$ on the resulting arguments is just an atom. The same rules apply to the formulas used in induction. Section 1.2 uses only arithmetic formulas for its reduction.
 
-We use the bounded graph of binary exponentiation and its elementary laws [9]. Available exponents form an initial segment. Bounded maximization gives the logarithm. Powers through $2^{CH}$ exist for each standard integer $C$ because $2^H\le X$ and multiplication may be repeated a fixed number of times. Bits specified by a bounded formula can thus be appended one at a time by bounded induction up to any specified length with this bound. This applies equally when their defining formula queries $\mathsf R$. All implicit constants below are independent of the answers to those queries.
+We use the bounded graph of binary exponentiation and its elementary laws [9, §1.3.1]. Buss traces the underlying definability result to Bennett [16] and its independent development in $I\Delta_0$ to Gaifman and Dimitracopoulos [17]. Available exponents form an initial segment. Bounded maximization gives the logarithm. Powers through $2^{CH}$ exist for each standard integer $C$ because $2^H\le X$ and multiplication may be repeated a fixed number of times. Bits specified by a bounded formula can thus be appended one at a time by bounded induction up to any specified length with this bound. This applies equally when their defining formula queries $\mathsf R$. All implicit constants below are independent of the answers to those queries.
 
 For the asymptotic estimates in §§1–8, take an infinite auxiliary size $X$ and write $H=\lfloor\log_2 X\rfloor$. Compactness gives the corresponding standard thresholds. The application in §9 enlarges this auxiliary size as needed, even for standard finite input intervals. The direct argument of §1.2 needs only $a\ge6$. All exponents on $H$ used in estimates are fixed. Rational power comparisons can be expressed by clearing denominators of exponents. With fixed $\beta<1$ all $O(H^\beta)$-bit codes exist below $X$, and $O(H)$-bit codes exist below a fixed power of $X$.
 
@@ -141,6 +143,8 @@ where the last inequality uses $a\ge6$. The relation just described is bounded, 
 
 ### 1.3. Binary fields for short computations
 
+We use a tower of quadratic extensions from Cantor's construction [18]. The choice of constants and the binary basis appear explicitly in Li, Chen, Kuo, Cheng and Yang [19, Definition 2.1 and the example following it]. We give the multiplication certificates needed for bounded induction.
+
 For a power of two $k=O(\log H)$ we use $k$-bit words, with XOR as addition. At every level of size $q$ we maintain that the word $c=q/2$ lies outside the image of $x\mapsto x^2+x$. This holds in $\mathbb F_2$. Adjoin $T$ with $T^2=T+c$ and represent $a+bT$ by the integer $a+qb$. For a nonzero pair the norm $a(a+b)+cb^2$ is nonzero. If $b=0$ this follows from $a\ne0$, and otherwise a zero norm would give $(a/b)^2+a/b=c$. Multiplication by the conjugate $a+b(T+1)$ and division by the norm therefore give an inverse.
 
 The invariant propagates because
@@ -177,6 +181,8 @@ $$
 To prove this, average $R_i(z\oplus m(a)_{>i})$ over $a$, with the subscript denoting the last $t-i$ bits. These are exact short averages of formula values. Each mask merely exchanges the two children when its $i$th bit is one, so the resulting tree has error at most $2\eta$. The root is unchanged. If all its leaves had absolute value at most $\delta$, bounded induction on $i$ would give the bound $\delta+2i\eta$ at every node at level $i$. This proves (2). In the concluding average the bits outside $S$ are fixed and those inside run over their whole cube by a short bijection. No average over all the outside fixings is required.
 
 ## 3. Two designs for the generator
+
+We use the small-intersection designs of the Nisan–Wigderson generator [3], which builds on Nisan's generator for constant-depth circuits [30]. For their role in bounded arithmetic see Jeřábek [7, §4.2]. The intersection bounds below control the length of the tables used in §6.2.
 
 Let $w$ be an integer with $L\le w\le K L$ for a fixed positive integer $K$. A design consists of $n$ ordered sets $S_j$ of $w$ positions in a seed of length $t$. Write $e$ for a strict upper bound on the intersection sizes of different sets. The two designs have different tradeoffs. In both of them the required table space $n2^e$ will be $O(H)$.
 
@@ -233,7 +239,7 @@ This is bounded induction on $j$. For $j=0$ take the value of $G$. For the next 
 
 Fix a positive integer $d$, put $\epsilon=H^{-d}$ and let $b=O(H)$ as above. A message consists of $b(b+1)$ bits, specified by a fixed bounded formula $M(i,j)$ for $0\le i\le b$, $0\le j<b$. The argument below works for any such formula. The decoder will be independent of that formula. This independence is crucial in Section 6.
 
-We give a local decoding argument related to implicit list decoding of Reed–Muller codes [7,8]. All expectations in this section are **exact short sums divided by their lengths**. Every summation domain has size at most a fixed power of $H$, including any fixed number of products of these domains. A finite union bound here is just a pointwise sum of indicators and a short double sum. We never sum over the space of messages, predictors or polynomial codes. The list used below has at most one entry per nonzero field parameter.
+The decoder adapts the method of Sudan, Trevisan and Vadhan [8] for implicit list decoding of Reed–Muller codes. In particular, they use the value at one random point to select a candidate on a line. See also Jeřábek [7, §4.3.4] for list decoding in bounded arithmetic. Here we use quadratic curves, score candidates by correlation with a binary Hadamard encoding, and choose one anchor and one quadratic coefficient for all requested locations. All expectations in this section are **exact short sums divided by their lengths**. Every summation domain has size at most a fixed power of $H$, including any fixed number of products of these domains. A finite union bound here is just a pointwise sum of indicators and a short double sum. We never sum over the space of messages, predictors or polynomial codes. The list used below has at most one entry per nonzero field parameter.
 
 ### 5.1. Encoding and restrictions to curves
 
@@ -356,6 +362,8 @@ Uniform $w$ bits give exactly the uniform distribution on these arguments. The l
 
 We have $L\le w\le K L$ for some standard $K$ depending on $d$. Take the appropriate design from Section 3. Suppose that for each fixed seed predicate on $t$ bits we already have a uniform tree (1) with $\eta\le H^{-d-10}$. We may take the tree to be exactly constant on any predicate that is everywhere zero or everywhere one, by testing these alternatives with a bounded quantifier. In the first pass we have this hypothesis by exact short sums. In the second we will have it by the first pass with precision exponent $d+10$.
 
+We now apply the Nisan–Wigderson construction [3,20]. Its reconstruction argument fixes the seed bits outside one design set and records the effects of earlier sets in small tables. Here a failed averaging identity at one node identifies the relevant set.
+
 For a seed $r$ define bit $j$ of the output as $h_M(r|_{S_j})$. Let $G_{M,j}(r)$ be the first $j$ bits in order. Although this word may have full length $O(H)$, it is constructed by individually testing its bits and appending them by bounded induction. The tests themselves need no history of preceding output bits. Let $p_j^M(\sigma)$ be the root of the available seed tree for the predicate
 $$
                   U_{j,\sigma}(r)=\mathcal A(G_{M,j}(r)\,\sigma).
@@ -428,7 +436,7 @@ For an indicator write $\nu(\mathcal A)=p_n(\emptyset)$ with the empty suffix as
 
 ## 7. A walk on pairs of binary words
 
-We use (9) throughout this section. Put $P=a+20$, $L=\lceil\log_2 H\rceil$. We need to mix two sets on a cube of $O(H)$ bits using only $O_P(L)$ random bits. The walk is related to the use of shears in Margulis expanders [6]. The proof below uses successive differences of averages over bits.
+We use (9) throughout this section. Put $P=a+20$, $L=\lceil\log_2 H\rceil$. We need to mix two sets on a cube of $O(H)$ bits using only $O_P(L)$ random bits. The use of shears and translations is motivated by the expanders of Margulis [21] and Gabber and Galil [22]. See Lee [6] for the action of integer matrices. Our moves act on binary words by shifted XOR and bit flips. We prove the gap for these moves using successive differences of averages over bits.
 
 ### 7.1. Error convention
 
@@ -770,6 +778,8 @@ Thus $S(p)$ holds for every odd prime, and $S(2)$ is immediate. Setting the shif
 
 ## 10. Formal statements and verification
 
+The [formalization for this revision](https://github.com/coharuhi/idelta0-primes/tree/6a67dca037b745e2e05bfb850e399b3c20f46f32/lean) uses Lean 4 [23], Mathlib [24] and the Foundation library of Saitou and Noguchi [25]. Foundation supplies the first-order syntax, proof system, soundness and completeness, and the arithmetic infrastructure, including the bounded graph of exponentiation.
+
 Foundation presents bounded induction both as $I\Sigma_0$ and as $I\Delta_0$. The formal equivalence used here is `IDeltaZero_equiv_ISigmaZero`. The module `Relativized/Language.lean` adds one binary symbol, the equality axioms for the expansion, the lifted arithmetic theory and bounded induction with parameters in the expanded language. `Relativized/Models.lean` proves the equivalence between first-order provability and truth in all the expansions used above. `Relativized/Targets.lean` defines (D) and (A) directly with the new atom.
 
 The shared argument is in the namespace `Relativized.Proof`. The interval proof takes a function with a bounded graph. Bounded minimization reduces the relational assertion to this form. After the two first-order conclusions in the expansion, `Interpretation.lean` and `Specialization.lean` implement §9.4. The arithmetic applications require only the specialized interface. All module names below are relative to `BoundedPrimes`, with the first two in its `Relativized` directory and the last in `FourSquares`.
@@ -793,7 +803,9 @@ $$
 $$
 The theory includes no assumption of total exponentiation or additional counting or pigeonhole principle. The expression $I\Delta_0(\mathsf R)\vdash$ refers to the first-order proof relation. The Lean proof uses completeness. Extracting a concrete first-order derivation tree is a separate task.
 
-**Verification record.** With Lean 4.36.0 and Foundation at [commit 14119ba5](https://github.com/FormalizedFormalLogic/Foundation/tree/14119ba5988abb0b18853362c94f7cde76673b50), the audit accepted 1,556 named declarations and Lean replayed their exported proofs. Nanoda independently checked the ten principal conclusions and their dependencies, 16,242 declarations. Both checks allow propositional extensionality, classical choice and quotient soundness in the Lean metatheory. The project also checks that the prime and four-square conclusions depend on the quantitative theorem through arithmetic specialization. The correspondence of the formal definitions with the intended mathematics and the details of this exposition remain open to review.
+**Verification record.** With Lean 4.36.0 and Foundation at [commit 14119ba5](https://github.com/FormalizedFormalLogic/Foundation/tree/14119ba5988abb0b18853362c94f7cde76673b50), the audit accepted 1,556 named declarations and Lean replayed their exported proofs. Bailey's independent checker Nanoda [26] checked the ten principal conclusions and their dependencies, 16,242 declarations. Both checks allow propositional extensionality, classical choice and quotient soundness in the Lean metatheory. The project also checks that the prime and four-square conclusions depend on the quantitative theorem through arithmetic specialization. The correspondence of the formal definitions with the intended mathematics and the details of this exposition remain open to review.
+
+**Provenance.** OpenAI GPT-6.3 Astra generated the mathematical argument, the exposition and the Lean development under human direction. The project also received feedback from Anthropic's Claude. The verification record describes machine checks of the formal development. The exposition and the application of the translation in §11 require separate mathematical review.
 
 ## 11. Propositional consequences and proof depth
 
@@ -801,7 +813,7 @@ This section invokes the Paris–Wilkie translation externally. The Lean formali
 
 ### 11.1. The doubling family
 
-By the translation theorem in Pudlák [11, Theorem 10.2.2], a proof in $I\Delta_0(\mathsf R)$ of the universal closure of a bounded formula gives Frege proofs of its propositional translations. For a fixed arithmetic proof their depth is bounded by a constant and their size by a polynomial in the numerical inputs. Bounded quantifiers expand to finite conjunctions or disjunctions. The atom $\mathsf R(i,j)$ becomes the variable $p_{ij}$.
+By the Paris–Wilkie translation [27] as stated by Pudlák [11, Theorem 10.2.2], a proof in $I\Delta_0(\mathsf R)$ of the universal closure of a bounded formula gives Frege proofs of its propositional translations. For a fixed arithmetic proof their depth is bounded by a constant and their size by a polynomial in the numerical inputs. Bounded quantifiers expand to finite conjunctions or disjunctions. The atom $\mathsf R(i,j)$ becomes the variable $p_{ij}$.
 
 Apply this to (D) at $b=n>0$. Simplifying the numerical comparisons gives
 $$
@@ -810,7 +822,9 @@ $$
  \bigvee_{\substack{i,i'<2n\\i\ne i'}}\ \bigvee_{j<n}
           (p_{ij}\land p_{i'j}). \tag{18}
 $$
-This is the weak pigeonhole tautology, with no row uniqueness clauses. Equivalently one can keep pairs with $i<i'$ by contracting duplicates. The formula being translated contains the free predicate itself. An arithmetic schema proved separately for every bounded definition of a relation would not by itself supply this translation. The question of polynomial size for (18) is discussed in [12, end of §7]. The translation supplies no proof in the more restrictive system $\mathrm{Res}(\log)$ studied there.
+This is the weak pigeonhole tautology, with no row uniqueness clauses. Equivalently one can keep pairs with $i<i'$ by contracting duplicates. The formula being translated contains the free predicate itself. An arithmetic schema proved separately for every bounded definition of a relation would not by itself supply this translation.
+
+**Earlier bounds.** The argument of Paris, Wilkie and Woods [1] gave quasipolynomial size at bounded depth. For the development of this bound see Krajíček [28] and the alternative proof of Maciel, Pitassi and Woods [29]. Atserias [2] obtained a size bound of $n^{O(d(\log n)^{2/d})}$ at depth $O(d)$. Alekseev et al. [12, end of §7] distinguish the question of polynomial size for (18) in constant-depth Frege from their lower bound for $\mathrm{Res}(\log)$. The upper bound here applies to constant-depth Frege.
 
 ### 11.2. Smaller surpluses
 
@@ -836,7 +850,7 @@ One can see a related obstruction directly for general short-sum formulas. Set $
 
 [5] E. Jeřábek. [Approximate counting by hashing in bounded arithmetic](https://doi.org/10.2178/jsl/1245158087). *Journal of Symbolic Logic* 74 (2009), 829–860.
 
-[6] J. R. Lee. [On expanders from the action of GL(2,Z)](https://arxiv.org/abs/1301.6296). Background on the Margulis construction and the action of shears.
+[6] J. R. Lee. [On expanders from the action of GL(2,Z)](https://arxiv.org/abs/1301.6296). arXiv:1301.6296 (2013, revised 2024).
 
 [7] E. Jeřábek. [Weak pigeonhole principle, and randomized computation](https://users.math.cas.cz/~jerabek/papers/phd.pdf). Doctoral thesis, Charles University, 2005.
 
@@ -848,8 +862,42 @@ One can see a related obstruction directly for general short-sum formulas. Set $
 
 [11] P. Pudlák. [The lengths of proofs](https://users.math.cas.cz/~pudlak/length.pdf). *Handbook of Proof Theory* (1998), §10.2, especially Theorem 10.2.2 and the preceding relational example.
 
-[12] Y. Alekseev, S. Gryaznov, D. Itsykson, T. Pitassi, R. Robere and I. Tzameret. [Hard instances for strong semantic proof systems](https://eccc.weizmann.ac.il/report/2026/316/). ECCC TR26-316 (2026), §7.
+[12] Y. Alekseev, S. Gryaznov, D. Itsykson, T. Pitassi, R. Robere and I. Tzameret. [Hard instances for strong semantic proof systems: CNFs for depth-four PC and deep instances for $\mathrm{AC}^0[2]$-Frege](https://eccc.weizmann.ac.il/report/2026/316/). ECCC TR26-316 (2026), §7.
 
 [13] J. Buresh-Oppenheim, P. Beame, T. Pitassi, R. Raz and A. Sabharwal. [Bounded-depth Frege lower bounds for weaker pigeonhole principles](https://homes.cs.washington.edu/~beame/papers/wphp.pdf). *SIAM Journal on Computing* 34 (2004), 261–276.
 
-[14] J. Håstad. Parity lower bound (1986). See the [lecture notes on the switching lemma](https://people.csail.mit.edu/rrw/cs294-2018/ac0-switching-lemma.pdf), Theorem 1.2.
+[14] J. Håstad. [Almost optimal lower bounds for small depth circuits](https://doi.org/10.1145/12130.12132). STOC (1986), 6–20. For the stated form see J. Shafer (scribe), [$\mathrm{PARITY}\notin\mathrm{AC}^0$](https://people.csail.mit.edu/rrw/cs294-2018/ac0-switching-lemma.pdf), UC Berkeley CS294-152 (2018), Theorem 1.2.
+
+[15] A. R. Woods. [Some problems in logic and number theory and their connections](https://web.stanford.edu/group/cslipublications/cslipublications/site/9781575867236.shtml). Ph.D. thesis, University of Manchester, 1981. Reprinted in *Studies in Weak Arithmetics*, vol. 2.
+
+[16] J. H. Bennett. *On spectra*. Ph.D. thesis, Princeton University, 1962.
+
+[17] H. Gaifman and C. Dimitracopoulos. Fragments of Peano's arithmetic and the MRDP theorem. In *Logic and Algorithmic*, Monographies de l'Enseignement Mathématique 30 (1982), 187–206.
+
+[18] D. G. Cantor. [On arithmetical algorithms over finite fields](https://doi.org/10.1016/0097-3165(89)90020-4). *Journal of Combinatorial Theory, Series A* 50 (1989), 285–300.
+
+[19] W.-D. Li, M.-S. Chen, P.-C. Kuo, C.-M. Cheng and B.-Y. Yang. [Frobenius additive fast Fourier transform](https://arxiv.org/abs/1802.03932). arXiv:1802.03932 (2018).
+
+[20] E. Jeřábek. [Dual weak pigeonhole principle, Boolean complexity, and derandomization](https://doi.org/10.1016/j.apal.2003.12.003). *Annals of Pure and Applied Logic* 129 (2004), 1–37.
+
+[21] G. A. Margulis. [Explicit constructions of concentrators](https://www.mathnet.ru/php/archive.phtml?jrnid=ppi&option_lang=eng&paperid=925&wshow=paper). *Problems of Information Transmission* 9 (1973), 325–332.
+
+[22] O. Gabber and Z. Galil. [Explicit constructions of linear-sized superconcentrators](https://doi.org/10.1016/0022-0000(81)90040-4). *Journal of Computer and System Sciences* 22 (1981), 407–420.
+
+[23] L. de Moura and S. Ullrich. [The Lean 4 theorem prover and programming language](https://doi.org/10.1007/978-3-030-79876-5_37). CADE 28, Lecture Notes in Computer Science 12699 (2021).
+
+[24] The mathlib Community. [The Lean mathematical library](https://doi.org/10.1145/3372885.3373824). *Certified Programs and Proofs* (2020).
+
+[25] Shogo Saitou and Mashū Noguchi. [Formalized Formal Logic](https://github.com/FormalizedFormalLogic/Foundation/tree/14119ba5988abb0b18853362c94f7cde76673b50). Foundation, Lean library, revision 14119ba5.
+
+[26] Chris Bailey. [Nanoda](https://github.com/ammkrn/nanoda_lib). External kernel for Lean 4, Rust implementation.
+
+[27] J. Paris and A. Wilkie. [Counting problems in bounded arithmetic](https://doi.org/10.1007/BFb0075316). In *Methods in Mathematical Logic*, Lecture Notes in Mathematics 1130 (1985), 317–340.
+
+[28] J. Krajíček. [Bounded Arithmetic, Propositional Logic, and Complexity Theory](https://doi.org/10.1017/CBO9780511529948). Cambridge University Press, 1995.
+
+[29] A. Maciel, T. Pitassi and A. R. Woods. [A new proof of the weak pigeonhole principle](https://doi.org/10.1006/jcss.2002.1830). *Journal of Computer and System Sciences* 64 (2002), 843–872.
+
+[30] N. Nisan. [Pseudorandom bits for constant depth circuits](https://doi.org/10.1007/BF01375474). *Combinatorica* 11 (1991), 63–70.
+
+[31] A. R. Woods and Ch. Cornaros. [On bounded arithmetic augmented by the ability to count certain sets of primes](https://doi.org/10.2178/jsl/1243948322). *Journal of Symbolic Logic* 74 (2009), 455–473.

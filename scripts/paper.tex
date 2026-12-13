@@ -1,19 +1,19 @@
+% !TeX program = pdflatex
+% Self-contained source. Run pdflatex twice to resolve cross-references.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=24mm,headheight=21pt,headsep=17pt,footskip=32pt]{geometry}
-\usepackage{amsmath,amssymb,lmodern,fontspec,unicode-math}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage{microtype}
 \usepackage{titlesec,needspace,fancyhdr,lastpage}
 \usepackage{longtable,booktabs,calc,array,etoolbox}
 \usepackage[table]{xcolor}
-\setmathfont{Latin Modern Math}
-\setmainfont{Latin Modern Roman}
-\setsansfont{Latin Modern Sans}
-\setmonofont{Latin Modern Mono Light Cond}[Scale=1.08]
-\newfontfamily\tablemono{Latin Modern Mono}[Scale=0.93]
 \definecolor{navy}{HTML}{123D5B}
 \definecolor{sea}{HTML}{146460}
 \definecolor{slate}{HTML}{394F63}
 \definecolor{ruleink}{HTML}{9EBCB8}
-\usepackage[unicode,colorlinks,linkcolor=navy,urlcolor=sea,
+\usepackage[unicode,colorlinks,linkcolor=navy,citecolor=sea,urlcolor=sea,
   pdftitle={$paper-title$},pdfauthor={},bookmarksopen,bookmarksopenlevel=1]{hyperref}
 \usepackage{bookmark}
 \pagestyle{fancy}
@@ -37,13 +37,24 @@
 \raggedbottom
 \setlength{\emergencystretch}{3em}
 % Preserve identifiers when copying Lean names from the PDF.
-\let\originaltexttt\texttt
-\renewcommand{\texttt}[1]{\mbox{\originaltexttt{#1}}}
+\renewcommand{\texttt}[1]{\mbox{\fontfamily{lmtt}\fontseries{lc}\selectfont #1}}
 \AtBeginEnvironment{longtable}{%
-  \small\let\ttfamily\tablemono\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.35}%
+  \small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.35}%
   \arrayrulecolor{ruleink}\rowcolors{2}{sea!5}{white}}
 \clubpenalty=10000 \widowpenalty=10000
 \allowdisplaybreaks[2]
+\makeatletter
+\renewenvironment{thebibliography}[1]
+  {\subsection{References}\normalsize\raggedright
+   \list{\@biblabel{\@arabic\c@enumiv}}%
+     {\settowidth\labelwidth{\@biblabel{#1}}%
+      \leftmargin\labelwidth\advance\leftmargin\labelsep
+      \usecounter{enumiv}\let\p@enumiv\@empty
+      \renewcommand\theenumiv{\@arabic\c@enumiv}
+      \setlength{\itemsep}{6pt plus 1pt minus .5pt}\setlength{\parsep}{0pt}}
+   \clubpenalty10000\widowpenalty10000\interlinepenalty10000}
+  {\endlist}
+\makeatother
 \begin{document}
 \setlength{\abovedisplayskip}{5pt plus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt}

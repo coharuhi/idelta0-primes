@@ -1,4 +1,6 @@
 -- Pandoc layout for the printed paper. Keep the mathematics in Markdown.
+local entries = 0
+
 function Pandoc(doc)
   local heading, revision = doc.blocks[1], doc.blocks[2]
   assert(heading.t == "Header" and revision.t == "Para"
@@ -7,11 +9,15 @@ function Pandoc(doc)
   doc.meta["paper-title"] = heading.content
   doc.meta.revision = revision.content
   doc.blocks:remove(2)  -- The revision appears in every footer.
+  assert(entries > 0, "Expected a numbered bibliography at the end of the paper")
+  doc.blocks:insert(pandoc.RawBlock("latex", "\\end{thebibliography}"))
   return doc
 end
 
 function Header(h)
-  if h.level == 2 and (pandoc.utils.stringify(h) == "References" or pandoc.utils.stringify(h) == "Proof map") then
+  if h.level == 2 and pandoc.utils.stringify(h) == "References" then
+    return pandoc.RawBlock("latex", "\\clearpage\n\\begin{thebibliography}{99}")
+  elseif h.level == 2 and pandoc.utils.stringify(h) == "Proof map" then
     return {pandoc.RawBlock("latex", "\\clearpage"), h}
   elseif h.level == 2 then
     return {pandoc.RawBlock("latex", "\\Needspace{6\\baselineskip}"), h}
@@ -33,12 +39,30 @@ function Table(t)
   return t
 end
 
+-- Preserve plain numbered citations in Markdown. Convert Pandoc's escaped
+-- brackets in the LaTeX output, including [3,20] and [1, Theorem 11].
+local function citation(numbers, locator)
+  local option = locator and ("[" .. locator .. "]") or ""
+  return "~\\cite" .. option .. "{" .. numbers .. "}"
+end
+
 function Para(p)
   local text = pandoc.utils.stringify(p)
-  if text:match("^Verification record%.") then
-    return {pandoc.RawBlock("latex", "\\Needspace{12\\baselineskip}"), p}
-  elseif text:match("^%[%d+%] ") then
-    p.content:insert(1, pandoc.RawInline("latex", "\\hangindent=1.6em\\relax{}"))
+  local number = text:match("^%[(%d+)%] ")
+  if number then
+    entries = entries + 1
+    assert(tonumber(number) == entries, "Out-of-order reference " .. number)
+    p.content[1] = pandoc.RawInline("latex", "\\bibitem{" .. number .. "}")
     return p
   end
+  if text:match("%[%d+") then
+    local tex = pandoc.write(pandoc.Pandoc({p}), "latex", {wrap_text = "none"})
+    tex = tex:gsub("[ ~]{%[}([%d,]+), ([^{}]+){%]}", citation)
+    tex = tex:gsub("[ ~]{%[}([%d,]+){%]}", citation)
+    p = pandoc.RawBlock("latex", tex)
+  end
+  if text:match("^Verification record%.") then
+    return {pandoc.RawBlock("latex", "\\Needspace{12\\baselineskip}"), p}
+  end
+  return p
 end
