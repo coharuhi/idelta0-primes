@@ -38,7 +38,7 @@ The [Lean workflow](.github/workflows/lean.yml) builds the project for changes u
 
 The draft proposes a proof of the weak pigeonhole principle in $I\Delta_0(R)$, where $R$ is a new binary relation symbol and bounded induction may use $R$. It treats $2n$ pigeons and $n$ holes first, then considers smaller surpluses and the consequences for constant-depth Frege proofs.
 
-**Status** — The argument is being checked and formalized in Lean. The existing arithmetic results above do not certify the relativized theorem or its propositional consequences.
+**Status** — The argument is being checked and [formalized in Lean on a separate branch](https://github.com/coharuhi/idelta0-primes/tree/relativized-wphp/lean/BoundedPrimes/Relativized). The first milestone proves the missed-update lemma and an exact pigeonhole principle for short target intervals. The unrestricted relativized theorems and their propositional consequences remain unverified.
 
 ## Lagrange’s four-square theorem
 
