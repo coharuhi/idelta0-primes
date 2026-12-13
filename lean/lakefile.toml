@@ -1,0 +1,14 @@
+name = "boundedPrimes"
+version = "0.1.0"
+defaultTargets = ["BoundedPrimes"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "BoundedPrimes"
+
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation"
+rev = "14119ba5988abb0b18853362c94f7cde76673b50"

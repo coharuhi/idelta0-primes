@@ -1,0 +1,188 @@
+Fresh build of all project modules using existing dependency checkouts and caches.
+Command: lean --version && bash scripts/verify.sh --replay
+Dependency path prefix shortened.
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+warning: .lake/packages/doc-gen4/lakefile.lean:274:19: `Lake.Module.leanArts` has been deprecated: Use `elabArts` or `irArts` instead.
+✔ [2213/2243] Built BoundedPrimes.Target (2.3s)
+✔ [2215/2243] Built BoundedPrimes.Paths (3.3s)
+✔ [2217/2243] Built BoundedPrimes.Divisor (2.6s)
+✔ [2219/2243] Built BoundedPrimes.Transcript (4.7s)
+✔ [2221/2243] Built BoundedPrimes.Block (9.4s)
+✔ [2223/2243] Built BoundedPrimes.Packing (8.4s)
+✔ [2225/2243] Built BoundedPrimes.Iteration (10s)
+✔ [2227/2243] Built BoundedPrimes.Update (19s)
+✔ [2229/2243] Built BoundedPrimes.IterationFormula (4.4s)
+✔ [2231/2243] Built BoundedPrimes.Schema (14s)
+✔ [2233/2243] Built BoundedPrimes.IterationSchema (17s)
+✔ [2235/2243] Built BoundedPrimes.Message (20s)
+✔ [2237/2243] Built BoundedPrimes.PackingSchema (3.2s)
+✔ [2239/2243] Built BoundedPrimes.MessageSchema (12s)
+✔ [2241/2243] Built BoundedPrimes (1.3s)
+Build completed successfully (2243 jobs).
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.unboundedPrimes : FFL.FirstOrder.ArithmeticSentence :=
+∀¹
+  ∃¹
+    (“!!(FFL.FirstOrder.Semiterm.bvar 1) < !!(FFL.FirstOrder.Semiterm.bvar 0)”) ⋏
+      ↑FFL.FirstOrder.Arithmetic.isPrime/[FFL.FirstOrder.Semiterm.bvar 0]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Target : Prop :=
+𝗜𝚺₀ ⊢ unboundedPrimes
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.AllModels : Prop :=
+∀ (V : Type) [inst : FFL.ORingStructure V] [inst_1 : V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (x : V),
+  ∃ p, x < p ∧ FFL.FirstOrder.Arithmetic.IsPrime p
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.target_iff_allModels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.exists_prime_divisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.primeDivisor_provable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.trace_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.trace_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.pair_of_updates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.power_initial_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.digit_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.path_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.path_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.path_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.child_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.represent_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.avoids_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.not_updates' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.missed_update.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {D : V → V → V} [FFL.FirstOrder.Arithmetic.Bounded₂ D] [{ Γ := 𝚺, rank := 0 }.DefinableFunction₂ D] {B b : V}
+  (hb : 1 ≤ b) (hB : FFL.FirstOrder.Arithmetic.Exponential b B) (rangeD : ∀ c < B, ∀ i ≤ b, D c i < B) :
+  ∃ c < B, ∃ i ≤ b, ∃ w < B, ¬∃ d < B, D d i = w ∧ ∀ k ≤ b, k ≠ i → D d k = D c k
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.missed_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.idelta0_iff_target : 𝗜𝚫₀ ⊢ unboundedPrimes ↔ Target
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.idelta0_iff_isigma0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.idelta0_iff_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.idelta0_iff_allModels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.primeDivisor_idelta0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.DecoderGraph.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → (V → V → V → Prop) → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] F B b => ∀ c < B, ∀ i ≤ b, ∃ y < B, F y c i ∧ ∀ z < B, F z c i → z = y
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Misses.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → (V → V → V → Prop) → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] F B b =>
+  ∃ c < B, ∃ i ≤ b, ∃ w < B, ¬∃ d < B, F w d i ∧ ∀ k ≤ b, k ≠ i → ∀ y < B, F y c k → F y d k
+FFL.FirstOrder.Arithmetic.BoundedPrimes.models_updateSentence_iff.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3) :
+  V↓[ℒₒᵣ] ⊧ updateSentence φ ↔
+    ∀ (e : ℕ → V) (b B : V),
+      0 < b →
+        FFL.FirstOrder.Arithmetic.Exponential b B →
+          DecoderGraph (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ) B b →
+            Misses (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ) B b
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_updateSentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.decoder_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.graph_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.update_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.update_idelta0 {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) : 𝗜𝚫₀ ⊢ updateSentence φ
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.update_idelta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.first_gap_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.first_gap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.message_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.message_bounded (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3)
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 (messageFormula φ)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.message_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.eval_messageFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.IsMissingTable.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → (V → V → V → Prop) → (V → V → Prop) → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] F M B b =>
+  (∀ j ≤ b, ∃ y < B, M y j ∧ ∀ (z : V), M z j → z = y) ∧ ¬∃ d < B, ∀ j ≤ b, ∀ y < B, M y j → F y d j
+FFL.FirstOrder.Arithmetic.BoundedPrimes.models_messageSentence_iff.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3) :
+  V↓[ℒₒᵣ] ⊧ messageSentence φ ↔
+    ∀ (e : ℕ → V) (b B : V),
+      0 < b →
+        FFL.FirstOrder.Arithmetic.Exponential b B →
+          DecoderGraph (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ) B b →
+            IsMissingTable (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ)
+              (Message (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ) B b) B b
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_messageSentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.message_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.message_idelta0 (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3)
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) : 𝗜𝚫₀ ⊢ messageSentence φ
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.message_idelta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.slot_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.block_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.block_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.block_run_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.compose_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.iterGraph_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.short_iteration.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {R : V → V → V → Prop} {k S K h : V} [{ Γ := 𝚺, rank := 0 }.DefinableRel₃ R] (r : Transition R S) (hh : 0 < h)
+  (hs : FFL.FirstOrder.Arithmetic.Exponential k S) (hK : FFL.FirstOrder.Arithmetic.Exponential (k * h) K) (d : ℕ) :
+  Iteration R S (h ^ (d + 1)) (iterGraph R k S K h d)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.short_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_bounded {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) (d : ℕ) : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 (iterationFormula φ d)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.eval_iterationFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Transition.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → (V → V → V → Prop) → V → Prop :=
+fun {V} [FFL.ORingStructure V] R S => ∀ (t x : V), x < S → ∃! y, y < S ∧ R t x y
+FFL.FirstOrder.Arithmetic.BoundedPrimes.models_iterationSentence_iff.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3) (d : ℕ) :
+  V↓[ℒₒᵣ] ⊧ iterationSentence φ d ↔
+    ∀ (e : ℕ → V) (k S K h : V),
+      0 < h →
+        FFL.FirstOrder.Arithmetic.Exponential k S →
+          FFL.FirstOrder.Arithmetic.Exponential (k * h) K →
+            Transition (fun t x y => (FFL.FirstOrder.Semiformula.Eval ![t, x, y] e) φ) S →
+              Iteration (fun t x y => (FFL.FirstOrder.Semiformula.Eval ![t, x, y] e) φ) S (h ^ (d + 1))
+                (iterGraph (fun t x y => (FFL.FirstOrder.Semiformula.Eval ![t, x, y] e) φ) k S K h d)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_iterationSentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_idelta0 {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) (d : ℕ) : 𝗜𝚫₀ ⊢ iterationSentence φ d
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_idelta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.pack_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.mod_next_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.packed_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.bit_comprehension.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {n K : V} {P : V → Prop} [{ Γ := 𝚺, rank := 0 }.DefinablePred P] (hK : FFL.FirstOrder.Arithmetic.Exponential n K) :
+  ∃! c, c < K ∧ ∀ i < n, digit i c = 1 ↔ P i
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.bit_comprehension' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.WordExists.{u_1} : {V : Type u_1} →
+  [inst : FFL.ORingStructure V] → [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] → (V → Prop) → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] P n K => ∃! c, c < K ∧ ∀ i < n, digit i c = 1 ↔ P i
+FFL.FirstOrder.Arithmetic.BoundedPrimes.models_comprehensionSentence_iff.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 1) :
+  V↓[ℒₒᵣ] ⊧ comprehensionSentence φ ↔
+    ∀ (e : ℕ → V) (n K : V),
+      FFL.FirstOrder.Arithmetic.Exponential n K → WordExists (fun i => (FFL.FirstOrder.Semiformula.Eval ![i] e) φ) n K
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_comprehensionSentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.comprehension_provable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.comprehension_idelta0 {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 1}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) : 𝗜𝚫₀ ⊢ comprehensionSentence φ
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.comprehension_idelta0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Axiom reports accepted for 55 declarations
+Kernel replay passed for the exported declarations.

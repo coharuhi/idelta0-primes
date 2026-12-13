@@ -1,0 +1,577 @@
+Lean 4.36.0 on Linux. Project build starting with an empty project build directory.
+Pinned dependency checkouts and caches were reused. Dependency path prefix shortened.
+Both runs used the command lean --version && bash scripts/verify.sh --replay
+
+First run through Seed.lean. Build output and verification summary only.
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+warning: .lake/packages/doc-gen4/lakefile.lean:274:19: `Lake.Module.leanArts` has been deprecated: Use `elabArts` or `irArts` instead.
+✔ [2215/2295] Built BoundedPrimes.Target (2.3s)
+✔ [2217/2295] Built BoundedPrimes.Paths (3.6s)
+✔ [2219/2295] Built BoundedPrimes.Divisor (2.9s)
+✔ [2221/2295] Built BoundedPrimes.Growth (2.0s)
+✔ [2223/2295] Built BoundedPrimes.Transcript (5.2s)
+✔ [2225/2295] Built BoundedPrimes.Block (10s)
+✔ [2227/2295] Built BoundedPrimes.Packing (5.4s)
+✔ [2229/2295] Built BoundedPrimes.Iteration (9.3s)
+✔ [2231/2295] Built BoundedPrimes.Update (17s)
+✔ [2233/2295] Built BoundedPrimes.IterationFormula (3.4s)
+✔ [2235/2295] Built BoundedPrimes.BitCount (4.6s)
+✔ [2237/2295] Built BoundedPrimes.Schema (12s)
+✔ [2239/2295] Built BoundedPrimes.IterationSchema (17s)
+✔ [2241/2295] Built BoundedPrimes.PackingSchema (3.5s)
+✔ [2243/2295] Built BoundedPrimes.Column (3.5s)
+✔ [2245/2295] Built BoundedPrimes.Message (21s)
+✔ [2247/2295] Built BoundedPrimes.Carry (3.4s)
+✔ [2249/2295] Built BoundedPrimes.MessageSchema (11s)
+✔ [2251/2295] Built BoundedPrimes.CarryLaw (8.0s)
+✔ [2253/2295] Built BoundedPrimes.Sum (2.7s)
+✔ [2255/2295] Built BoundedPrimes.SumFormula (2.4s)
+✔ [2257/2295] Built BoundedPrimes.SumSchema (23s)
+✔ [2259/2295] Built BoundedPrimes.Sizes (1.6s)
+✔ [2261/2295] Built BoundedPrimes.PolySum (2.8s)
+✔ [2263/2295] Built BoundedPrimes.PolySchema (13s)
+✔ [2265/2295] Built BoundedPrimes.SumRules (2.5s)
+✔ [2267/2295] Built BoundedPrimes.Cauchy (1.4s)
+✔ [2269/2295] Built BoundedPrimes.SumFamily (3.5s)
+✔ [2271/2295] Built BoundedPrimes.Rectangle (4.1s)
+✔ [2273/2295] Built BoundedPrimes.Reindex (2.6s)
+✔ [2275/2295] Built BoundedPrimes.Union (2.3s)
+✔ [2277/2295] Built BoundedPrimes.Tree (4.0s)
+✔ [2279/2295] Built BoundedPrimes.Level (2.6s)
+✔ [2281/2295] Built BoundedPrimes.Forest (5.6s)
+✔ [2283/2295] Built BoundedPrimes.Exact (3.1s)
+✔ [2285/2295] Built BoundedPrimes.Mask (3.0s)
+✔ [2287/2295] Built BoundedPrimes.Xor (3.2s)
+✔ [2289/2295] Built BoundedPrimes.Discrepancy (4.7s)
+✔ [2291/2295] Built BoundedPrimes.Seed (5.9s)
+✔ [2293/2295] Built BoundedPrimes (1.3s)
+Build completed successfully (2295 jobs).
+Axiom reports accepted for 174 declarations
+Kernel replay passed for the exported declarations.
+
+Second run after adding Subcube.lean. Complete final audit and replay.
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2293/2297] Built BoundedPrimes.Subcube (3.3s)
+✔ [2295/2297] Built BoundedPrimes (1.0s)
+Build completed successfully (2297 jobs).
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.unboundedPrimes : FFL.FirstOrder.ArithmeticSentence :=
+∀¹
+  ∃¹
+    (“!!(FFL.FirstOrder.Semiterm.bvar 1) < !!(FFL.FirstOrder.Semiterm.bvar 0)”) ⋏
+      ↑FFL.FirstOrder.Arithmetic.isPrime/[FFL.FirstOrder.Semiterm.bvar 0]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Target : Prop :=
+𝗜𝚺₀ ⊢ unboundedPrimes
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.AllModels : Prop :=
+∀ (V : Type) [inst : FFL.ORingStructure V] [inst_1 : V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (x : V),
+  ∃ p, x < p ∧ FFL.FirstOrder.Arithmetic.IsPrime p
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.target_iff_allModels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.exists_prime_divisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.primeDivisor_provable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.trace_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.trace_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.pair_of_updates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.power_initial_segment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.digit_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.digit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.path_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.path_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.path_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.child_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.represent_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.avoids_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.not_updates' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.missed_update.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {D : V → V → V} [FFL.FirstOrder.Arithmetic.Bounded₂ D] [{ Γ := 𝚺, rank := 0 }.DefinableFunction₂ D] {B b : V}
+  (hb : 1 ≤ b) (hB : FFL.FirstOrder.Arithmetic.Exponential b B) (rangeD : ∀ c < B, ∀ i ≤ b, D c i < B) :
+  ∃ c < B, ∃ i ≤ b, ∃ w < B, ¬∃ d < B, D d i = w ∧ ∀ k ≤ b, k ≠ i → D d k = D c k
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.missed_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.idelta0_iff_target : 𝗜𝚫₀ ⊢ unboundedPrimes ↔ Target
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.idelta0_iff_isigma0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.idelta0_iff_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.idelta0_iff_allModels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.primeDivisor_idelta0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.DecoderGraph.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → (V → V → V → Prop) → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] F B b => ∀ c < B, ∀ i ≤ b, ∃ y < B, F y c i ∧ ∀ z < B, F z c i → z = y
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Misses.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → (V → V → V → Prop) → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] F B b =>
+  ∃ c < B, ∃ i ≤ b, ∃ w < B, ¬∃ d < B, F w d i ∧ ∀ k ≤ b, k ≠ i → ∀ y < B, F y c k → F y d k
+FFL.FirstOrder.Arithmetic.BoundedPrimes.models_updateSentence_iff.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3) :
+  V↓[ℒₒᵣ] ⊧ updateSentence φ ↔
+    ∀ (e : ℕ → V) (b B : V),
+      0 < b →
+        FFL.FirstOrder.Arithmetic.Exponential b B →
+          DecoderGraph (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ) B b →
+            Misses (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ) B b
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_updateSentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.decoder_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.graph_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.update_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.update_idelta0 {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) : 𝗜𝚫₀ ⊢ updateSentence φ
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.update_idelta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.first_gap_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.first_gap_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.message_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.message_bounded (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3)
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 (messageFormula φ)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.message_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.eval_messageFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.IsMissingTable.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → (V → V → V → Prop) → (V → V → Prop) → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] F M B b =>
+  (∀ j ≤ b, ∃ y < B, M y j ∧ ∀ (z : V), M z j → z = y) ∧ ¬∃ d < B, ∀ j ≤ b, ∀ y < B, M y j → F y d j
+FFL.FirstOrder.Arithmetic.BoundedPrimes.models_messageSentence_iff.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3) :
+  V↓[ℒₒᵣ] ⊧ messageSentence φ ↔
+    ∀ (e : ℕ → V) (b B : V),
+      0 < b →
+        FFL.FirstOrder.Arithmetic.Exponential b B →
+          DecoderGraph (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ) B b →
+            IsMissingTable (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ)
+              (Message (fun y c i => (FFL.FirstOrder.Semiformula.Eval ![y, c, i] e) φ) B b) B b
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_messageSentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.message_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.message_idelta0 (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3)
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) : 𝗜𝚫₀ ⊢ messageSentence φ
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.message_idelta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.slot_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.block_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.block_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.block_run_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.compose_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.iterGraph_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.short_iteration.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {R : V → V → V → Prop} {k S K h : V} [{ Γ := 𝚺, rank := 0 }.DefinableRel₃ R] (r : Transition R S) (hh : 0 < h)
+  (hs : FFL.FirstOrder.Arithmetic.Exponential k S) (hK : FFL.FirstOrder.Arithmetic.Exponential (k * h) K) (d : ℕ) :
+  Iteration R S (h ^ (d + 1)) (iterGraph R k S K h d)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.short_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_bounded {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) (d : ℕ) : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 (iterationFormula φ d)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.eval_iterationFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Transition.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → (V → V → V → Prop) → V → Prop :=
+fun {V} [FFL.ORingStructure V] R S => ∀ (t x : V), x < S → ∃! y, y < S ∧ R t x y
+FFL.FirstOrder.Arithmetic.BoundedPrimes.models_iterationSentence_iff.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3) (d : ℕ) :
+  V↓[ℒₒᵣ] ⊧ iterationSentence φ d ↔
+    ∀ (e : ℕ → V) (k S K h : V),
+      0 < h →
+        FFL.FirstOrder.Arithmetic.Exponential k S →
+          FFL.FirstOrder.Arithmetic.Exponential (k * h) K →
+            Transition (fun t x y => (FFL.FirstOrder.Semiformula.Eval ![t, x, y] e) φ) S →
+              Iteration (fun t x y => (FFL.FirstOrder.Semiformula.Eval ![t, x, y] e) φ) S (h ^ (d + 1))
+                (iterGraph (fun t x y => (FFL.FirstOrder.Semiformula.Eval ![t, x, y] e) φ) k S K h d)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_iterationSentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_idelta0 {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 3}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) (d : ℕ) : 𝗜𝚫₀ ⊢ iterationSentence φ d
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.iteration_idelta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.pack_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.mod_next_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.packed_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.bit_comprehension.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {n K : V} {P : V → Prop} [{ Γ := 𝚺, rank := 0 }.DefinablePred P] (hK : FFL.FirstOrder.Arithmetic.Exponential n K) :
+  ∃! c, c < K ∧ ∀ i < n, digit i c = 1 ↔ P i
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.bit_comprehension' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.WordExists.{u_1} : {V : Type u_1} →
+  [inst : FFL.ORingStructure V] → [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] → (V → Prop) → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] P n K => ∃! c, c < K ∧ ∀ i < n, digit i c = 1 ↔ P i
+FFL.FirstOrder.Arithmetic.BoundedPrimes.models_comprehensionSentence_iff.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 1) :
+  V↓[ℒₒᵣ] ⊧ comprehensionSentence φ ↔
+    ∀ (e : ℕ → V) (n K : V),
+      FFL.FirstOrder.Arithmetic.Exponential n K → WordExists (fun i => (FFL.FirstOrder.Semiformula.Eval ![i] e) φ) n K
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_comprehensionSentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.comprehension_provable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.comprehension_idelta0 {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 1}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) : 𝗜𝚫₀ ⊢ comprehensionSentence φ
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.comprehension_idelta0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.count_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.count_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.count_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.column_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.column_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.eval_columnFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.column_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.carry_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.carry_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.carry_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.low_word_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.readout_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.column_value_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.readout_add.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {A D : V → V → Prop} {S k K h b B : V} {d : ℕ} [{ Γ := 𝚺, rank := 0 }.DefinableRel A]
+  [{ Γ := 𝚺, rank := 0 }.DefinableRel D] (r : Width k S K h d b B) (ha : SmallColumns A S) (hd : SmallColumns D S)
+  {v y y' : V} (hv : v < B) (inc : ∀ j < b, ∀ z < S, A j z → z + digit j v < S ∧ D j (z + digit j v))
+  (h₁ : Readout A k S K h d b B y) (h₂ : Readout D k S K h d b B y') : y' = y + v
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.readout_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.readout_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.readout_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.short_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.carry_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_bounded {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 2}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) (d : ℕ) : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 (sumFormula φ d)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.eval_sumFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.SumStatement.{u_2} : FFL.FirstOrder.ArithmeticSemiformula ℕ 2 →
+  ℕ → (M : Type u_2) → [inst : FFL.ORingStructure M] → [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] → Prop :=
+fun φ d M [FFL.ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] =>
+  ∀ (e : ℕ → M) (k S K h B b N : M),
+    0 < h →
+      FFL.FirstOrder.Arithmetic.Exponential k S →
+        FFL.FirstOrder.Arithmetic.Exponential (k * h) K →
+          FFL.FirstOrder.Arithmetic.Exponential b B →
+            N < S →
+              N ≤ h ^ (d + 1) →
+                b ≤ h ^ (d + 1) →
+                  Entries (fun t v => (FFL.FirstOrder.Semiformula.Eval ![t, v] e) φ) N B →
+                    CorrectSum (fun t v => (FFL.FirstOrder.Semiformula.Eval ![t, v] e) φ)
+                      (SumGraph (fun t v => (FFL.FirstOrder.Semiformula.Eval ![t, v] e) φ) k S K h d b B) N B
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.CorrectSum.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → (V → V → Prop) → (V → V → Prop) → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] F A N B => PrefixSum F N B A ∧ ∀ m ≤ N, ∀ (y : V), A m y → y ≤ m * B
+FFL.FirstOrder.Arithmetic.BoundedPrimes.prefix_iff.{u_1} {V : Type u_1} [FFL.ORingStructure V] (F A : V → V → Prop)
+  (N B : V) :
+  PrefixSum F N B A ↔ (∀ m ≤ N, ∃! y, A m y) ∧ A 0 0 ∧ ∀ m < N, ∀ x < B, F m x → ∀ (y : V), A m y → A (m + 1) (y + x)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_sumSentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_idelta0 {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 2}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) (d : ℕ) : 𝗜𝚫₀ ⊢ sumSentence φ d
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_idelta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.power_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.square_le_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.polynomial_lt_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.log_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sizes_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.length_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.polySum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.poly_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.eval_polyFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.poly_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.poly_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.cutoff : ℕ → ℕ → ℕ :=
+fun a c =>
+  have p := rounds a + 1;
+  (p * (2 * p + 4) + 2) ^ 2 + 2 * (c + 1)
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.rounds : ℕ → ℕ :=
+fun a => 4 * a + 7
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.PolyStatement.{u_2} : FFL.FirstOrder.ArithmeticSemiformula ℕ 2 →
+  ℕ → ℕ → (M : Type u_2) → [inst : FFL.ORingStructure M] → [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] → Prop :=
+fun φ a c M [FFL.ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] =>
+  ∀ (e : ℕ → M) (X N : M),
+    0 < X →
+      ↑(cutoff a c) ≤ FFL.FirstOrder.Arithmetic.log X →
+        N ≤ FFL.FirstOrder.Arithmetic.log X ^ a →
+          Entries (fun t v => (FFL.FirstOrder.Semiformula.Eval ![t, v] e) φ) N (X ^ (c + 1)) →
+            CorrectSum (fun t v => (FFL.FirstOrder.Semiformula.Eval ![t, v] e) φ)
+              (PolySum (fun t v => (FFL.FirstOrder.Semiformula.Eval ![t, v] e) φ) a c X) N (X ^ (c + 1))
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.models_polySentence_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.poly_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.poly_sum_idelta0 {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 2}
+  (hφ : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ) (a c : ℕ) : 𝗜𝚫₀ ⊢ polySentence φ a c
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.poly_sum_idelta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure FFL.FirstOrder.Arithmetic.BoundedPrimes.PrefixSum.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  (F : V → V → Prop) (N B : V) (A : V → V → Prop) : Prop
+number of parameters: 6
+fields:
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.PrefixSum.total : ∀ m ≤ N, ∃! y, A m y
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.PrefixSum.zero : A 0 0
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.PrefixSum.next : ∀ m < N,
+      ∀ x < B, F m x → ∀ (y : V), A m y → A (m + 1) (y + x)
+constructor:
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.PrefixSum.mk.{u_1} {V : Type u_1} [FFL.ORingStructure V] {F : V → V → Prop}
+    {N B : V} {A : V → V → Prop} (total : ∀ m ≤ N, ∃! y, A m y) (zero : A 0 0)
+    (next : ∀ m < N, ∀ x < B, F m x → ∀ (y : V), A m y → A (m + 1) (y + x)) : PrefixSum F N B A
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.PrefixSum.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.PrefixSum.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.{u_1} {V : Type u_1} [FFL.ORingStructure V] (n : V)
+  (f u : V → V) : Prop
+number of parameters: 5
+fields:
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.bounded : FFL.FirstOrder.Arithmetic.Bounded₁ u
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.formula : { Γ := 𝚺, rank := 0 }.DefinableFunction₁ u
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.zero : u 0 = 0
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.next : ∀ i < n, u (i + 1) = u i + f i
+constructor:
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.mk.{u_1} {V : Type u_1} [FFL.ORingStructure V] {n : V} {f u : V → V}
+    (bounded : FFL.FirstOrder.Arithmetic.Bounded₁ u) (formula : { Γ := 𝚺, rank := 0 }.DefinableFunction₁ u)
+    (zero : u 0 = 0) (next : ∀ i < n, u (i + 1) = u i + f i) : Running n f u
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Sums.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → V → (V → V) → V → Prop :=
+fun {V} [FFL.ORingStructure V] n f a => ∃ u, Running n f u ∧ u n = a
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.DoubleSum.{u_1} : {V : Type u_1} →
+  [FFL.ORingStructure V] → V → V → (V → V → V) → V → Prop :=
+fun {V} [FFL.ORingStructure V] m n f u => ∃ r, (∀ i < m, Sums n (f i) (r i)) ∧ Sums m r u
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.GapTree.{u_1} : {V : Type u_1} →
+  [inst : FFL.ORingStructure V] → [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] → V → V → (V → V) → (V → V) → Prop :=
+fun {V} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] B e p q =>
+  ∀ (z : V), 0 < z → z < B → 2 * p z + (q (2 * z) + q (2 * z + 1)) ≤ 2 * q z + (p (2 * z) + p (2 * z + 1)) + 2 * e
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.AverageTree.{u_1} : {V : Type u_1} →
+  [inst : FFL.ORingStructure V] → [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] → V → V → (V → V) → Prop :=
+fun {V} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] B e p => (GapTree B e p fun x => 0) ∧ GapTree B e (fun x => 0) p
+structure FFL.FirstOrder.Arithmetic.BoundedPrimes.TreeMask.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  (B : V) (M : V → V) : Prop
+number of parameters: 5
+fields:
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.TreeMask.root : M 1 = 1
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.TreeMask.within : ∀ z < 2 * B, M z < 2 * B
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.TreeMask.inner : ∀ (z : V), 0 < z → z < B → 0 < M z ∧ M z < B
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.TreeMask.branch : ∀ (z : V),
+      0 < z →
+        z < B → M (2 * z) = 2 * M z ∧ M (2 * z + 1) = 2 * M z + 1 ∨ M (2 * z) = 2 * M z + 1 ∧ M (2 * z + 1) = 2 * M z
+constructor:
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.TreeMask.mk.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+    {B : V} {M : V → V} (root : M 1 = 1) (within : ∀ z < 2 * B, M z < 2 * B)
+    (inner : ∀ (z : V), 0 < z → z < B → 0 < M z ∧ M z < B)
+    (branch :
+      ∀ (z : V),
+        0 < z →
+          z < B →
+            M (2 * z) = 2 * M z ∧ M (2 * z + 1) = 2 * M z + 1 ∨ M (2 * z) = 2 * M z + 1 ∧ M (2 * z + 1) = 2 * M z) :
+    TreeMask B M
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.LeafGap.{u_1} : {V : Type u_1} →
+  [inst : FFL.ORingStructure V] → [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] → V → V → V → V → (V → V) → (V → V) → (V → V) → Prop :=
+fun {V} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] t B n d M p q =>
+  ∃ y < B,
+    ∃ u v,
+      Sums n (fun j => p (B + xorWord t B y (M j))) u ∧ Sums n (fun j => q (B + xorWord t B y (M j))) v ∧ v + n * d < u
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Apart.{u_1} : {V : Type u_1} → [FFL.ORingStructure V] → V → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] d x y => y + d < x ∨ x + d < y
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Sums.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Sums.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Sums.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Sums.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Sums.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Sums.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.family_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.model_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.uniform_sums.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {a c : ℕ} {X m n : V} {f : V → V → V} [FFL.FirstOrder.Arithmetic.Bounded₂ f]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₂ f] (pos : 0 < X) (big : ↑(cutoff a c) ≤ FFL.FirstOrder.Arithmetic.log X)
+  (hn : n ≤ FFL.FirstOrder.Arithmetic.log X ^ a) (small : ∀ t < m, ∀ i < n, f t i < X ^ (c + 1)) :
+  ∃ U,
+    FFL.FirstOrder.Arithmetic.Bounded₂ U ∧
+      { Γ := 𝚺, rank := 0 }.DefinableFunction₂ U ∧ ∀ t < m, Running n (f t) (U t) ∧ ∀ i ≤ n, U t i ≤ i * X ^ (c + 1)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.uniform_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_exists.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {a c : ℕ} {X n : V} {f : V → V} [FFL.FirstOrder.Arithmetic.Bounded₁ f] [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ f]
+  (pos : 0 < X) (big : ↑(cutoff a c) ≤ FFL.FirstOrder.Arithmetic.log X) (hn : n ≤ FFL.FirstOrder.Arithmetic.log X ^ a)
+  (small : ∀ i < n, f i < X ^ (c + 1)) : ∃! y, Sums n f y
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_cauchy.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {a b c n : V} {f g : V → V} (hf : Sums n (fun i => f i ^ 2) a) (hg : Sums n (fun i => g i ^ 2) b)
+  (hfg : Sums n (fun i => f i * g i) c) : c ^ 2 ≤ a * b
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.DoubleSum.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.cutoff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.short_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.subtotal_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.double_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.DoubleSum.swap.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {a c : ℕ} {X m n u : V} {f : V → V → V} [FFL.FirstOrder.Arithmetic.Bounded₂ f]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₂ f] (h : DoubleSum m n f u) (pos : 0 < X)
+  (big : ↑(cutoff a (c + 1)) ≤ FFL.FirstOrder.Arithmetic.log X) (hm : m ≤ FFL.FirstOrder.Arithmetic.log X ^ a)
+  (hn : n ≤ FFL.FirstOrder.Arithmetic.log X ^ a) (small : ∀ i < m, ∀ j < n, f i j < X ^ (c + 1)) :
+  DoubleSum n m (fun j i => f i j) u
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.DoubleSum.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.masked_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.masked_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_reindex.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {a c : ℕ} {X m n u : V} {f g : V → V} {P : V → V → Prop} [{ Γ := 𝚺, rank := 0 }.DefinableRel P]
+  [FFL.FirstOrder.Arithmetic.Bounded₁ f] [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ f] (s : Sums m f u) (pos : 0 < X)
+  (big : ↑(cutoff a (c + 1)) ≤ FFL.FirstOrder.Arithmetic.log X) (hm : m ≤ FFL.FirstOrder.Arithmetic.log X ^ a)
+  (hn : n ≤ FFL.FirstOrder.Arithmetic.log X ^ a) (small : ∀ i < m, f i < X ^ (c + 1))
+  (rows : ∀ i < m, ∃! j, j < n ∧ P i j) (cols : ∀ j < n, ∃! i, i < m ∧ P i j)
+  (matchval : ∀ i < m, ∀ j < n, P i j → f i = g j) : Sums n g u
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Sums.entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.avoid.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] {a c : ℕ}
+  {X m n u : V} {f : V → V → V} [FFL.FirstOrder.Arithmetic.Bounded₂ f] [{ Γ := 𝚺, rank := 0 }.DefinableFunction₂ f]
+  (s : DoubleSum m n f u) (pos : 0 < X) (big : ↑(cutoff a (c + 1)) ≤ FFL.FirstOrder.Arithmetic.log X)
+  (hm : m ≤ FFL.FirstOrder.Arithmetic.log X ^ a) (hn : n ≤ FFL.FirstOrder.Arithmetic.log X ^ a)
+  (small : ∀ i < m, ∀ j < n, f i j < X ^ (c + 1)) (low : u < n) : ∃ j < n, ∀ i < m, f i j = 0
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.GapTree.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.sum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.forest_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.GapTree.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.GapTree.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.masked_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.level_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Running.mass_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.node_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.node_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.node_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.node_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.node_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.node_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.exact_tree.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {t B : V} {f : V → V} {a : ℕ} {X : V} [FFL.FirstOrder.Arithmetic.Bounded₁ f]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ f] (pow : FFL.FirstOrder.Arithmetic.Exponential t B) (pos : 0 < X)
+  (big : ↑(cutoff a 0) ≤ FFL.FirstOrder.Arithmetic.log X) (len : B ≤ FFL.FirstOrder.Arithmetic.log X ^ a)
+  (bit : ∀ i < B, f i ≤ 1) :
+  ∃ p,
+    FFL.FirstOrder.Arithmetic.Bounded₁ p ∧
+      { Γ := 𝚺, rank := 0 }.DefinableFunction₁ p ∧
+        (∀ (z : V), 0 < z → z < 2 * B → p z ≤ B) ∧
+          (∀ i < B, p (B + i) = B * f i) ∧
+            (∀ (z : V), 0 < z → z < B → 2 * p z = p (2 * z) + p (2 * z + 1)) ∧ AverageTree B 0 p ∧ Sums B f (p 1)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.exact_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.digit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.digit_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_tree_mask.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {t B : V} (pow : FFL.FirstOrder.Arithmetic.Exponential t B) (x : V) : TreeMask B fun z => xorNode t z x
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_tree_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_bits.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {t B y : V} (pow : FFL.FirstOrder.Arithmetic.Exponential t B) (hy : y < B) (x : V) :
+  xorWord t B y x < B ∧ ∀ i < t, digit i (xorWord t B y x) = 1 ↔ digit i y ≠ digit i x
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_discrepancy.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {a c : ℕ} {t B e d X n : V} {p q r : V → V} {D : V} [FFL.FirstOrder.Arithmetic.Bounded₁ p]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ p] [FFL.FirstOrder.Arithmetic.Bounded₁ q]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ q] [FFL.FirstOrder.Arithmetic.Bounded₁ r]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ r] (M : V → V) [FFL.FirstOrder.Arithmetic.Bounded₁ M]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ M] (pow : FFL.FirstOrder.Arithmetic.Exponential t B) (pos : 0 < X)
+  (big : ↑(cutoff a c) ≤ FFL.FirstOrder.Arithmetic.log X) (len : n ≤ FFL.FirstOrder.Arithmetic.log X ^ a) (nz : 0 < n)
+  (room : 2 * D < X ^ (c + 1)) (bounds : ∀ (z : V), 0 < z → z < 2 * B → p z ≤ D ∧ q z ≤ D ∧ r z ≤ D)
+  (hp : AverageTree B e p) (hq : AverageTree B e q) (hr : AverageTree B e r)
+  (gap : Apart (2 * (d + t * (2 * e))) (2 * p 1) (q 1 + r 1)) :
+  (LeafGap t B n (2 * d) M (fun z => 2 * p z) fun z => q z + r z) ∨
+    LeafGap t B n (2 * d) M (fun z => q z + r z) fun z => 2 * p z
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.flag_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.flag_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.seed_trees.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] {a : ℕ}
+  {t B X : V} (P : V → V → Prop) [{ Γ := 𝚺, rank := 0 }.DefinableRel P] (m : V)
+  (pow : FFL.FirstOrder.Arithmetic.Exponential t B) (pos : 0 < X)
+  (big : ↑(cutoff a 0) ≤ FFL.FirstOrder.Arithmetic.log X) (len : B ≤ FFL.FirstOrder.Arithmetic.log X ^ a) :
+  ∃ T,
+    FFL.FirstOrder.Arithmetic.Bounded₂ T ∧
+      { Γ := 𝚺, rank := 0 }.DefinableFunction₂ T ∧
+        ∀ i < m,
+          (∀ (z : V), 0 < z → z < 2 * B → T i z ≤ B) ∧
+            (∀ y < B, (P i y → T i (B + y) = B) ∧ (¬P i y → T i (B + y) = 0)) ∧
+              AverageTree B 0 (T i) ∧ Sums B (flag P i) (T i 1)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.seed_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure FFL.FirstOrder.Arithmetic.BoundedPrimes.Positions.{u_1} {V : Type u_1} [FFL.ORingStructure V] (s : V → V)
+  (w t : V) : Prop
+number of parameters: 5
+fields:
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Positions.inside : ∀ k < w, s k < t
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Positions.inj : ∀ k < w, ∀ j < w, s k = s j → k = j
+constructor:
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Positions.mk.{u_1} {V : Type u_1} [FFL.ORingStructure V] {s : V → V} {w t : V}
+    (inside : ∀ k < w, s k < t) (inj : ∀ k < w, ∀ j < w, s k = s j → k = j) : Positions s w t
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Outside.{u_1} : {V : Type u_1} →
+  [inst : FFL.ORingStructure V] → [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] → (V → V) → V → V → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] s w t x y => ∀ i < t, (¬∃ k < w, s k = i) → digit i x = digit i y
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.MaskBits.{u_1} : {V : Type u_1} →
+  [inst : FFL.ORingStructure V] → [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] → (V → V) → V → V → V → V → V → Prop :=
+fun {V} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] s w t B a u =>
+  u < B ∧ ∀ i < t, digit i u = 1 ↔ ∃ k < w, s k = i ∧ digit k a = 1
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.bit_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.word_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.xor_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.mask_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.mask_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.interleave_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.interleave_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.interleave_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.interleave_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.subcube_bijection.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {t B w N x : V} {s : V → V} [FFL.FirstOrder.Arithmetic.Bounded₁ s] [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ s]
+  (ht : FFL.FirstOrder.Arithmetic.Exponential t B) (hw : FFL.FirstOrder.Arithmetic.Exponential w N)
+  (hs : Positions s w t) (hx : x < B) :
+  (∀ a < N, xorWord t B x (interleave ht w s a) < B ∧ Outside s w t x (xorWord t B x (interleave ht w s a))) ∧
+    ∀ y < B, Outside s w t x y → ∃! a, a < N ∧ xorWord t B x (interleave ht w s a) = y
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.subcube_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.subcube_discrepancy.{u_1} {V : Type u_1} [FFL.ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {t B w N : V} {s : V → V} [FFL.FirstOrder.Arithmetic.Bounded₁ s] [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ s]
+  {a c : ℕ} {X D e d : V} {p q r : V → V} [FFL.FirstOrder.Arithmetic.Bounded₁ p]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ p] [FFL.FirstOrder.Arithmetic.Bounded₁ q]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ q] [FFL.FirstOrder.Arithmetic.Bounded₁ r]
+  [{ Γ := 𝚺, rank := 0 }.DefinableFunction₁ r] (ht : FFL.FirstOrder.Arithmetic.Exponential t B)
+  (hw : FFL.FirstOrder.Arithmetic.Exponential w N) (hs : Positions s w t) (pos : 0 < X)
+  (big : ↑(cutoff a c) ≤ FFL.FirstOrder.Arithmetic.log X) (len : N ≤ FFL.FirstOrder.Arithmetic.log X ^ a)
+  (room : 2 * D < X ^ (c + 1)) (bounds : ∀ (z : V), 0 < z → z < 2 * B → p z ≤ D ∧ q z ≤ D ∧ r z ≤ D)
+  (hp : AverageTree B e p) (hq : AverageTree B e q) (hr : AverageTree B e r)
+  (gap : Apart (2 * (d + t * (2 * e))) (2 * p 1) (q 1 + r 1)) :
+  (∀ x < B, ∀ y < B, Outside s w t x y → ∃! j, j < N ∧ xorWord t B x (interleave ht w s j) = y) ∧
+    ((LeafGap t B N (2 * d) (interleave ht w s) (fun z => 2 * p z) fun z => q z + r z) ∨
+      LeafGap t B N (2 * d) (interleave ht w s) (fun z => q z + r z) fun z => 2 * p z)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.subcube_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom reports accepted for 185 declarations
+Kernel replay passed for the exported declarations.

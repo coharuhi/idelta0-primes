@@ -1,6 +1,6 @@
 # A proposed proof of unbounded primes in IΔ₀
 
-> **Status: unverified research draft.** This repository contains a *proposed* proof of an open problem in bounded arithmetic. It has not been checked by an expert or verified in a proof assistant. Treat every claim as conjectural until independently confirmed.
+> **Status: research draft with a claimed complete Lean formalization.** The Lean project in [`lean/`](lean/) states the main results in Foundation's first-order arithmetic (`𝗜𝚫₀ ⊢ ∀x ∃p (x < p ∧ Prime p)` and the weak pigeonhole schema), and the authors report that it builds with no `sorry` and only Lean's standard axioms. The [Lean check](../../actions/workflows/lean.yml) workflow rebuilds it from source on every push and audits the axioms of the principal theorems. No human expert has reviewed the argument or confirmed that the formal statements match the intended mathematics. Treat the result as unconfirmed until that happens.
 
 ## The claim
 
@@ -16,7 +16,9 @@ If the argument relativizes, as it appears to, it would also give polynomial-siz
 
 | File | Contents |
 |---|---|
-| `idelta0-primes-simplified.pdf` / `.md` | **Current version** (15 pages). Same theorem, with a much shorter argument after the counting lemma: one induction on target intervals, and an elementary expander built from four shears and four flips |
+| `idelta0-primes-simplified.md` | **Current version** (revision 15). Proof of the weak pigeonhole bound and the prime theorem, with a final section mapping each statement to its Lean declaration |
+| `lean/` | Lean 4 formalization on top of [Foundation](https://github.com/FormalizedFormalLogic/Foundation) (pinned commit). Principal theorems: `unbounded_primes_idelta0`, `primes_expanded`, `prime_bound_idelta0`, `pigeon_idelta0`, `double_pigeonhole_idelta0`. `lean/CI/MainAxioms.lean` prints their statements and axioms |
+| `idelta0-primes-simplified.pdf` | PDF of an earlier revision of the simplified proof (15 pages), kept for reference |
 | `idelta0-primes-proof.pdf` / `.md` | Earlier, longer version (21 pages): relative estimates by hashing, a zig-zag expander and derandomized squaring |
 | `idelta0-depth-and-mixing.md` | Supplement to the earlier version: why the formula depth must grow with the accuracy (consistency with the Buresh-Oppenheim–Beame–Pitassi–Raz–Sabharwal lower bound), and a more explicit walk induction |
 | `earlier-sieve-note/` | A superseded approach: a Brun-type sieve in IΔ₀ under a local power assumption, with finite computational checks |

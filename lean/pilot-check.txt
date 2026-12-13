@@ -1,0 +1,31 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 9117 file(s)
+Build completed successfully (2199 jobs).
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.unboundedPrimes : FFL.FirstOrder.ArithmeticSentence :=
+∀¹
+  ∃¹
+    (“!!(FFL.FirstOrder.Semiterm.bvar 1) < !!(FFL.FirstOrder.Semiterm.bvar 0)”) ⋏
+      ↑FFL.FirstOrder.Arithmetic.isPrime/[FFL.FirstOrder.Semiterm.bvar 0]
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Target : Prop :=
+𝗜𝚺₀ ⊢ unboundedPrimes
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.AllModels : Prop :=
+∀ (V : Type) [inst : FFL.ORingStructure V] [inst_1 : V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (x : V),
+  ∃ p, x < p ∧ FFL.FirstOrder.Arithmetic.IsPrime p
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.target_iff_allModels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.exists_prime_divisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.primeDivisor_provable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.trace_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.trace_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.pair_of_updates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom reports accepted for 7 declarations
+Kernel replay passed for the exported declarations.

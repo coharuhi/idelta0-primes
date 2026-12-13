@@ -1,0 +1,67 @@
+name: Lean check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # Only third-party dependencies are cached. The project itself is always
+      # rebuilt from source; prebuilt .olean files are never committed.
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: lean/.lake/packages
+          key: lake-packages-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+
+      - name: Static scan for sorry, native_decide and axiom declarations
+        run: |
+          if grep -rnw --include='*.lean' -E 'sorry|native_decide' BoundedPrimes BoundedPrimes.lean; then
+            echo "::error::Forbidden keyword found"; exit 1
+          fi
+          if grep -rn --include='*.lean' -E '^\s*(private\s+|protected\s+)?axiom\b' BoundedPrimes BoundedPrimes.lean; then
+            echo "::error::Axiom declaration found"; exit 1
+          fi
+
+      - name: Fetch Mathlib build cache
+        run: lake exe cache get || echo "::warning::Mathlib cache unavailable, building from source"
+
+      - name: Build
+        run: lake build 2>&1 | tee build.log
+
+      - name: Fail on sorry warnings
+        run: |
+          if grep -n "declaration uses 'sorry'" build.log; then
+            echo "::error::A declaration uses sorry"; exit 1
+          fi
+
+      - name: Axiom audit of the principal theorems
+        run: |
+          lake env lean CI/MainAxioms.lean 2>&1 | tee axioms.txt
+          python3 CI/check_axioms.py axioms.txt
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-logs
+          path: |
+            lean/build.log
+            lean/axioms.txt

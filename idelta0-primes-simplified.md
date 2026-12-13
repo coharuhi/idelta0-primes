@@ -1,32 +1,36 @@
 # Unbounded primes by bounded induction
 
-Proposed proof, revised 12 December 2026
+Revision 15, 13 December 2026
 
-**Status.** This is an unverified research argument for an open problem. The central claim concerns arbitrary bounded-definable injections. Its application to primes uses a known reduction. A mistake in either the counting lemma or the passage from density to injectivity could invalidate the conclusion.
-
-## Claim and proof map
-
-Write $[m]=\{0,\ldots,m-1\}$. A bounded formula is a formula of the language of $I\Delta_0$ with bounded quantifiers and may have parameters of arbitrary size. Results about such formulas are schemas, one statement for each fixed choice of formulas.
-
-**Proposed theorem.** For each fixed bounded formula, $I\Delta_0$ proves that it defines no injection $[2X]\to[X]$ for $X>0$. In fact, for any fixed positive integers $a,C$ and all sufficiently large $X$, put $H=\lfloor\log_2 X\rfloor$. For $m,b\le X^C$, if the formula defines an injection $[m]\to[b]$, then
+**Theorem.** In the first-order theory $I\Delta_0$,
 $$
-                         m\le (1+H^{-a})b. \tag{A}
+                 \forall x\,\exists p>x\ \operatorname{Prime}(p).
 $$
+In fact, for every $x\ge6$ there is a prime $p$ with $x<p\le x^{11}$. Here $\operatorname{Prime}(p)$ means $1<p$ and every divisor of $p$ at most $p$ is either $1$ or $p$.
 
-**Application.** By the argument of Paris, Wilkie and Woods [1, Theorem 11], a prime gap on $(X,X^{11}]$ for infinite $X$ would produce a bounded-definable injection of $9XH$ objects into $8XH$ slots. Section 1.2 recalls the construction. Thus the proposed theorem would give
+**Formal status.** The accompanying Lean project proves both sentences in Foundation's arithmetic language. The proof first works in arbitrary models of bounded induction and then applies formalized first-order completeness. Section 10 identifies the exact statements, the checked dependencies and the scope of verification. The text is a mathematical account of the proof for review.
+
+## The weak pigeonhole theorem and proof map
+
+Write $[m]=\{0,\ldots,m-1\}$. A bounded formula may have parameters of arbitrary size. A schema here provides a first-order derivation for each fixed bounded formula.
+
+**Weak pigeonhole theorem.** For each such formula, $I\Delta_0$ proves that it defines no injection $[2X]\to[X]$ for $X>0$. More generally, fix a standard natural number $a$. For any $X\ge2$ put $H=\lfloor\log_2 X\rfloor$. If the formula defines an injection $[m]\to[b]$, then
 $$
-            I\Delta_0\vdash \forall X\,\exists p>X\ \operatorname{Prime}(p).
+                         H^a m\le (H^a+1)b . \tag{A}
 $$
+The statement also holds for relations total from $[m]$ into $[b]$ whose sets of possible outputs for distinct inputs are disjoint. There is no further bound on $m$ or $b$.
 
-**What changed.** The proof now uses one induction on intervals in the target. For an interval of length at most $q^j$, project its inverse image into a cube of size $Dq^j$, where $D$ and $q$ are fixed powers of two of polynomial size in $H$. Bound the density in **every** permitted projection by the interval length divided by $Dq^j$, plus a small error. Going from a child to its parent costs a factor of $q$ in the number of children and gains the same factor in the density estimate. At the root the projection is the identity. Sections 7–9 give this argument, including a direct proof of mixing by four shears and four flips.
+**Application.** Section 1.2 adapts the compression of Paris, Wilkie and Woods [1, Theorem 11]. A prime gap on $(X,X^{11}]$ for $X\ge6$ would give a bounded-definable injection of $9XH$ objects into $8XH$ slots. Applying the bound with precision parameter 9 (take $a=1$ and use $2^9$ as the independent size parameter) gives $81XH\le80XH$, a contradiction. To obtain unbounded primes at an arbitrary $x$, apply the interval result at $X=x+6$.
 
-**How to audit the proof.** One can first assume the averaging-tree lemma (9) in §6 and read §§7–9. The key checks are the sign cancellations in (12) and the bounded definition of successive projections in (15). Then check §§2–6 for (9). The most sensitive dependency is that the decoder in §6.2 must be fixed before the choice of message. The two passes of the generator are separate formula constructions. No assertion quantifies over bounded formulas.
+**Proof strategy.** The proof of (A) ends with an induction on intervals in the target. For an interval of length at most $q^j$, project its inverse image into a cube of size $Dq^j$, where $D$ and $q$ are powers of two chosen once for the proof. Their sizes are polynomial in the logarithm of an auxiliary bound covering both the domain and the requested precision. Bound the density in **every** permitted projection by the interval length divided by $Dq^j$, plus a small error. Going from a child to its parent costs a factor of $q$ in the number of children and gains the same factor in the density estimate. At the root the projection is the identity. Sections 7–9 give this argument, including a direct proof of mixing by four shears and four flips.
+
+**How to audit the proof.** One can first assume the averaging-tree lemma (9) in §6 and read §§7–9. The key checks are the sign cancellations in (12) and the bounded definition of successive projections in §8.1. Then check §§2–6 for (9). The most sensitive dependency is that the decoder in §6.2 must be fixed before the choice of message. The two passes of the generator are separate formula constructions. No arithmetic assertion quantifies over bounded formulas. The present revision makes the extension constants explicit, uses integer cubics in the second design and pairs field elements by the low bit of their product. The same pairing is used in the encoder, decoder and generator.
 
 The short computations and the diagonal argument draw on Paris, Wilkie and Woods [1]. The approach to counting is motivated by [2–5,7,8].
 
 ## 1. Sizes, witnesses and basic operations
 
-Work in any model of $I\Delta_0$ with $X$ infinite. Compactness gives the stated standard thresholds. All exponents on $H$ used in estimates are fixed. Rational power comparisons can be expressed by clearing denominators of exponents. With fixed $\beta<1$ all $O(H^\beta)$-bit codes exist below $X$, and $O(H)$-bit codes exist below a fixed power of $X$.
+All model arguments use $I\Delta_0$. For the asymptotic estimates in §§1–8, take an infinite auxiliary size $X$ and write $H=\lfloor\log_2 X\rfloor$. Compactness gives the corresponding standard thresholds. The application in §9 enlarges this auxiliary size as needed, even for standard finite input intervals. The direct argument of §1.2 needs only $a\ge6$. All exponents on $H$ used in estimates are fixed. Rational power comparisons can be expressed by clearing denominators of exponents. With fixed $\beta<1$ all $O(H^\beta)$-bit codes exist below $X$, and $O(H)$-bit codes exist below a fixed power of $X$.
 
 We use the following consequences of the short iteration and summation results of Paris, Wilkie and Woods [1, Theorems 9 and 10].
 
@@ -47,38 +51,78 @@ The carry is at most $N$, so one can find any requested digit by short iteration
 
 ### 1.2. The compression from a prime gap
 
-Here is a version of [1, Theorem 11] with the last case expressed by a progression rank. Write $a$ for an infinite element, $H_a=\lfloor\log_2 a\rfloor$, and assume that there is no prime in $(a,a^{11}]$. In this subsection bit bounds for factoring an integer $y$ are relative to $y$ itself.
-
-Use the nondecreasing list of prime factors of $y$, with repetition. To justify its code, concatenate the binary representations of the factors without leading zeros and use a second bit string marking the start of each factor. Let $s(y)$ be the total width of the first string. We have
+Here is the prime-gap argument of Paris, Wilkie and Woods [1, Theorem 11] with the slot assignment used in the formalization. Write $\ell(y)=\lfloor\log_2 y\rfloor$ for $y>0$. Assume $a\ge6$ and that there is no prime in $(a,a^{11}]$. Put $H_a=\ell(a)$ and take $a$ rows
 $$
-                    y\le 2^{s(y)}\le y^2 .
+                 y_i=a^{10}+i,\qquad 0\le i<a.
 $$
-Here are details avoiding a long product in the definition. Check that the blocks form a nondecreasing list of primes at most $y$ with no leading zeros. Check also, for every prime $p\le y$, that the number of occurrences is the largest $k$ with $p^k\mid y$. These are bounded tests. Occurrences are counted by the short sum over positions, using $a$ as size parameter for all $1\le y\le a^{11}$. For the valuation, powers are bounded by $y$ and one can use the bounded graph of exponentiation as in [1,9]. The empty string represents one.
+Each row gets $9H_a$ input slots, indexed from zero. Every $y_i$ is at most $a^{11}$, and $\ell(y_i)\ge 9H_a$. Thus every prime divisor of a row is at most $a$. We will encode the input slots using the following facts about divisors. All searches have explicit bounds.
 
-Existence with the displayed bound follows by bounded induction on $y$. For $y>1$ take the least prime divisor $p$ and prepend its digits to the list for $y/p$. Valuations other than that of $p$ are unchanged by Euclid's lemma, and the valuation of $p$ increases by one. Euclid's lemma uses only the bounded Bézout identity, obtainable by induction on the smaller input using division with remainder. For $A\ge B>0$ the coefficients of $A,B$ can be bounded in absolute value by $B,A$ respectively. If $A=qB+r$ with $r>0$, coefficients $x,y$ for $B,r$ give $y,x-qy$ for $A,B$, with bounds $B,r+qB$. For $r=0$ take $0,1$. The width $l$ of the new block has $p\le 2^l\le p^2$, proving both inequalities and giving room for both strings and their length below a fixed power of $y+1$. The ordered list is unique since the start and end ranks of each run are determined by the previous runs and its multiplicity. More explicitly, at the first differing block the smaller factor would occur more often in that list, and a proper extension would also increase some multiplicity. The comparison can be made by bounded least search and short ranks of marked positions. Thus a slot of the first string specifies a triple $(p,k,h)$, the prime, its occurrence number starting at one, and the bit offset in that occurrence. Conversely every such triple with $k\ge 1$, $p^k\mid y$ and a valid offset specifies one slot.
-
-Put $y_i=a^{10}+i$ for $1\le i\le a$. For each prime $p$ occurring in at least one $y_i$ let $j_p$ be the least index at which its valuation is maximal. This is a bounded search. All these primes are at most $a$. Give each $i$ a block of $9H_a$ input slots.
-
-* If $i=j_p$ for some $p$, send the whole block to a block indexed by the least such $p$. Reserve one block for 2 and one for each odd number through $a$. These images are disjoint by the definition of $j_p$.
-* Otherwise use the first $9H_a$ slots of the factor string of $y_i$, which has width at least $10H_a$. For the resulting triple $(p,k,h)$ put $u=p^k$. Both $i$ and $j_p$ lie in the same progression modulo $u$, so $u\le a-1$. Let $r$ be the one-based rank of $i$ in that progression within $[1,a]$ after deleting $j_p$. Its formula is
-
-  $$
-             r=1+\lfloor(i-1)/u\rfloor-\mathbf{1}_{j_p<i}.
-  $$
-
-  There are at most $1+\lfloor(a-1)/u\rfloor$ terms before deletion, so $1\le d=ur\le a-1$. In a separate collection of blocks indexed by $1\le d\le a$ of width $2H_a+1$, use the slot for $(p,k,h)$ in the factor string of $d$. It exists since $p^k\mid d$, and $s(d)\le 2H_a+1$. From the output recover the triple, then $u,r$ and the index $i$ by its rank in the known progression with $j_p$ omitted. This recovers the original slot as well.
-
-The total target length is at most
+**Prime divisors.** The least divisor greater than one of an integer greater than one is prime. For Euclid's lemma suppose $p$ is prime and $p\nmid x$. Let $r$ be the least positive residue $tx\bmod p$ with $t<p$. The residue $x\bmod p$ shows that one exists. The residues of these multiples are closed under multiplication by any integer, followed by reduction modulo $p$, since we can reduce the coefficient modulo $p$. With $c=\lfloor p/r\rfloor$ we have
 $$
-         (1+\lceil a/2\rceil)9H_a+a(2H_a+1)<8aH_a .
+               r(p-c)=p(r-1)+(p\bmod r).
 $$
-Thus the gap gives a bounded-definable injection $[9aH_a]\to[8aH_a]$. No sum over all primes, or over the interval of $a$ integers, was taken.
+Consequently $p\bmod r$ occurs among the residues and is smaller than $r$, so it is zero. Since $r<p$, primality gives $r=1$. Multiplying by this inverse proves $p\mid xy\Rightarrow p\mid y$ when $p\nmid x$.
+
+Call $v$ a $p$-power if it is positive and each of its prime divisors equals $p$. This bounded condition includes one. Each divisor of such a $v$ is a $p$-power. If $v>1$, write $v=pt$ with $t<v$ by taking a prime divisor. Conversely $pt$ is a $p$-power for any $p$-power $t$, by Euclid's lemma. We need two consequences.
+
+* For $p$-powers $u\le v$, we have $u\mid v$. If $1<u$, strip a factor $p$ from both numbers and use induction on $u$. If $u<v$, the quotient is a nontrivial $p$-power and $pu\le v$.
+* If $u$ is a $p$-power, $p\nmid x$ and $u\mid xy$, then $u\mid y$. Again use induction on $u$. When $u>1$, Euclid's lemma gives $p\mid y$, and one can cancel $p$.
+
+Both inductions are bounded. In the first, quantify the second power only up to the original $v$, and in the second quantify the last factor only up to the original $y$. These proofs are in `LeastResidue.lean` and `PowerOrder.lean`.
+
+**Assigning slots without a factorization list.** For $y>0$, let $M_y(p)$ be the largest divisor of $y$ all of whose prime divisors are strictly less than $p$. The number one is eligible. If $u$ is a $p$-power dividing $y$, then $M_y(p)u\mid y$ by the second consequence above. For a prime $p$ and a $p$-power $v$ with $pv\mid y$, put $M=M_y(p)$ and use the interval
+$$
+                     [\ell(Mv),\ell(Mpv)).
+$$
+For fixed $p$ these intervals are ordered by $v$ since $v<v'$ implies $pv\le v'$. If $p<q$, every prime divisor of $Mpv$ is below $q$, so $Mpv\le M_y(q)$. Hence intervals belonging to different primes are ordered as well.
+
+To cover a position $j<\ell(y)$, take the least $p\le y$ such that some $z\mid y$ with $\ell(z)>j$ has all prime divisors at most $p$. The choice $p=y$ is available. Since $z>1$, minimality forces $p$ to be a prime divisor of $z$ and $\ell(M_y(p))\le j$. Take the largest $p$-power $u\mid z$. The quotient $z/u$ has no prime divisor equal to $p$, since otherwise $pu\mid z$. Hence $z/u\le M_y(p)$, giving $\ell(M_y(p)u)>j$. Now choose the least $p$-power $u'\mid y$ with $\ell(M_y(p)u')>j$. We have $u'=pv$ and $\ell(M_y(p)v)\le j$. This proves the coverage using only bounded extrema.
+
+Write $j=\ell(Mv)+h$. The inequalities
+$$
+                 \ell(s)+\ell(t)\le\ell(st)\le\ell(s)+\ell(t)+1
+$$
+for positive $s,t$ give $0\le h\le\ell(p)$. To carry this triple $(p,v,h)$ to **any** positive $d$ divisible by $pv$, assign it the output slot
+$$
+                     2\ell(M_d(p)v)+h .
+$$
+This lies below $2\ell(M_d(p)pv)$ since $h\le\ell(p)<2\ell(p)$. The doubled intervals are disjoint by the same ordering argument. Thus for each $d$ the slot recovers the triple and is below $2\ell(d)$. This is the reason for doubling. Changing the preceding divisor can change the width of the logarithmic interval by one. See `slot_cover` and `prime_slot_injective`.
+
+**Distinguished rows.** For each prime $p\le a$, take the least index $k_p<a$ such that $u\mid y_{k_p}$ whenever $u$ is a $p$-power dividing some $y_i$. Such a row exists by maximizing $u\le a^{10}+a$ over these divisors and using the divisibility ordering. A row is marked if it equals some $k_p$.
+
+* A marked row sends its entire block to the block indexed by any witnessing prime. Give the prime 2 index zero, and give each odd prime $2c+1$ index $c$. These indices are distinct and at most $\lfloor a/2\rfloor$. The index recovers the prime, which recovers the row, and the within-block position is unchanged.
+* In an unmarked row $i$, use the triple $(p,v,h)$ for its input slot. Write $u=pv$ and $k=k_p$. Both $y_i$ and $y_k$ are divisible by $u$, and $i\ne k$. Put $T=u(\lfloor a/u\rfloor+1)>a$ and take
+$$
+        d=\begin{cases}
+            i-k & i>k,\\
+            T+i-k & i<k .
+           \end{cases}
+$$
+  In both cases $d$ is a positive multiple of $u$ and $d\le a$. In the second case $k-i\ge u$, so $d\le T-u\le a$. Use the separate block indexed by $d-1$ of width $2H_a$ and the transported slot for $d$. From this output recover $(p,v,h)$, hence $u,k,T$. The sum $k+d$ is either $i<a$ or $T+i>a$, recovering $i$ uniquely. The original position is then $\ell(M_{y_i}(p)v)+h$.
+
+The target length is at most
+$$
+       (\lfloor a/2\rfloor+1)9H_a+a(2H_a)\le 8aH_a ,
+$$
+where the last inequality uses $a\ge6$. The relation just described is bounded, total and has disjoint output sets for distinct inputs. Choosing the least output gives a bounded-definable injection $[9aH_a]\to[8aH_a]$. The Lean theorem `prime_gap_compression` gives exactly this implication. Section 9 excludes such an injection. In particular every $a\ge6$ admits a prime $p$ with $a<p\le a^{11}$.
 
 ### 1.3. Binary fields for short computations
 
-For $k$ a power of two with $k=O(\log H)$ we can use a field of $2^k$ elements presented as $k$-bit words. Addition is XOR. Starting at $\mathbb F_2$, choose the least $c$ outside the image of $t\mapsto t^2+t$ and adjoin a root of $T^2+T+c$. The pairs $t,t+1$ have the same image, so short counting gives a missing value. Multiplication in the new field uses pairs of old entries. The conjugation $T\mapsto T+1$ gives a nonzero norm for every nonzero element, hence an inverse.
+For a power of two $k=O(\log H)$ we use $k$-bit words, with XOR as addition. At every level of size $q$ we maintain that the word $c=q/2$ lies outside the image of $x\mapsto x^2+x$. This holds in $\mathbb F_2$. Adjoin $T$ with $T^2=T+c$ and represent $a+bT$ by the integer $a+qb$. For a nonzero pair the norm $a(a+b)+cb^2$ is nonzero. If $b=0$ this follows from $a\ne0$, and otherwise a zero norm would give $(a/b)^2+a/b=c$. Multiplication by the conjugate $a+b(T+1)$ and division by the norm therefore give an inverse.
 
-Store only the successive constants $c$ at the doublings. To define a product, evaluate the recursive multiplication on pairs by a depth-first traversal. A node calls a constant number of products at half the width. The stack contains $O(\log k)$ frames of $O(k)$ bits, and the total work is polynomial in $k$. For example $(a+bT)(a'+b' T)$ has coordinates $aa'+cbb'$ and $ab'+ba'+bb'$, using at most six subproducts. Section 1.1 gives this evaluation. Equivalently a whole computation tree here fits in $k^{O(1)}$ bits. Induction on the doublings proves the field laws for the chosen presentation and constructs the list of constants. Only fields of polynomial cardinality in $H$ occur. Full operation tables need never be packed. Finite sums and products in these fields use short iteration.
+The invariant propagates because
+$$
+ (a+bT)^2+(a+bT)=(a^2+a+cb^2)+(b^2+b)T.
+$$
+The coefficient of $T$ cannot equal $c$. Thus $cT$, represented by $q^2/2$, is a missing value at the next level. The top bit supplies the constant at every doubling.
+
+**Bounded multiplication.** Use a list of claims $(q,x,y,z)$ that $xy=z$ in the field of size $q$, with all three entries below $q$. At size two check the product directly. For a claim at size $q^2$, with $q>1$, split the inputs into $a+bT$ and $a'+b'T$ by quotient and remainder. Require the list to contain the five claims at size $q$ for
+$$
+ aa',\quad ab',\quad ba',\quad d=bb',\quad (q/2)d .
+$$
+The output coordinates must be $aa'+(q/2)d$ and $ab'+ba'+d$, with field additions. Every record must pass its local check. The records may appear in any order. Bounded induction on the alphabet size proves uniqueness of the result across any two such lists, since every premise uses a strictly smaller alphabet.
+
+For $k$-bit inputs it suffices to allow $k^3$ records. The base case uses one and a doubling takes at most $1+5(k/2)^3\le k^3$ by concatenating the five lists and adding the conclusion. Each record fits in $4(k+1)$ bits, including the alphabet size. Thus the entire certificate has at most $4(k+1)k^3$ bits. This bound supplies all the witnesses for bounded induction on the widths through $k$, including nonstandard widths. The induction proves existence and the field laws using the quadratic calculation above. Inversion of a nonzero word is a bounded search for a word with product one. Finite sums and products in these fields use §1.1.
 
 ## 2. Averages over part of a seed
 
@@ -112,9 +156,13 @@ Put $Q=2^{8(K+2)}$, a standard constant, and $t=wQ$. Take graphs of words in $[Q
 
 **Second pass.** For $1\le n\le CH$, with $C$ fixed, we can use
 $$
-                    e=16,\qquad t\le H^{1/3},\qquad n2^e\le 2^{16}CH . \tag{4}
+                    e=4,\qquad t\le H^{1/3},\qquad n2^e\le 16CH . \tag{4}
 $$
-Take the field of §1.3 of dimension the first power of two at least $L/12$. Its size $Q$ satisfies $H^{1/12}\le Q\le (2H)^{1/6}$, so $Q\ge w$, $Q^{16}\ge n$ and $wQ\le H^{1/3}$ for large $H$. Index $n$ different polynomials of degree below 16 by their coefficient digits. Use their graphs on the first $w$ field points in order. The polynomial root bound gives fewer than 16 agreements. Any position is computed from its two indices.
+Put $v=2^{\lfloor L/4\rfloor}$ and $B=2Cv$. Then $v^4\le 2H$ and $B^4\ge CH$. Read the row number in base $B$ as four digits $a,b,c,d$, and take the graph of the integer polynomial
+$$
+                 a+x(b+x(c+xd)),\qquad 0\le x<w.
+$$
+Each value lies below $Bw^3$ since $1+x+x^2+x^3\le (x+1)^3\le w^3$. Thus the seed has length $t=Bw^4=O_{C,K}(H^{1/4}L^4)\le H^{1/3}$. Four agreements force equality of all four coefficients. Indeed, subtract the two cubics. If their difference vanishes at $u$, it factors over the integers by $x-u$ using the difference-of-powers identity. At each other root the remaining factor must vanish by cancellation. Three such divisions leave a constant vanishing at the fourth point. These fixed-degree identities use signed differences of bounded numbers. Four ordered agreement positions can be extracted from an agreement count of at least four by bounded search.
 
 The first pass starts with exact seed averages. It will give (1) on at most $H^{1/3}$ bits, at any fixed inverse-polynomial error. The second pass will use this result on its seed to reach $CH$ bits. In particular these are two applications of a fixed construction, with no induction on formulas or on a variable number of passes.
 
@@ -152,33 +200,48 @@ This is bounded induction on $j$. For $j=0$ take the value of $G$. For the next 
 
 Fix a positive integer $d$, put $\epsilon=H^{-d}$ and let $b=O(H)$ as above. A message consists of $b(b+1)$ bits, specified by a fixed bounded formula $M(i,j)$ for $0\le i\le b$, $0\le j<b$. The argument below works for any such formula. The decoder will be independent of that formula. This independence is crucial in Section 6.
 
-We give a local decoding argument related to implicit list decoding of Reed–Muller codes [7,8]. All expectations in this section are **exact short sums divided by their lengths**. Every summation domain has size at most a fixed power of $H$, including any fixed number of products of these domains. A finite union bound here is just a pointwise sum of indicators and a short double sum. We never sum over messages, predictors or lists of polynomials.
+We give a local decoding argument related to implicit list decoding of Reed–Muller codes [7,8]. All expectations in this section are **exact short sums divided by their lengths**. Every summation domain has size at most a fixed power of $H$, including any fixed number of products of these domains. A finite union bound here is just a pointwise sum of indicators and a short double sum. We never sum over the space of messages, predictors or polynomial codes. The list used below has at most one entry per nonzero field parameter.
 
 ### 5.1. Encoding and restrictions to curves
 
 Take $s=\lceil H^{1/10}\rceil$, $m=32$, $h=2m(s-1)$. Let $l_p$ be the first power of two at least $(2d+20)L$, and put $p=2^{l_p}$. Use the field $\mathbb F_p$ from §1.3. Thus $H^{2d+20}\le p\le (2H)^{4d+40}$. A grid index below $s$ denotes the corresponding field word.
 
-The grid $[s]^m$ has more than $b(b+1)$ points for infinite $H$. Assign the bits of the message to the first $b(b+1)$ grid points in lexicographic order and zero to the rest, obtaining values $M_y$ at $y\in[s]^m$. Define $F$ on $\mathbb{F}_p^m$ by
+The grid $[s]^m$ has more than $b(b+1)$ points for infinite $H$. Assign the bits of the message to the first $b(b+1)$ grid points in increasing base-$s$ index order (first coordinate least significant) and zero to the rest, obtaining values $M_y$ at $y\in[s]^m$. Define $F$ on $\mathbb{F}_p^m$ by
 $$
  F(x)=\sum_{y\in[s]^m} M_y
       \prod_{\nu=1}^m\prod_{\substack{0\le l<s\\l\ne y_\nu}}
        \frac{x_\nu-l}{y_\nu-l}\quad\text{in }\mathbb F_p. \tag{6}
 $$
-The products are computed in the field by short iteration, as is the sum. The value at a grid point is exactly its message bit. The formula requires only individual queries to the message. There is no coded array of all coefficients of $F$.
+For a direct implementation set $F_0(j,x)$ equal to the message bit at index $j$, with zero outside the message. With coordinates numbered from one, put
+$$
+ F_{k+1}(j,x)=\sum_{i<s} F_k(js+i,x)
+          \prod_{\ell<s,\ \ell\ne i} \frac{x_{k+1}-\ell}{i-\ell}.
+$$
+At a grid digit the product is one if the digit is $i$ and zero otherwise. Thus $F_m(0,x)=F(x)$ gives the required bit at each grid point. Each step uses the formula for $F_k$ on individual inputs. There are exactly 32 steps in the formula construction. There is no coded array of all coefficients of $F$.
 
 For $y,A,B\in\mathbb{F}_p^m$ consider
 $$
                          C(t)=y+tA+t^2B.
 $$
-The function $t\mapsto F(C(t))$ is represented by a coded univariate polynomial of degree at most $h$. In fact each summand of (6) after substitution is a product of at most $m(s-1)$ quadratics times a constant. Its coefficient vector uses $O((h+1)\log p)$ bits, at most $H^{1/4}$ for large $H$. One can multiply successively by the quadratics and add these vectors over the grid by short iteration. Each transition computes the new entries individually in the field and packs them into one vector by bounded induction. At each step evaluation agrees with the corresponding partial product or sum, by bounded induction with $t$ as an extra parameter. Two distinct such degree-bounded polynomials agree at at most $h$ field arguments, by induction on the degree and synthetic division at a root. Coefficients for the division fit the same size bound and roots are counted by short sums.
+The function $t\mapsto F(C(t))$ is represented by a coded univariate polynomial of degree at most $h$. More precisely, $F_k(j,C(t))$ has degree at most $2k(s-1)$. Each product at the next step introduces $s-1$ factors, each of degree at most two, and the sum over $i$ preserves the bound. Its coefficient vector uses $O((h+1)\log p)$ bits, at most $H^{1/4}$ for large $H$. One can multiply successively by the quadratics and add these vectors over the grid by short iteration. Each transition computes the new entries individually in the field and packs them into one vector by bounded induction. At each step evaluation agrees with the corresponding partial product or sum, by bounded induction with $t$ as an extra parameter.
 
-For $v$ an $l_p$-bit word and $u\in\mathbb{F}_p$, set $\chi_v(u)=(-1)^{v\cdot\operatorname{bin}_{l_p}(u)}$, using the binary dot product. For $u\ne u'$, the short average of $\chi_v(u)\chi_v(u')$ over $v$ vanishes by flipping a differing bit.
+**Agreement bound.** Use canonical codes with $h+1$ slots in descending order, allowing leading zeroes. For coefficients $a_0,\ldots,a_h$ and a point $t$, form the Horner trace $v_0=0$, $v_{i+1}=a_i+tv_i$. Its last entry is $P(t)$. The entries $v_1,\ldots,v_h$ code the quotient $R$ in
+$$
+                        P(x)=P(t)+(x+t)R(x).
+$$
+Induction on the processed prefix proves the same identity at every stage, using the corresponding prefix of the quotient. If two distinct codes agree at $t$, their quotients are distinct, since the quotient and the common last entry recover the entire trace and hence each $a_i$. The quotients agree at every other agreement point by cancellation. Bounded induction on $h$ now constructs a list of at most $h$ slots covering all agreements. In the successor case with an agreement, append one such $t$ to a cover for the two quotients. The empty case and distinct constants need no entries. At every smaller degree use the original code bound. A short union bound on singleton sets gives at most $h$ agreements, even if the cover repeats entries.
+
+For field words $u,v$ let $\lambda$ read the least significant bit, and define
+$$
+                    \chi_v(u)=(-1)^{\lambda(uv)}.
+$$
+Here $uv$ is a field product. The bit $\lambda$ is additive over $\mathbb F_2$ because field addition is XOR. If $u\ne u'$, then $v\mapsto (u+u')v$ is a bijection. Exactly $p/2$ of the products have bit zero, indexed by the even words $2i$ for $i<p/2$. Consequently the short average of $\chi_v(u)\chi_v(u')$ vanishes. For polynomials agreeing at $r$ nonzero arguments, the number $U$ of matching signs on $(t\ne0,v)$ therefore satisfies $2U=(p-1)p+pr$.
 
 ### 5.2. One anchor recovers all entries
 
 Suppose a fixed bounded predictor $g(x,v)\in\{-1,0,1\}$ satisfies
 $$
-             \mathbb{E}_{x,v}\,g(x,v)\chi_v(F(x))\ge\epsilon/2,
+             \mathbb{E}_{x,v}\,g(x,v)\chi_v(F(x))>\epsilon,
                         \qquad x\in\mathbb{F}_p^m. \tag{7}
 $$
 We will recover all the message bits from this predictor and a single choice of $z,B\in\mathbb F_p^m$ and $u=F(z)$ shared by all locations. Here is the decoder for the bit at $y$.
@@ -191,11 +254,26 @@ $$
 $$
 Search over canonical coefficient vectors by bounded quantification. If there is a unique such polynomial, return its value at zero when this is a bit. Use zero as default in every other case.
 
-To prove this works, fix $y$ and initially take $A,B$ independent and uniform. For distinct nonzero $t,t'$ the two points $C(t),C(t')$ are independent uniform field vectors. The determinant $tt'(t'-t)$ is nonzero and the change of variables has an explicit inverse. The mean over $t\ne0$ of
+To prove this works, fix $y$ and initially take $A,B$ independent and uniform. For distinct nonzero $t,t'$ the two points $C(t),C(t')$ are independent uniform field vectors. Given their values $x,x'$, set $z=(x-y)/t$ and $z'=(x'-y)/t'$. Then $B=(z+z')/(t+t')$ and $A=z+tB$ coordinatewise. This gives a bounded inverse on the packed pair of vectors. The mean over $t\ne0$ of
 $$
                  \mathbb{E}_v\, g(C(t),v)\chi_v(F(C(t)))
 $$
-therefore has expectation at least $\epsilon/2$ and variance at most $1/(p-1)$. Expand the square and use the exact double sums. The probability that the true restriction $P(t)=F(C(t))$ fails the score test in (8) is at most $16/((p-1)\epsilon^2)$.
+therefore has expectation greater than $\epsilon$. Here is the integer form of the second moment calculation used in Lean. Set $R=p^m$, $n=p-1$ and $D=1/\delta=4H^d$ in this calculation. Write $g=\mathbf1_G-\mathbf1_{G'}$, allowing overlap. Define
+$$
+   w(x)=p+\sum_v g(x,v)\chi_v(F(x)), \qquad
+   W=\sum_{x<R}w(x), \qquad
+   U_{q,t}=R\,w(C_q(t)), \qquad Z_q=\sum_{t\ne0} U_{q,t},
+$$
+where $q$ indexes the $R^2$ choices of $(A,B)$. The shift by $p$ makes $0\le w(x)\le 2p$. Each column has sum $R^2 W$, and two distinct columns have inner product $R^2 W^2$. Expanding the square and bounding the diagonal terms by their maxima gives
+$$
+   \sum_q Z_q=R^2 nW,\qquad
+   \sum_q Z_q^2\le R^2(nW)^2+nR^2(2Rp)^2.
+$$
+By (7), $DW\ge DRp+2Rp$. If the true restriction $P(t)=F(C_q(t))$ fails (8), then $DZ_q\le DnRp+nRp$, so $DZ_q+nRp\le DnW$. On such a row,
+$$
+     (nRp)^2+2D^2 nW Z_q\le D^2(Z_q^2+(nW)^2).
+$$
+On every other row the inequality holds with the first term removed. Summing and cancelling the common terms bounds the fraction of failures by $4D^2/n$. We allow $8D^2/n$ below. Every sum is short. No signed element of the arithmetic model is needed.
 
 We must also eliminate competitors. For a fixed curve call $c\in\mathbb{F}_p^\times$ bad if some $Q\ne P$ of degree at most $h$ passes the score test and satisfies $Q(c)=P(c)$. Let $N$ be the number of bad $c$, a short sum. If $N>0$, select the least such $Q_c$ at each bad $c$. The same polynomial can occur at most $h$ times by the root bound. For $f_Q(t,v)=\chi_v(Q(t))$, distinct polynomials have inner product at most $h/(p-1)$ on $(t\ne0,v)$. By squaring the mean correlation and applying the finite Cauchy inequality,
 $$
@@ -204,18 +282,25 @@ $$
       \left(\frac1N\sum_{c\ {\rm bad}} f_{Q_c}(t,v)\right)^2
  \le \frac hN+\frac h{p-1}.
 $$
-The equal pairs contribute at most $Nh$ before division by $N^2$. No enumeration of all high-scoring polynomials is needed. Thus $N\le 2h/\delta^2$ for infinite $H$.
+The equal pairs contribute at most $Nh$ before division by $N^2$. No enumeration of all high-scoring polynomials is needed. For the integer calculation, let $M=pn$ and let $u_i,v_i$ count the selected positive and negative signs at test $i$. Put $S=\sum_i(u_i^2+v_i^2)$. Counting ordered pairs of matching signs by columns gives
+$$
+   2S\le N\bigl(N(M+ph)+Mh\bigr).
+$$
+For each fixed column the extra term $Mh$ covers all repetitions of its polynomial. Let $a_i,b_i$ count the positive and negative test events, so that $D\sum_i b_i+MN\le D\sum_i a_i$. Either $a_i=b_i$ or the two counts equal $u_i,v_i$ in some order. Expanding a square in each case gives
+$$
+  2DN a_i+D^2N^2\le 2DN b_i+2D^2(u_i^2+v_i^2)+N^2 .
+$$
+Summing yields $MN^2\le D^2N(Nph+Mh)$. Since $2hD^2\le n$, cancellation for $N>0$ gives $N\le 2hD^2$. The conclusion also holds for $N=0$.
 
 For random $A,B$, the probability that the parameter **$c=1$** is bad equals the expected fraction of bad nonzero $c$. Indeed the change $(A,B)\mapsto(cA,c^2B)$ is a bijection for each nonzero $c$. It takes the curve to $C(ct)$, and $Q(t)\mapsto Q(ct)$ preserves the score and carries agreement at $c$ to agreement at one. Thus the probability of a competitor at one is at most $2h/((p-1)\delta^2)$.
 
 Combining the bounds, the error probability at this $y$ for a uniform pair $(z,B)=(y+A+B,B)$ and correct anchor value is at most
 $$
-        \frac{16}{(p-1)\epsilon^2}+
-        \frac{2h}{(p-1)\delta^2}<H^{-12}.
+        \frac{(8+2h)D^2}{p-1}\le H^{-12}.
 $$
-The same uniform pair $(z,B)$ can be used as the sample space for every $y$. Summing the failure indicators over the $b(b+1)$ requested locations gives mean less than one. Thus one pair works for all of them. The decoder uses only $g,z,B,u$, fixed ambient parameters and the requested index. It has no access to the formula for $M$ or an oracle for $F$.
+Indeed $h<H$ and $H\ge 2$ give $128+32h<H^8$, and $p\ge H^{2d+20}$. The same uniform pair $(z,B)$ can be used as the sample space for every $y$. Summing the failure indicators over the $b(b+1)$ requested locations gives mean less than one. Thus one pair works for all of them. The decoder uses only $g,z,B,u$, fixed ambient parameters and the requested index. It has no access to the formula for $M$ or an oracle for $F$.
 
-## 6. Proposed additive counting lemma at full length
+## 6. Additive counting at full length
 
 For each fixed $C,d\ge1$ and bounded predicate $\mathcal A$ on $n\le CH$ bits I claim there is a uniform bounded formula for rationals $p_j(\sigma)$ at $0\le j\le n$, $\sigma$ a suffix of length $n-j$, satisfying
 $$
@@ -231,10 +316,10 @@ All values have a common polynomially bounded denominator. There is one formula 
 
 In either pass use the corresponding $e$ from Section 3 and set $b=2^{20}(C+1)H$. This is a bit length, as in Sections 4–5. For $p,l_p,m$ from Section 5 put $w=(m+1)l_p$. For an implicit message write
 $$
-          h_M(x,v)=v\cdot\operatorname{bin}_{l_p}(F(x))\pmod 2,
+          h_M(x,v)=\lambda(vF(x)),
                  \qquad x\in\mathbb F_p^m,\quad v\in\{0,1\}^{l_p}.
 $$
-Uniform $w$ bits give exactly the uniform distribution on these arguments.
+Uniform $w$ bits give exactly the uniform distribution on these arguments. The low $ml_p$ bits encode $x$ and the remaining bits encode $v$. Thus $(-1)^{h_M(x,v)}=\chi_v(F(x))$ with the pairing of §5.1.
 
 We have $L\le w\le K L$ for some standard $K$ depending on $d$. Take the appropriate design from Section 3. Suppose that for each fixed seed predicate on $t$ bits we already have a uniform tree (1) with $\eta\le H^{-d-10}$. We may take the tree to be exactly constant on any predicate that is everywhere zero or everywhere one, by testing these alternatives with a bounded quantifier. In the first pass we have this hypothesis by exact short sums. In the second we will have it by the first pass with precision exponent $d+10$.
 
@@ -254,11 +339,11 @@ Since this is $(-1)^{h_M}(A_0-A_1)/2$, one of the two predictors $g=\pm(A_0-A_1)
 
 ### 6.2. The single decoder
 
-Define the fixed decoder $D(c,i)$ as follows, **before choosing any message formula**. A $b$-bit description $c$ contains fixed slots for the preceding predictor data, including $n$ table slots of $2^e$ bits each, the suffix $\sigma$ padded to $n$ bits, the control indices and the sign. It also contains the two vectors $z,B$ and the single field value $u$ for Section 5.2. By (3) or (4) this takes at most
+Define the fixed decoder $D(c,i)$ **before choosing any message formula**. Store $n$ tables of $2^e$ bits, two ordered suffix words padded to length $n$, and the position. The order of the two words records the sign of the difference of the two tests. Store also the two vectors $z,B$ and the single field value $u$ from §5.2. In the second pass (4) gives the bound
 $$
-                      (2^e+1)n+O_{C,d}(\log H)<b
+                      18n+O_{C,d}(\log H)<b
 $$
-bits. On malformed data use zero. For any well-formed data, the predictor value is computed by the rule of Section 6.1 from the supplied tables and $\mathcal A$ regardless of whether any message could have produced the tables. Apply Section 5.2 with the supplied data to the $b$ bit locations in word $i$ and return that word. It exists by bounded induction appending its individually specified bits. The decoder is total with output in $[2^b]$.
+bits. In the first pass the tables take at most $H^{2/3}$ bits by (3). When this pass estimates a family of seed tests for the second pass, include the family index $(j,\sigma)$ in the description. This costs at most $CH+O_C(\log H)$ additional bits. The common budget $b$ covers both cases. On malformed data use zero. For any well-formed data, the predictor value is computed by the rule of Section 6.1 from the supplied tables and $\mathcal A$ regardless of whether any message could have produced the tables. Apply Section 5.2 with the supplied data to the $b$ bit locations in word $i$ and return that word. It exists by bounded induction appending its individually specified bits. The decoder is total with output in $[2^b]$.
 
 We have proved the following implication for any fixed bounded formula for a message.
 $$
@@ -281,13 +366,15 @@ This defines entries of the long message, using only parameters of $O(H)$ bits b
 
 To check the logical dependencies, the decoder uses a predictor which calls the given $\mathcal A$ on strings reconstructed from **supplied table bits**. It does not construct an output of the generator or ask whether the tables are genuine. The new message calls this decoder. The polynomial and generator for that message then use its bits. Finally the previously available seed estimator is applied to $\mathcal A$ on the generator outputs. The proof of (10) is instantiated with this one message formula, without a universal quantifier over formulas or satisfaction predicates. The impossible-change test itself is bounded, including the quantifier over alternate descriptions. There is no requirement that the truth table of $h_M$ fit into an element of the model.
 
-**Completing the two passes.** First instantiate the proof for arbitrary fixed $d$ and $n\le H^{1/3}$, with design (3) and the exact seed trees. This proves (9) at that length for each fixed predicate. For a full length $n\le CH$, build the second decoder with design (4) and define (11) for this decoder. The resulting predicate $U_{j,\sigma}$ of its $t\le H^{1/3}$ seed bits is now a fixed bounded formula. Use the first result for this formula at precision exponent $d+10$, then apply (2) and the rest of the proof for the second pass. In particular the second decoder never calls the first-pass estimator. The first-pass estimator may call the second decoder as part of evaluating its given seed predicate. This direction of dependence makes the construction finite.
+**Completing the two passes.** First instantiate the proof for arbitrary fixed $d$ and $n\le H^{1/3}$, with design (3) and the exact seed trees. This proves (9) at that length for each fixed predicate. For a full length $n\le CH$, build the second decoder with design (4) and define (11) for this decoder. The resulting predicate $U_{j,\sigma}$ of its $t\le H^{1/3}$ seed bits is now a fixed bounded formula. Treat the tests indexed by $(j,\sigma)$ as a single family. In the first-pass contradiction a failure for any member supplies its index in the predictor description, so a single missed change works for the whole family. Use the first result for this family at precision exponent $d+10$, then apply (2) and the rest of the proof for the second pass. In particular the second decoder never calls the first-pass estimator. The first-pass estimator may call the second decoder as part of evaluating its given seed predicate. This direction of dependence makes the construction finite.
+
+**Suffixes and parameters.** A tree can first be defined on full words $y<2^n$. At level $j$ replace the low $j$ bits of $y$ by zero before querying the tree. Forcing bit $j$ in this representative at level $j+1$ gives precisely the two representatives needed at level $j$. Thus the values depend only on the suffix. For a family $\mathcal A_t(y)$ with $t<2^k$ and $n+k\le CH$, apply (9) once to the predicate on $y+2^n t$ and keep the high $k$ bits fixed for the first $n$ levels. This gives one bounded graph for all parameters and a common denominator. The Lean theorems are `suffix_counting` and `uniform_counting` in `UniformCounting.lean`. Their conclusions concern arbitrary models, with a standard cutoff depending on the standard constants. They make no assertion about the existence of an internal code for the entire tree.
 
 For an indicator write $\nu(\mathcal A)=p_n(\emptyset)$ with the empty suffix as argument. Different predicates can have different missed changes. The common recurrence (9) allows the resulting estimates to be compared, as explained next.
 
 ## 7. A walk on pairs of binary words
 
-Here and below assume (9). Put $P=a+20$, $L=\lceil\log_2 H\rceil$. We need to mix two sets on a cube of $O(H)$ bits using only $O_P(L)$ random bits. The walk is related to the use of shears in Margulis expanders [6]. The proof below uses successive differences of averages over bits.
+We use (9) throughout this section. Put $P=a+20$, $L=\lceil\log_2 H\rceil$. We need to mix two sets on a cube of $O(H)$ bits using only $O_P(L)$ random bits. The walk is related to the use of shears in Margulis expanders [6]. The proof below uses successive differences of averages over bits.
 
 ### 7.1. Error convention
 
@@ -300,8 +387,19 @@ Apply the same linear combination to the indicator trees. This gives exact leave
 Here are the precise rules used in working with $M$.
 
 1. If $\sum_i w_i f_i\le b$ pointwise, then $\sum_i w_i M(f_i)\le b+H^9\eta\sum_i|w_i|$. At each suffix take this combination of the tree values. Induction from the leaves adds at most $2H^6\eta\sum_i|w_i|$ per level. There are $O(H)$ levels. The indices may range over a short sum with uniform formulas and common denominators. In particular exact short averages cost only the total weight one.
-2. One may estimate in any of the bit orders used below. To interchange adjacent bits, align the sections below these two levels by rule 1, average their four values, then compare the remaining levels. This costs at most $4H^9\eta$. Block interchanges, reversal and interleaving use $O(H^2)$ adjacent swaps. For example, move each successive required bit left into its final place. The intermediate order is specified by the already moved prefix, the next position and the order of the unused bits, whose ranks are short sums. Induct on the swaps with these indices as parameters. A flip of one bit just exchanges two children. More generally one bit may be flipped depending on all the others by putting it first in the averaging order. At each fixed suffix its two leaves are just interchanged or left alone. Thus an XOR shear changing one word by a fixed function of the other preserves means within $H^{14}\eta$, by changing its bits in order. All intermediate tests have fixed formulas.
-3. For an exact short block average, take the block first and compare with its exact partial averages. Apply rule 1 above the interface. In particular a section of a set at one fixed block value can be averaged over the remaining bits, then these answers averaged exactly over a short block. This agrees with the joint estimate within $H^{14}\eta$ by rule 2. A constant, a point, or an initial interval in numeric order has its usual density within this error. For the interval, free the low bits first and use the exact length of its intersection with each binary interval at every level.
+2. **XOR pairs.** Write $T_a y=y\oplus a$. Precomposing a tree by $T_a$ at every level gives a tree for the translated test with exactly the same error. At a given bit the two children either keep their order or exchange places. For suffix trees the root is unchanged. Suppose that
+   $$
+       f(y)+f(T_a y)=g(y)+g(T_a y)\qquad\text{for all }y .
+   $$
+   Add each tree to its translate, apply rule 1 in both directions, and cancel the factor two. If the per-step errors of the original trees are $e_f,e_g$, this bounds the root difference by $n(e_f+e_g)$. For instance, take $a$ with ones in positions $i,j$. Swapping these two bits fixes a word when its bits agree and sends it to $T_a y$ otherwise. This handles arbitrary transpositions in one comparison. A single bit can also be toggled conditionally on the other bits, since the decision is constant on its pair.
+
+   In particular an XOR shear changing one word by a fixed function of the other is a succession of at most $n$ such toggles. The map after $s$ toggles has a single formula with parameter $s$, since the control word never changes. Apply the family result to these tests and induct on the roots. Including comparisons with independently chosen endpoint trees, the error for indicators is at most $2n(n+2)\eta$. The same proof works with a common grid by including the threshold in the parameter. For a change of bit order, prescribe the successive transpositions by placing each required bit in its final position. The intermediate lists can equally be described by a moved prefix and the ranks of the remaining bits, computed by short sums. The $O(n^2)$ comparison costs fit within $H^{14}\eta$ for the indicated range of tests.
+
+3. **Short blocks.** For a block of $k$ specified positions with $K=2^k$ short, write $m(t)$ for the word inserting the bits of $t$ in those positions, zero elsewhere. Let $R_t y$ replace the bits of $y$ in those positions by $t$. For each $y$,
+   $$
+        \sum_{t<K} f(y\oplus m(t))=\sum_{t<K} f(R_t y).
+   $$
+   Both sides enumerate the same subcube. The reindexing graph is bounded and bijective, by reading the designated bits or the differences from the original bits. Sum the translated trees on the left and the section trees on the right, and apply rule 1. Dividing by $K$ costs no factor in the error. This gives an exact short average of estimates for the sections, with unused bits retained as dummy arguments. When comparing dimensions, a smaller tree extends across dummy positions by copying its values at the extra levels, with the bits in the corresponding order. For an initial interval $[a]$ the running count through $x$ is $\min(x,a)$. More generally a boundedly defined running count gives an exact tree, by taking differences on dyadic intervals as in §2. Comparing with this tree gives error at most $n\eta$ for an indicator, in particular for a point or an initial interval.
 
 In §§7.2–7.3 equalities and inequalities between estimates allow additive errors. For clarity, write $\langle f,g\rangle=M(fg)$ and $\|f\|^2=M(f^2)$. Only the elementary rules above and pointwise squares are used. A single use of the rules with bounded total weight costs at most $O(H^{14}\eta)$. In the gap calculation one can allow $H^{30}\eta$ in the conclusion. Indeed the largest expansions are double sums over $O(H)$ differences, there are $O(H)$ bit changes per shear already covered in rule 2, and sums of differences have magnitude $O(H)$. Products of two such sums fit the stated range. In particular there is no factor equal to the number of walk paths. Denominators in each short sum are common, and products use only a fixed number of grid denominators.
 
@@ -325,50 +423,123 @@ Let $I$ be the sum of these squared norms for $i<r-2$ and $J$ the sum for the la
 
 For different last bits, flip the later one. For equal last bits the types agree. If the terms are distinct then the two source indices differ. Flip the source bit with the larger index, which the other term does not use. These cancellations apply to each pair of terms under a short double sum.
 
-Consequently, summing over the four shears,
+**Integer form of the cancellation.** In the implementation, position $2r-(2i+b+1)$ holds bit $i$ of lane $b$, with $b=0$ for $y$ and $b=1$ for $x$. This makes the usual low-bit-first averaging order the reverse of the reveal order. For a numerator tree $R$, let $F_j$ flip position $j$. Use $R_j(z)$ and $R_j(F_jz)$ as the two components of the signed difference, with a factor of two in the denominator. The recurrence implies
 $$
- \Big\|\sum_S S h_S\Big\|^2=2I,\qquad
- \sum_S\langle g,h_S\rangle=\sum_S\|h_S\|^2=2I .
+ \left|\sum_{j<n}\big(R_j(z)-R_j(F_jz)\big)-2\big(R_0(z)-R_n(0)\big)\right|
+ \le 2n e
 $$
-Expand $\|g-\sum_S S h_S\|^2\ge0$. Use $\langle g,S h_S\rangle=\langle Sg,h_S\rangle$ and $2uv\le4u^2+v^2/4$ to get
+when the one-step error in numerator units is $e$. This follows by adding the two-child inequalities and cancelling the shifted sum.
+
+For any two signed terms $P_i-Q_i,P_j-Q_j$ with a cancelling bit, the nonnegative tests $P_iP_j+Q_iQ_j$ and $P_iQ_j+Q_iP_j$ have equal sums on the pairs defined by that flip. Apply the XOR comparison. If there are $k$ terms, the total discrepancy after removing the diagonal is bounded by $k^2$ times the individual root error. The diagonal is retained exactly on both sides of the comparison. The four shifted families can be treated together by taking $k=4(r-2)$ and indexing by $4i+2(d-1)+b$. The signed components are read directly from the original tree after the selected shear. Group the diagonal by the four shears. For each shear sum the component squares over its source lane before changing variables. This uses just four changes of variables for each sign. Every interior difference occurs twice on the original cube.
+
+**Combining the squares.** Let $U$ be the sum of all the original differences, $A$ the sum of the interior differences, and $B$ the sum of the four boundary differences. Thus $U=A+B$ exactly. Put $R=\sum_S S h_S$, with $S$ ranging over shears. Orthogonality, applied to all terms, to individual lanes and to the shifted terms respectively, gives
 $$
- 2I\le V(f)+2\sum_S\langle g-Sg,h_S\rangle
-       \le V(f)+4\sum_S\|g-Sg\|^2+I/2 .
+ \|U\|^2=I+J,\qquad \sum_S\|h_S\|^2=2I,\qquad \|R\|^2=2I .
 $$
-For each boundary difference $Z$ and its flip $F$, $\langle g-Fg,Z\rangle=2\|Z\|^2$. Expanding $\|g-Fg-2Z\|^2\ge0$ gives $4\|Z\|^2\le\|g-Fg\|^2$. Since $V(f)=I+J$, the preceding display gives $V(f)\le 8\sum_{\rm shears}\|g-Sg\|^2+3J$. This proves (12) with the stated slack in the errors.
+Write $D_s=\sum_S\|g-Sg\|^2$ and $D_f=\sum_F\|g-Fg\|^2$ for the shear and flip contributions.
+
+For each shear expand the nonnegative square $\|4(g-Sg)+S h_S\|^2$. Change variables in the product $(Sg)(S h_S)$ and in $(S h_S)^2$. This gives
+$$
+ 8\langle g,h_S\rangle-\|h_S\|^2
+ \le 8\langle g,S h_S\rangle+16\|g-Sg\|^2.
+$$
+Since $\sum_S h_S=2A$ and $8\langle g,R\rangle\le4\|g\|^2+4\|R\|^2$, summing yields
+$$
+ 16\langle g,A\rangle\le 4\|g\|^2+10I+16D_s .
+$$
+For a boundary difference $Z$ and its flip $F$, changing variables gives $\langle Fg,Z\rangle=-\langle g,Z\rangle$. Expand $2\|g-Fg-2Z\|^2\ge0$ and sum to get
+$$
+ 16\langle g,B\rangle\le 8J+2D_f .
+$$
+Add the two inequalities and use $8J\le10J$. The only remaining inner product is with the full sum $U$,
+$$
+ 16\langle g,U\rangle\le4\|g\|^2+10\|U\|^2+16D_s+2D_f.
+$$
+Pointwise, for $\rho=U-g$,
+$$
+ 16gU-4g^2-10U^2=2g^2-4g\rho-10\rho^2.
+$$
+The last two terms cost at most $\delta(4+10\delta)$ when $|\rho|\le\delta$ and $|g|\le1$. Telescoping supplies $\delta\le4rH^6\eta$. With the comparison errors of §7.1 this proves the slightly stronger estimate $V(f)\le8D_s+D_f+H^{30}\eta$, hence (12). There is no need to evaluate the four individual correlations $\langle g,Z\rangle$.
+
+**Formal scope.** In `spectral_gap`, an input tree has numerator bound $b$, step error $e$, and $n=2r$. The centered leaf and every difference are doubled to avoid division. The conclusion compares twice the square of this doubled centered leaf with 16 times the sum of squares of the doubled shear differences and twice the corresponding sum for the flips, all in squared numerator units. A second family of counting trees has scale $WD$. Its explicit error is the sum of the comparison costs and $WD\,\delta'(4nb+10\delta')$ with $\delta'=2ne$. To read the bound in ordinary units divide by $8WD$ and by the square of the input denominator, and include the propagation costs for the chosen endpoint trees. Lean works throughout with the cleared inequalities. The threshold and the index are packed into extra high parameter bits, independently of $n$. In particular the vertex space itself need not accommodate the threshold. In `spectral_counting`, for any short precision $a>0$ and short grid bound $b_0$, the parameters are chosen before the test $f\le b_0$. With input denominator $M$, take $b=Mb_0$. The error before endpoint propagation is at most $560n^4b^2WD/a$ in numerator units. This bound follows from the integer inequalities, even if $n$ is nonstandard.
 
 ### 7.3. Short walks
 
-Take a lazy step $K$ with eight identity choices and one of each move, all sixteen choices equally likely. The pointwise identity for the variance of sixteen numbers bounds the square of their average by their average square minus the sum of squared pair differences divided by $16^2$, counting unordered pairs. Keep just the eight identity copies paired with each move. Averaging over vertices, (12) gives
+Take a lazy step $K$ with eight identity choices and one of each move, all sixteen choices equally likely. Write $x=f(z)$, $p_i=f(S_i z)$ for the eight neighbors, $y=Kf(z)$, and $c=M(f)$. Then $16y=8x+\sum_i p_i$. Expanding and using $(\sum_i p_i)^2\le8\sum_i p_i^2$ gives
+$$
+ 256(y-c)^2+8\sum_i(x-p_i)^2
+ \le 16\left(8(x-c)^2+\sum_i(p_i-c)^2\right).
+$$
+The eight-term inequality follows by three rounds of $(u+v)^2\le2(u^2+v^2)$. Average the display and apply the one-move comparison to the centered squares. Recenter the new square at $c'=M(Kf)$ using
+$$
+ (y-c')^2-(y-c)^2 = 2(c-c')(y-c')-(c-c')^2.
+$$
+The linear term is controlled by the tree defining $c'$ itself. Dropping the last, nonpositive term and applying (12) gives
 $$
  V(Kf)\le V(f)-\tfrac1{32}\sum_{S\in\mathcal S}\|g-Sg\|^2+O(H^{15}\eta)
           \le (255/256)V(f)+H^{32}\eta . \tag{13}
 $$
-Indeed $M(Kf)$ differs from $M(f)$ by $O(H^{14}\eta)$, and each transformed square has the same estimate up to this error.
 
-Put $s=256(4P+10)L$. For a fixed indicator $f$, define $f_j$ by the **exact** average of $f$ after a walk of $j\le s$ steps. The $16^j$ paths form a short sum. A prescribed walk is evaluated by the computation in §8.1. Splitting off one move gives $f_{j+1}=Kf_j$ exactly. These functions have one formula with parameter $j$, common denominator $16^s$ and values in $[0,1]$. Thus (13) applies by bounded induction, with no iteration of the operation of forming new formulas. It gives
+Let $j_*$ be the least power of two at least $(4P+10)L$. Set $Q=2^{j_*}$ and $s=256j_*$. Rounding up costs a factor of at most two and makes the walk word width $4s$ a power of two, as needed in §8. For an indicator $f$, use the same set of $b=16^s$ words at every time $i\le s$. Read the four-bit symbols starting at the low end. Symbols 0 through 3 select individual flips, 4 through 7 select the shears, and the rest leave the vertex fixed. Write $R_{z,i}(y)$ for the result of the first $i$ moves of word $z$ starting from $y$. We have a bounded formula for this value by §8.1. Set
 $$
- V(f_j)\le 2(255/256)^j+256H^{32}\eta,\qquad
- |M(f_j)-M(f)|\le jH^{16}\eta .
+       P_i(y)=\sum_{z<b} f(R_{z,i}(y)),\qquad f_i(y)=P_i(y)/b .
 $$
-The rational power has $O_P(L)$ bits in numerator and denominator. Since $(255/256)^{256}<1/2$, the final variance is below $H^{-4P-5}$.
+**Exact recurrence.** Let $S_a$ be the move for symbol $a$. For $i<s$,
+$$
+ R_{(a+16z)\bmod b,i+1}(y)=R_{z,i}(S_a y).
+$$
+Reduction modulo $b$ changes none of the first $s$ slots. The remaining equality follows by induction on $i$ since removing the low slot shifts all later slots down by one. Compute the short sum on $[16b)$ in two ways. Reducing the index modulo $b$ repeats the original sum sixteen times. Writing the index as $a+16z$ and using the equality gives
+$$
+             16P_{i+1}(y)=\sum_{a<16}P_i(S_a y).
+$$
+Thus $f_{i+1}=Kf_i$ exactly, even with the unused high symbols. Each $R_{z,i}$ is a permutation by bounded induction on $i$. To find the unique preimage at the next time, first undo the last move, which is an involution, and then use the induction hypothesis.
+
+**Iteration in blocks.** Choose the trees for all times together, including the two nonnegative components of every centered square. Subtract the negative component's root value from the positive component's root value and truncate below at zero. Denote the resulting variance numerator by $v_i$. The contraction has the form
+$$
+ 512v_{i+1}\le510v_i+E.
+$$
+Truncating preserves this inequality because $E\ge0$. Bounded induction on $t\le256$ gives
+$$
+ (512+2t)v_{i+t}\le512v_i+2tE.
+$$
+Indeed, $(512+2(t+1))510\le512(512+2t)$ and $512+2(t+1)\le1024$ in the induction step. Thus $2v_{i+256}\le v_i+E$. Induct on the block count, with binary powers bounded by $Q$, to obtain
+$$
+ Q v_s\le v_0+Q E.
+$$
+This avoids forming $255^s$ or iterating a construction of new formulas.
+
+**Quantitative form.** The Lean theorem `walk_counting` takes a uniformly defined integer sequence on a grid of size $b>0$. It proves the estimate for every sequence satisfying the exact lazy recurrence. The mean trees use scale $ed$, the square trees $WD$, and $B=edb$. The time index and all thresholds are allowed to use high parameter bits. For any short $Q=2^{j_*}$ choose $e,W\ge 49680n^4Q$. The proof gives $v_0\le8B^2WD$ and $QE\le B^2WD$. Since both components of the centered difference were doubled, the variance estimate is $v_i/(4B^2WD)$. The theorem also controls the drift in the mean by comparing the original tree roots for successive times. After normalization this gives
+$$
+ V(f_s)\le \frac{9}{4Q},\qquad
+ |M(f_i)-M(f_0)|\le \frac{i\,n(n+3)}{e}.
+$$
+With $Q\ge H^{4P+10}$ both bounds have room for the error in (14). At a different choice of tree precision the comparison pays the sum of the two one-step errors per level. One can choose the precisions still higher in the paper, as in §7.1. The theorem `WordPaths.count_step` verifies the recurrence above for the paths constructed in §8.1.
 
 If two sets $U,V$ undergo pairwise independent uniform $s$-step walks $W,W'$, it follows that
 $$
  \operatorname{av}\ \mu(WU\cap W'V)
                     \le \mu(U)\mu(V)+H^{-4P}. \tag{14}
 $$
-Here and below $\operatorname{av}$ is an exact short average. For a fixed vertex, membership in $WU$ tests $U$ on the reversed walk, which has the same distribution. Independence gives the product of the two walk averages. Pass this short average through $M$ by rule 1. Center both factors and bound the cross term by half the sum of the two variances, using $2uv\le u^2+v^2$. This proves (14) for any fixed formulas, uniformly in parameters.
+Here and below $\operatorname{av}$ is an exact short average. For convenience define the permutation used on sets by $W_z=R_{z,s}^{-1}$. Then $y\in W_z U$ holds exactly when $R_{z,s}(y)\in U$. This convention has the uniform walk law because the moves are involutions and reversing the symbols permutes the words. The proof of (14) can use the membership test directly. Independence gives the product of the two walk averages. Pass this short average through $M$ by rule 1. Center both factors and bound the cross term by half the sum of the two variances using $2uv\le u^2+v^2$.
 
 ## 8. Projections that discard one block
 
 Write $u=\lceil L/2\rceil$ and $q=4^u$, so $H\le q\le 4H$. From a pair of words of length $r+u$ delete the bottom $u$ bits of each, meaning indices $0,\ldots,u-1$. Denote this pair of deleted blocks by $c$, a $2u$-bit word. Renumber the remaining bits starting at zero. Apply a walk $W_c$ of §7 to the remaining pair of length $r$. This defines a map to a cube with $q$ times fewer points.
 
-A single label of $O_P(L)$ bits specifies all $q$ walks. The choice below makes every pair of them independent. Put $l=4s$. Take independent uniform strings $a,b$ of lengths $l,l+2u-1$, respectively, and use as the walk word for $c$
+A single label specifies all $q$ walks. Let $b=2^{4s}=Q^{1024}$. A walk word consists of $s$ groups of four bits. Identify it with a field element of $\mathbb F_b$ by §1.3. Here $b=H^{O_P(1)}$ and $q<b$. For $c<q$ let $t_c$ be the field element with **binary code** $c+1$. These elements are distinct and nonzero. Use two independent uniform field elements $(a,d)$ as the label, taking $8s=O_P(L)$ bits. Put
 $$
-                 w_c(j)=a_j+\sum_{i<2u}c_i b_{i+j}\pmod 2,\qquad j<l .
+                         w_c=t_c(a+t_c d).
 $$
-For $c\ne c'$, the difference $w_c+w_{c'}$ is uniform. At the largest differing index $i_0$, the equations in increasing $j$ determine $b_{i_0+j}$ successively after the other bits have been chosen freely. Then $a$ fixes $w_c$ arbitrarily. This is a short bijection with the unused bits as extra coordinates, proving pairwise independence.
+This is the curve of §5 through zero. For distinct $c,c'$ the determinant $t_ct_{c'}(t_c+t_{c'})$ is nonzero. Thus the map from labels to $(w_c,w_{c'})$ is a permutation of the $b^2$ ordered pairs. The proof in §5 already gives the inverse.
+
+**What the intersection theorem checks.** In `walk_mixing`, assume a cube of two $r$-bit words with $r\ge 2$, the stated power-of-two condition on $j_*$ and a short $Q=2^{j_*}$. The field, the walk and all scales are chosen before the block indices and the two bounded predicates. The theorem constructs the path counts, proves their recurrence and proves that the walk graphs are permutations. For any distinct pair of indices it supplies the intersection estimates.
+
+Write $R_1,R_2$ for the two initial tree roots with denominator $B=edb$ and $G_z$ for the intersection root at label $z$ with denominator $\sigma$. The theorem chooses the precisions before the tests and supplies trees satisfying
+$$
+ \frac{1}{b^2}\sum_{z<b^2}\frac{G_z}{\sigma}
+     \le \frac{R_1R_2}{B^2}+\frac{12+2s}{Q}.
+$$
+This is a cleared integer inequality in Lean. Its last term fits inside the error in (14), with room to compare trees. There is no path-count hypothesis in this version of the theorem.
 
 ### 8.1. Evaluating a long composition
 
@@ -376,18 +547,26 @@ The projection will be repeated $O(H/L)$ times. Its labels fit in $O(H)$ bits, b
 
 Represent an $r$-bit word $x$ by $\sum_{i<r}x_i Z^{r-1-i}$ over $\mathbb F_2$. Thus $T$ multiplies by $Z$ modulo $Z^r$. The four boundary flips add $1$ or $Z$ to one polynomial. Deleting the bottom $u$ bits reduces both polynomials modulo $Z^{r-u}$. Every subsequent operation respects this reduction. Hence for a prescribed sequence of moves we can perform **all** operations on ordinary binary polynomials without truncation and read the appropriate low coefficients at any requested time. For $O(H)$ moves the degree is bounded by the initial word length plus twice the total number of moves, say $N=O(H)$.
 
-For clarity, we justify how to read those coefficients without iterating on a state of $N$ bits. Use a field $F$ of §1.3 with $Q=2^k>N+2$, choosing the least allowed $k$, so $Q=H^{O(1)}$ as an upper bound. For each $t\in F$ evaluate the starting pair at $Z=t$ and carry out the prescribed operations on two field entries. The state width is $O(\log H)$ and §1.1 applies. For either polynomial $A$ at any time and $0\le i\le N$ the recovery formula is
+**Separate the coefficients into columns.** Choose $N$ large enough to bound both time and degree. Take $p=2^w>N$, with $w=O(\log H)$ a power of two, and use §1.3. Set $h=\lfloor N/w\rfloor$ and $K_0=2^{w(h+1)}$. For a binary polynomial $A$ with coefficients $a_i$, padded with zeros, write
 $$
-                 [Z^i]A=\sum_{t\in F^\times}t^{-i}A(t). \tag{15}
+ A(Z)=\sum_{i<w}Z^i A_i(Z^w),\qquad
+ A_i(X)=\sum_{j=0}^h a_{i+wj}X^j. \tag{15}
 $$
+Each $A_i$ has a legal code in the convention of §5. In descending order, place its binary coefficients in $h+1$ slots of $w$ bits each. The code is below $K_0$, since $w(h+1)\le N+w$. We only need a code for one requested column at a time.
 
-Here is a short proof of (15) that avoids a root bound for arbitrary large-degree field polynomials. For $0<e<Q-1$, $t^e$ is a product of fewer than $k$ binary-linear forms with values in $F$, by writing $e$ in binary and using the linearity of the iterated squarings. The field sum over $k$ bits of a product of fewer than $k$ affine forms vanishes. Induct on the number of bits. For one bit this is cancellation of a constant. For the step, add the two restrictions at the last bit. Telescoping between their products replaces one factor at a time by its constant difference. Each resulting term has fewer factors than remaining bits, as required. All lists of forms fit in $O(k^3)$ bits. The term $t=0$ vanishes for $e>0$. Negative exponents on the nonzero elements follow by inversion. Exponent zero gives the field element one since $Q-1$ is odd. Expanding the short double sum now gives (15).
+For fixed $t\in\mathbb F_p$, carry the vector $(A_i(t))_{i<w}$ for each of the two polynomials. Addition acts componentwise. Multiplication by $Z$ moves entry $i$ to $i+1$ for $i+1<w$ and places $t A_{w-1}(t)$ at entry zero. Indeed the wrapping column acquires a factor of $X$. The leading coefficient in that column is zero before the shift by the degree bound. Apply this rule twice for $T^2$. A flip adds the vector for $1$ or its single shift. These operations give a deterministic update on a state of $k=2w^2$ bits. They make sense even on vectors that do not come from binary polynomials.
 
-More explicitly, for the induction on the move number assert existence of two binary coefficient strings of the current degree bound whose evaluations at every field point equal the two short computations. The initial strings work. One shear or flip updates the strings by shifts and XOR and preserves all evaluation equalities. At any one time the two coefficient strings occupy $O(H)$ bits, and (15) proves their uniqueness. These strings are witnesses in the bounded induction proving correctness. For each fixed $t$, the iteration in §1.1 carries only the two field values, using $O(\log H)$ bits of state. Formula (15) recovers a requested coefficient without storing a history of coefficient strings.
+Here are the bounds used by `column_setup`. Take $Y=2\cdot 2^N+C$ with a sufficiently large standard constant $C$. The field construction gives $N<\lfloor\log_2Y\rfloor\le p$ and $w\le 2\lceil\log_2\lfloor\log_2Y\rfloor\rceil$. Thus $2k^2\le\lfloor\log_2Y\rfloor$. With $r_0=\lfloor\lfloor\log_2 Y\rfloor/k\rfloor$, the power $2^{kr_0}$ is available and $r_0^2\ge N$. The two levels of §1.1 suffice for the entire computation at $t$.
+
+At the requested time existentially quantify two binary strings below $K_0$. Require the current degree bound and, for every $t<p$, agreement of their columns with the short computation. Existence follows by bounded induction. The original strings work at time zero. One step uses binary shifts and XOR on the witnesses at the preceding time, and the update rules prove agreement. For uniqueness, each column polynomial has degree at most $h<p$ and agrees at all $p$ points. The polynomial agreement lemma of §5 applies to its code. Hence each column is unique, and division of the degree by $w$ identifies every bit of the original strings. This proves the bounded definition, with no list of long intermediate states. Lean's `ColumnRoom.simulate` proves this induction for any bounded invariant and compatible update.
 
 For example, after shortening a word of length $r$ to $r-u$, the deleted bits are coefficients of degrees $r-u$ through $r-1$. The surviving coefficients retain their degrees. In particular a flip at the new highest index still adds $1$.
 
-For the actual projections the move words depend on the discarded blocks. Supply a tentative list of these blocks, using $2u$ bits per projection. Given this list and the labels all moves are prescribed. Check each proposed block against the coefficients just before its deletion, using (15) and the current word length. Existence follows by bounded induction appending the uniquely determined next block. Earlier checks are unchanged since the computation through each time depends only on the previous choices. Uniqueness follows by the same prefix argument. Thus a single bounded formula evaluates every partial composition and appending a label has exactly the stated action on its output. Reversed walks with given move words use the same evaluation.
+**From prescribed moves to projections.** In the interleaving of §7.2, degree $j$ of $x$ occupies bit $2j$, and degree $j$ of $y$ occupies bit $2j+1$. Thus reducing a vertex to its low $2r$ bits commutes with any prescribed sequence on a larger cube, provided $r\ge 2$. The four flips affect only the low four positions. A shear reads coefficients of smaller degree. Lean's `read_move` proves the correspondence at one step, and `prescribed_walks` gives one bounded function for every word, start and time.
+
+For a composition, keep all prescribed moves on the largest cube. Supply a tentative **word of moves** in blocks of $s$ symbols each. Its total width is $4s$ times the number of projections, hence $O_{C,P}(H)$ bits. At each block boundary read the current vertex by reducing the large-cube result modulo the current cube size. If the next size is $M$, divide the current vertex by $M$ to obtain the deleted block $c$. Require the next $s$ symbols to be the reversal of $w_c$ for the supplied label. Reversal implements $W_z=R_{z,s}^{-1}$. The test is bounded, including the query for any symbol in any block.
+
+The empty word works for the identity. A valid prefix extends by appending the required block, since later symbols cannot affect earlier states. Conversely a valid longer word restricts to a valid prefix. The agreement under reduction proves that the new visible endpoint is exactly the required one-block projection. Bounded induction on the number of blocks gives existence and uniqueness. No record of intermediate vertices is needed. The Lean theorems `shrinking_projections` and `Projector.append_label` verify these assertions. A word of $sJ$ symbols fits below $D_{\rm word}=2^{4sJ}$, and a sequence of $J$ labels fits below $D_{\rm word}^2$. The same field of size $b$ is used at every depth. In the formalization depth counts projections already applied. Thus depth $i$ corresponds to $\Omega_{J-i}$ below.
 
 ### 8.2. The density inequality
 
@@ -401,53 +580,121 @@ $$
                        q\,\mu(B)\le t+H^{4-2P}. \tag{16}
 $$
 
-Indeed, $\Pi_\lambda B=\bigcup_c W_c B_c$. Each section has density at most $t+H^{-5P}$, by inclusion and invariance under the walk. Invariance follows by induction on the walk prefix using the fixed formula of §8.1 and the one-move bounds in §7.1. The sum of the section densities agrees with $q\mu(B)$ within $H^{-5P}$.
+Indeed, $\Pi_\lambda B=\bigcup_c W_c B_c$. Write $\delta=H^{-4P}$. We need only a lower bound on the **average** size of each moved section. For a fixed $c$ use any different index, possible since $q\ge2$. Apply (14) to the complement of $B_c$ and the full cube at that other index. Complementing the resulting estimate gives
+$$
+                 \operatorname{av}_\lambda\mu(W_c B_c)
+                    \ge \mu_c-\delta-O(H^{-5P-3}).
+$$
+Here the extra error just compares the trees for a set, its complement and the full cube. Since each moved section is contained in the image, $\mu_c\le t+2\delta$. This avoids an induction on invariance for individual walk words.
 
-For any fixed label the union density is at least the sum of the individual densities minus the sum of the pair intersection densities, up to the tree errors. This follows pointwise by the two-term inclusion-exclusion inequality on the short list. Average over labels. Equation (14) bounds each mean intersection by $\mu_c\mu_{c'}+H^{-4P}$. Consequently
+For any fixed label the union density is at least the sum of the individual densities minus the sum of the densities of pairwise intersections, up to the tree errors. This follows pointwise by two-term inclusion-exclusion on the short list. Average over labels. Bound each mean intersection by $\mu_c\mu_{c'}+\delta$ using (14). The section comparison gives $q\mu(B)$ from the sum of the section densities. Thus
 $$
- q\mu(B)\le t+q^2\big((t+H^{-5P})^2+H^{-4P}\big)+H^{-5P}.
+ q\mu(B)\le t+q\delta+q^2\big((t+2\delta)^2+\delta\big)+H^{-5P}.
 $$
-Here the elementary errors from all section and union comparisons together fit within the last allowance, since $q\le4H$, the walks have $O_P(L)$ steps and $\eta=H^{-10P-100}$. With $t\le 2H^{-P}$ this gives (16). All averages in the proof other than the vertex means are exact short sums. In particular there is no average over the list of labels for an entire composition.
+The elementary tree errors, including the $q$ complement comparisons, fit within the last term by §7.1 since $q\le4H$ and $\eta=H^{-10P-100}$. As $t\le2H^{-P}$, the excess is $O(H^{2-2P})$, which gives (16) for sufficiently large $H$. All averages here except the vertex means are exact short sums. There is no average over the labels of an entire composition.
+
+**Cleared inequality.** The proof in Lean works directly with the $q$ sections on the high $2u$ bits. Their roots are the values at level $2r$ of the large tree, with the remaining bits fixed. The top $2u$ levels of that same tree form an approximate averaging tree on $q$ entries. Comparing with the exact short sum gives the section estimate without permuting coordinates.
+
+For the numerical statement, let $B$ be the common denominator, $\omega$ the inverse precision, $v$ the numerator for the large set, and $a$ an upper bound for each image numerator. Assume $(2r+2u)Q\le\omega$. A common supply of trees for the $(b^2)q^2$ indexed events is enough. The two input roots and the intersection roots in (14) may initially have different scales. Comparing the trees after cross multiplication costs at most $10/Q$ in the product estimate. Write
+$$
+ C=22+2s,\qquad
+ \mathcal R(q,C)=qC+(q+1+q^2)+q^2(3C+6)+q.
+$$
+The statement `one_block_density` gives
+$$
+ QB\,qv\le QB\,a+Qq^2a^2+\mathcal R(q,C)B^2 .
+$$
+Here the $qC$ term pays for the marginal estimates, the next group pays for the union comparison, and $q^2(3C+6)$ bounds the ordered pairs including the empty diagonal. The last $q$ comes from the high levels of the original tree. Using ordered pairs only weakens inclusion-exclusion.
+
+Choose $Z>0$ and integer $E_0$ with $B=ZE_0$. If
+$$
+      8Zq^2\le D^2,\qquad 2Z \mathcal R(q,C)\le Q,\qquad Da\le2B,
+$$
+then $qv\le a+E_0$. Indeed, each of the last two terms in the preceding bound costs at most $QBE_0/2$. This is `density_inequality`. The denominator can be multiplied by $Z$ without changing precision. With $Z=H^{2P-4}$ the first two conditions hold for sufficiently large $H$ by the bounds above. The instantiated theorem `DensityData.density_step` applies to a projected predicate at any depth, provided the scale, power and tree-supply hypotheses are met. The estimates for the next depth may be chosen separately for every extended label string.
 
 ## 9. One induction on target intervals
 
-Let $f:[m]\to[b]$ be the proposed injection. Only $0<b<m$ needs consideration. Take $J$ least with $q^J\ge m$, so
+We now give the integer proof used in Lean. The asymptotic choices above illustrate the estimates. Here we choose all scales simultaneously, using the cleared form of §8.2. Write $[m]$ for the domain and $[b]$ for the target. A precision parameter $\rho$ is **short** if $\rho\le(\log_2 X)^a$ for some model element $X$ and some fixed standard natural number $a$, with logarithms rounded down. We prove
 $$
-                  q^J<qm,\qquad J=O_C(H/L).
+                          \rho m\le(\rho+1)b.
 $$
-These powers are just binary shifts. For $0\le j\le J$ use a cube $\Omega_j$ of size $Dq^j$, with pairs of words of length $\tfrac12\log_2 D+uj$. Embed $[m]$ as the initial interval of the largest cube in binary numeric order. A map $\pi:\Omega_J\to\Omega_j$ consists of $J-j$ successive projections as above. It is specified by its labels. Their total length is $O_{C,P}(H)$, as is the number of individual moves. The whole family is therefore available by §8.1.
+There is no size condition relating $X$ to $m$ or $b$. We may suppose $b<m$, hence $m>0$.
 
-For an interval $I\subseteq[b]$ put $A_I=\{x<m:f(x)\in I\}$. With $E=H^{4-2P}$ we claim that whenever $|I|\le q^j$,
-$$
-                   \mu(\pi A_I)\le \frac{|I|}{Dq^j}+(2j+1)E
-                   \qquad\text{for every such }\pi . \tag{17}
-$$
-This is bounded induction on $j$. The assertion quantifies over endpoints and label strings. Membership in an image uses a bounded existential over the original $x$. One fixed indicator formula is used at every level. Different descriptions of the same image have estimates agreeing by §7.1.
+### 9.1. Choosing the sizes
 
-For $j=0$ the interval is empty or a unit interval. Its inverse image contains at most one element, hence so does the projection. The point estimate gives (17).
+Choose a short $q=2^{2u}$ with $u$ a power of two and $q\ge\max(65536,\lfloor\log_2 m\rfloor+1,\rho+1)$. To see this, enlarge $X$ to $Y$ dominating $2m$ and the fixed cutoff for the field construction at exponent $a+16$. Choose a field of order $2^u$ between $\lfloor\log_2 Y\rfloor^{a+16}$ and $\lfloor\log_2 Y\rfloor^{4(a+16)}$ as in §1.3, then square its size. This also handles the case $a=0$.
 
-Suppose (17) holds at $j$. Split an interval of length at most $q^{j+1}$ into $q$ successive intervals $I_c$ of length at most $q^j$, allowing empty intervals. Fix any projection $\pi$ down to $\Omega_{j+1}$. For $B_c=\pi A_{I_c}$, **every** further one-block projection has density at most
+Put
 $$
-                         t_c=\frac{|I_c|}{Dq^j}+(2j+1)E+H^{-5P}.
+ J=\left\lfloor\frac{\lfloor\log_2 m\rfloor}{2u}\right\rfloor+1,\quad
+ R=2^{2uJ},\quad D=q^{12},\quad N=DR,\quad Z=q^{20}.
 $$
-This is the induction hypothesis for the extended label string, allowing for the change of formula. Since $D<4H^P$ and $J=O_C(H)$ we have $t_c\le 2/D$. Apply (16) to each $B_c$. The parent image is the union of the $B_c$, so
-$$
- \begin{split}
- \mu(\pi A_I)&\le \sum_c\mu(B_c)+H^{-5P}\\
- &\le \frac1q\sum_c (t_c+E)+H^{-5P}\\
- &\le \frac{|I|}{Dq^{j+1}}+(2j+3)E .
- \end{split}
-$$
-The division by $q$ cancels the number of children. No disjointness of the projected sets is required.
+Then $J\le q$ and $m\le R\le mq$. To obtain $R$, take the power with exponent $2u(J-1)$ in the initial segment of the binary powers through $m$, then multiply by $q$. We write $q^j$ for the corresponding binary shifts, for $0\le j\le J$. Use the cube $\Omega_j$ of size $N_j=Dq^j$, with two words of length $12u+uj$. Embed $[m]$ as the initial interval of $\Omega_J$ in numeric order.
 
-At $j=J$ take $I=[b]$. The projection is the identity and $A_I=[m]$. The interval estimate and (17) imply
+Take $j_*=64(2u)$, $Q=q^{64}$ and $s=256j_*$. Thus $j_*$ is a power of two and the field in §8 has size $2^{4s}>q$. A full sequence of moves fits below $2^{4sJ}=R^{65536}$, and the labels fit below its square. These bounds are fixed powers of available elements. With $C=22+2s$ we have $C\le q^2$, since $2u\le q$ and $32790\le q$. The polynomial $\mathcal R(q,C)$ of §8.2 is at most $q^8$. In particular
 $$
-                 m\le b+Dq^J(2J+2)E
-                   \le b+O_C(H^{6-P})m .
+  8Zq^2\le D^2,\qquad 2Z \mathcal R(q,C)\le Q,\qquad
+  D(2J+1)\le Z,\qquad (1+q)Z\le Q .
 $$
-Since $P=a+20$, moving the last term to the left gives (A). For the factor-two statement, any remaining standard finite sizes are handled by finite case analysis on the graph of the formula. Finally §1.2 would give an injection of $9XH$ into $8XH$ if $(X,X^{11}]$ contained no prime for infinite $X$. Taking $a=1,C=2$ contradicts (A). Every standard bound has a standard prime above it. This completes the proposed argument.
+The theorems `pigeon_radix`, `pigeon_round` and `pigeon_instance` check these choices.
 
-**Scope of the revision.** The proof still depends on the uniform averaging trees in §6. The new steps after them are the sign cancellations in (12), coefficient recovery for prescribed moves in (15), and the induction for all partial projections in (17). None of these steps has been machine verified. The argument makes no claim to the exact pigeonhole principle for a one-point surplus.
+### 9.2. The induction
+
+For an interval $I=[a,a+w)\subseteq[b]$ put $A_I=\{x<m:f(x)\in I\}$. A projection $\pi:\Omega_J\to\Omega_j$ is specified by $J-j$ labels as in §8.1. Use one family of trees with parameters coding the depth, the labels, $a$ and $w$. Take the inverse precision to be at least $(\log_2 N)Q$ and multiply denominators by $Z$ so the common denominator is $B=ZE_0$. Write $v(\pi,I)$ for the root numerator for $\pi A_I$. The claim for every $w\le q^j$ is
+$$
+ N_j v(\pi,I)\le Bw+N_j(2j+1)E_0
+                 \quad\text{for all such }I,\pi . \tag{17}
+$$
+This is a bounded induction on $j$. In Lean the depth index is $J-j$. All parameters in the claim have explicit bounds. Membership in the image requires just a bounded existential over $x<m$. The same tree entry is used whenever an extended label string and interval are reused.
+
+For $j=0$ the interval is empty or a unit interval. Injectivity makes the image empty or a singleton, so the point estimate gives (17).
+
+For the step split an interval of width $w\le q^{j+1}$ at relative positions $\min(w,cq^j)$, $0\le c\le q$. The $q$ widths $w_c$ sum to $w$, including any zeros. Fix $\pi$ down to $\Omega_{j+1}$. Every one-block projection of $\pi A_{I_c}$ has numerator at most
+$$
+                 a_c=\left\lfloor Bw_c/N_j\right\rfloor+(2j+1)E_0
+$$
+by (17) for the extended labels. The floor avoids a divisibility assumption on $B$. We have $Da_c\le 2B$ by $Dw_c\le N_j$ and $D(2J+1)\le Z$. Thus §8.2 gives $qv(\pi,I_c)\le a_c+E_0$. The parent image is the union of the child images. The short union comparison costs at most $E_0$ by $(1+q)Z\le Q$ and the precision choice. Therefore
+$$
+ \begin{aligned}
+ v(\pi,I)&\le \sum_c v(\pi,I_c)+E_0\\
+          &\le \frac1q\sum_c(a_c+E_0)+E_0\\
+          &\le \frac{Bw}{N_{j+1}}+(2j+3)E_0 .
+ \end{aligned}
+$$
+No disjointness of the projected images is required. The induction is `IntervalFrame.interval_induction`.
+
+### 9.3. The root
+
+At $j=J$, take the identity projection and $I=[b]$. The image is $[m]$. Comparing its root with the initial segment estimate costs at most one further unit $E_0$. Cancel this positive unit in (17) to obtain
+$$
+          Zm\le Zb+N(2J+2)\le Zb+q^{15}m .
+$$
+The last step uses $N\le q^{13}m$ and $2J+2\le q^2$. Division by $q^{15}$ gives $q^5m\le q^5b+m$. Since $\rho+1\le q^5$ and $b<m$, this implies $\rho m\le(\rho+1)b$.
+
+The Lean result `weak_pigeonhole` holds in arbitrary models of bounded induction. For a total bounded relation whose distinct inputs have disjoint sets of possible outputs, bounded minimization chooses the first output and gives the same result. Taking $\rho=\lfloor\log_2 X\rfloor^a$ gives (A). Taking $\rho=2$ rules out an injection $[2X]\to[X]$ for any $X>0$. Taking $\rho=9$ rules out the injection in §1.2, since $81>80$. This proves the prime theorem stated at the start of the paper. The precision bound does not in general exclude a surplus of one.
+
+## 10. Formal statements and verification
+
+The project fixes the arithmetic sentence and the target theory in `Target.lean`. Foundation's $I\Sigma_0$ is the base theory $\mathrm{PA}^{-}$ with the induction schema for the level-zero hierarchy. Foundation also defines $I\Delta_0$ and proves equivalence of these presentations. The equivalence used here is `IDeltaZero_equiv_ISigmaZero`. The application of completeness is to the original arithmetic language. All bounds, witness sizes, and inductions over model elements occur before that application. Quantification over models and formulas belongs to the metatheory.
+
+| Statement | Lean declaration | File |
+| --- | --- | --- |
+| Weak pigeonhole bound for each bounded graph, with all graph parameters universally closed | `pigeon_idelta0` | `PigeonSchema.lean` |
+| A collision for a total bounded relation on $[2b]$ into $[b]$ when $b>0$ | `double_pigeonhole_idelta0` | `PigeonSchema.lean` |
+| A prime above every element of any model | `primes_in_every_model` | `UnboundedPrimes.lean` |
+| The original target and the sentence for $I\Delta_0$ | `primes_target`, `unbounded_primes_idelta0` | `UnboundedPrimes.lean` |
+| The sentence with the divisor predicate expanded | `primes_expanded` | `PrimeStatements.lean` |
+| A prime in $(x,x^{11}]$ for $x\ge6$ | `prime_bound_idelta0` | `PrimeStatements.lean` |
+
+For example, the expanded conclusion is
+$$
+ I\Delta_0\vdash\forall x\,\exists p\,\bigl(
+ x<p\ \land\ 1<p\ \land\
+ \forall d<p+1\,((\exists t<p+1\,\,p=dt)\to(d=1\lor d=p))\bigr).
+$$
+There is no assumption of total exponentiation, a separate counting principle or a pigeonhole axiom in this sentence or the theory. The proof of (A) is a schema indexed externally by the fixed exponent and the formula. It makes no assertion about a single truth predicate ranging over all formulas.
+
+**Verification record.** The project uses Lean 4.36.0 with Foundation pinned to commit `14119ba5988abb0b18853362c94f7cde76673b50`. The Lean declaration audit and kernel replay cover 1,473 named results. Nanoda 0.4.17, a separate type checker, accepted the export for the six principal conclusions and their dependencies, 15,859 declarations. The allowed Lean axioms are propositional extensionality, classical choice and quotient soundness. They are used in the metatheory. The archive contains the source, the statements printed by the checkers and a compressed export for inspection. These checks establish the formal statements against the specified definitions. The interpretation of the definitions, the correspondence of the exposition to the formal proof, and questions of attribution remain matters for human review.
 
 ## References
 
