@@ -2,7 +2,11 @@ name: Lean check
 
 on:
   push:
+    paths:
+      - 'lean/**'
   pull_request:
+    paths:
+      - 'lean/**'
   workflow_dispatch:
 
 jobs:
