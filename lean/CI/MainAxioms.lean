@@ -24,6 +24,8 @@ open FFL.FirstOrder.Arithmetic.BoundedPrimes
 #check @pigeon_idelta0
 #check @double_pigeonhole_idelta0
 #check @primes_target
+#check @four_squares_bounded_idelta0
+#check @four_squares_idelta0
 
 -- Axiom audit
 #print axioms unbounded_primes_idelta0
@@ -32,3 +34,5 @@ open FFL.FirstOrder.Arithmetic.BoundedPrimes
 #print axioms pigeon_idelta0
 #print axioms double_pigeonhole_idelta0
 #print axioms primes_target
+#print axioms four_squares_bounded_idelta0
+#print axioms four_squares_idelta0

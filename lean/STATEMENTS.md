@@ -16,6 +16,16 @@ The original definition `Target` remains unchanged. The theorem `idelta0_iff_tar
 
 For each schema we first prove a mathematical statement in an arbitrary model of `𝗜𝚺₀`. Induction on an element of the model requires an explicit proof of definability. A second theorem relates the first-order sentence to the model statement. Foundation's completeness theorem then yields provability. Formula variables in the schema are external Lean parameters. Free number variables of an input formula are universally closed in each derived sentence. This is one theorem per bounded formula, with no internal truth predicate.
 
+## Four squares
+
+[FourSquares/Main.lean](BoundedPrimes/FourSquares/Main.lean) proves `four_squares_idelta0` and `four_squares_bounded_idelta0`. The latter states
+
+$$
+I\Delta_0 \vdash \forall n\,\exists a < n+1\,\exists b < n+1\,\exists c < n+1\,\exists d < n+1\;(n=a^2+b^2+c^2+d^2).
+$$
+
+The former drops all four witness bounds. Both are individual sentences. The [proof guide](BoundedPrimes/FourSquares/) describes the single use of weak pigeonhole in the modular step.
+
 ## The update lemma and message
 
 * [Paths](BoundedPrimes/Paths.lean) defines a digit by looking for a power of two no larger than the input word. A witness for a higher power supplies each lower power. Paths read the bottom j bits most significant first.

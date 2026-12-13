@@ -2,6 +2,12 @@
 
 Revision 15 closes the original target. Read §10 of the paper and [STATEMENTS.md](STATEMENTS.md). The final theorems are in UnboundedPrimes.lean, PrimeStatements.lean and PigeonSchema.lean. Preserve the definitions of unboundedPrimes, Target and AllModels.
 
+## Four squares
+
+The [four-square application](BoundedPrimes/FourSquares/) is complete. Both first-order conclusions in Main.lean are in the CI audit. No proof obligation remains. The next review step is to check the bounded formula in `four_squares_bounded_idelta0` and compare the two cases of `Extra` in Slots.lean with the guide.
+
+Incremental module builds with `--wfail`, `lake --no-build build --wfail`, `bash scripts/verify.sh --replay` and the CI audit (`lake env lean CI/MainAxioms.lean` followed by `python3 CI/check_axioms.py` on its output) passed. The [four-square verification excerpt](BoundedPrimes/FourSquares/verification.txt) includes the separate Nanoda check of the export from BoundedPrimes.FourSquares.Main. The original revision 15 logs are unchanged.
+
 ## Reuse the cache
 
 Preserve the local build and dependencies. Use normal incremental builds and do not clean or recompile unchanged modules. If an environment reset removed build outputs, restore the pinned dependencies and the included project cache. On a matching Linux x86-64 toolchain, `bash scripts/setup.sh` handles both. If the dependencies are already present but the local build directory is absent, use `bash scripts/restore-cache.sh` and check with `lake --no-build build --wfail`. This check never compiles a stale target. Use `lake build BoundedPrimes.Name --wfail` for one new or changed module. Add finished modules to BoundedPrimes.lean and named milestones to Audit.lean. Run `bash scripts/verify.sh --replay` at the release milestone.

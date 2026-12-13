@@ -8,6 +8,10 @@ theorem unbounded_primes_idelta0 : 𝗜𝚫₀ ⊢ unboundedPrimes
 
 [PrimeStatements.lean](BoundedPrimes/PrimeStatements.lean) spells out the same conclusion using only the arithmetic language. It also proves the interval bound for x ≥ 6. [PigeonSchema.lean](BoundedPrimes/PigeonSchema.lean) proves the weak pigeonhole schema for arbitrary fixed bounded formulas with parameters. See [STATEMENTS.md](STATEMENTS.md) for the precise formulations.
 
+## Four squares
+
+[FourSquares](BoundedPrimes/FourSquares/) applies the quantitative weak pigeonhole theorem to Lagrange’s four-square theorem. [Main.lean](BoundedPrimes/FourSquares/Main.lean) proves both first-order sentences in $I\Delta_0$. The folder contains the proof guide, [verification results](BoundedPrimes/FourSquares/verification.txt) and commands for a separate Nanoda check. The original six-theorem export described below predates this application. For a fresh Git checkout without the archive cache, run `bash scripts/setup.sh --skip-project-cache` from this directory.
+
 ## Check the exported proofs without building
 
 The archive contains a compressed export of the six principal theorems and their dependencies. Checking it requires neither the compiled project cache nor any dependency download. With Nanoda 0.4.17 available as `nanoda_bin` or supplied via `NANODA_BIN`, run

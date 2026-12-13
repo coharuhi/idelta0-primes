@@ -10,6 +10,8 @@ REQUIRED = {
     "pigeon_idelta0",
     "double_pigeonhole_idelta0",
     "primes_target",
+    "four_squares_bounded_idelta0",
+    "four_squares_idelta0",
 }
 
 text = open(sys.argv[1], encoding="utf-8").read()

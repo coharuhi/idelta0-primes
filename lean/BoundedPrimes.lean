@@ -376,3 +376,11 @@ import BoundedPrimes.PrimeCompression
 import BoundedPrimes.UnboundedPrimes
 import BoundedPrimes.PigeonSchema
 import BoundedPrimes.PrimeStatements
+import BoundedPrimes.FourSquares.Residues
+import BoundedPrimes.FourSquares.Signs
+import BoundedPrimes.FourSquares.Slots
+import BoundedPrimes.FourSquares.Modular
+import BoundedPrimes.FourSquares.Norm
+import BoundedPrimes.FourSquares.Rounding
+import BoundedPrimes.FourSquares.Descent
+import BoundedPrimes.FourSquares.Main

@@ -1,0 +1,14 @@
+{
+  "export_file_path": "four-squares.ndjson",
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_idelta0",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_bounded_idelta0"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {"proofs": false},
+  "print_success_message": true
+}

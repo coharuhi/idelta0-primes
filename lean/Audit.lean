@@ -1998,3 +1998,24 @@ open FFL.FirstOrder.Arithmetic.BoundedPrimes
 #print axioms models_primeBound_iff
 #check prime_bound_idelta0
 #print axioms prime_bound_idelta0
+
+-- Lagrange's four-square theorem
+#print axioms FourSquares.hyperbola_unique
+#print axioms FourSquares.six_into_five
+#print axioms FourSquares.minus_one
+#print axioms FourSquares.shifted_euler
+#print axioms FourSquares.Rep.mul
+#print axioms FourSquares.nearest
+#print axioms FourSquares.rounded_product
+#print axioms FourSquares.window_strict
+#print axioms FourSquares.descend
+#print axioms FourSquares.remove_multiplier
+#print axioms FourSquares.first_multiple
+#print axioms FourSquares.prime_rep
+#print axioms FourSquares.all_rep
+#check four_squares_in_every_model
+#print axioms four_squares_in_every_model
+#check four_squares_bounded_idelta0
+#print axioms four_squares_bounded_idelta0
+#check four_squares_idelta0
+#print axioms four_squares_idelta0

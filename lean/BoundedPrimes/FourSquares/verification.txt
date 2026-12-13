@@ -1,0 +1,80 @@
+Four squares in IΔ₀ · Lean 4.36.0
+
+Excerpts from bash scripts/verify.sh --replay
+Build completed successfully (2989 jobs).
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.hyperbola_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.six_into_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.minus_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.shifted_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.Rep.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.rounded_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.window_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.remove_multiplier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.first_multiple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.prime_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.FourSquares.all_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_in_every_model.{u_1} {V : Type u_1} [FFL.ORingStructure V]
+  [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] (n : V) : ∃ a b c d, n = a * a + b * b + c * c + d * d
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_in_every_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_bounded_idelta0 :
+  𝗜𝚫₀ ⊢
+    ∀¹
+      FFL.FirstOrder.Semiformula.bexsLT (‘(!!(FFL.FirstOrder.Semiterm.bvar 0) + 1)’)
+        (FFL.FirstOrder.Semiformula.bexsLT (‘(!!(FFL.FirstOrder.Semiterm.bvar 1) + 1)’)
+          (FFL.FirstOrder.Semiformula.bexsLT (‘(!!(FFL.FirstOrder.Semiterm.bvar 2) + 1)’)
+            (FFL.FirstOrder.Semiformula.bexsLT (‘(!!(FFL.FirstOrder.Semiterm.bvar 3) + 1)’)
+              (“!!(FFL.FirstOrder.Semiterm.bvar 4) =
+                  ((((!!(FFL.FirstOrder.Semiterm.bvar 3) * !!(FFL.FirstOrder.Semiterm.bvar 3)) +
+                              (!!(FFL.FirstOrder.Semiterm.bvar 2) * !!(FFL.FirstOrder.Semiterm.bvar 2))) +
+                          (!!(FFL.FirstOrder.Semiterm.bvar 1) * !!(FFL.FirstOrder.Semiterm.bvar 1))) +
+                      (!!(FFL.FirstOrder.Semiterm.bvar 0) * !!(FFL.FirstOrder.Semiterm.bvar 0)))”))))
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_bounded_idelta0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_idelta0 :
+  𝗜𝚫₀ ⊢
+    (“∀¹
+        ∃¹
+          ∃¹
+            ∃¹
+              ∃¹
+                !!(FFL.FirstOrder.Semiterm.bvar 4) =
+                  ((((!!(FFL.FirstOrder.Semiterm.bvar 3) * !!(FFL.FirstOrder.Semiterm.bvar 3)) +
+                              (!!(FFL.FirstOrder.Semiterm.bvar 2) * !!(FFL.FirstOrder.Semiterm.bvar 2))) +
+                          (!!(FFL.FirstOrder.Semiterm.bvar 1) * !!(FFL.FirstOrder.Semiterm.bvar 1))) +
+                      (!!(FFL.FirstOrder.Semiterm.bvar 0) * !!(FFL.FirstOrder.Semiterm.bvar 0)))”)
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_idelta0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Axiom reports accepted for 1489 declarations
+Kernel replay passed for the exported declarations.
+
+CI audit of the two new conclusions
+OK  four_squares_bounded_idelta0: ['Classical.choice', 'Quot.sound', 'propext']
+OK  four_squares_idelta0: ['Classical.choice', 'Quot.sound', 'propext']
+
+Nanoda 0.4.17 · export of both conclusions from BoundedPrimes.FourSquares.Main
+See README.md for the export command and nanoda.json for the permitted axioms.
+Checked 16110 declarations with no errors

@@ -32,6 +32,10 @@ The proof works in arbitrary models of bounded induction, then uses [Foundation]
 
 The [Lean workflow](.github/workflows/lean.yml) builds the project for changes under `lean/` and [audits the principal theorems](lean/CI/MainAxioms.lean). The [verification log](lean/verification.txt) records the kernel replay and axiom checks. Independent review is still needed to check the definitions against the intended mathematics and the exposition against the formal proof. In particular, the project makes no formal claim about relativization or bounded-depth Frege proofs.
 
+## Lagrange’s four-square theorem
+
+The [four-squares proof](lean/BoundedPrimes/FourSquares/) uses the same weak pigeonhole theorem to show that $I\Delta_0$ proves every natural number is a sum of four squares. [Main.lean](lean/BoundedPrimes/FourSquares/Main.lean) gives both the usual sentence and a version with every witness bounded by $n$.
+
 ## Reading the argument
 
 1. **Prime gaps (§1.2).** The [Paris–Wilkie–Woods reduction](lean/BoundedPrimes/PrimeCompression.lean) turns the absence of primes in $(a,a^{11}]$ for $a\ge 6$ into an injection of $9aH$ objects into $8aH$ slots, where $H=\lfloor\log_2 a\rfloor$.
