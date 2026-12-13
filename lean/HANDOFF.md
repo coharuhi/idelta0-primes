@@ -2,6 +2,14 @@
 
 Revision 15 closes the original target. Read §10 of the paper and [STATEMENTS.md](STATEMENTS.md). The final theorems are in UnboundedPrimes.lean, PrimeStatements.lean and PigeonSchema.lean. Preserve the definitions of unboundedPrimes, Target and AllModels.
 
+## Relativized WPHP, first milestone
+
+The [relativized folder](BoundedPrimes/Relativized/) implements the expanded theory and proves the short computation, missed-update, missing-message and short pigeonhole results. In `short_pigeonhole_provable` only the target size is restricted. Neither unrestricted target in Targets.lean has been proved. Keep the arithmetic proof and its original verification records intact.
+
+Next, define the expanded-language counterpart of `Running` in SumRules.lean. Prove monotonicity of two such running sums by `Relativized.succ_induction`, then use `poly_correct` to obtain them for short bounded oracle entries. The old `Running.formula` requires arithmetic definability. Reusing that field for an arbitrary oracle would leave a gap. Reconstruction and the uniform averaging construction still need this calculus.
+
+Local checks passed with the pinned Lean 4.36.0 toolchain. Incremental `lake build BoundedPrimes.Relativized.ShortPigeonhole --wfail` and the other module builds passed. `bash scripts/verify.sh --replay` accepted 1,566 axiom reports, including 77 new declarations, and replayed the export. `lake --no-build build --wfail` then reported all targets up to date. `lake env lean CI/MainAxioms.lean` followed by `python3 CI/check_axioms.py` on its output accepted all 14 principal results. The workflow's static scan also passed.
+
 ## Four squares
 
 The [four-square application](BoundedPrimes/FourSquares/) is complete. Both first-order conclusions in Main.lean are in the CI audit. No proof obligation remains. The next review step is to check the bounded formula in `four_squares_bounded_idelta0` and compare the two cases of `Extra` in Slots.lean with the guide.

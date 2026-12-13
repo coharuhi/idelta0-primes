@@ -36,3 +36,20 @@ open FFL.FirstOrder.Arithmetic.BoundedPrimes
 #print axioms primes_target
 #print axioms four_squares_bounded_idelta0
 #print axioms four_squares_idelta0
+
+-- Relativized research draft. The unrestricted targets remain open.
+#print Relativized.theory
+#print Relativized.scheme
+#print Relativized.shortPigeonhole
+#check @Relativized.update_provable
+#print axioms Relativized.update_provable
+#check @Relativized.message_provable
+#print axioms Relativized.message_provable
+#check @Relativized.iteration_provable
+#print axioms Relativized.iteration_provable
+#check @Relativized.comprehension_provable
+#print axioms Relativized.comprehension_provable
+#check @Relativized.poly_provable
+#print axioms Relativized.poly_provable
+#check @Relativized.short_pigeonhole_provable
+#print axioms Relativized.short_pigeonhole_provable

@@ -12,6 +12,12 @@ REQUIRED = {
     "primes_target",
     "four_squares_bounded_idelta0",
     "four_squares_idelta0",
+    "update_provable",
+    "message_provable",
+    "iteration_provable",
+    "comprehension_provable",
+    "poly_provable",
+    "short_pigeonhole_provable",
 }
 
 text = open(sys.argv[1], encoding="utf-8").read()

@@ -2019,3 +2019,103 @@ open FFL.FirstOrder.Arithmetic.BoundedPrimes
 #print axioms four_squares_bounded_idelta0
 #check four_squares_idelta0
 #print axioms four_squares_idelta0
+
+-- Relativized research draft. The unrestricted targets remain open.
+#print Relativized.theory
+#print Relativized.scheme
+#print Relativized.doubling
+#print Relativized.quantitative
+#print Relativized.shortPigeonhole
+#check @Relativized.models_theory_iff
+#check @Relativized.provable_iff
+#check @Relativized.doubling_iff
+#check @Relativized.quantitative_iff
+#check @Relativized.missed_update
+#check @Relativized.message_missing
+#check @Relativized.short_iteration
+#check @Relativized.poly_correct
+#check @Relativized.models_shortPigeonhole_iff
+#check @Relativized.short_collision
+#check @Relativized.update_provable
+#check @Relativized.message_provable
+#check @Relativized.iteration_provable
+#check @Relativized.comprehension_provable
+#check @Relativized.poly_provable
+#check @Relativized.short_pigeonhole_provable
+#print axioms Relativized.lift_bounded
+#print axioms Relativized.succ_induction
+#print axioms Relativized.least_number
+#print axioms Relativized.models_theory_iff
+#print axioms Relativized.provable_iff
+#print axioms Relativized.models_doubling
+#print axioms Relativized.models_quantitative
+#print axioms Relativized.doubling_iff
+#print axioms Relativized.quantitative_iff
+#print axioms Relativized.FunctionGraph.bind
+#print axioms Relativized.FunctionGraph.subst
+#print axioms Relativized.FunctionGraph.comp
+#print axioms Relativized.trace_exists
+#print axioms Relativized.trace_agrees
+#print axioms Relativized.trace_shift
+#print axioms Relativized.path_trace
+#print axioms Relativized.represent_prefix
+#print axioms Relativized.avoids_total
+#print axioms Relativized.not_updates
+#print axioms Relativized.missed_update
+#print axioms Relativized.graph_misses
+#print axioms Relativized.first_gap_exists
+#print axioms Relativized.message_missing
+#print axioms Relativized.models_updateSentence_iff
+#print axioms Relativized.update_provable
+#print axioms Relativized.message_bounded
+#print axioms Relativized.eval_messageFormula
+#print axioms Relativized.models_messageSentence_iff
+#print axioms Relativized.message_provable
+#print axioms Relativized.block_run_exists
+#print axioms Relativized.one_block
+#print axioms Relativized.compose_iteration
+#print axioms Relativized.iterGraph_definable
+#print axioms Relativized.short_iteration
+#print axioms Relativized.iteration_bounded
+#print axioms Relativized.eval_iterationFormula
+#print axioms Relativized.models_iterationSentence_iff
+#print axioms Relativized.iteration_provable
+#print axioms Relativized.pack_words
+#print axioms Relativized.bit_comprehension
+#print axioms Relativized.row_word
+#print axioms Relativized.models_comprehensionSentence_iff
+#print axioms Relativized.comprehension_provable
+#print axioms Relativized.count_total
+#print axioms Relativized.count_bound
+#print axioms Relativized.count_recurrence
+#print axioms Relativized.column_total
+#print axioms Relativized.column_next
+#print axioms Relativized.carry_total
+#print axioms Relativized.low_word_exists
+#print axioms Relativized.readout_exists
+#print axioms Relativized.readout_add
+#print axioms Relativized.readout_unique
+#print axioms Relativized.prefix_bound
+#print axioms Relativized.short_sum
+#print axioms Relativized.eval_expose
+#print axioms Relativized.expose_bounded
+#print axioms Relativized.column_uniform
+#print axioms Relativized.sum_bounded
+#print axioms Relativized.eval_sumFormula
+#print axioms Relativized.sum_uniform
+#print axioms Relativized.poly_bounded
+#print axioms Relativized.eval_polyFormula
+#print axioms Relativized.poly_uniform
+#print axioms Relativized.poly_correct
+#print axioms Relativized.models_polySentence_iff
+#print axioms Relativized.poly_provable
+#print axioms Relativized.hitBit_bounded
+#print axioms Relativized.eval_hitBit
+#print axioms Relativized.census_defined
+#print axioms Relativized.census_prefix
+#print axioms Relativized.census_endpoints
+#print axioms Relativized.census_step
+#print axioms Relativized.census_bound
+#print axioms Relativized.short_collision
+#print axioms Relativized.models_shortPigeonhole_iff
+#print axioms Relativized.short_pigeonhole_provable

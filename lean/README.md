@@ -8,6 +8,10 @@ theorem unbounded_primes_idelta0 : 𝗜𝚫₀ ⊢ unboundedPrimes
 
 [PrimeStatements.lean](BoundedPrimes/PrimeStatements.lean) spells out the same conclusion using only the arithmetic language. It also proves the interval bound for x ≥ 6. [PigeonSchema.lean](BoundedPrimes/PigeonSchema.lean) proves the weak pigeonhole schema for arbitrary fixed bounded formulas with parameters. See [STATEMENTS.md](STATEMENTS.md) for the precise formulations.
 
+## Relativized weak pigeonhole principle
+
+The [relativized project](BoundedPrimes/Relativized/) is checking the [separate research draft](../relativized-wphp.pdf). The expanded theory, short computations, missed update, missing message and exact pigeonhole theorem for short target intervals are formalized. The two unrestricted statements in [Targets.lean](BoundedPrimes/Relativized/Targets.lean) remain open.
+
 ## Four squares
 
 [FourSquares](BoundedPrimes/FourSquares/) applies the quantitative weak pigeonhole theorem to Lagrange’s four-square theorem. [Main.lean](BoundedPrimes/FourSquares/Main.lean) proves both first-order sentences in $I\Delta_0$. The folder contains the proof guide, [verification results](BoundedPrimes/FourSquares/verification.txt) and commands for a separate Nanoda check. The original six-theorem export described below predates this application. For a fresh Git checkout without the archive cache, run `bash scripts/setup.sh --skip-project-cache` from this directory.

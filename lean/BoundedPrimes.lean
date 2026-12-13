@@ -384,3 +384,21 @@ import BoundedPrimes.FourSquares.Norm
 import BoundedPrimes.FourSquares.Rounding
 import BoundedPrimes.FourSquares.Descent
 import BoundedPrimes.FourSquares.Main
+
+import BoundedPrimes.Relativized.Language
+import BoundedPrimes.Relativized.Models
+import BoundedPrimes.Relativized.Targets
+import BoundedPrimes.Relativized.Substitution
+import BoundedPrimes.Relativized.Rules
+import BoundedPrimes.Relativized.Update
+import BoundedPrimes.Relativized.Message
+import BoundedPrimes.Relativized.Schema
+import BoundedPrimes.Relativized.Iteration
+import BoundedPrimes.Relativized.IterationSchema
+import BoundedPrimes.Relativized.Packing
+import BoundedPrimes.Relativized.Columns
+import BoundedPrimes.Relativized.Carry
+import BoundedPrimes.Relativized.Sum
+import BoundedPrimes.Relativized.SumFormula
+import BoundedPrimes.Relativized.PolySum
+import BoundedPrimes.Relativized.ShortPigeonhole
