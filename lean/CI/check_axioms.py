@@ -18,6 +18,14 @@ REQUIRED = {
     "comprehension_provable",
     "poly_provable",
     "short_pigeonhole_provable",
+    "iff_defined",
+    "oracle_bound",
+    "oracle_collision",
+    "doubling_provable",
+    "quantitative_provable",
+    "recovered_pigeon_idelta0",
+    "recovered_double_pigeonhole_idelta0",
+    "recovered_weak_pigeonhole",
 }
 
 text = open(sys.argv[1], encoding="utf-8").read()

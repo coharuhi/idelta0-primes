@@ -10,7 +10,7 @@ theorem unbounded_primes_idelta0 : 𝗜𝚫₀ ⊢ unboundedPrimes
 
 ## Relativized weak pigeonhole principle
 
-The [relativized project](BoundedPrimes/Relativized/) is checking the [separate research draft](../relativized-wphp.pdf). The expanded theory, short computations, missed update, missing message and exact pigeonhole theorem for short target intervals are formalized. The two unrestricted statements in [Targets.lean](BoundedPrimes/Relativized/Targets.lean) remain open.
+The [relativized project](BoundedPrimes/Relativized/) proves the doubling and quantitative theorems of the [separate research draft](../relativized-wphp.pdf) in $I\Delta_0(R)$. See [Targets.lean](BoundedPrimes/Relativized/Targets.lean) for the statements, [Main.lean](BoundedPrimes/Relativized/Main.lean) for the proofs and [Recovery.lean](BoundedPrimes/Relativized/Recovery.lean) for the unconditional arithmetic consequences. [CI/MainAxioms.lean](CI/MainAxioms.lean) checks agreement with the original theorem types and independence from the original WPHP proofs.
 
 ## Four squares
 

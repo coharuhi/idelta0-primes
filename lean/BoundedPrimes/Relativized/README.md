@@ -1,49 +1,84 @@
 # Relativized weak pigeonhole principle in Lean
 
-**Work in progress.** The [research draft](../../../relativized-wphp.pdf) proposes two theorems about a binary relation $R$. Both unrestricted goals remain open here. The proofs below concern their prerequisites and a restricted pigeonhole theorem.
-
-## What has been proved
-
-For every fixed natural number $a$, [ShortPigeonhole.lean](ShortPigeonhole.lean) proves the following sentence in $I\Delta_0(R)$. Write $H=\lfloor\log_2 X\rfloor$ with $H=0$ at $X=0$. If $b\le H^a$ and $b<m$, every total relation from $[m]$ to $[b]$ has a collision. An input may have several outputs. A collision requires two **distinct** inputs with a common output.
+[Main.lean](Main.lean) proves both unrestricted statements of the [research draft](../../../relativized-wphp.pdf). The definitions in [Targets.lean](Targets.lean) are unchanged. The namespace is `FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized`.
 
 ```lean
-theorem short_pigeonhole_provable (a : ℕ) : theory ⊢ shortPigeonhole a
+theorem doubling_provable : theory ⊢ doubling
+theorem quantitative_provable (a : ℕ) : theory ⊢ quantitative a
 ```
 
-The proof restricts to the first $b+1$ inputs. For each $k\le b$ it counts the inputs that reach at least one of the first $k$ holes. In the absence of a collision the count can rise by at most one when hole $k$ is added. The induction in `census_step` retains a witness whenever the count rises. A second increase for the same hole would give a collision. The count starts at zero and ends at $b+1$, which is impossible in $b$ steps.
+Write $[m]$ for the integers $0\le i<m$. Totality means that each input in $[m]$ is related to at least one output in $[b]$. A collision means that two distinct inputs share an output in $[b]$. An input may have several outputs.
 
-The bound on $b$ is essential to this proof. In a nonstandard model there may be no $X$ with a large enough logarithm. Taking $X=2^b$ for arbitrary $b$ would assume precisely the kind of power whose existence is unavailable. The draft's doubling theorem allows arbitrary positive $b$.
+* **Doubling.** For every $b>0$, any total relation from $[2b]$ to $[b]$ has a collision.
+* **Quantitative bound.** Fix an external natural number $a$. For $X>1$ let $H=\lfloor\log_2 X\rfloor$. Totality and the absence of collisions imply
 
-## How to inspect the formalization
+$$
+H^a m \le (H^a+1)b.
+$$
 
-The namespace is `FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized`.
+There is no bound on $b$ or $m$ in terms of $X$. Taking $X=4$ and $a=1$ gives $4b\le 3b$ under the hypotheses of a collision-free doubling example.
 
-| Component | Where to check |
+## What the proof assumes
+
+[Language.lean](Language.lean) adds one binary predicate to the language of arithmetic. The theory consists of equality, the lifted axioms of Foundation's $I\Sigma_0$, and induction with parameters for bounded formulas in the expanded language. The function symbols are unchanged. [Models.lean](Models.lean) proves the correspondence with all models of this theory, using Foundation's soundness and completeness theorems.
+
+The relation need not be arithmetically definable. Its own atom witnesses bounded definability in the expansion (`query_defined`). In [Pigeonhole.lean](Pigeonhole.lean), `bounded_pick` chooses the least related output below $b$, using $b$ as a default when there is none. For a total relation on $[m]$ this default never occurs on $[m]$. If two selected outputs agree, the original inputs share an output. This lets Lean use the interval proof for functions, where the draft works directly with relational preimages.
+
+## Proof guide
+
+| Step | Where to inspect it |
 | --- | --- |
-| Language and induction | [Language.lean](Language.lean) adds one binary symbol, keeps arithmetic terms unchanged and allows the symbol in bounded induction with parameters. |
-| Theory and models | [Models.lean](Models.lean) proves `provable_iff` using Foundation's first-order soundness and completeness. The interpretation of the extra symbol need not be arithmetically definable. |
-| Statements of Theorems 1 and 2 | [Targets.lean](Targets.lean) gives `doubling_iff` and `quantitative_iff`. Each identifies the corresponding model-theoretic goal. |
-| Bounded substitution | [Substitution.lean](Substitution.lean) and [Rules.lean](Rules.lean) handle graphs in the expanded language with arithmetic term bounds. |
-| Short computations, §2.1 | [IterationSchema.lean](IterationSchema.lean), [Packing.lean](Packing.lean) and [PolySum.lean](PolySum.lean) prove `iteration_provable`, `comprehension_provable` and `poly_provable`. |
-| Missed update, §3 | [Update.lean](Update.lean) proves the semantic result. [Schema.lean](Schema.lean) proves `update_provable` for every fixed bounded decoder formula. |
-| Missing message, part of §5.2 | [Message.lean](Message.lean) selects the first missed change. [Schema.lean](Schema.lean) constructs its bounded message formula and proves `message_provable`. |
-| Exact short case | [ShortPigeonhole.lean](ShortPigeonhole.lean) gives the sentence, its interpretation in `models_shortPigeonhole_iff` and the proof above. |
+| Bounded substitution and definability | [Substitution](Substitution.lean), [Rules](Rules.lean) and [Trees](Trees.lean). The automation rule `Proof.iff_defined` proves bounded definability by forming both implications and their conjunction. |
+| Short computations | [IterationSchema](IterationSchema.lean), [Packing](Packing.lean) and [PolySum](PolySum.lean) give the first-order schemas. [Sums](Sums.lean) proves monotonicity and `DoubleSum.swap` for running sums whose graphs may use the predicate. |
+| Update and message | [Update](Update.lean), [Message](Message.lean) and [Schema](Schema.lean) construct the missed change for the bounded decoder. |
+| Generator and reconstruction | [Predictors](Predictors.lean), [Passes](Passes.lean) and [Hardness](Hardness.lean) give the two generator passes. [Moments](Moments.lean) and [Lists](Lists.lean) prove the miss and competitor bounds for the decoder. |
+| Uniform averaging | [Supply](Supply.lean) proves `uniform_counting`. The common denominator is chosen before the bounded predicate. |
+| Mixing and projection | [Gap](Gap.lean) proves the spectral estimate. [Mixing](Mixing.lean), [PathsLong](PathsLong.lean) and [Projections](Projections.lean) provide the walks and shrinking projections. |
+| Interval induction | [Density](Density.lean) proves `density_step`. [Intervals](Intervals.lean) bounds projected preimages. [Pigeonhole](Pigeonhole.lean) gives `Proof.weak_pigeonhole` and the relational consequence. |
+| First-order conclusions | [Main](Main.lean) applies the model inequality to the new atom. [Targets](Targets.lean) gives the sentence equivalences used to conclude provability. |
 
-For the prefix sums, `poly_correct` spells out the hypotheses. For fixed $a,c$, the input length is at most $H^a$, each entry is below $X^{c+1}$, $X>0$, and $H$ meets an explicit standard cutoff. The construction provides a single bounded graph for all prefixes. The short pigeonhole proof enlarges the ambient parameter to meet the cutoff.
+[ShortPigeonhole.lean](ShortPigeonhole.lean) separately proves the exact collision result for $m>b$ when $b\le H^a$. For arbitrary $b$, the unrestricted proofs above never assume that $2^b$ exists.
 
-## What remains
+## Recovering the arithmetic statements
 
-The next step is to turn the prefix-sum formula into rules for comparing and interchanging short sums of oracle-defined functions. The local reconstruction, uniform averaging, mixing, projections and interval argument still need expanded-language proofs. The proposed propositional consequences in §9 are outside the current checks.
+[Interpretation.lean](Interpretation.lean) proves that a bounded arithmetic interpretation of the extra predicate validates expanded induction. [Specialization.lean](Specialization.lean) proves conservativity for arithmetic sentences and the transfers to the original schemas, including $X=0,1$. [Recovery.lean](Recovery.lean) supplies the two proofs from [Main.lean](Main.lean).
 
-## Reproduce the checks
+| Original theorem | Theorem with the same Lean type |
+| --- | --- |
+| `pigeon_idelta0` | `recovered_pigeon_idelta0` |
+| `double_pigeonhole_idelta0` | `recovered_double_pigeonhole_idelta0` |
+| `weak_pigeonhole` | `recovered_weak_pigeonhole` |
 
-Use the pinned toolchain and [setup instructions](../../README.md) in `lean/`. From that directory run
+The first two use the original sentences and Foundation's literal $I\Delta_0$ proof relation. The third is the model inequality for an arbitrary short coefficient. [CI/MainAxioms.lean](../../CI/MainAxioms.lean) compares types including binder order and implicit arguments. It traverses the proof dependencies and rejects use of the original WPHP theorems.
+
+## Scope and verification
+
+The first-order conclusions use completeness. The export contains Lean proof terms. Extracting explicit first-order derivation trees and formalizing the propositional translation in §9 of the draft remain separate tasks.
+
+The [verification record](verification.txt) includes the statement checks, kernel replay and an independent Nanoda check of the two first-order conclusions. The permitted Lean axioms are `propext`, `Classical.choice` and `Quot.sound`. No additional axiom or proof placeholder is used.
+
+Follow the [setup instructions](../../README.md) with the pinned toolchain. From `lean/` run
 
 ```bash
-lake build BoundedPrimes.Relativized.ShortPigeonhole BoundedPrimes.Relativized.Schema --wfail
+lake build BoundedPrimes.Relativized.Recovery --wfail
 bash scripts/verify.sh --replay
 lake env lean CI/MainAxioms.lean > /tmp/relativized-axioms.txt
 python3 CI/check_axioms.py /tmp/relativized-axioms.txt
 ```
 
-The replay uses the declarations named in [Audit.lean](../../Audit.lean). The CI audit includes the six first-order results above alongside the original principal theorems.
+To check the two unrestricted results separately with Nanoda, run the following from `lean/` after building. The [configuration](nanoda.json) makes any unlisted axiom a hard error.
+
+```bash
+set -e
+work="$(mktemp -d)"
+cp BoundedPrimes/Relativized/nanoda.json "$work/"
+lake env leanexport BoundedPrimes.Relativized.Main -- \
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.doubling_provable \
+  FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.quantitative_provable \
+  > "$work/relativized.ndjson"
+(cd "$work" && nanoda_bin nanoda.json)
+rm -f "$work/relativized.ndjson" "$work/nanoda.json"
+rmdir "$work"
+```
+
+The underscores printed by Nanoda stand for proof bodies omitted from its display. The exported declarations include those proofs.

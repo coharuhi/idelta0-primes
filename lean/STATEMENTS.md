@@ -16,6 +16,19 @@ The original definition `Target` remains unchanged. The theorem `idelta0_iff_tar
 
 For each schema we first prove a mathematical statement in an arbitrary model of `𝗜𝚺₀`. Induction on an element of the model requires an explicit proof of definability. A second theorem relates the first-order sentence to the model statement. Foundation's completeness theorem then yields provability. Formula variables in the schema are external Lean parameters. Free number variables of an input formula are universally closed in each derived sentence. This is one theorem per bounded formula, with no internal truth predicate.
 
+## Relativized WPHP
+
+[Language.lean](BoundedPrimes/Relativized/Language.lean) defines $I\Delta_0(R)$ by adding a binary predicate, including its equality axioms, and allowing it in bounded induction with parameters. [Targets.lean](BoundedPrimes/Relativized/Targets.lean) uses the predicate itself. There is no assumption that its interpretation has a bounded definition in arithmetic.
+
+```lean
+Relativized.doubling_provable : Relativized.theory ⊢ Relativized.doubling
+Relativized.quantitative_provable : ∀ a : ℕ, Relativized.theory ⊢ Relativized.quantitative a
+```
+
+The first sentence says that for $b>0$, any total relation from $[2b]$ to $[b]$ has a collision. For each fixed $a$, the second sentence quantifies over independent $m,b,X$ with $X>1$. If a total relation from $[m]$ to $[b]$ has no collision then $H^a m\le (H^a+1)b$, where $H=\lfloor\log_2 X\rfloor$. A collision uses distinct inputs with a common output. Neither statement assumes unique outputs.
+
+[Recovery.lean](BoundedPrimes/Relativized/Recovery.lean) specializes these results to bounded arithmetic formulas with parameters. The original conclusions use Foundation's $I\Delta_0$ and cover the additional cases $X=0,1$. See the [proof guide](BoundedPrimes/Relativized/) for the checks and the scope of the formalization.
+
 ## Four squares
 
 [FourSquares/Main.lean](BoundedPrimes/FourSquares/Main.lean) proves `four_squares_idelta0` and `four_squares_bounded_idelta0`. The latter states
