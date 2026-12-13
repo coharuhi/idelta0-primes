@@ -7,10 +7,10 @@
 The paper gives a proposed proof in $I\Delta_0$ that for every $x\ge 6$ there is a prime $p$ with $x<p\le x^{11}$. In particular,
 
 $$
-I\Delta_0 \vdash \forall x\,\exists p\,(x<p\land \operatorname{Prime}(p)).
+I\Delta_0 \vdash \forall x\,\exists p\,(x < p \land \mathrm{Prime}(p)).
 $$
 
-The main step is a weak pigeonhole principle. Write $[m]=\{0,\ldots,m-1\}$. For each fixed bounded formula with parameters, $I\Delta_0$ proves that it cannot define an injection $[2X]\to[X]$ for $X>0$. More generally, fix a natural number $a$ and put $H=\lfloor\log_2 X\rfloor$ for $X\ge 2$. If the formula defines an injection $[m]\to[b]$, then
+The main step is a weak pigeonhole principle. Write $[m]$ for the set of integers $i$ with $0\le i < m$. For each fixed bounded formula with parameters, $I\Delta_0$ proves that it cannot define an injection $[2X]\to[X]$ for $X>0$. More generally, fix a natural number $a$ and put $H=\lfloor\log_2 X\rfloor$ for $X\ge 2$. If the formula defines an injection $[m]\to[b]$, then
 
 $$
 H^a m\le (H^a+1)b.
