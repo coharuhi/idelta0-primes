@@ -30,7 +30,15 @@ The proof works in arbitrary models of bounded induction, then uses [Foundation]
 | Quantitative weak pigeonhole schema | [`pigeon_idelta0`](lean/BoundedPrimes/PigeonSchema.lean) |
 | A collision for a total bounded relation from $[2b]$ into $[b]$ for $b>0$ | [`double_pigeonhole_idelta0`](lean/BoundedPrimes/PigeonSchema.lean) |
 
-The [Lean workflow](.github/workflows/lean.yml) builds the project for changes under `lean/` and [audits the principal theorems](lean/CI/MainAxioms.lean). The [verification log](lean/verification.txt) records the kernel replay and axiom checks. Independent review is still needed to check the definitions against the intended mathematics and the exposition against the formal proof. In particular, the project makes no formal claim about relativization or bounded-depth Frege proofs.
+The [Lean workflow](.github/workflows/lean.yml) builds the project for changes under `lean/` and [audits the principal theorems](lean/CI/MainAxioms.lean). The [verification log](lean/verification.txt) records the kernel replay and axiom checks. Independent review is still needed to check the definitions against the intended mathematics and the exposition against the formal proof.
+
+## The relativized weak pigeonhole principle
+
+**[Read the separate research draft (PDF)](relativized-wphp.pdf)** · Revision 1 · 13 December 2026
+
+The draft proposes a proof of the weak pigeonhole principle in $I\Delta_0(R)$, where $R$ is a new binary relation symbol and bounded induction may use $R$. It treats $2n$ pigeons and $n$ holes first, then considers smaller surpluses and the consequences for constant-depth Frege proofs.
+
+**Status** — The argument is being checked and formalized in Lean. The existing arithmetic results above do not certify the relativized theorem or its propositional consequences.
 
 ## Lagrange’s four-square theorem
 
