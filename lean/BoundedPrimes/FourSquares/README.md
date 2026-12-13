@@ -99,7 +99,7 @@ lake build BoundedPrimes.FourSquares.Main --wfail
 bash scripts/verify.sh --replay
 ```
 
-The [project audit](verification.txt) covered 1,489 named declarations and kernel replay passed. For a separate check of just the two conclusions and their dependencies, run the following with Nanoda 0.4.17 available as `nanoda_bin`.
+The [combined verification](../../verification.txt) covers both four-square statements, including a check that each proof uses relativized WPHP via arithmetic specialization. Run `bash scripts/check-certificate.sh` for the combined export. For a separate check of just the two conclusions and their dependencies, run the following with Nanoda 0.4.17 available as `nanoda_bin`.
 
 ```bash
 work=$(mktemp -d)
@@ -111,4 +111,4 @@ lake env leanexport BoundedPrimes.FourSquares.Main -- \
 (cd "$work" && nanoda_bin nanoda.json)
 ```
 
-Nanoda checked 16,110 declarations with no errors. Both conclusions depend only on `propext`, `Classical.choice` and `Quot.sound` in the Lean metatheory. The [checker configuration](nanoda.json) rejects other axioms. The export can be regenerated locally with the commands above.
+Both conclusions depend only on `propext`, `Classical.choice` and `Quot.sound` in the Lean metatheory. The [checker configuration](nanoda.json) rejects other axioms. The export can be regenerated locally with the commands above.

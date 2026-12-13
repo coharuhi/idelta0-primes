@@ -1,6 +1,6 @@
 # Working on BoundedPrimes
 
-Read README.md and the relevant sections of paper/idelta0-primes-simplified.md. The paper is a proposed proof. Report mathematical gaps instead of assuming them. Keep this project anonymous. Do not publish, push, install paid services or use API keys without explicit instructions.
+Read README.md and the relevant sections of ../idelta0-primes-proof.md. The paper is a proposed proof. Report mathematical gaps instead of assuming them. Keep this project anonymous. Do not publish, push, install paid services or use API keys without explicit instructions.
 
 ## Verification
 

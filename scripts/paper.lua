@@ -11,7 +11,9 @@ function Pandoc(doc)
 end
 
 function Header(h)
-  if h.level == 2 then
+  if h.level == 2 and (pandoc.utils.stringify(h) == "References" or pandoc.utils.stringify(h) == "Proof map") then
+    return {pandoc.RawBlock("latex", "\\clearpage"), h}
+  elseif h.level == 2 then
     return {pandoc.RawBlock("latex", "\\Needspace{6\\baselineskip}"), h}
   elseif h.level == 3 then
     return {pandoc.RawBlock("latex", "\\Needspace{4\\baselineskip}"), h}

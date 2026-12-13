@@ -1,66 +1,58 @@
-# Unbounded primes by bounded induction
+# The relativized weak pigeonhole principle and unbounded primes
 
-**[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Formal statements](lean/STATEMENTS.md)
+**[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Formal statements](lean/STATEMENTS.md) · [Verification](lean/verification.txt)
 
-**Research draft · Revision 15 · 13 December 2026**
+**Research draft · Revision 16 · 13 December 2026**
 
-The paper gives a proposed proof in $I\Delta_0$ that for every $x\ge 6$ there is a prime $p$ with $x<p\le x^{11}$. In particular,
+The main theorem concerns a binary predicate $R$ in bounded arithmetic. The theory $I\Delta_0(R)$ allows $R$ in bounded induction with parameters. Its interpretation need not have an arithmetic definition.
 
-$$
-I\Delta_0 \vdash \forall x\,\exists p\,(x < p \land \mathrm{Prime}(p)).
-$$
+Write $[m]$ for the integers $0\le i<m$. Assume that each input in $[m]$ has at least one related output in $[b]$. A collision means that two distinct inputs share an output.
 
-The main step is a weak pigeonhole principle. Write $[m]$ for the set of integers $i$ with $0\le i < m$. For each fixed bounded formula with parameters, $I\Delta_0$ proves that it cannot define an injection $[2X]\to[X]$ for $X>0$. More generally, fix a natural number $a$ and put $H=\lfloor\log_2 X\rfloor$ for $X\ge 2$. If the formula defines an injection $[m]\to[b]$, then
+* **Doubling.** For $b>0$, any such relation from $[2b]$ into $[b]$ has a collision.
+* **Quantitative bound.** For each fixed natural number $a$, put $H=\lfloor\log_2 X\rfloor$ with $X\ge2$. If there is no collision, then
 
 $$
 H^a m\le (H^a+1)b.
 $$
 
-There is no further restriction on $m$ or $b$. The formula and $a$ index the schema externally.
+The parameter $X$ is independent of $m$ and $b$. Setting $X=4$ and $a=1$ gives doubling. The [first-order statements](lean/BoundedPrimes/Relativized/Targets.lean) and [proofs](lean/BoundedPrimes/Relativized/Main.lean) use Foundation's proof relation.
 
-## What Lean checks
+## Arithmetic consequences
 
-The proof works in arbitrary models of bounded induction, then uses [Foundation](https://github.com/FormalizedFormalLogic/Foundation)'s formalized completeness theorem to establish first-order provability. Section 10 of the paper gives the correspondence with Lean.
+Interpreting $R$ by any bounded arithmetic formula with parameters validates [every expanded induction instance](lean/BoundedPrimes/Relativized/Interpretation.lean). This [recovers the original arithmetic schemas](lean/BoundedPrimes/Relativized/Recovery.lean) in $I\Delta_0$. Both applications use that specialization.
 
-| Result | Lean declaration |
+| Result in $I\Delta_0$ | Lean declaration |
 | --- | --- |
-| Unbounded primes | [`unbounded_primes_idelta0`](lean/BoundedPrimes/UnboundedPrimes.lean) |
-| The same sentence with primality expanded | [`primes_expanded`](lean/BoundedPrimes/PrimeStatements.lean) |
-| A prime in $(x,x^{11}]$ for $x\ge 6$ | [`prime_bound_idelta0`](lean/BoundedPrimes/PrimeStatements.lean) |
-| Quantitative weak pigeonhole schema | [`pigeon_idelta0`](lean/BoundedPrimes/PigeonSchema.lean) |
-| A collision for a total bounded relation from $[2b]$ into $[b]$ for $b>0$ | [`double_pigeonhole_idelta0`](lean/BoundedPrimes/PigeonSchema.lean) |
+| Quantitative weak pigeonhole schema | [pigeon_idelta0](lean/BoundedPrimes/PigeonSchema.lean) |
+| Doubling schema | [double_pigeonhole_idelta0](lean/BoundedPrimes/PigeonSchema.lean) |
+| For every $x$ there is a prime above $x$ | [unbounded_primes_idelta0](lean/BoundedPrimes/UnboundedPrimes.lean) |
+| For $x\ge6$ there is a prime $p$ with $x<p\le x^{11}$ | [prime_bound_idelta0](lean/BoundedPrimes/PrimeStatements.lean) |
+| Every natural number is a sum of four squares | [four_squares_idelta0](lean/BoundedPrimes/FourSquares/Main.lean) |
 
-The [Lean workflow](.github/workflows/lean.yml) builds the project for changes under `lean/` and [audits the principal theorems](lean/CI/MainAxioms.lean). The [verification log](lean/verification.txt) records the kernel replay and axiom checks. Independent review is still needed to check the definitions against the intended mathematics and the exposition against the formal proof.
+The prime-gap argument (§1.2) produces a bounded injection from $9xH$ objects into $8xH$ slots, where $H=\lfloor\log_2 x\rfloor$. The arithmetic bound at precision 9 excludes it. The [four-square argument](lean/BoundedPrimes/FourSquares/) (§9.5) uses precision 6 to rule out a routing from $6p$ inputs into $5p$ slots for an odd prime $p$.
 
-## The relativized weak pigeonhole principle
+## Reading the proof
 
-**[Read the separate research draft (PDF)](relativized-wphp.pdf)** · Revision 1 · 13 December 2026
+1. **The missed update (§4).** The [update lemma](lean/BoundedPrimes/Relativized/Update.lean) supplies a change that the decoder cannot realize.
+2. **Approximate averages (§§5–6).** Local decoding and two generator passes give [uniform averaging trees](lean/BoundedPrimes/Relativized/Supply.lean). Section 6.4 spells out the substitution order for predicates containing $R$.
+3. **Mixing and projection (§§7–8).** A walk using four shears and four bit flips has a [uniform spectral gap](lean/BoundedPrimes/Relativized/Gap.lean). [Projections](lean/BoundedPrimes/Relativized/Projections.lean) discard one block of bits at a time.
+4. **Target intervals (§9).** [Bounded induction](lean/BoundedPrimes/Relativized/Intervals.lean) controls each projected preimage. At the root the identity projection gives the [model inequality](lean/BoundedPrimes/Relativized/Pigeonhole.lean).
 
-The draft proposes a proof of the weak pigeonhole principle in $I\Delta_0(R)$, where $R$ is a new binary relation symbol and bounded induction may use $R$. It treats $2n$ pigeons and $n$ holes first, then considers smaller surpluses and the consequences for constant-depth Frege proofs.
+## What was checked
 
-**Status** — The argument is being checked and [formalized in Lean on a separate branch](https://github.com/coharuhi/idelta0-primes/tree/relativized-wphp/lean/BoundedPrimes/Relativized). The first milestone proves the missed-update lemma and an exact pigeonhole principle for short target intervals. The unrestricted relativized theorems and their propositional consequences remain unverified.
+The [proof guide](lean/BoundedPrimes/Relativized/) traces the common argument. [Foundation](https://github.com/FormalizedFormalLogic/Foundation) supplies first-order soundness and completeness. The local verification replayed 1,556 audited declarations. Nanoda independently checked a fresh export of ten principal conclusions and their 16,242 declarations in total. The [CI audit](lean/CI/MainAxioms.lean) checks that the prime and four-square results actually use the general theorem.
 
-## Lagrange’s four-square theorem
+Independent review of the statements and exposition is welcome. The Lean results concern first-order provability. Section 11 discusses the Paris–Wilkie translation and the dependence of Frege depth on the fixed exponent. That translation and the extraction of explicit first-order derivation trees are outside the verified results.
 
-The [four-squares proof](lean/BoundedPrimes/FourSquares/) uses the same weak pigeonhole theorem to show that $I\Delta_0$ proves every natural number is a sum of four squares. [Main.lean](lean/BoundedPrimes/FourSquares/Main.lean) gives both the usual sentence and a version with every witness bounded by $n$.
+## Rebuilding and earlier versions
 
-## Reading the argument
+Run `bash scripts/build-paper.sh` in the repository root with Pandoc 3, XeLaTeX, Latin Modern and the standard TeX Live LaTeX extras installed. The [Markdown paper](idelta0-primes-proof.md) is the sole source for the PDF. For Lean, see the [build and verification instructions](lean/README.md).
 
-1. **Prime gaps (§1.2).** The [Paris–Wilkie–Woods reduction](lean/BoundedPrimes/PrimeCompression.lean) turns the absence of primes in $(a,a^{11}]$ for $a\ge 6$ into an injection of $9aH$ objects into $8aH$ slots, where $H=\lfloor\log_2 a\rfloor$.
-2. **The missed update (§4).** The [update lemma](lean/BoundedPrimes/Update.lean) shows that a bounded-definable decoder cannot support every one-word change. A change it misses supplies a message that the decoder cannot represent.
-3. **Approximate averages (§§5–6).** Local list decoding and a Nisan–Wigderson generator turn this message into [averaging trees](lean/BoundedPrimes/UniformCounting.lean). The [decoder](lean/BoundedPrimes/SingleDecoder.lean) must be fixed before the message is chosen.
-4. **Mixing and projection (§§7–8).** A walk using four XOR shears and four bit flips has a [uniform spectral gap](lean/BoundedPrimes/SpectralGap.lean). [Projections](lean/BoundedPrimes/ProjectionTotal.lean) discard one block of bits at a time.
-5. **Target intervals (§9).** [Induction on intervals](lean/BoundedPrimes/IntervalInduction.lean) bounds the density of each projected inverse image. At the root the projection is the identity, which gives the [pigeonhole bound](lean/BoundedPrimes/WeakPigeonhole.lean).
-
-## Rebuilding the paper
-
-Run `bash scripts/build-paper.sh` from the repository root with Pandoc 3, XeLaTeX, the Latin Modern fonts and the standard TeX Live LaTeX extras installed. The script typesets [the Markdown source](idelta0-primes-proof.md) twice to resolve page references. It requires no Lean build.
-
-The [earlier sieve note](earlier-sieve-note/) records a preliminary approach. The superseded hashing proof and its depth and mixing supplement remain in the Git history at `8bda35f`.
+The [arithmetic development at revision 15](https://github.com/coharuhi/idelta0-primes/tree/407e1e2a7ff02eb3468795e101c63779f3cce069) and the [separate relativized draft](https://github.com/coharuhi/idelta0-primes/blob/d229beb49a72dd037a1f838cb9b1bbb6527f63ca/relativized-wphp.pdf) remain available in the history. The [earlier sieve note](earlier-sieve-note/) records a preliminary approach.
 
 ## How this was produced
 
-The drafts were written by an AI model (OpenAI GPT-6.3 Astra) over a long autonomous session, with review rounds by another AI model (Anthropic's Claude) relayed by the repository owner. No human expert has checked the argument yet.
+The drafts were written by an AI model (OpenAI GPT-6.3 Astra) over a long autonomous session, with review rounds by another AI model (Anthropic's Claude) relayed by the repository owner. The project welcomes independent human review.
 
 ## References
 

@@ -1,6 +1,7 @@
-import BoundedPrimes.DecoderScale
+import BoundedPrimes.PolySum
 
-/-! Short intervals with flexible ambient bounds. Increasing the ambient witness allows arbitrarily large parameters in bounded summands. -/
+/-! Arithmetic bounds used to specialize the quantitative theorem and to
+state the short-target lemma. No counting trees are needed here. -/
 
 namespace FFL.FirstOrder.Arithmetic.BoundedPrimes
 
@@ -8,8 +9,25 @@ open scoped FFL.FirstOrder.Arithmetic FFL.FirstOrder.Bounding
 
 variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
 
-variable {m n X Y B u v a b c r k : V} {d : ℕ} {f g : V → V}
+variable {m n X Y : V} {d : ℕ}
 
+structure CountRoom (X : V) (a : ℕ) : Prop where
+  large : 1 < X
+  cutoff_le : (cutoff a 1 : V) ≤ log X
+
+lemma times_le {x y u v : V} (h : x ≤ u) (k : y ≤ v) : x*y ≤ u*v :=
+  (Arithmetic.mul_le_mul_right h).trans (Arithmetic.mul_le_mul_left k)
+
+lemma le_of_balance {a b x y : V} (h : x ≤ y) (e : a+y = b+x) : a ≤ b := by
+  apply (add_le_add_iff_right x).mp
+  exact (add_le_add_right h _).trans_eq e
+
+lemma standard_power (k : ℕ) : Exponential (k : V) ((2^k : ℕ) : V) := by
+  simpa using power_scale (V := V) Exponential.exponential_one_two k
+
+lemma cutoff_step {a c : ℕ} (h : (cutoff a (c + 1) : V) ≤ log X) : (cutoff a c : V) ≤ log X := by
+  have hc : cutoff a c ≤ cutoff a (c + 1) := by simp only [cutoff]; omega
+  exact le_trans (Nat.cast_le.mpr hc) h
 
 def Brief (n : V) : Prop := ∃ X d, CountRoom X d ∧ n ≤ (log X)^d
 
@@ -39,38 +57,8 @@ lemma Brief.mul (l : Brief m) (r : Brief n) : Brief (m*n) := by
   exact times_le (hm.trans (pow_le_pow_left₀ (Arithmetic.zero_le _) (log_monotone le_self_add) d))
     (hn.trans (pow_le_pow_left₀ (Arithmetic.zero_le _) (log_monotone le_add_self) e))
 
-lemma Brief.both (l : Brief m) (r : Brief n) (B : V) :
-    ∃ X d, CountRoom X d ∧ B < X ∧ m ≤ (log X)^d ∧ n ≤ (log X)^d := by
-  rcases le_total m n with le | le
-  · obtain ⟨X,d,room,h⟩ := r
-    have e : X ≤ X+B+1 := le_trans le_self_add le_self_add
-    have top := h.trans (pow_le_pow_left₀ (Arithmetic.zero_le _) (log_monotone e) d)
-    exact ⟨_,d,room.enlarge e,lt_succ_iff_le.mpr le_add_self,le.trans top,top⟩
-  · obtain ⟨X,d,room,h⟩ := l
-    have e : X ≤ X+B+1 := le_trans le_self_add le_self_add
-    have top := h.trans (pow_le_pow_left₀ (Arithmetic.zero_le _) (log_monotone e) d)
-    exact ⟨_,d,room.enlarge e,lt_succ_iff_le.mpr le_add_self,top,le.trans top⟩
-
-theorem finite_majorant {q : V → V → V} (bd : Bounded₂ q) (m n : V) :
-    ∃ B, ∀ i < m, ∀ j < n, q i j ≤ B := by
-  have : V↓[ℒₒᵣ] ⊧* 𝗣𝗔⁻ := inferInstance
-  obtain ⟨t,ht⟩ := bd
-  refine ⟨t.val ![m,n] id,fun i hi j hj => le_trans (ht ![i,j]) ?_⟩
-  apply Tarski.Structure.Monotone.term_monotone t _ (fun _ => le_rfl)
-  intro k
-  refine Fin.cases hi.le (fun k => ?_) k
-  exact Fin.cases hj.le (fun k => Fin.elim0 k) k
-
-lemma Brief.sum (l : Brief n) (df : DefinableBoundedFunction₁ f) : ∃! y, Sums n f y := by
-  have : V↓[ℒₒᵣ] ⊧* 𝗣𝗔⁻ := inferInstance
-  have := df.1
-  have := df.2
-  obtain ⟨t,ht⟩ := df.1
-  obtain ⟨X,d,room,top,small,_⟩ := l.both l (t.val ![n] id)
-  apply sum_exists room.pos (cutoff_step (c := 0) room.cutoff_le) small
-  intro i hi
-  rw [pow_one]
-  exact lt_of_le_of_lt (ht ![i]) ((Tarski.Structure.Monotone.term_monotone t
-    (fun j => by cases j using Fin.cases <;> simp [hi.le]) (fun _ => le_rfl)).trans_lt top)
+lemma standard_brief (m : ℕ) : Brief (m : V) := by
+  apply brief_of_bound (d := 1) (X := ((2^m : ℕ) : V))
+  rw [pow_one,(standard_power (V := V) m).log_eq_of_exp]
 
 end FFL.FirstOrder.Arithmetic.BoundedPrimes

@@ -1,38 +1,71 @@
-# Unbounded primes by bounded induction
+# The relativized weak pigeonhole principle and unbounded primes
 
-Revision 15, 13 December 2026
+Revision 16, 13 December 2026
 
-**Theorem.** In the first-order theory $I\Delta_0$,
+**Abstract.** We prove the weak pigeonhole principle for a free binary relation in bounded arithmetic. A decoder with a short description cannot realize every one-word change. A change that it misses supplies the message for a pseudorandom generator. Two applications of this construction give approximate averages for bounded predicates that may query the relation. Mixing on pairs of binary words then allows a single induction on target intervals. Specializing the relation to bounded arithmetic formulas gives unbounded primes and the four-square theorem in $I\Delta_0$. We formalize the first-order results in Lean. We discuss the propositional consequences separately.
+
+## The theorems
+
+Let $\mathsf R$ be a new binary predicate. The theory $I\Delta_0(\mathsf R)$ allows this symbol in bounded induction with parameters. The arithmetic terms are unchanged. Write $[m]$ for the interval $0\le i<m$ and put
 $$
-                 \forall x\,\exists p>x\ \operatorname{Prime}(p).
+\begin{aligned}
+ T(m,b)&\equiv \forall x<m\ \exists y<b\ \mathsf R(x,y),\\
+ C(m,b)&\equiv \exists x,z<m\ \exists y<b\
+    (x\ne z\ \land\ \mathsf R(x,y)\ \land\ \mathsf R(z,y)).
+\end{aligned}
 $$
-In fact, for every $x\ge6$ there is a prime $p$ with $x<p\le x^{11}$. Here $\operatorname{Prime}(p)$ means $1<p$ and every divisor of $p$ at most $p$ is either $1$ or $p$.
+An input may have several outputs. A collision requires two distinct inputs sharing an output.
 
-**Formal status.** The accompanying Lean project proves both sentences in Foundation's arithmetic language. The proof first works in arbitrary models of bounded induction and then applies formalized first-order completeness. Section 10 identifies the exact statements, the checked dependencies and the scope of verification. The text is a mathematical account of the proof for review.
-
-## The weak pigeonhole theorem and proof map
-
-Write $[m]=\{0,\ldots,m-1\}$. A bounded formula may have parameters of arbitrary size. A schema here provides a first-order derivation for each fixed bounded formula.
-
-**Weak pigeonhole theorem.** For each such formula, $I\Delta_0$ proves that it defines no injection $[2X]\to[X]$ for $X>0$. More generally, fix a standard natural number $a$. For any $X\ge2$ put $H=\lfloor\log_2 X\rfloor$. If the formula defines an injection $[m]\to[b]$, then
+**Theorem 1 (doubling).** In $I\Delta_0(\mathsf R)$,
 $$
-                         H^a m\le (H^a+1)b . \tag{A}
+                  \forall b>0\quad (T(2b,b)\ \longrightarrow\ C(2b,b)).
+                  \tag{D}
 $$
-The statement also holds for relations total from $[m]$ into $[b]$ whose sets of possible outputs for distinct inputs are disjoint. There is no further bound on $m$ or $b$.
 
-**Application.** Section 1.2 adapts the compression of Paris, Wilkie and Woods [1, Theorem 11]. A prime gap on $(X,X^{11}]$ for $X\ge6$ would give a bounded-definable injection of $9XH$ objects into $8XH$ slots. Applying the bound with precision parameter 9 (take $a=1$ and use $2^9$ as the independent size parameter) gives $81XH\le80XH$, a contradiction. To obtain unbounded primes at an arbitrary $x$, apply the interval result at $X=x+6$.
+**Theorem 2 (quantitative bound).** For every fixed standard natural number $a$, the theory $I\Delta_0(\mathsf R)$ proves the universal closure of
+$$
+ X\ge2\ \land\ T(m,b)\ \land\ \neg C(m,b)
+ \quad\longrightarrow\quad H^a m\le (H^a+1)b,
+ \qquad H=\lfloor\log_2 X\rfloor. \tag{A}
+$$
+The logarithm abbreviates a bounded graph. The exponent specifies a fixed product term. The size parameter $X$ is independent of $m,b$. Taking $X=4$ and $a=1$ in (A) gives (D), since $4b\le3b$ is impossible for $b>0$.
+
+**Arithmetic specialization.** Each bounded arithmetic formula $\varphi(x,y;\gamma)$ may replace $\mathsf R(x,y)$ in these conclusions. The resulting sentences, universally closed over the parameters $\gamma$, are provable in $I\Delta_0$. In particular, no such formula defines an injection from $[2b]$ into $[b]$ for $b>0$.
+
+**Corollary (primes).** The theory $I\Delta_0$ proves
+$$
+  \forall x\,\exists p>x\ \mathrm{Prime}(p),\qquad
+  \forall x\ge6\ \exists p\le x^{11}\ (p>x\land\mathrm{Prime}(p)).
+$$
+Here $\mathrm{Prime}(p)$ says that $1<p$ and every divisor of $p$ at most $p$ is $1$ or $p$. Section 1.2 adapts the argument of Paris, Wilkie and Woods [1, Theorem 11]. A gap on $(x,x^{11}]$ gives a compression of $9x\lfloor\log_2 x\rfloor$ objects into $8x\lfloor\log_2 x\rfloor$ slots. Even the fixed precision $H^a=9$ in (A) precludes it.
+
+**Corollary (four squares).** The theory $I\Delta_0$ proves that every natural number is a sum of four squares. Section 9.5 uses (A) with $H^a=6$ in the modular step, followed by bounded descent.
+
+## Proof map
+
+Fix an arbitrary expansion $(M,\mathsf R)\models I\Delta_0(\mathsf R)$. We allow every interpretation satisfying the expanded induction scheme, including relations with no bounded definition in arithmetic. We never require a number coding the restriction of $\mathsf R$ to a large rectangle.
+
+Assume $T(m,b)$ and $\neg C(m,b)$. For $x<m$ let $f(x)$ be the least $y<b$ related to $x$. More generally, take the least $y\le b$ satisfying
+$$
+            (y<b\land\mathsf R(x,y))\ \lor\ y=b.
+$$
+This defines a total function by bounded minimization. The default $b$ is never used on $[m]$. Equality of two selected outputs implies equality of the inputs there. We can therefore work with a bounded graph for an injection. This is the choice made in the formalization.
 
 **Proof strategy.** The proof of (A) ends with an induction on intervals in the target. For an interval of length at most $q^j$, project its inverse image into a cube of size $Dq^j$, where $D$ and $q$ are powers of two chosen once for the proof. Their sizes are polynomial in the logarithm of an auxiliary bound covering both the domain and the requested precision. Bound the density in **every** permitted projection by the interval length divided by $Dq^j$, plus a small error. Going from a child to its parent costs a factor of $q$ in the number of children and gains the same factor in the density estimate. At the root the projection is the identity. Sections 7–9 give this argument, including a direct proof of mixing by four shears and four flips.
 
-**How to audit the proof.** One can first assume the averaging-tree lemma (9) in §6 and read §§7–9. The key checks are the sign cancellations in (12) and the bounded definition of successive projections in §8.1. Then check §§2–6 for (9). The most sensitive dependency is that the decoder in §6.2 must be fixed before the choice of message. The two passes of the generator are separate formula constructions. No arithmetic assertion quantifies over bounded formulas. The present revision makes the extension constants explicit, uses integer cubics in the second design and pairs field elements by the low bit of their product. The same pairing is used in the encoder, decoder and generator.
+**How to audit the proof.** One can first assume the averaging-tree lemma (9) in §6 and read §§7–9. The key checks are the sign cancellations in (12) and the bounded definition of successive projections in §8.1. Then check §§2–6 for (9). The most sensitive dependency is that the decoder in §6.2 must be fixed before the choice of message. The two passes of the generator are separate formula constructions. No arithmetic assertion quantifies over bounded formulas. Section 6.4 gives the formula to be substituted in the interval induction. Section 10 identifies the Lean statements. Section 11 treats the propositional translation.
 
 The short computations and the diagonal argument draw on Paris, Wilkie and Woods [1]. The approach to counting is motivated by [2–5,7,8].
 
 ## 1. Sizes, witnesses and basic operations
 
-All model arguments use $I\Delta_0$. For the asymptotic estimates in §§1–8, take an infinite auxiliary size $X$ and write $H=\lfloor\log_2 X\rfloor$. Compactness gives the corresponding standard thresholds. The application in §9 enlarges this auxiliary size as needed, even for standard finite input intervals. The direct argument of §1.2 needs only $a\ge6$. All exponents on $H$ used in estimates are fixed. Rational power comparisons can be expressed by clearing denominators of exponents. With fixed $\beta<1$ all $O(H^\beta)$-bit codes exist below $X$, and $O(H)$-bit codes exist below a fixed power of $X$.
+**Definitions with the predicate.** Throughout the argument a bounded formula means a fixed $\Delta_0(\mathsf R)$ formula, with arbitrary numerical parameters. A family is given by one formula with additional number arguments. A function used in a bounded formula has a bounded graph and an arithmetic term bound on its values in the relevant range. Substituting it amounts to binding a witness below that bound and asserting the graph. Totality and uniqueness justify this operation, including inside negations. A call to $\mathsf R$ on the resulting arguments is just an atom. The same rules apply to the formulas used in induction. Section 1.2 uses only arithmetic formulas for its reduction.
 
-We use the following consequences of the short iteration and summation results of Paris, Wilkie and Woods [1, Theorems 9 and 10].
+We use the bounded graph of binary exponentiation and its elementary laws [9]. Available exponents form an initial segment. Bounded maximization gives the logarithm. Powers through $2^{CH}$ exist for each standard integer $C$ because $2^H\le X$ and multiplication may be repeated a fixed number of times. Bits specified by a bounded formula can thus be appended one at a time by bounded induction up to any specified length with this bound. This applies equally when their defining formula queries $\mathsf R$. All implicit constants below are independent of the answers to those queries.
+
+For the asymptotic estimates in §§1–8, take an infinite auxiliary size $X$ and write $H=\lfloor\log_2 X\rfloor$. Compactness gives the corresponding standard thresholds. The application in §9 enlarges this auxiliary size as needed, even for standard finite input intervals. The direct argument of §1.2 needs only $a\ge6$. All exponents on $H$ used in estimates are fixed. Rational power comparisons can be expressed by clearing denominators of exponents. With fixed $\beta<1$ all $O(H^\beta)$-bit codes exist below $X$, and $O(H)$-bit codes exist below a fixed power of $X$.
+
+The short iteration and summation arguments of Paris, Wilkie and Woods [1, Theorems 9 and 10] give the following rules. We spell out why the same constructions work with the free predicate.
 
 * One may iterate a bounded transition on states of at most $O(H^\beta)$ bits for $H^{O(1)}$ steps for any fixed $\beta<1$. Increase $\beta$ slightly to absorb fixed factors. The formula giving the state at a chosen time is bounded and uniform. A code for the whole history is not required.
 * One may take sums of $H^{O(1)}$ bounded-definable integers bounded by $X^{O(1)}$. Recurrences, reindexing rectangular double sums of these lengths and ordinary inequalities for the sums follow by bounded induction. For example, to commute two sums, induct on the first upper endpoint, using termwise addition in the second sum. To reindex a short sum by an explicit bijection, insert the indicator of its graph in a double sum and evaluate the singleton fibers in the two orders. The finite Cauchy inequality follows by expanding the double sum of squares $(u_i v_j-u_j v_i)^2$. Signed sums use differences, and rational averages use common denominators with bounds specified in each application.
@@ -104,7 +137,7 @@ The target length is at most
 $$
        (\lfloor a/2\rfloor+1)9H_a+a(2H_a)\le 8aH_a ,
 $$
-where the last inequality uses $a\ge6$. The relation just described is bounded, total and has disjoint output sets for distinct inputs. Choosing the least output gives a bounded-definable injection $[9aH_a]\to[8aH_a]$. The Lean theorem `prime_gap_compression` gives exactly this implication. Section 9 excludes such an injection. In particular every $a\ge6$ admits a prime $p$ with $a<p\le a^{11}$.
+where the last inequality uses $a\ge6$. The relation just described is bounded, total and has disjoint output sets for distinct inputs. Choosing the least output gives a bounded-definable injection $[9aH_a]\to[8aH_a]$. The Lean theorem `prime_gap_compression` gives exactly this implication. The arithmetic specialization in §9.4 excludes this injection. In particular every $a\ge6$ admits a prime $p$ with $a<p\le a^{11}$.
 
 ### 1.3. Binary fields for short computations
 
@@ -302,7 +335,7 @@ Indeed $h<H$ and $H\ge 2$ give $128+32h<H^8$, and $p\ge H^{2d+20}$. The same uni
 
 ## 6. Additive counting at full length
 
-For each fixed $C,d\ge1$ and bounded predicate $\mathcal A$ on $n\le CH$ bits I claim there is a uniform bounded formula for rationals $p_j(\sigma)$ at $0\le j\le n$, $\sigma$ a suffix of length $n-j$, satisfying
+For each fixed $C,d\ge1$ and bounded predicate $\mathcal A$ on $n\le CH$ bits, we construct a uniform bounded formula for rationals $p_j(\sigma)$ at $0\le j\le n$, $\sigma$ a suffix of length $n-j$, satisfying
 $$
  \begin{split}
  &0\le p_j(\sigma)\le1,\qquad p_0(\sigma)=\mathbf{1}_{\mathcal A}(\sigma),\\
@@ -368,7 +401,28 @@ To check the logical dependencies, the decoder uses a predictor which calls the 
 
 **Completing the two passes.** First instantiate the proof for arbitrary fixed $d$ and $n\le H^{1/3}$, with design (3) and the exact seed trees. This proves (9) at that length for each fixed predicate. For a full length $n\le CH$, build the second decoder with design (4) and define (11) for this decoder. The resulting predicate $U_{j,\sigma}$ of its $t\le H^{1/3}$ seed bits is now a fixed bounded formula. Treat the tests indexed by $(j,\sigma)$ as a single family. In the first-pass contradiction a failure for any member supplies its index in the predictor description, so a single missed change works for the whole family. Use the first result for this family at precision exponent $d+10$, then apply (2) and the rest of the proof for the second pass. In particular the second decoder never calls the first-pass estimator. The first-pass estimator may call the second decoder as part of evaluating its given seed predicate. This direction of dependence makes the construction finite.
 
-**Suffixes and parameters.** A tree can first be defined on full words $y<2^n$. At level $j$ replace the low $j$ bits of $y$ by zero before querying the tree. Forcing bit $j$ in this representative at level $j+1$ gives precisely the two representatives needed at level $j$. Thus the values depend only on the suffix. For a family $\mathcal A_t(y)$ with $t<2^k$ and $n+k\le CH$, apply (9) once to the predicate on $y+2^n t$ and keep the high $k$ bits fixed for the first $n$ levels. This gives one bounded graph for all parameters and a common denominator. The Lean theorems are `suffix_counting` and `uniform_counting` in `UniformCounting.lean`. Their conclusions concern arbitrary models, with a standard cutoff depending on the standard constants. They make no assertion about the existence of an internal code for the entire tree.
+### 6.4. The formula used in induction
+
+It is useful to expand the two generators at a single node. Let $G^{\rm out}_j$ be the prefix generator of the full-length pass, with its message already fixed. Put $\theta=(\gamma,n,j,\sigma)$, where $\gamma$ includes the parameters of $\mathcal A$. The seed test is
+$$
+   U_\theta(r)=\mathcal A(G^{\rm out}_j(r)\,\sigma;\gamma).
+$$
+Use the short-output construction for this family. Write $G^{\rm in}_\theta$ for its output at the full seed-test length and $t_0$ for its seed length. The root used at $(j,\sigma)$ is the exact short-seed average
+$$
+ \frac{1}{2^{t_0}}\sum_{r'<2^{t_0}}
+ \mathbf{1}_{\mathcal A}\bigl(G^{\rm out}_j(G^{\rm in}_\theta(r'))\,\sigma;\gamma\bigr).
+ \tag{9a}
+$$
+At $j=0$ the prefix is empty and all summands agree. At higher levels reconstruction supplies the error estimate in (9). The common denominator is independent of the predicate's answers.
+
+Here is the bounded test at the only step that might appear to require quantification over messages. With $B=2^b$, the triple $(c,i,v)$ specifies an impossible change precisely when
+$$
+ \forall c'<B\ \bigl(D(c',i)\ne v\ \lor\
+          \exists k\le b\ (k\ne i\land D(c',k)\ne D(c,k))\bigr).
+$$
+To select the first such triple, exclude all earlier triples under the same three bounds $B,b+1,B$. Substitute this test into (11) for the outer message, form the outer generator, and only then form $U_\theta$. The inner decoder may now call $U_\theta$ on a seed supplied by its tables. After fixing this decoder one inserts its own least-triple test. Every function call in (9a) can be replaced by a bounded graph in this order. The sum is short by the first design. No list of missed changes for all suffixes is needed.
+
+**Suffixes and parameters.** A tree can first be defined on full words $y<2^n$. At level $j$ replace the low $j$ bits of $y$ by zero before querying the tree. Forcing bit $j$ in this representative at level $j+1$ gives precisely the two representatives needed at level $j$. Thus the values depend only on the suffix. For a family $\mathcal A_t(y)$ with $t<2^k$ and $n+k\le CH$, apply (9) once to the predicate on $y+2^n t$ and keep the high $k$ bits fixed for the first $n$ levels. This gives one bounded graph for all parameters and a common denominator. The Lean theorems are `suffix_counting` and `uniform_counting` in `Relativized/Supply.lean`. Their conclusions concern arbitrary models, with a standard cutoff depending on the standard constants. They make no assertion about the existence of an internal code for the entire tree.
 
 For an indicator write $\nu(\mathcal A)=p_n(\emptyset)$ with the empty suffix as argument. Different predicates can have different missed changes. The common recurrence (9) allows the resulting estimates to be compared, as explained next.
 
@@ -517,10 +571,10 @@ With $Q\ge H^{4P+10}$ both bounds have room for the error in (14). At a differen
 
 If two sets $U,V$ undergo pairwise independent uniform $s$-step walks $W,W'$, it follows that
 $$
- \operatorname{av}\ \mu(WU\cap W'V)
+ \mathrm{av}\ \mu(WU\cap W'V)
                     \le \mu(U)\mu(V)+H^{-4P}. \tag{14}
 $$
-Here and below $\operatorname{av}$ is an exact short average. For convenience define the permutation used on sets by $W_z=R_{z,s}^{-1}$. Then $y\in W_z U$ holds exactly when $R_{z,s}(y)\in U$. This convention has the uniform walk law because the moves are involutions and reversing the symbols permutes the words. The proof of (14) can use the membership test directly. Independence gives the product of the two walk averages. Pass this short average through $M$ by rule 1. Center both factors and bound the cross term by half the sum of the two variances using $2uv\le u^2+v^2$.
+Here and below $\mathrm{av}$ is an exact short average. For convenience define the permutation used on sets by $W_z=R_{z,s}^{-1}$. Then $y\in W_z U$ holds exactly when $R_{z,s}(y)\in U$. This convention has the uniform walk law because the moves are involutions and reversing the symbols permutes the words. The proof of (14) can use the membership test directly. Independence gives the product of the two walk averages. Pass this short average through $M$ by rule 1. Center both factors and bound the cross term by half the sum of the two variances using $2uv\le u^2+v^2$.
 
 ## 8. Projections that discard one block
 
@@ -582,7 +636,7 @@ $$
 
 Indeed, $\Pi_\lambda B=\bigcup_c W_c B_c$. Write $\delta=H^{-4P}$. We need only a lower bound on the **average** size of each moved section. For a fixed $c$ use any different index, possible since $q\ge2$. Apply (14) to the complement of $B_c$ and the full cube at that other index. Complementing the resulting estimate gives
 $$
-                 \operatorname{av}_\lambda\mu(W_c B_c)
+                 \mathrm{av}_\lambda\mu(W_c B_c)
                     \ge \mu_c-\delta-O(H^{-5P-3}).
 $$
 Here the extra error just compares the trees for a set, its complement and the full cube. Since each moved section is contained in the image, $\mu_c\le t+2\delta$. This avoids an induction on invariance for individual walk words.
@@ -614,7 +668,7 @@ then $qv\le a+E_0$. Indeed, each of the last two terms in the preceding bound co
 
 ## 9. One induction on target intervals
 
-We now give the integer proof used in Lean. The asymptotic choices above illustrate the estimates. Here we choose all scales simultaneously, using the cleared form of §8.2. Write $[m]$ for the domain and $[b]$ for the target. A precision parameter $\rho$ is **short** if $\rho\le(\log_2 X)^a$ for some model element $X$ and some fixed standard natural number $a$, with logarithms rounded down. We prove
+We now give the integer proof used in Lean. The asymptotic choices above illustrate the estimates. Here we choose all scales simultaneously, using the cleared form of §8.2. Fix a $\Delta_0(\mathsf R)$-definable injection $f$ from $[m]$ to $[b]$ with a term bound on its values. A precision parameter $\rho$ is **short** if $\rho\le(\log_2 X)^a$ for some model element $X$ and some fixed standard natural number $a$, with logarithms rounded down. We prove
 $$
                           \rho m\le(\rho+1)b.
 $$
@@ -645,7 +699,11 @@ $$
  N_j v(\pi,I)\le Bw+N_j(2j+1)E_0
                  \quad\text{for all such }I,\pi . \tag{17}
 $$
-This is a bounded induction on $j$. In Lean the depth index is $J-j$. All parameters in the claim have explicit bounds. Membership in the image requires just a bounded existential over $x<m$. The same tree entry is used whenever an extended label string and interval are reused.
+This is a bounded induction on $j$. In Lean the depth index is $J-j$. All parameters in the claim have explicit bounds. Membership in the image requires just a bounded existential over $x<m$. More explicitly, for a parameter $t$ encoding depth, labels and interval, the test at a candidate image point $y$ is
+$$
+          \exists x<m\ \bigl(a\le f(x)<a+w\ \land\ \pi(x)=y\bigr).
+$$
+The graph of $f$ may query $\mathsf R$. The projection graph uses the computation of §8.1. Assign false to invalid parameters. Apply the family construction of §6.4 to this one predicate, enlarging the ambient witness to fit the codes and precision. This fixes the root function before the induction starts. The same tree entry is used whenever an extended label string and interval are reused.
 
 For $j=0$ the interval is empty or a unit interval. Injectivity makes the image empty or a singleton, so the point estimate gives (17).
 
@@ -671,30 +729,100 @@ $$
 $$
 The last step uses $N\le q^{13}m$ and $2J+2\le q^2$. Division by $q^{15}$ gives $q^5m\le q^5b+m$. Since $\rho+1\le q^5$ and $b<m$, this implies $\rho m\le(\rho+1)b$.
 
-The Lean result `weak_pigeonhole` holds in arbitrary models of bounded induction. For a total bounded relation whose distinct inputs have disjoint sets of possible outputs, bounded minimization chooses the first output and gives the same result. Taking $\rho=\lfloor\log_2 X\rfloor^a$ gives (A). Taking $\rho=2$ rules out an injection $[2X]\to[X]$ for any $X>0$. Taking $\rho=9$ rules out the injection in §1.2, since $81>80$. This proves the prime theorem stated at the start of the paper. The precision bound does not in general exclude a surplus of one.
+This proves the model bound for every short $\rho$. The bounded choice in the proof map applies it to the free predicate. In particular $\rho=\lfloor\log_2 X\rfloor^a$ gives (A), and hence (D). First-order completeness applies separately for each fixed $a$. The bound does not in general exclude a surplus of one.
+
+### 9.4. Returning to arithmetic
+
+Fix an arithmetic model of $I\Delta_0$ and interpret $\mathsf R(x,y)$ by a bounded formula $\varphi(x,y;\gamma)$ with parameter values in that model. Every bounded formula of the expansion has a bounded arithmetic definition under this interpretation. Indeed, the terms are unchanged, a query becomes an instance of $\varphi$ after renaming bound variables, and the Boolean operations and bounded quantifiers preserve the claim. In particular each expanded induction instance holds by arithmetic induction on the translated formula. This proves the specialization asserted at the beginning, by completeness and universal closure over $\gamma$. Taking the empty interpretation also gives conservativity on arithmetic sentences.
+
+The arithmetic schema in Lean allows $X=0,1$, taking $\log_2 0=0$ by convention. For positive $a$ the left side of the inequality then vanishes. For $a=0$ use the instance at $X=2$, since the empty product is one. More generally, if $r\le H^a$ and $b<m$, then $r(m-b)\le H^a(m-b)\le b$. The case $m\le b$ is immediate. This gives the original model theorem for any short coefficient.
+
+Apply the arithmetic bound to §1.2 with $H^a=9$, obtained by taking $X=2^9$ and $a=1$ independently of the gap endpoint $x$. Writing $h=\lfloor\log_2 x\rfloor$, the putative injection would give $81xh\le80xh$ with $xh>0$. This proves the interval assertion. For arbitrary $x$, apply it at $x+6$ to obtain a prime above $x$.
+
+### 9.5. Four squares
+
+Berarducci and Intrigila [10] proved the four-square theorem over bounded induction with a weak pigeonhole principle. We give the reduction used here to make the required instance of (A) explicit. Work in an arbitrary arithmetic model and let $S(n)$ say that $n$ is a sum of four squares with each coordinate at most $n$. This bound is automatic since $u\le u^2$.
+
+**The modular step.** For an odd prime $p$, suppose $x^2+y^2+1\equiv0\pmod p$ has no solution. Then $-1$ is a nonsquare, and $t=x^2+1$ is nonzero and never the negative of a square. Use representatives in $[p]$. Set $h(x)=0$ for $2x<p$ and $h(x)=1$ otherwise. Within either half, $x^2$ determines $x$, since roots of the same square are equal or opposite.
+
+Route six rows of length $p$ into five rows of length $p$, indexed from zero. All column calculations are modulo $p$. In the first four rows preserve the row and send $x$ to $x^2$ in the lower half and to $-x^2$ in the upper half. A collision across halves would make $-1$ a square, since the upper root is nonzero.
+
+For input row $4+i$, $i=0,1$, use the following rule.
+
+* If $t$ is a square, let $y^2=t$ with $h(y)=i$. Both halves have a root since $t\ne0$. Use row $4$ and column $z=x+y$. Now $z^2=2xz+1$, so $z\ne0$ and $2z$ is invertible. Thus $z$ determines $x$, then $y$ and $i$.
+* Otherwise use row $2i+h(x)$ and column $t$. The first four rows cannot use this column. The output row determines $i$ and $h(x)$, and $t$ determines $x^2$, hence $x$.
+
+This bounded relation is total and collision-free. Taking $X=2^6$ and $a=1$ gives $36p\le35p$, a contradiction.
+
+**Descent.** Replace the solution coordinates by their distances $r,s$ to the nearest multiples of $p$. Then $0<r^2+s^2+1=mp<p^2$. Choose the least $m>0$ with $S(mp)$, using this witness as an upper bound. Write $N(A)=mp$ for the sum of squares of $A=(a,b,c,d)$. Suppose $1<m<p$. Round $A/m$ coordinatewise to the nearest integers $X=(x,y,z,w)$, breaking ties down. The sum $E$ of the four squared distances between $A$ and $mX$ is at most $m^2$. Equality requires all distances to be $m/2$. In that case each coordinate is $mk+m/2$ and the four copies of $(m/2)^2$ add to $m^2$, giving $m^2\mid mp$. The same divisibility holds if $E=0$. Both contradict $1<m<p$.
+
+Put $D=A\cdot X$. Let $n$ be the sum of squares of
+$$
+ |D-p|,\quad |ay+cw-bx-dz|,\quad |az+dy-cx-bw|,\quad |aw+bz-dx-cy|.
+$$
+Expanding gives
+$$
+ n+2pD=mpN(X)+p^2,\qquad E+2mD=mp+m^2N(X).
+$$
+Hence $mn=pE$. Since $p$ is prime and $m<p$, we have $n=kp$ and $mk=E$. This gives $S(kp)$ with $0<k<m$, a contradiction. All absolute differences are expressible by adding the two truncated differences.
+
+Thus $S(p)$ holds for every odd prime, and $S(2)$ is immediate. Setting the shift in the first coordinate to zero gives Euler's identity $N(A)N(X)$ for the sum of the four squares, so representations multiply. A least counterexample to $S$ would exceed one. It has a prime divisor and a smaller quotient, both represented. This last bounded minimization avoids any list of prime factors.
 
 ## 10. Formal statements and verification
 
-The project fixes the arithmetic sentence and the target theory in `Target.lean`. Foundation's $I\Sigma_0$ is the base theory $\mathrm{PA}^{-}$ with the induction schema for the level-zero hierarchy. Foundation also defines $I\Delta_0$ and proves equivalence of these presentations. The equivalence used here is `IDeltaZero_equiv_ISigmaZero`. The application of completeness is to the original arithmetic language. All bounds, witness sizes, and inductions over model elements occur before that application. Quantification over models and formulas belongs to the metatheory.
+Foundation presents bounded induction both as $I\Sigma_0$ and as $I\Delta_0$. The formal equivalence used here is `IDeltaZero_equiv_ISigmaZero`. The module `Relativized/Language.lean` adds one binary symbol, the equality axioms for the expansion, the lifted arithmetic theory and bounded induction with parameters in the expanded language. `Relativized/Models.lean` proves the equivalence between first-order provability and truth in all the expansions used above. `Relativized/Targets.lean` defines (D) and (A) directly with the new atom.
+
+The shared argument is in the namespace `Relativized.Proof`. The interval proof takes a function with a bounded graph. Bounded minimization reduces the relational assertion to this form. After the two first-order conclusions in the expansion, `Interpretation.lean` and `Specialization.lean` implement §9.4. The arithmetic applications require only the specialized interface. All module names below are relative to `BoundedPrimes`, with the first two in its `Relativized` directory and the last in `FourSquares`.
 
 | Statement | Lean declaration | File |
 | --- | --- | --- |
-| Weak pigeonhole bound for each bounded graph, with all graph parameters universally closed | `pigeon_idelta0` | `PigeonSchema.lean` |
-| A collision for a total bounded relation on $[2b]$ into $[b]$ when $b>0$ | `double_pigeonhole_idelta0` | `PigeonSchema.lean` |
-| A prime above every element of any model | `primes_in_every_model` | `UnboundedPrimes.lean` |
-| The original target and the sentence for $I\Delta_0$ | `primes_target`, `unbounded_primes_idelta0` | `UnboundedPrimes.lean` |
-| The sentence with the divisor predicate expanded | `primes_expanded` | `PrimeStatements.lean` |
-| A prime in $(x,x^{11}]$ for $x\ge6$ | `prime_bound_idelta0` | `PrimeStatements.lean` |
+| Doubling for the free predicate (D) | `doubling_provable` | `Main.lean` |
+| Quantitative form (A), for each fixed exponent | `quantitative_provable` | `Main.lean` |
+| Arithmetic schema with parameters | `pigeon_idelta0` | `PigeonSchema.lean` |
+| Doubling for bounded arithmetic relations | `double_pigeonhole_idelta0` | `PigeonSchema.lean` |
+| Model inequality for short coefficients | `weak_pigeonhole` | `WeakPigeonhole.lean` |
+| A prime above every element | `unbounded_primes_idelta0` | `UnboundedPrimes.lean` |
+| Prime in $(x,x^{11}]$ for $x\ge6$ | `prime_bound_idelta0` | `PrimeStatements.lean` |
+| Representation by four squares | `four_squares_idelta0` | `Main.lean` |
 
-For example, the expanded conclusion is
+For example, the expanded arithmetic conclusion about primes is
 $$
  I\Delta_0\vdash\forall x\,\exists p\,\bigl(
  x<p\ \land\ 1<p\ \land\
  \forall d<p+1\,((\exists t<p+1\,\,p=dt)\to(d=1\lor d=p))\bigr).
 $$
-There is no assumption of total exponentiation, a separate counting principle or a pigeonhole axiom in this sentence or the theory. The proof of (A) is a schema indexed externally by the fixed exponent and the formula. It makes no assertion about a single truth predicate ranging over all formulas.
+The theory includes no assumption of total exponentiation or additional counting or pigeonhole principle. The expression $I\Delta_0(\mathsf R)\vdash$ refers to the first-order proof relation. The Lean proof uses completeness. Extracting a concrete first-order derivation tree is a separate task.
 
-**Verification record.** The project uses Lean 4.36.0 with Foundation pinned to commit `14119ba5988abb0b18853362c94f7cde76673b50`. The Lean declaration audit and kernel replay cover 1,473 named results. Nanoda 0.4.17, a separate type checker, accepted the export for the six principal conclusions and their dependencies, 15,859 declarations. The allowed Lean axioms are propositional extensionality, classical choice and quotient soundness. They are used in the metatheory. The archive contains the source, the statements printed by the checkers and a compressed export for inspection. These checks establish the formal statements against the specified definitions. The interpretation of the definitions, the correspondence of the exposition to the formal proof, and questions of attribution remain matters for human review.
+**Verification record.** With Lean 4.36.0 and Foundation at [commit 14119ba5](https://github.com/FormalizedFormalLogic/Foundation/tree/14119ba5988abb0b18853362c94f7cde76673b50), the audit accepted 1,556 named declarations and Lean replayed their exported proofs. Nanoda independently checked the ten principal conclusions and their dependencies, 16,242 declarations. Both checks allow propositional extensionality, classical choice and quotient soundness in the Lean metatheory. The project also checks that the prime and four-square conclusions depend on the quantitative theorem through arithmetic specialization. The correspondence of the formal definitions with the intended mathematics and the details of this exposition remain open to review.
+
+## 11. Propositional consequences and proof depth
+
+This section invokes the Paris–Wilkie translation externally. The Lean formalization ends with the first-order results of §10. In particular it contains no Frege proof generator.
+
+### 11.1. The doubling family
+
+By the translation theorem in Pudlák [11, Theorem 10.2.2], a proof in $I\Delta_0(\mathsf R)$ of the universal closure of a bounded formula gives Frege proofs of its propositional translations. For a fixed arithmetic proof their depth is bounded by a constant and their size by a polynomial in the numerical inputs. Bounded quantifiers expand to finite conjunctions or disjunctions. The atom $\mathsf R(i,j)$ becomes the variable $p_{ij}$.
+
+Apply this to (D) at $b=n>0$. Simplifying the numerical comparisons gives
+$$
+ \left(\bigwedge_{i<2n}\ \bigvee_{j<n} p_{ij}\right)
+ \quad\longrightarrow\quad
+ \bigvee_{\substack{i,i'<2n\\i\ne i'}}\ \bigvee_{j<n}
+          (p_{ij}\land p_{i'j}). \tag{18}
+$$
+This is the weak pigeonhole tautology, with no row uniqueness clauses. Equivalently one can keep pairs with $i<i'$ by contracting duplicates. The formula being translated contains the free predicate itself. An arithmetic schema proved separately for every bounded definition of a relation would not by itself supply this translation. The question of polynomial size for (18) is discussed in [12, end of §7]. The translation supplies no proof in the more restrictive system $\mathrm{Res}(\log)$ studied there.
+
+### 11.2. Smaller surpluses
+
+For a fixed positive integer $c$ and $n\ge2$ set
+$$
+ m=n+\left\lceil\frac{n}{(\log_2 n)^c}\right\rceil,\quad b=n,\quad X=2n,\quad a=c.
+$$
+Since $\lfloor\log_2(2n)\rfloor>\log_2 n$, we have $H^a(m-n)>n$. The factor two in $X$ ensures strictness even when the surplus needs no rounding. Use the actual numerical value of $H$ for the log graph in (A). All closed arithmetic parts are fixed bounded formulas on inputs polynomial in $n$. Their expansions can be evaluated from the leaves upwards by constant-depth polynomial-size derivations. The inequality is false, leaving (18) with $m$ in place of $2n$. For a floor instead of a ceiling, $X=n^2$ supplies slack for all sufficiently large $n$, since $H/\log_2 n$ tends to two and $n/(\log_2 n)^c$ tends to infinity.
+
+**Dependence on the exponent.** For each fixed $c$ the conclusion supplies some depth $h_c$ and a polynomial size bound depending on $c$. Buresh-Oppenheim, Beame, Pitassi, Raz and Sabharwal [13, Corollary 5.18] fix the depth $h$ and the exponent $s$ first, then obtain a surplus exponent $c$ excluding that depth even at size $2^{(\log_2 n)^s}$. Taking $s=2$ shows why a single depth for every $c$ would be untenable. In our argument changing the precision changes the bounds on table lengths and summations. The number of nested block constructions in §1.1 is fixed only after a length exponent has been chosen. We give no quantitative bound on the depth resulting from elimination of cuts.
+
+One can see a related obstruction directly for general short-sum formulas. Set $Y=2^H$ and ask for the parity of the sum of $N=H^k$ independent bits $\mathsf R(i,0)$. For fixed $k$, take a bounded graph of the exact sum using only numerical parameters independent of the oracle and bounded by fixed powers of $Y$. Test whether the resulting sum is odd. Expansion and restriction of the other oracle atoms give an unbounded-fan-in AND/OR circuit with input negations and size $Y^{O_k(1)}=2^{O_k(N^{1/k})}$. At a fixed depth $d\ge2$, Håstad's parity lower bound [14] requires size $2^{\Omega_d(N^{1/(d-1)})}$. Thus the depths of these parity tests cannot be bounded independently of $k$. This observation concerns the summation construction. It gives no lower bound for proofs of the doubling family itself.
 
 ## References
 
@@ -715,3 +843,13 @@ There is no assumption of total exponentiation, a separate counting principle or
 [8] M. Sudan, L. Trevisan and S. Vadhan. [Pseudorandom generators without the XOR lemma](https://people.csail.mit.edu/madhu/papers/1999/stv-journ.pdf). *Journal of Computer and System Sciences* 62 (2001), 236–266.
 
 [9] S. R. Buss. [First-order proof theory of arithmetic](https://mathweb.ucsd.edu/~sbuss/ResearchWeb/handbookII/ChapterII.pdf). *Handbook of Proof Theory* (1998), Chapter II, especially p. 98 on the bounded graph of exponentiation.
+
+[10] A. Berarducci and B. Intrigila. [Combinatorial principles in elementary number theory](https://doi.org/10.1016/0168-0072(91)90096-5). *Annals of Pure and Applied Logic* 55 (1991), 35–50.
+
+[11] P. Pudlák. [The lengths of proofs](https://users.math.cas.cz/~pudlak/length.pdf). *Handbook of Proof Theory* (1998), §10.2, especially Theorem 10.2.2 and the preceding relational example.
+
+[12] Y. Alekseev, S. Gryaznov, D. Itsykson, T. Pitassi, R. Robere and I. Tzameret. [Hard instances for strong semantic proof systems](https://eccc.weizmann.ac.il/report/2026/316/). ECCC TR26-316 (2026), §7.
+
+[13] J. Buresh-Oppenheim, P. Beame, T. Pitassi, R. Raz and A. Sabharwal. [Bounded-depth Frege lower bounds for weaker pigeonhole principles](https://homes.cs.washington.edu/~beame/papers/wphp.pdf). *SIAM Journal on Computing* 34 (2004), 261–276.
+
+[14] J. Håstad. Parity lower bound (1986). See the [lecture notes on the switching lemma](https://people.csail.mit.edu/rrw/cs294-2018/ac0-switching-lemma.pdf), Theorem 1.2.

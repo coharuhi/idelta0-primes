@@ -8,23 +8,7 @@ open scoped FFL.FirstOrder.Arithmetic FFL.FirstOrder.Bounding
 
 variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
 
-variable {N l L b i j z y x u v a d k m n S K J r : V}
-variable {T : V → V → V} {W : V → V → V → V} {hn : Exponential (2*l) N}
-variable {f g : V → V} {A C : V → Prop}
-
-variable {M p q e c t s u' r' y' z' a' B D w h : V}
-variable {hm : Exponential (2*r) M} {U : V → V → V} {Y : V → V → V → V}
-variable {F : WordField b} {C₀ : V → V}
-
-variable {α β : V}
-
-variable {Z E ω Θ : V} {P Q : V → V → V}
-
-variable {h₀ : V}
-
-variable {G : V → V → V → V} {δ γ y₀ y₁ i₀ : V}
-
-
+variable {m p : V}
 variable {R : V → V → Prop}
 
 theorem bounded_pick (dR : 𝚺ᴬ₀.DefinableRel R) (p : V) :
@@ -67,8 +51,8 @@ theorem relational_compression (dR : 𝚺ᴬ₀.DefinableRel R)
 theorem relational_weak_pigeonhole (dR : 𝚺ᴬ₀.DefinableRel R)
     (total : ∀ x < m, ∃ y < p, R x y)
     (disjoint : ∀ x < m, ∀ z < m, ∀ y < p, R x y → R z y → x = z)
-    (X : V) (a : ℕ) : (log X)^a*m ≤ ((log X)^a+1)*p := by
-  obtain ⟨_,cf⟩ := relational_compression dR total disjoint
-  exact weak_pigeonhole cf (brief_of_bound le_rfl)
+    (X : V) (a : ℕ) : (log X)^a*m ≤ ((log X)^a+1)*p :=
+  Relativized.relational_of_quantitative (Relativized.quantitative_provable a)
+    dR total disjoint X
 
 end FFL.FirstOrder.Arithmetic.BoundedPrimes

@@ -1,0 +1,28 @@
+{
+  "export_file_path": "endpoints.ndjson",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.doubling_provable",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.quantitative_provable",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.pigeon_idelta0",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.double_pigeonhole_idelta0",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.primes_target",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.unbounded_primes_idelta0",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.primes_expanded",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.prime_bound_idelta0",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_idelta0",
+    "FFL.FirstOrder.Arithmetic.BoundedPrimes.four_squares_bounded_idelta0"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false
+  },
+  "print_success_message": true
+}

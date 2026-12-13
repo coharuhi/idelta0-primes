@@ -1,4 +1,4 @@
-import BoundedPrimes.Tree
+import BoundedPrimes.PolySum
 
 /-!
 The width of a level is the leading power of two in any of its

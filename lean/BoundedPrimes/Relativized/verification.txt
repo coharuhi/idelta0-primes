@@ -1,0 +1,80 @@
+Relativized WPHP in IΔ₀(R) · Lean 4.36.0
+
+Excerpts from bash scripts/verify.sh --replay
+Build completed successfully (3107 jobs).
+Axiom reports accepted for 2782 declarations
+Kernel replay passed for the exported declarations.
+
+Excerpts from lake env lean CI/MainAxioms.lean
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.theory : FFL.FirstOrder.Theory Relativized.lang :=
+𝗘𝗤 Relativized.lang ∪ (FFL.FirstOrder.Theory.lMap Relativized.embed 𝗜𝚺₀ ∪ Relativized.scheme)
+def FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.scheme : FFL.FirstOrder.Theory Relativized.lang :=
+FFL.FirstOrder.Arithmetic.InductionScheme Relativized.lang (ℬ[<, Relativized.lang].Hierarchy 𝚺 0)
+@Relativized.Proof.iff_defined : ∀ {V : Type u_1} [inst : FFL.ORingStructure V] [inst_1 : Relativized.Oracle V] {k : ℕ}
+  {A B : (Fin k → V) → Prop},
+  Relativized.level.Definable A → Relativized.level.Definable B → Relativized.level.Definable fun v => A v ↔ B v
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.Proof.iff_defined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Relativized.oracle_bound : ∀ {V : Type u_1} [inst : FFL.ORingStructure V] [inst_1 : Relativized.Oracle V]
+  [inst_2 : V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] [V↓[Relativized.lang] ⊧* Relativized.scheme] {m b : V},
+  Relativized.Total m b →
+    ¬Relativized.Collision m b →
+      ∀ (X : V) (a : ℕ), FFL.FirstOrder.Arithmetic.log X ^ a * m ≤ (FFL.FirstOrder.Arithmetic.log X ^ a + 1) * b
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.oracle_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Relativized.oracle_collision : ∀ {V : Type u_1} [inst : FFL.ORingStructure V] [inst_1 : Relativized.Oracle V]
+  [inst_2 : V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀] [V↓[Relativized.lang] ⊧* Relativized.scheme] {b : V},
+  0 < b → Relativized.Total (b + b) b → Relativized.Collision (b + b) b
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.oracle_collision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Relativized.doubling_provable : Relativized.theory ⊢ Relativized.doubling
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.doubling_provable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Relativized.quantitative_provable : ∀ (a : ℕ), Relativized.theory ⊢ Relativized.quantitative a
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.quantitative_provable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Relativized.recovered_pigeon_idelta0 : ∀ {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 2},
+  ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ → ∀ (d : ℕ), 𝗜𝚫₀ ⊢ pigeonSentence φ d
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.recovered_pigeon_idelta0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Relativized.recovered_double_pigeonhole_idelta0 : ∀ {φ : FFL.FirstOrder.ArithmeticSemiformula ℕ 2},
+  ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 φ → 𝗜𝚫₀ ⊢ doublePigeon φ
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.recovered_double_pigeonhole_idelta0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Relativized.recovered_weak_pigeonhole : ∀ {V : Type u_1} [inst : FFL.ORingStructure V] [inst_1 : V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
+  {m r : V} {f : V → V} {p : V}, Compression m p f → Brief r → r * m ≤ (r + 1) * p
+'FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.recovered_weak_pigeonhole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Same Lean type after the leading hypothesis for FFL.FirstOrder.Arithmetic.BoundedPrimes.pigeon_idelta0
+Same Lean type after the leading hypothesis for FFL.FirstOrder.Arithmetic.BoundedPrimes.double_pigeonhole_idelta0
+Same unconditional Lean type for FFL.FirstOrder.Arithmetic.BoundedPrimes.pigeon_idelta0 and FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.recovered_pigeon_idelta0
+Same unconditional Lean type for FFL.FirstOrder.Arithmetic.BoundedPrimes.double_pigeonhole_idelta0 and FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.recovered_double_pigeonhole_idelta0
+Same unconditional Lean type for FFL.FirstOrder.Arithmetic.BoundedPrimes.weak_pigeonhole and FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.recovered_weak_pigeonhole
+The transfers use the original sentences and are independent of the old WPHP proofs.
+
+Nanoda on the export from BoundedPrimes.Relativized.Main
+theorem FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.doubling_provable :
+  FFL.Entailment.Entails FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.theory
+    FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.doubling :=
+  _
+
+theorem FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.quantitative_provable (a : Nat) :
+  FFL.Entailment.Entails FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.theory
+    (FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized.quantitative a) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 15581 declarations with no errors

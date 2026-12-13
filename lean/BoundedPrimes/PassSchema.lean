@@ -10,6 +10,11 @@ namespace FFL.FirstOrder.Arithmetic.BoundedPrimes
 
 open scoped FFL.FirstOrder.Arithmetic FFL.FirstOrder.Bounding
 
+open Relativized.Proof (firstThreshold firstScale firstBits firstAlphabet ceilingLog
+  first_threshold first_design)
+
+attribute [local instance] emptyDesignOracle emptyDesignInduction
+
 variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₀]
 
 def passSpec (K : ℕ) : ArithmeticFormula ℕ :=

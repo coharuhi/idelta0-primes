@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check a closed proof export without building or loading the project oleans.
+# Run after a successful Lake build. Check a fresh export of all ten conclusions.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 case "${1:-nanoda}" in
@@ -19,25 +19,28 @@ case "${1:-nanoda}" in
     ;;
   *) echo "Usage: bash scripts/check-certificate.sh [nanoda|lean]" >&2; exit 2 ;;
 esac
-(
-  cd certificate
-  sha256sum -c SHA256SUMS
-)
+# Export the compiled project once. The same list drives both the export and
+# the declaration-presence checks. No archived proof can mask a source change.
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-gzip -dc certificate/endpoints.ndjson.gz > "$work/endpoints.ndjson"
-cp certificate/check.json "$work/"
+cp scripts/nanoda.json "$work/check.json"
+mapfile -t names < <(python3 -c 'import json; print(*json.load(open("scripts/nanoda.json"))["pp_declars"], sep="\n")')
+test "${#names[@]}" -eq 10
+lake env leanexport BoundedPrimes -- "${names[@]}" > "$work/endpoints.ndjson"
+test -s "$work/endpoints.ndjson"
 (
   cd "$work"
   if [[ "${1:-nanoda}" = nanoda ]]; then
     "$tool" check.json | tee output.txt
-    for n in primes_target unbounded_primes_idelta0 primes_expanded prime_bound_idelta0 pigeon_idelta0 double_pigeonhole_idelta0; do
-      grep -Fq "theorem FFL.FirstOrder.Arithmetic.BoundedPrimes.$n " output.txt || {
-        echo "Missing theorem in checker output: $n" >&2; exit 1; }
+    for name in "${names[@]}"; do
+      grep -Fq "theorem $name " output.txt || {
+        echo "Missing theorem in checker output: $name" >&2
+        exit 1
+      }
     done
     grep -Eq 'Checked [0-9]+ declarations with no errors' output.txt
   else
-    "$tool" --from-export endpoints.ndjson
+    "$tool" --silent --from-export endpoints.ndjson
+    echo 'Lean kernel replay passed for the ten conclusions.'
   fi
 )
-
