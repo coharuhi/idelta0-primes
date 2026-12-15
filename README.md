@@ -1,6 +1,6 @@
 # The relativized weak pigeonhole principle and unbounded primes
 
-**[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Formal statements](lean/STATEMENTS.md) · [Lean verification](lean/verification.txt) · [LK proof of unbounded primes](lk/)
+**[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Lean statements](lean/STATEMENTS.md) · [Lean verification](lean/verification.txt) · [LK proofs](lk/) · [Exact LK statements](lk/STATEMENTS.md)
 
 **Research draft · Revision 16, citation update · 13 December 2026**
 
@@ -44,7 +44,7 @@ The [proof guide](lean/BoundedPrimes/Relativized/) traces the common argument. [
 
 Independent review of the statements and exposition is welcome. The Lean results concern first-order provability. Section 11 discusses the Paris–Wilkie translation and the dependence of Frege depth on the fixed exponent. The Lean project does not verify that translation or the standalone LK checkers.
 
-The [standalone LK proof](lk/) establishes unbounded primes and the $x^{11}$ bound directly in $I\Delta_0$. It includes the specialized pigeonhole argument, with no WPHP assumption. The certificate shares subproofs and uses two [derived rules for bounded summation](lk/admissibility.md). To restore the certificate and replay it, run `cd lk && python3 restore.py && python3 verify.py` with Python 3.11 or later and g++ with C++17 support.
+The [standalone LK proofs](lk/) start with **relativized WPHP** in $I\Delta_0(R)$, the $2n$-to-$n$ result for an arbitrary binary relation. A separate certificate proves unbounded primes and the $x^{11}$ bound in $I\Delta_0$. See the [exact statements](lk/STATEMENTS.md) and [verification commands](lk/README.md#quick-start). Both certificates share subproofs and use two [derived rules for bounded summation](lk/admissibility.md).
 
 ## Rebuilding and earlier versions
 

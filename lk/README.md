@@ -1,93 +1,52 @@
-# Unbounded primes in $I\Delta_0$
+# Relativized weak pigeonhole principle (WPHP)
 
-**15 December 2026 · Direct sequent derivation**
+**[Read the exact statements the checker verifies](STATEMENTS.md)** · [Check the formulas in Python](statements.py)
 
-[Restore and verify the proof](#verification) from a checkout of this repository.
+**Main theorem.** In $I\Delta_0(R)$, suppose $n>0$ and each of $2n$ inputs is related by $R$ to at least one of $n$ outputs. Then two distinct inputs share an output. The relation $R$ is arbitrary. It may occur in bounded induction formulas. This is the **doubling** form of WPHP.
 
-The last instruction of `certs/unbounded.lk` selects the singleton sequent
+**Application.** A second proof in $I\Delta_0$ gives a prime above every number and a prime in $(a,a^{11}]$ whenever $a\ge 6$. It includes the needed pigeonhole argument in the language of arithmetic. [How WPHP yields primes](PRIMES.md)
 
-$$
- \forall n\;\exists p\;(n<p\land \operatorname{Prime}(p)).
-$$
+## Quick start
 
-A second closed sequent gives the quantitative bound
-
-$$
- \forall a\;\bigl(6\le a\to
-    \exists p\le a^{11}\;(a<p\land \operatorname{Prime}(p))\bigr).
-$$
-
-Here the prime condition is literally
-
-$$
- 1<p\ \land\ \forall d<p+1\;
- \bigl((\exists t<p+1\;p=d\cdot t)\to(d=1\lor d=p)\bigr).
-$$
-
-The power is a fixed product of eleven factors. The proof uses the language of arithmetic, with no free predicate, total exponentiation, completeness principle or WPHP axiom. Both sentences have no assumptions. The checker reads the two separately proved projections at references 616353 and 616356 after the last `keep` instruction. Their conjunction has reference 616350.
-
-## Reduction
-
-Write $[r]=\{z:0\le z<r\}$. For $a\ge6$, put $x=a^{10}$ and $e=\lfloor\log_2 a\rfloor$. Assume there is no prime in $(a,a^{11}]$. Every prime divisor of any row $x+i$, $i<a$, is then at most $a$. Each row has at least $9e$ bit positions. The proof constructs a bounded relation from $[9ae]$ to $[8ae]$ that is total and has no collision.
-
-Euclid's lemma follows from bounded minimization. Suppose $p\mid xy$ and $p\nmid y$. Let $u$ be the least positive multiplier with $p\mid uy$, using $p$ itself as an upper bound. Division by $u$ shows that the remainder of any other such multiplier again gives a multiple of $p$ when multiplied by $y$. Minimality makes this remainder zero. Thus $u\mid p$ and $u\mid x$. Since $u\ne 1$, we have $u=p$.
-
-The proof avoids a code for a complete factorization. It represents a power of $p$ by a positive integer all of whose prime divisors equal $p$, allowing one. For each prime $p$ and positive $y$, choose the largest divisor $M$ of $y$ whose prime factors are all smaller than $p$. For each power $v$ of $p$ with $pv\mid y$, the step from $Mv$ to $Mvp$ supplies a logarithmic interval. Write $L(t)=\lfloor\log_2 t\rfloor$. Every $j<L(y)$ has a representation
-$$
- j=L(Mv)+h,\qquad 0\le h\le L(p).
-$$
-To find one, take the least prime cutoff for which a supported divisor has log greater than $j$, then the least power causing that crossing. Conversely, for a given row, the number $2L(Mv)+h$ determines the step and the offset. Indeed it is strictly below $2L(Mvp)$, and successive steps are ordered. Doubling the width pays for the possible rounding unit.
-
-For each prime $p\le a$, select the first row with maximal $p$-power divisor. If $i$ is the selected row for the chosen step, encode its prime and $j$, using code zero for two and $(p-1)/2$ otherwise. This block has size $(\lfloor a/2\rfloor+1)9e$.
-
-Otherwise let $t$ be that selected row, $u=pv$ and $T=u(\lfloor a/u\rfloor+1)$. Both $x+i$ and $x+t$ are divisible by $u$. Use $d=i-t$ when $i>t$, and $d=T+i-t$ when $i<t$. Then $u\mid d$ and $1\le d\le a$. For the second case, $t-i\ge u$ gives the upper bound. Transport the same step to $d$, replacing $M$ by the corresponding prior divisor $N$ of $d$. Encode $d-1$ and $2L(Nv)+h$ in the second block, of size $2ae$. Decoding recovers $p,v,h$, hence $t$ and then $i$ because $T>a$. The original prior divisor is unique, so $j$ is recovered too.
-
-Finally
-$$
-   (\lfloor a/2\rfloor+1)9e+2ae\le8ae
-$$
-for $a\ge6$. Three applications of the product argument to doubling give the needed $9:8$ result, including equality. Its full derivation is specialized to the arithmetic relation. Taking $a=n+6$ gives unboundedness.
-
-## Verification
-
-From the repository root, use Python 3.11 or later with the standard `lzma` module and g++ with C++17 support. Allow about 1 GiB of disk space for the restored files and several GiB of RAM for each large replay. Run them sequentially.
+From the repository root, run the following with Python 3.11 or later and g++ with C++17 support. Allow about 2 GiB of disk space and several GiB of RAM.
 
 ```sh
 cd lk
+python3 verify.py targets
 python3 restore.py
-sha256sum -c SHA256SUMS
 python3 verify.py
-python3 verify.py python
 ```
 
-The [restoration script](restore.py) joins the numbered parts in `packed/`, decompresses the xz streams and uses [columns.cpp](columns.cpp) to turn columns of reference differences back into plain text. It checks SHA-256 before installing each file. An existing file with a different hash stops restoration. The proof checkers read the restored text directly.
+The first check compares the small goal files and the [displayed mathematics](STATEMENTS.md) with the same Python specification. Restoration unpacks the two proof files and checks their SHA-256 digests. The last command checks the full WPHP proof first, then the prime proof.
 
-The first replay checks five LK templates, derives two summation rules from the compact definition record, and then checks the full proof with the C++ verifier. It reconstructs both target formulas, checks their conjunction and each projection, and rejects any oracle declaration. The Python replay independently checks the final statement using the surface rules.
+To check just one result after restoration, use the corresponding command from `lk/`.
 
-```sh
-python3 verify.py primitive
-python3 verify.py negative
-python3 rebuild.py
-python3 rebuild.py --full
-```
+| Command | What it checks | Certificate |
+| --- | --- | --- |
+| `python3 verify.py wphp` | Relativized $2n$-to-$n$ WPHP for arbitrary $R$ | `certs/wphp.lk` |
+| `python3 verify.py primes` | Both prime statements and their conjunction, with no $R$ | `certs/unbounded.lk` |
 
-The primitive check includes the 616,284-inference arithmetic reduction from the exact specialized WPHP sentence to both prime statements. This reduction has no summation rules. The full proof discharges that WPHP premise. Negative tests deliberately change targets or a rule side condition. The small rebuild writes the reduction in a fresh directory. The full rebuild also regenerates the WPHP instance and joins the proofs. Allow about 2 GiB of temporary disk space for a default full rebuild, more when retaining all outputs.
+The stronger [quantitative WPHP schema](../lean/BoundedPrimes/Relativized/Main.lean) is proved in the Lean project. The WPHP certificate here proves doubling.
 
-The generator uses the earlier closed doubling proof as an input. Supply it with `python3 rebuild.py --doubling /path/to/doubling_full.lk` or use the bundled lossless difference file. The latter restores the original doubling proof from the shared portion of the two files and verifies its SHA-256 before use. The proof checker needs neither the previous archive nor this reconstruction.
+## What the checker does
 
-## Scope of verification
+The [C++ checker](prime_verify.cpp) builds the expected formulas independently of the proof writers. It checks the inferences in order and requires the selected sequent to contain exactly the expected formula. In the WPHP proof, `end 47053` selects that sequent after the last `keep`. The [proof format](FORMAT.md) explains how references work.
 
-| Item | Count |
-|---|---:|
-| Proof bytes | 843,552,623 |
-| Shared proof inferences | 26,209,275 |
-| Explicit bounded induction instances | 2,733 |
-| Syntax declarations | 9,541,405 |
-| Short and wide summation uses | 3,087 and 32 |
-| Oracle declarations in the final stream | 0 |
+Both certificates use one-sided LK with shared subproofs, arithmetic axioms, bounded induction and [two derived rules for bounded summation](admissibility.md). The default replay checks five LK templates and derives the rule patterns before using them. The files retain the two derived rules. The checkers and their expansion procedure have no formal verification in Lean or PRA.
 
-The proof format is one-sided LK with arithmetic axioms, bounded induction and two derived rules for bounded summation. The admissibility argument uses finite definitions and bounded predicate substitution. The compressed proof has not been physically expanded into a primitive-only LK file. The checkers and expansion procedure have not been formally verified in PRA.
+| | Relativized WPHP | Primes |
+| --- | ---: | ---: |
+| Shared proof inferences | 25,545,588 | 26,209,275 |
+| Bounded induction instances | 2,681 | 2,733 |
+| Syntax declarations | 9,373,184 | 9,541,405 |
+| Short / wide summation uses | 3,087 / 32 | 3,087 / 32 |
+| Declarations of $R$ | 124 | 0 |
+| Proof bytes | 822,334,725 | 843,552,623 |
 
-Full proof SHA-256
+## Other checks
 
-`a20f253b8230c24468a6a4a5fe2fe2f85a09fec747948f3c34b0b43ef2018e5b`
+- `python3 verify.py wphp-python` and `python3 verify.py python` replay the respective final sequents with the separate Python implementation of the surface rules. The latter selects unboundedness. Use `primes` to check both projections.
+- `python3 verify.py negative` tests rejection of changed statements and invalid inferences.
+- `sha256sum -c SHA256SUMS` checks the [file digests](SHA256SUMS) after restoration.
+
+The two proofs share most of their text. To save space, [restore.py](restore.py) first unpacks the prime certificate, then [recovers](relay.cpp) the original WPHP certificate using the stored differences. This is a storage dependency only. Once restored, the WPHP replay reads its own proof and goal. It needs no prime theorem or proof as a premise.

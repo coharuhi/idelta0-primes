@@ -34,6 +34,14 @@ def expand(parts, dest, decoder):
                 raise RuntimeError(f'Could not decode {dest.name}')
 
 
+def unpack_wphp(directory, base, changes, dest):
+    """Undo the lossless differencing used to store two related text files."""
+    relay = directory / 'relay'
+    subprocess.run(['g++', '-O3', '-std=c++17', ROOT / 'relay.cpp', '-o', relay], check=True)
+    with dest.open('xb') as out:
+        subprocess.run([relay, 'unpack', base, changes], stdout=out, check=True)
+
+
 def main():
     hashes = {}
     for line in (ROOT / 'SHA256SUMS').read_text().splitlines():
@@ -49,13 +57,19 @@ def main():
 
     with tempfile.TemporaryDirectory(dir=CERTS) as tmp:
         decoder = Path(tmp) / 'columns'
+        # Both inputs must already be restored and verified before applying the delta.
+        wphp = CERTS / 'wphp.lk'
+        parts[wphp] = []
         for target, pieces in parts.items():
             if not target.exists():
-                if target.suffix == '.lk' and not decoder.exists():
+                if target != wphp and target.suffix == '.lk' and not decoder.exists():
                     subprocess.run(['g++', '-O3', '-std=c++17', ROOT / 'columns.cpp',
                                     '-o', decoder], check=True)
                 stage = Path(tmp) / target.name
-                expand(pieces, stage, decoder)
+                if target == wphp:
+                    unpack_wphp(Path(tmp), CERTS / 'unbounded.lk', CERTS / 'doubling.changes', stage)
+                else:
+                    expand(pieces, stage, decoder)
                 check(stage, hashes[target])
                 # Publish only a complete file and never replace an existing one.
                 target.hardlink_to(stage)

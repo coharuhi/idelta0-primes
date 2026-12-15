@@ -1,6 +1,6 @@
 // Replay ordinary LK with two bounded definitions supplied by trace_check.py.
 // Requires the driver to provide only freshly validated patterns.
-// No numerical formula or growth depth is built into this checker.
+// The requested conclusions are constructed here independently of the files.
 // Equality of expressions and contexts always compares the complete data.
 #include <algorithm>
 #include <array>
@@ -174,7 +174,15 @@ struct Signature {
         while(!fs.empty()){f=both(fs.back(),f);fs.pop_back();}
         return f;
     }
-    // Build the two exact sentences with no dependence on any input definitions.
+    // Build the exact sentences independently of the .goal files and proof writers.
+    Id wphp(){
+        Id n=name(141),x=name(142),z=name(143),y=name(144);
+        Id twice=sum(n,n);
+        Id xy=build('R',x,y),zy=build('R',z,y);
+        Id total=every(x,twice,some(y,n,xy));
+        Id collision=some(x,twice,some(z,twice,some(y,n,ands({xy,zy,-eq(x,z)}))));
+        return all(n,implies(lt(zero,n),implies(total,collision)));
+    }
     Id prime(Id p){
         Id d=name(3320),t=name(3319);
         Id divides=some(t,succ(p),eq(p,times(d,t)));
@@ -244,6 +252,8 @@ struct Row {
 };
 
 struct Verifier:Signature {
+    const bool relativized;
+    explicit Verifier(bool allow_R):relativized(allow_R){}
     struct Instruction {char op;List args;};
     struct Pattern {vector<Instruction> code; Bits reserved;};
     map<char,Pattern> validated;
@@ -357,7 +367,8 @@ struct Verifier:Signature {
                 break;
             }
             case 'R':
-                throw runtime_error("oracle letter in arithmetic proof");
+                require(relativized,"oracle letter in arithmetic proof");
+                [[fallthrough]];
             case '+':case '*':case '=':case '<':case 'E':case '|':
                 row.arity(2);result=build(c,lookup(a[0]),lookup(a[1]));break;
             default:return false;
@@ -474,16 +485,24 @@ struct Verifier:Signature {
 };
 int main(int argc,char** argv){
     try{
-        Verifier checker;
-        require(argc==5,"usage: verifier S.rule G.rule unbounded.goal unbounded.lk");
+        // The original four-argument invocation always checks pure arithmetic.
+        const bool wphp=argc==6 && string_view(argv[5])=="--wphp";
+        require(argc==5 || wphp,"usage: verifier S.rule G.rule goal proof [--wphp]");
+        Verifier checker(wphp);
         checker.read_pattern('S',argv[1]);
         checker.read_pattern('G',argv[2]);
         Id goal=checker.read(argv[3]);
-        require(goal==checker.unbounded(),"wrong statement of unboundedness");
-        checker.read(argv[4],goal);
-        require(checker.proof(616353)==List{checker.bound()},"missing a^11 bound");
-        require(checker.proof(616350)==List{checker.both(checker.bound(),goal)},"joint theorem missing");
-        cout<<"Verified both arithmetic sentences, including the a^11 bound. No R declarations.\n";
+        if(wphp){
+            require(goal==checker.wphp(),"wrong statement of relativized WPHP");
+            checker.read(argv[4],goal);
+            cout<<"Verified relativized WPHP (2n to n) in I-Delta-0(R).\n";
+        }else{
+            require(goal==checker.unbounded(),"wrong statement of unboundedness");
+            checker.read(argv[4],goal);
+            require(checker.proof(616353)==List{checker.bound()},"missing a^11 bound");
+            require(checker.proof(616350)==List{checker.both(checker.bound(),goal)},"joint theorem missing");
+            cout<<"Verified both arithmetic sentences, including the a^11 bound. No R declarations.\n";
+        }
         cout<<"OK  "<<checker.steps<<" inferences, "<<checker.ind<<" bounded inductions, "
             <<checker.expr.size()-1<<" declarations, "<<checker.shorts<<" S and "
             <<checker.wides<<" G instantiations, "<<checker.keeps<<" keep lists\n";

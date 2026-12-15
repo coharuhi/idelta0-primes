@@ -7,6 +7,7 @@ file or proof writer is consulted during verification of the final result.
 """
 import argparse,hashlib,shutil,subprocess,sys,tempfile
 from pathlib import Path
+from restore import unpack_wphp
 root=Path(__file__).resolve().parent
 inputs=['log_total_full','log_rules_full','restrict','product_step']
 base_hash='1c93db734e46194b5c90fc2580823e20dec72161e42a2633bb80f37a43f126ab'
@@ -25,11 +26,8 @@ def compare(path,want):
     if actual!=want:raise ValueError(f'{path} hash mismatch {actual}')
     print('SHA-256 verified',path.name,actual,flush=True)
 def restore(d,full):
-    runner=d/'relay'
-    subprocess.run(['g++','-O3','-std=c++17',root/'relay.cpp','-o',runner],check=True)
     path=d/'doubling_full.lk'
-    with path.open('xb') as out:
-        subprocess.run([runner,'unpack',full,root/'certs/doubling.changes'],check=True,stdout=out)
+    unpack_wphp(d,full,root/'certs/doubling.changes',path)
     return path
 def reproduce(d,args):
     certs=d/'certs'

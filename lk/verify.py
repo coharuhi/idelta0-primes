@@ -1,61 +1,71 @@
-"""Recheck both arithmetic statements from scratch, without importing proof writers."""
-import argparse,sys,subprocess,tempfile
+"""Check the relativized WPHP and its arithmetic application without proof writers."""
+import argparse
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
 import targets
-from targets import root,certs
+from targets import root, certs
 
-def compile_and_replay(proof):
-    with tempfile.TemporaryDirectory() as work:
-        d=Path(work)
-        def run(*args):subprocess.run(args,check=True)
-        run(sys.executable,root/'trace_check.py',root/'rules.dag',d)
-        verifier=d/'verify'
-        run('g++','-std=c++17','-Wall','-Wextra','-Wpedantic','-O3',root/'prime_verify.cpp','-o',verifier)
-        run(verifier,d/'S.rule',d/'G.rule',certs/'unbounded.goal',proof)
 
-def negative():
-    # Keep the proof intact and change only the requested conclusion. Each
-    # run must reach the end instruction and fail there, not crash en route.
-    import check as c
-    route,goals=targets.primitive()
-    path=certs/'implication.lk'
-    with path.open('rb') as f:lines=sum(1 for _ in f)
-    def reject(name,goal):
-        try:c.read(path,goal)
-        except ValueError as ex:
-            if str(path)+':'+str(lines)+':' not in str(ex):raise
-            print('rejected at final inference:',name,flush=True)
-            return
-        raise RuntimeError('accepted '+name)
-    for name,args in [
-        ('exponent ten',dict(degree=10)),('cutoff five',dict(cutoff=5)),
-        ('nonstrict lower bound',dict(strict=False)),('omitted p>1',dict(require_large=False))]:
-        reject(name,c.IF(route,targets.goals(**args)['joint']))
-    reject('omitted WPHP premise in the reduction',goals['joint'])
-    reject('negated WPHP premise',c.IF(-route,goals['joint']))
+def build_checker(directory):
+    subprocess.run([sys.executable, root / 'trace_check.py', root / 'rules.dag', directory],
+                   check=True)
+    verifier = directory / 'verify'
+    subprocess.run(['g++', '-std=c++17', '-Wall', '-Wextra', '-Wpedantic', '-O3',
+                    root / 'prime_verify.cpp', '-o', verifier], check=True)
+    return [verifier, directory / 'S.rule', directory / 'G.rule']
+
+
+def replay(names, proof=None, python=False):
     with tempfile.TemporaryDirectory() as work:
-        f=Path(work)/'bad.lk'
-        f.write_text('v 91\n0\n< 1 2\nE 1 3\nind 1 4\nend 1\n')
-        try:c.read(f,goals['unbounded'])
-        except ValueError as ex:
-            if ':5:' not in str(ex):raise
-            print('rejected unbounded induction matrix',flush=True)
-        else:raise RuntimeError('accepted bad induction')
+        checker = None
+        for name in names:
+            stem = 'wphp' if name == 'wphp' else 'unbounded'
+            goal = certs / (stem + '.goal')
+            path = proof or certs / (stem + '.lk')
+            if not path.is_file():
+                raise SystemExit(f'Missing {path}. Run python3 restore.py first.')
+            print(f'Checking {name} with {path.name}', flush=True)
+            if python:
+                subprocess.run([sys.executable, root / 'replay_shared.py', goal, path], check=True)
+            else:
+                if checker is None:
+                    checker = build_checker(Path(work))
+                flags = ['--wphp'] if name == 'wphp' else []
+                subprocess.run([*checker, goal, path, *flags], check=True)
+
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',nargs='?',default='full',choices=['full','python','primitive','negative','definitions','targets'])
-    parser.add_argument('--proof',type=Path,default=certs/'unbounded.lk')
-    args=parser.parse_args()
-    if args.stage=='primitive':return targets.primitive()
-    if args.stage=='negative':return negative()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('stage', nargs='?', choices=[
+        'all', 'wphp', 'primes', 'full', 'targets', 'primitive', 'negative',
+        'definitions', 'python', 'wphp-python'],
+        help='default: both proofs. "full" and "python" retain the original prime modes.')
+    parser.add_argument('--proof', type=Path, help='alternative certificate for one replay')
+    args = parser.parse_args()
+    stage = args.stage or ('primes' if args.proof else 'all')
+    if args.proof and stage not in ('wphp', 'primes', 'full', 'python', 'wphp-python'):
+        parser.error('--proof requires a single proof replay')
+    if stage == 'negative':
+        import negative
+        return negative.run(build_checker)
+    if stage == 'primitive':
+        return targets.primitive()
     targets.match()
-    if args.stage=='targets':return
-    if args.stage=='definitions':
+    if stage == 'targets':
+        print('Statements only. No proof inferences replayed.')
+        return
+    if stage == 'definitions':
         with tempfile.TemporaryDirectory() as d:
-            return subprocess.run([sys.executable,root/'trace_check.py',root/'rules.dag',d],check=True)
-    if args.stage=='python':
-        return subprocess.run([sys.executable,root/'replay_shared.py',certs/'unbounded.goal',args.proof],check=True)
-    compile_and_replay(args.proof)
-if __name__=='__main__':main()
+            return subprocess.run([sys.executable, root / 'trace_check.py', root / 'rules.dag', d],
+                                  check=True)
+    if stage == 'all':
+        return replay(['wphp', 'primes'])
+    name = 'wphp' if stage in ('wphp', 'wphp-python') else 'primes'
+    replay([name], args.proof, python=stage in ('python', 'wphp-python'))
 
+
+if __name__ == '__main__':
+    main()

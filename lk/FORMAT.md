@@ -1,6 +1,6 @@
 # The proof language
 
-Each file is ASCII text, one instruction per line. A goal file supplies the closed formula to be proved. The proof file is checked separately. Neither can load code or introduce inference rules. The primitive checker is `check.py`. The unbounded primes file also uses the two derived summation rules described in `admissibility.md`. The replay driver `verify.py` derives both rules before checking that file.
+Each file is ASCII text, one instruction per line. A goal file supplies the closed formula to be proved. The proof file is checked separately. Neither can load code or introduce inference rules. The primitive checker is `check.py`. The [WPHP and prime certificates](STATEMENTS.md) also use the two [derived summation rules](admissibility.md). The default replay in `verify.py` derives both rules before checking either proof.
 
 ## Read a complete proof in nine lines
 
