@@ -78,7 +78,7 @@ $$
  Q_d(t,v)=\exists u\le t\ \bigl[u=t\land
  (u<N+1\to P_*(0,u,v))\land (u<N+1\lor v=0)\bigr].
 $$
-The clipping template applied at $L=p_d,A=p_dK$ under $\Gamma,p_dK<B,N\le p_d$ gives the three graph conditions for $Q_d$ with cap $NK$, the zero condition and the addition condition at every $t<N$. The derivation record in `rules.dag` is checked by `trace_check.py` with the rules in `schema_kernel.py`. It composes and instantiates the five proofs, using 46 bounded definitions in dependency order. The C++ replay uses the resulting patterns. The second replay in Python constructs the two summation statements directly.
+The clipping template applied at $L=p_d,A=p_dK$ under $\Gamma,p_dK<B,N\le p_d$ gives the three graph conditions for $Q_d$ with cap $NK$, the zero condition and the addition condition at every $t<N$. The [rule generator](derive_rules.py) writes `certs/rules.dag`. This derivation record is checked by `trace_check.py` with the rules in `schema_kernel.py`. It composes and instantiates the five proofs, using 46 bounded definitions in dependency order. The C++ replay uses the resulting patterns. The second replay in Python constructs the two summation statements directly.
 
 An occurrence of the surface declaration
 ```text
@@ -88,4 +88,4 @@ denotes $Q_{17}(t,v)$ with $W(i,r)$ defined by $F$. The declaration `G` uses $Q_
 
 For a `sum` or `wide` inference, instantiate the just-proved implication with the displayed weight and terms. The reserved variables of the rule are checked fresh for every argument. For every other inference apply §1 to the definitions. Reordering or retaining sequents changes no derivability assertion. The final closed formula contains neither abbreviation, so the resulting ordinary derivation proves precisely the original target.
 
-This is a proof of admissibility and a description of a finite expansion. The 26,209,275 figure counts the shared surface proof only.
+This is a proof of admissibility and a description of a finite expansion. The reported inference counts refer to the shared proofs with the two derived rules retained.

@@ -1,0 +1,12 @@
+use budgets/actual capacity/descend capacity/smooth cost/common_anchor curves/level selection/sums words/tile
+
+bitappend curves/tape
+involution curves/tape lanes shear_change shear_prefix
+lanes curves/tape
+reset curves/tape panels/cube
+shear_change curves/tape shear_prefix togglepath
+shear_prefix curves/tape xormask
+singlemask bitappend curves/tape
+suffix_tree curves/tape reset
+togglepath curves/tape singlemask
+xormask curves/tape panels/cube

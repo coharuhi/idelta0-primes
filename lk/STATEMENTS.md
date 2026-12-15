@@ -20,7 +20,7 @@ $$
 \forall n\,((0 < n) \to (\operatorname{Total}(n) \to \operatorname{Collision}(n)))
 $$
 
-Run `python3 verify.py wphp` after [restoring the certificates](README.md#quick-start). The checker requires this formula alone in the sequent selected by `end`. The [stronger logarithmic bound](../lean/BoundedPrimes/Relativized/Main.lean) is a separate Lean result.
+Run [`python3 prove.py wphp`](README.md#quick-start) to generate and check it from source. The checker requires this formula alone in the sequent selected by `end`. The [stronger logarithmic bound](../lean/BoundedPrimes/Relativized/Main.lean) is a separate Lean result.
 
 ## Application · Primes in $I\Delta_0$
 
@@ -42,7 +42,7 @@ $$
 \forall k\,\exists p\,((k < p) \land \operatorname{Prime}(p))
 $$
 
-Here $a^{11}$ abbreviates eleven factors of $a$. Run `python3 verify.py primes` to check each result and [their conjunction](certs/joint.goal) with the bound first.
+Here $a^{11}$ abbreviates eleven factors of $a$. Run `python3 prove.py` to generate both proofs and check each result and [their conjunction](certs/joint.goal) with the bound first.
 
 ## How to audit the statements
 

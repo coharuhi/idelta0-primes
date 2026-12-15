@@ -1,0 +1,16 @@
+prior = {}
+modules = {}
+modules['install_interval'] = []
+modules['install_projection'] = []
+modules['install_factory'] = []
+modules['guarded_factory'] = ['install_factory']
+modules['rank_book'] = []
+modules['root_book'] = ['rank_book']
+modules['main_trees'] = ['rank_book', 'root_book']
+modules['all_forests'] = ['main_trees']
+modules['forest_bounds'] = ['rank_book', 'main_trees', 'all_forests', 'install_projection']
+modules['all_levels'] = ['rank_book', 'main_trees', 'forest_bounds']
+modules['interval_close'] = ['rank_book', 'all_levels', 'install_interval']
+modules['family_bridge'] = []
+modules['materialized'] = ['drift_closed', 'top_arithmetic', 'guarded_factory']
+modules['doubling_full'] = []

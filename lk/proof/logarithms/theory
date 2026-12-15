@@ -1,0 +1,8 @@
+use binary/columns budgets/actual capacity/descend capacity/smooth curves/level forests/forest limits/sized logarithms/catalog periods/locations selection/sums states/places words/tile
+
+binary_log binary/ceiling
+log_exists ?binary/wordplaces ?binary_log ?limits/advance_rank ?limits/no_wrap ?limits/parameters ?top/top_indices ?walk/block_index ?walk/number_masks ?walk/radix_gap ?walk/short_index
+log_rules ?binary/wordplaces ?binary_log ?limits/advance_rank ?limits/no_wrap ?limits/parameters ?log_exists ?log_total ?top/top_indices ?walk/block_index ?walk/number_masks ?walk/radix_gap ?walk/short_index
+log_rules_full binary/wordplaces binary_log limits/advance_rank limits/no_wrap limits/parameters log_exists log_rules log_total top/top_indices walk/block_index walk/number_masks walk/radix_gap walk/short_index = combine_streams log_rules out
+log_total ?binary/wordplaces ?binary_log ?limits/advance_rank ?limits/no_wrap ?limits/parameters ?log_exists ?top/top_indices ?walk/block_index ?walk/number_masks ?walk/radix_gap ?walk/short_index
+log_total_full binary/wordplaces binary_log limits/advance_rank limits/no_wrap limits/parameters log_exists log_total top/top_indices walk/block_index walk/number_masks walk/radix_gap walk/short_index = combine_streams log_total out

@@ -1,5 +1,7 @@
 """Regression tests. Each malformed input must fail at the intended check."""
+import json
 from pathlib import Path
+import sys
 import subprocess
 import tempfile
 
@@ -77,6 +79,29 @@ def main_targets(work, goals, build_checker):
         wrong.write_text(goal.read_text().replace(original, replacement))
         reject(label, lambda: targets.match_goal(wrong, goals['wphp']), 'wrong statement')
         fail(label + ' (C++)', wrong, 'wrong statement of relativized WPHP', '--wphp')
+
+    # Attack the derived rules before the checker reaches the final sequent.
+    for rule in ('sum', 'wide'):
+        header = '0\n1\nv 100\nv 101\n= 3 4\n'
+        proof.write_text(header + f'{rule} 1 1 1 1 1 1 3 3 5\nend 1\n')
+        fail(rule + ' with aliased weight variables', goal, 'weight variables', '--wphp')
+        proof.write_text(header + f'E 4 5\n{rule} 1 1 1 1 1 1 3 4 6\nend 1\n')
+        fail(rule + ' with unbounded weight', goal, 'unbounded input', '--wphp')
+        proof.write_text(header + f'v 240\n{rule} 6 1 1 1 1 1 3 4 5\nend 1\n')
+        fail(rule + ' with a captured parameter', goal, 'capture by schema binder', '--wphp')
+
+    # A well-formed formula cannot replace the proved conclusion of a fold.
+    rows = [json.loads(line) for line in (certs / 'rules.dag').read_text().splitlines()]
+    first_hyp = next(row[1] for row in rows if row[0] == 'assume')
+    first_fold = next(row for row in rows if row[0] == 'fold')
+    first_fold[-1] = first_hyp
+    bad_trace = work / 'altered.dag'
+    bad_trace.write_text(''.join(json.dumps(row) + '\n' for row in rows))
+    result = subprocess.run([sys.executable, root / 'trace_check.py', bad_trace, work],
+                            capture_output=True, text=True)
+    if result.returncode == 0 or 'definition does not unfold' not in result.stderr:
+        raise RuntimeError(f'unexpected fold check result {result.stderr}')
+    print('Rejected changed summation derivation', flush=True)
 
     proof.write_text('v 91\n0\n< 1 2\nE 1 3\nind 1 4\nend 1\n')
     reject('unbounded induction matrix', lambda: c.read(proof, goals['unbounded']), ':5:')

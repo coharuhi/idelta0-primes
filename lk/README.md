@@ -1,60 +1,91 @@
 # Relativized weak pigeonhole principle (WPHP)
 
-**[Read the exact statements the checker verifies](STATEMENTS.md)** · [Check the formulas in Python](statements.py)
+**[See the exact statements that the checker verifies](STATEMENTS.md)** · [Python specification](statements.py)
 
-**Main theorem.** In $I\Delta_0(R)$, suppose $n>0$ and each of $2n$ inputs is related by $R$ to at least one of $n$ outputs. Then two distinct inputs share an output. The relation $R$ is arbitrary. It may occur in bounded induction formulas. This is the **doubling** form of WPHP.
+**Main theorem.** In $I\Delta_0(R)$, let $n>0$. If each of $2n$ inputs is related by $R$ to at least one of $n$ outputs, two distinct inputs share an output. The relation $R$ is arbitrary and may occur in bounded induction formulas. This is the **doubling** form of WPHP. The [stronger quantitative schema](../lean/BoundedPrimes/Relativized/Main.lean) is in the separate Lean development.
 
-**Application.** A second proof in $I\Delta_0$ gives a prime above every number and a prime in $(a,a^{11}]$ whenever $a\ge 6$. It includes the needed pigeonhole argument in the language of arithmetic. [How WPHP yields primes](PRIMES.md)
+**Application.** A second proof in $I\Delta_0$ gives a prime above every number and a prime in $(a,a^{11}]$ whenever $a\ge 6$. It includes the required pigeonhole argument in the language of arithmetic. [How WPHP yields primes](PRIMES.md)
+
+**Proof format.** The certificates use one-sided LK with bounded induction, shared subproofs and [two derived rules for bounded sums](#what-s-and-g-mean). They retain those rules as macros. A fully expanded primitive LK file would require a further expansion step.
 
 ## Quick start
 
-From the repository root, use Git, Python 3.11 or later with the standard lzma module, and g++ with C++17 support. Allow about 2 GiB of disk space and several GiB of RAM.
+From the repository root, on Linux with Python 3.11 or later and g++ with C++17 support, run
 
 ```sh
 cd lk
 python3 verify.py targets
-python3 restore.py
-python3 verify.py
+python3 example.py
+python3 prove.py
 ```
 
-The first check compares the small goal files and the [displayed mathematics](STATEMENTS.md) with the same Python specification. Restoration reads the archived certificates from local Git history or fetches them from GitHub if missing. It checks SHA-256 before installing each file. The last command checks the full WPHP proof first, then the prime proof.
+The first command checks the displayed formulas against the small goal files. The second prints and checks an eight-inference proof of equality symmetry. The third generates and checks both full proofs offline. A shallow clone or a source download suffices. No Lean installation, previous proof, Git history or network connection is needed.
 
-To check just one result after restoration, use the corresponding command from `lk/`.
+Budget roughly an hour for a full build and replay on a machine like the one used for testing (Linux, four writers, about 10 GiB of RAM). Allow several GiB of temporary disk space. Use `--jobs 1` to serialize the writers. The default is three workers. The build reclaims intermediate proofs after their last use and removes the remaining temporary files on exit.
 
-| Command | What it checks | Certificate |
-| --- | --- | --- |
-| `python3 verify.py wphp` | Relativized $2n$-to-$n$ WPHP for arbitrary $R$ | `certs/wphp.lk` |
-| `python3 verify.py primes` | Both prime statements and their conjunction, with no $R$ | `certs/unbounded.lk` |
+## Inspect the proof text
 
-The stronger [quantitative WPHP schema](../lean/BoundedPrimes/Relativized/Main.lean) is proved in the Lean project. The WPHP certificate here proves doubling.
+| Command from `lk/` | Result |
+| --- | --- |
+| `python3 prove.py wphp --emit` | Generate and check WPHP, keeping `certs/wphp.lk` and the summation inputs |
+| `python3 prove.py --emit` | Generate and check both proofs, also keeping `certs/unbounded.lk` and the reduction |
+| `python3 verify.py` | Replay both saved proofs independently of the writers |
+| `python3 verify.py wphp` or `python3 verify.py primes` | Replay one saved proof |
+| `python3 prove.py rules` | Build and check the two derived summation rules alone |
+| `python3 prove.py reduction` | Generate and check the prime reduction with its WPHP premise explicit |
+
+For a smaller example from the actual proof, generate just the restriction lemma. The first command only generates it. The second checks the emitted inferences against the emitted formula.
+
+```sh
+python3 prove.py --lemma amplification/restrict
+python3 check.py certs/amplification/restrict.goal certs/amplification/restrict.lk
+head -n 40 certs/amplification/restrict.lk
+```
+
+Use `python3 prove.py --list` for all module names. The final theorem checks have their own independently specified targets.
+
+## From tactics to LK
+
+[example.py](example.py) shows the interface. In [write.py](write.py), a `Fact` tracks a formula, its open hypotheses and the inference that proves the sequent. Functions such as `intro`, `cases`, `rw`, `apply` and `induction` emit the corresponding LK steps. [Arithmetic](arithmetic.py), [polynomial identities](polynomial.py) and [bounded summation](derive_rules.py) build on these operations.
+
+The [proof modules](proof/) are organized by subject. Each chapter's `theory` lists its lemma writers and their inputs. A name imports a proof, while `?` requests only its formula. A `use` line resolves shared Python module names. An optional `=` gives a custom writer invocation with `out` for the output file. Prefixes `+` and `~` request pruning with the C++ and Python compactors respectively.
+
+The [last WPHP step](proof/doubling/doubling_full.py) closes the hypotheses of [the concrete argument](proof/doubling/materialized.py) by cuts. The [linker](proof/logarithms/combine_streams.py) follows the [lemma dependencies](proof/doubling/catalog.py). The [compactor](proof/compact_large.cpp) shares identical subproofs and eliminates unreachable steps. The [prime application](concrete.py) substitutes an arithmetic formula for the relation and [joins the proofs](assemble.py).
+
+## What S and G mean
+
+Both are abbreviations for bounded formulas. Write $F(i,r)$ for the graph of a weight $w(i)=r$. With the other arguments suppressed, $S(t,v)$ or $G(t,v)$ says that $v$ is the prefix sum at $t$, for $t\le N$. The corresponding proof instructions are `sum` and `wide`.
+
+Each instruction proves a **conditional** statement. Its hypotheses include the coding conditions on $h,B,U,b$, total and single-valued weights below $B$ with cap $K$, and enough room for both the length and the sum. Under these hypotheses the prefix value $P(t)$ exists uniquely below $B$, is at most $NK$, and satisfies
+
+$$
+P(0)=0,\qquad P(t+1)=P(t)+w(t)\quad(t<N).
+$$
+
+The length bounds come from a fixed number of squarings. Set $p_0=h$ and $p_{d+1}=p_d p_d$. The short rule uses $d=17$ and the wide rule $d=42$. Both require $N\le p_d$ and $p_d K<B$. Each $p_d$ here is a fixed multiplication term. There is no assumption that arbitrary exponentiation or arbitrary summation is total.
+
+[The derivation](derive_rules.py) starts from five primitive LK proofs, composes the growth step with itself and records the explicit bounded definitions and substitutions. [The admissibility argument](admissibility.md) explains how to eliminate the abbreviations, including inside induction and equality steps. Neither final statement contains either abbreviation.
 
 ## What the checker does
 
-The [C++ checker](prime_verify.cpp) builds the expected formulas independently of the proof writers. It checks the inferences in order and requires the selected sequent to contain exactly the expected formula. In the WPHP proof, `end 47053` selects that sequent after the last `keep`. The [proof format](FORMAT.md) explains how references work.
+The [C++ checker](prime_verify.cpp) constructs the expected conclusions independently and checks the inferences in order. Each final sequent must contain exactly the expected formula. Arithmetic replay rejects any declaration of $R$. See [the text format](FORMAT.md) for the syntax, proof references and `keep` instructions.
 
-Both certificates use one-sided LK with shared subproofs, arithmetic axioms, bounded induction and [two derived rules for bounded summation](admissibility.md). The default replay checks five LK templates and derives the rule patterns before using them. The files retain the two derived rules. The checkers and their expansion procedure have no formal verification in Lean or PRA.
+The default [verification command](verify.py) first checks the five templates with [open_lk.py](open_lk.py). It then [replays the rule derivation](trace_check.py) using [schema_kernel.py](schema_kernel.py) and passes the resulting patterns to the C++ checker. At each use the checker validates the arguments and instantiates the corresponding implication. Running the C++ binary with externally supplied patterns would skip the derivation check.
+
+This adds the bounded-definition and substitution machinery to the trusted code. The run does not replay a primitive expansion of every macro occurrence. The elimination argument and the implementation have no separate formal verification in Lean or PRA.
+
+## Replay results
+
+Counts include the two derived rules as single inferences and count shared subproofs once.
 
 | | Relativized WPHP | Primes |
 | --- | ---: | ---: |
-| Shared proof inferences | 25,545,588 | 26,209,275 |
+| Shared proof inferences | 25,532,571 | 26,196,270 |
 | Bounded induction instances | 2,681 | 2,733 |
-| Syntax declarations | 9,373,184 | 9,541,405 |
-| Short / wide summation uses | 3,087 / 32 | 3,087 / 32 |
-| Declarations of $R$ | 124 | 0 |
-| Proof bytes | 822,334,725 | 843,552,623 |
+| Syntax declarations | 9,358,542 | 9,526,763 |
+| `sum` / `wide` uses | 3,087 / 32 | 3,087 / 32 |
+| Proof bytes | 822,011,995 | 843,117,589 |
 
-## Where the proof data comes from
+The WPHP file selects `end 33653` after the last `keep`. In the prime file the conjunction and the two projections have references 616350, 616353 and 616356 after the last `keep`. The final `end` selects unboundedness.
 
-The checkout contains text files for the LK code, statements, rule derivation and checksums. The compressed certificates remain in [the original commit](https://github.com/coharuhi/idelta0-primes/tree/38eb9c277adae435db4aba890c5e99cdf3a54ae1/lk/packed). Use a shallow clone if you only want the current sources and statements.
-
-- A normal clone already has the proof data in Git history. Use `python3 restore.py --offline` to forbid downloads.
-- In a shallow clone or a downloaded source archive, `python3 restore.py` fetches the pinned commit into a temporary directory. It verifies the [compressed parts](PACKED.sha256) before decoding them and the [restored files](SHA256SUMS) afterwards.
-- The [prime generator](PRIMES.md#rebuilding-the-application) takes the relativized proof and earlier lemmas as inputs. A complete build of WPHP from source alone is still missing. Restoration recovers existing proof bytes. Verification checks the actual inferences.
-
-The two proofs share most of their text. To save space, [restore.py](restore.py) first unpacks the prime certificate, then [recovers](relay.cpp) the original WPHP certificate using the stored differences. Once restored, the WPHP checker can run with the prime certificate removed.
-
-## Other checks
-
-- `python3 verify.py wphp-python` and `python3 verify.py python` replay the respective final sequents with the separate Python implementation of the surface rules. The latter selects unboundedness. Use `primes` to check both projections.
-- `python3 verify.py negative` tests rejection of changed statements and invalid inferences.
-- `sha256sum -c SHA256SUMS` checks the [file digests](SHA256SUMS) after restoration.
+After `python3 prove.py --emit`, use `python3 verify.py negative` for rejection tests and `sha256sum -c SHA256SUMS` to compare file digests. The separate Python replays are `python3 verify.py wphp-python` and `python3 verify.py python`. The latter checks the final unboundedness sequent. The C++ replay also checks the bound and conjunction.

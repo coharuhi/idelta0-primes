@@ -1,0 +1,14 @@
+use capacity/descend capacity/places capacity/smooth interpolation/curves interpolation/product interpolation/restriction interpolation/slots words/tile
+
+append curves/tape evaluate
+basis calibrate curves/tape
+calibrate curves/tape product
+determined curves/tape quotient
+evaluate curves/horner curves/tape
+grid curves/tape interpolate
+interpolate basis curves/tape
+linear append curves/tape
+product curves/tape restriction
+quadratic curves/tape linear
+quotient curves/tape grid
+restriction curves/tape quadratic

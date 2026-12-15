@@ -1,0 +1,5 @@
+use capacity/compact capacity/cutoff capacity/descend capacity/places capacity/smooth capacity/tile
+
+~maximum8 = capacity 8 out
+~product = smooth product out
+~square product

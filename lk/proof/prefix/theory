@@ -1,0 +1,5 @@
+use capacity/descend capacity/smooth decoding/actual decoding/sums prefix/common_anchor words/tile
+
+clip decoding/step = chain out clip
+grow decoding/step = chain out grow
+seed decoding/base = chain out seed

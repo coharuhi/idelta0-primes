@@ -1,0 +1,10 @@
+use capacity/compact capacity/descend capacity/places capacity/smooth curves/curves curves/horner curves/level curves/slots prediction/tile
+
+~base
+~curves
+~extension
+~horner tape
+~packageproof curves horner parity shortlist signs/signs
+~parity base extension
+~shortlist signs/factor tape
+~tape

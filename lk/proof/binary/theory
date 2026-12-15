@@ -1,0 +1,59 @@
+use affine/layers binary/columns binary/compact binary/horner budgets/actual capacity/descend capacity/smooth cost/common_anchor curves/level forests/forest limits/sized selection/sums states/places words/tile
+
+adddegree ?binaryring ?leading masks/bitappend
+annihilator ?adddegree ?binaryring ?divisionpoly ?divorder ?domainlaws ?factorbound ?leading ?muldegree ?uniqueqr
+binary_layers curves/tape states/decoded_layers
+binaryring ringstep
+bitgraph ceiling masks/bitappend panels/cube
+bitscan masks/bitappend
+bitshift
+ceiling panels/cube
+channel ?adddegree ?binaryring ?divisionpoly ?domainlaws ?factorbound ?leading ?muldegree ?residue ?uniqueqr
+clockbudget clockmarks ranks/rank_step
+clockmarks
+clockmin clockmarks
+clocksquare clockmarks
+coefficient bitscan masks/bitappend
+compact separated = compact certs/separated.lk out
+degreebudget ?adddegree ?annihilator ?binaryring ?divisionpoly ?divisorblock ?divorder ?domainlaws ?factorbound ?gaincount ?leading ?muldegree ?newdivisor ?primarygain ?primarypoly ?primepoly ?uniqueqr curves/tape maskstep
+divisionpoly ?adddegree ?binaryring ?factorbound ?leading ?muldegree
+divisorblock ?adddegree ?annihilator ?binaryring ?divisionpoly ?divorder ?domainlaws ?factorbound ?leading ?muldegree ?newdivisor ?primarygain ?primarypoly ?primepoly ?uniqueqr
+divisorcount ?adddegree ?annihilator ?binaryring ?degreebudget ?divisionpoly ?divisorblock ?divorder ?domainlaws ?factorbound ?gaincount ?leading ?muldegree ?newdivisor ?primarygain ?primarypoly ?primepoly ?uniqueqr curves/tape maskstep states/lift_height
+divisorcover ?adddegree ?annihilator ?binaryring ?degreebudget ?divisionpoly ?divisorblock ?divisorcount ?divorder ?domainlaws ?exceptionmass ?factorbound ?gaincount ?leading ?muldegree ?newdivisor ?primarygain ?primarypoly ?primepoly ?rowcover ?rowgap ?rowshift ?uniqueqr curves/tape
+divorder ?adddegree ?binaryring ?divisionpoly ?domainlaws ?factorbound ?leading ?muldegree ?uniqueqr
+domainlaws ?adddegree ?binaryring ?factorbound ?leading ?muldegree
+exceptionmass ?adddegree ?annihilator ?binaryring ?degreebudget ?divisionpoly ?divisorblock ?divisorcount ?divorder ?domainlaws ?factorbound ?gaincount ?leading ?muldegree ?newdivisor ?primarygain ?primarypoly ?primepoly ?rowcover ?rowgap ?rowshift ?uniqueqr curves/tape states/column_injection
+factorbound ?adddegree ?binaryring ?leading ?muldegree
+final iterated = compact certs/iterated.lk out
+gaincount ?adddegree ?annihilator ?binaryring ?divisionpoly ?divisorblock ?divorder ?domainlaws ?factorbound ?leading ?muldegree ?newdivisor ?primarygain ?primarypoly ?primepoly ?uniqueqr curves/tape
+horner bitshift ceiling coefficient horner_bits masks/bitappend polyops
+horner_bits bitshift coefficient
+interleave panels/cube
+iterated compact curves/tape machine
+leading ceiling
+letterrun lettertape
+lettertape lettertest states/radix_cut
+lettertest states/radix_cut
+machine adddegree binaryring channel divisionpoly domainlaws factorbound leading muldegree program residue residue_letter transducer uniqueqr wordplaces
+maskstep curves/tape
+muldegree ?adddegree ?binaryring ?leading
+newdivisor ?adddegree ?annihilator ?binaryring ?divisionpoly ?divorder ?domainlaws ?factorbound ?leading ?muldegree ?primarypoly ?primepoly ?uniqueqr
+observe ?adddegree ?annihilator ?binaryring ?degreebudget ?divisionpoly ?divisorblock ?divisorcount ?divisorcover ?divorder ?domainlaws ?exceptionmass ?factorbound ?gaincount ?leading ?muldegree ?newdivisor ?primarygain ?primarypoly ?primepoly ?residue ?residue_separation ?rowcover ?rowgap ?rowshift ?uniqueqr curves/tape interleave
+polylinear bitshift ceiling masks/bitappend polyops
+polyops bitgraph coefficient masks/bitappend
+primarygain ?adddegree ?annihilator ?binaryring ?divisionpoly ?divorder ?domainlaws ?factorbound ?leading ?muldegree ?newdivisor ?primarypoly ?primepoly ?uniqueqr
+primarypoly ?adddegree ?annihilator ?binaryring ?divisionpoly ?divorder ?domainlaws ?factorbound ?leading ?muldegree ?primepoly ?uniqueqr
+primepoly ?adddegree ?annihilator ?binaryring ?divisionpoly ?divorder ?domainlaws ?factorbound ?leading ?muldegree ?uniqueqr
+probes adddegree annihilator binaryring curves/tape degreebudget divisionpoly divisorblock divisorcount divisorcover divorder domainlaws exceptionmass factorbound gaincount leading muldegree newdivisor observe primarygain primarypoly primepoly residue residue_separation rowcover rowgap rowshift uniqueqr
+program transducer
+residue ?adddegree ?binaryring ?divisionpoly ?domainlaws ?factorbound ?leading ?muldegree ?uniqueqr
+residue_letter ?adddegree ?binaryring ?channel ?divisionpoly ?domainlaws ?factorbound ?leading ?muldegree ?residue ?uniqueqr
+residue_separation ?adddegree ?annihilator ?binaryring ?degreebudget ?divisionpoly ?divisorblock ?divisorcount ?divisorcover ?divorder ?domainlaws ?exceptionmass ?factorbound ?gaincount ?leading ?muldegree ?newdivisor ?primarygain ?primarypoly ?primepoly ?residue ?rowcover ?rowgap ?rowshift ?uniqueqr curves/tape
+ringstep horner polylinear polyops
+rowcover ?adddegree ?binaryring ?factorbound ?leading ?muldegree
+rowgap ?adddegree ?annihilator ?binaryring ?degreebudget ?divisionpoly ?divisorblock ?divisorcount ?divorder ?domainlaws ?factorbound ?gaincount ?leading ?muldegree ?newdivisor ?primarygain ?primarypoly ?primepoly ?uniqueqr curves/tape maskstep
+rowshift ?adddegree ?binaryring ?factorbound ?leading ?muldegree
+separated binary_layers curves/tape limits/no_wrap limits/parameters probes ranks/indexed ranks/short_double
+transducer letterrun states/radix_cut
+uniqueqr ?adddegree ?binaryring ?factorbound ?leading ?muldegree
+wordplaces clockbudget clockmin clocksquare

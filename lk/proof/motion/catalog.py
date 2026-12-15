@@ -1,0 +1,16 @@
+prior = {}
+modules = {}
+modules['path_vertex'] = []
+modules['snapshots'] = []
+modules['test_height'] = []
+modules['motion_cuts'] = []
+modules['scalar_thresholds'] = []
+modules['motion_sums'] = ['snapshots', 'motion_cuts', 'test_height']
+modules['motion_paths'] = ['motion_sums']
+modules['path_endpoints'] = ['motion_paths']
+modules['path_roles'] = []
+modules['walk_instance'] = []
+modules['walk_supply'] = []
+modules['walk_scalars'] = ['walk_supply']
+modules['walk_full'] = ['walk_instance', 'walk_scalars']
+modules['local_energy'] = []

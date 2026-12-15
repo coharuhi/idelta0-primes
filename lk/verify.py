@@ -10,7 +10,7 @@ from targets import root, certs
 
 
 def build_checker(directory):
-    subprocess.run([sys.executable, root / 'trace_check.py', root / 'rules.dag', directory],
+    subprocess.run([sys.executable, root / 'trace_check.py', certs / 'rules.dag', directory],
                    check=True)
     verifier = directory / 'verify'
     subprocess.run(['g++', '-std=c++17', '-Wall', '-Wextra', '-Wpedantic', '-O3',
@@ -26,7 +26,7 @@ def replay(names, proof=None, python=False):
             goal = certs / (stem + '.goal')
             path = proof or certs / (stem + '.lk')
             if not path.is_file():
-                raise SystemExit(f'Missing {path}. Run python3 restore.py first.')
+                raise SystemExit(f'Missing {path}. Run python3 prove.py --emit first.')
             print(f'Checking {name} with {path.name}', flush=True)
             if python:
                 subprocess.run([sys.executable, root / 'replay_shared.py', goal, path], check=True)
@@ -59,7 +59,7 @@ def main():
         return
     if stage == 'definitions':
         with tempfile.TemporaryDirectory() as d:
-            return subprocess.run([sys.executable, root / 'trace_check.py', root / 'rules.dag', d],
+            return subprocess.run([sys.executable, root / 'trace_check.py', certs / 'rules.dag', d],
                                   check=True)
     if stage == 'all':
         return replay(['wphp', 'primes'])

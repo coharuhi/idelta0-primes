@@ -1,0 +1,18 @@
+use alignment/indexed arrays/product budgets/actual capacity/descend capacity/places capacity/smooth cost/common_anchor curves/curves curves/level curves/slots grid/coordinates selection/sums slots/cells wiring/forest words/tile
+
+bond ?permutations/flipped ?second curves/tape masks/xormask projected wiring/freeplacements
+canopy ?wiring/joined curves/tape pin seedrate sibling
+doublepass ?permutations/flipped bond curves/tape lattice second = doublepass out certs/doublepass.goal
+endtag curves/tape
+extreme summation/rounded
+fixedrate capacity/square extreme
+lattice ?bond ?second curves/tape permutations/flipped = lattice out certs/lattice.goal
+metered ?doublepass ?permutations/flipped curves/tape endtag seedrate storage/wordform
+pin ?wiring/joined curves/tape seedrate
+portable ?wiring/joined alignment/commute canopy curves/tape masks/xormask
+projected curves/tape slots/slotlaws storage/wordform
+registered ?doublepass ?permutations/flipped curves/tape metered
+second ?permutations/flipped curves/tape portable wiring/joined = second out certs/second.goal
+seedrate ?wiring/joined curves/tape summation/seedcost valued
+sibling ?wiring/joined curves/tape slots/slotlaws
+valued curves/tape fixedrate summation/rootavg

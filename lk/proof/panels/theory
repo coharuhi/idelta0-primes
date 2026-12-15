@@ -1,0 +1,14 @@
+use arrays/product budgets/actual capacity/descend capacity/smooth cost/common_anchor panels/locations panels/placement selection/sums words/tile
+
+bitblocks curves/tape rankslots slots/ranks
+compressed cube curves/tape storage/positions
+cube curves/tape masks/bitappend
+locations compressed curves/tape placement
+maskedtable curves/tape packedpanel restrictions
+packedpanel bitblocks curves/tape panel
+panel cube curves/tape locations
+placement curves/tape
+rankslots curves/tape
+realpanel curves/tape maskedtable
+restrictions curves/tape slots/column
+twotables budgets/bothdesigns capacity/square curves/tape realpanel

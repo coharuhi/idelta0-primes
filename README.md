@@ -46,6 +46,8 @@ Independent review of the statements and exposition is welcome. The Lean results
 
 The [standalone LK proofs](lk/) start with **relativized WPHP** in $I\Delta_0(R)$, the $2n$-to-$n$ result for an arbitrary binary relation. A separate certificate proves unbounded primes and the $x^{11}$ bound in $I\Delta_0$. See the [exact statements](lk/STATEMENTS.md) and [verification commands](lk/README.md#quick-start). Both certificates share subproofs and use two [derived rules for bounded summation](lk/admissibility.md).
 
+Run `cd lk` followed by `python3 prove.py` to generate and check both proofs offline from source. Add `--emit` to keep the inspectable LK text. [A short example](lk/example.py) shows how the tactics work.
+
 ## Rebuilding and earlier versions
 
 Run `bash scripts/build-paper.sh` in the repository root with Pandoc 3, pdfLaTeX, Latin Modern and the standard TeX Live LaTeX extras installed. The [Markdown paper](idelta0-primes-proof.md) is the sole source for the PDF. For Lean, see the [build and verification instructions](lean/README.md).

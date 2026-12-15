@@ -30,16 +30,8 @@ for $a\ge6$. Three applications of the product argument to doubling give the nee
 
 ## Rebuilding the application
 
-Run these commands from `lk/` after restoration.
+From `lk/`, run `python3 prove.py reduction` to generate and check the implication from the exact arithmetic WPHP instance to the two prime statements. Its 616,284 inferences use only the primitive calculus. This step leaves the [pigeonhole premise](certs/route.goal) explicit.
 
-```sh
-python3 verify.py primitive
-python3 rebuild.py
-python3 rebuild.py --full
-```
+Run `python3 prove.py` for the full proof. The build first generates relativized WPHP from the [proof library](proof/). It substitutes the arithmetic relation throughout that derivation, proves the premise by the product argument, then uses a cut to obtain the conjunction. The C++ replay checks the conjunction and each projection as a singleton sequent. It rejects every declaration of the extra predicate in the arithmetic proof.
 
-The first command checks the reduction, including a 616,284-inference derivation of the implication from the exact arithmetic WPHP instance to the two prime statements. The reduction uses no summation rules. Checking the implication alone leaves its premise to be proved. The complete prime certificate also proves that premise.
-
-The small rebuild regenerates the reduction. A full rebuild also specializes the existing relativized proof, joins the proofs, and checks the resulting files by SHA-256. It takes the doubling certificate as an input. Use `python3 rebuild.py --doubling certs/wphp.lk` to supply the restored file directly. With `--full`, the script first recovers that same file from the lossless difference data. Allow about 2 GiB of temporary disk space, more if retaining the outputs.
-
-The C++ verifier checks the singleton sequents for the conjunction and both projections. Their proof references after the final `keep` are 616350 for the conjunction, 616353 for the bound and 616356 for unboundedness. The final `end` selects unboundedness. The checker rejects every declaration of the extra predicate in this certificate.
+With `--emit`, the build retains the final LK certificate and the reduction. Use `python3 verify.py primitive` to replay the saved reduction or `python3 verify.py primes` to replay the full arithmetic proof.

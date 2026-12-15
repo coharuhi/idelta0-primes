@@ -1,0 +1,11 @@
+use alignment/indexed arrays/product budgets/actual capacity/descend capacity/places capacity/smooth cost/common_anchor curves/curves curves/level curves/slots grid/coordinates selection/sums slots/cells wiring/forest words/tile
+
+dominance ?passes/doublepass ?permutations/flipped curves/tape linearorder synchronized_tree
+linearorder curves/tape
+pairednodes alignment/commute curves/tape masks/xormask
+summed_tree curves/tape
+synchronized_tree ?passes/doublepass ?passes/registered ?permutations/flipped curves/tape masks/xormask widechildren
+thresholds curves/tape summed_tree
+widechildren curves/tape slots/slotlaws
+wordxor ?passes/doublepass ?permutations/flipped curves/tape dominance xorcompare
+xorcompare curves/tape linearorder masks/xormask pairednodes

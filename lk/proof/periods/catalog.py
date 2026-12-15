@@ -1,0 +1,37 @@
+prior = {}
+modules = {'placement': []}
+modules['relocate'] = []
+modules['rebase'] = []
+modules['decode_test'] = []
+modules['mixed_layout'] = []
+modules['precision175'] = []
+modules['plan175'] = []
+modules['common175'] = []
+modules['install175'] = []
+modules['pull175'] = ['install175']
+modules['trees175'] = ['plan175', 'pull175']
+modules['uniform175'] = []
+prior.update({'coordinates': [], 'mask_bounds': ['coordinates'], 'finite_edges': ['mask_bounds'],
+    'advance_rank': [], 'radix_gap': [], 'short_index': ['radix_gap', 'advance_rank'],
+    'block_index': ['radix_gap', 'advance_rank', 'short_index'], 'number_masks': ['block_index'],
+    'actual_indices': ['short_index', 'number_masks', 'wordplaces', 'no_wrap']})
+modules['mask_cover'] = []
+modules['covered_layout'] = ['actual_indices', 'rank_square']
+modules['covered_section'] = ['covered_layout', 'finite_edges', 'section_counts']
+modules['covered_energy'] = ['covered_section', 'centered_point']
+modules['cube_section'] = []
+modules['site175'] = []
+modules['rank_double'] = []
+modules['rank_change'] = []
+modules['budget_radix'] = []
+modules['budget_width'] = []
+modules['rank_window'] = []
+modules['capacity175'] = []
+modules['trace_width'] = []
+modules['mask_count'] = []
+modules['site_capacity'] = []
+modules['all_periods'] = ['site175', 'site_capacity']
+modules['period_nodes'] = ['all_periods']
+modules['period_means'] = ['period_nodes']
+modules['period_step'] = ['cube_section', 'period_means', 'site_budget']
+modules['period_section'] = []

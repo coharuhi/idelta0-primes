@@ -71,6 +71,19 @@ For `all`, $y$ must not be free in **any** formula of the conclusion, including 
 
 The administrative line `keep p q ...` retains exactly the listed sequents and renumbers them from 1. It leaves all syntax numbering alone. This makes it possible to free old proof steps. It adds no inference. Removing these lines and renumbering later proof references gives the same derivation.
 
+## The two summation macros
+
+The full certificates also use the following four instructions. The upper-case instructions declare formulas and the lower-case instructions introduce singleton sequents.
+
+| Formula declaration | Derived inference | Squarings |
+| --- | --- | ---: |
+| `S h B U b N t v i r F` | `sum h B U b N K i r F` | 17 |
+| `G h B U b N t v i r F` | `wide h B U b N K i r F` | 42 |
+
+$F$ is a bounded formula with distinct variables $i,r$ for the index and weight. They are bound only in $F$. The declaration applies a [defined graph](admissibility.md#4-clipping-and-application) to time $t$ and value $v$. It has formula type, so a proof uses it by reasoning about values, just as with a relational definition of division. The weight cap $K$ occurs in the theorem about the graph and is independent of its definition.
+
+A derived inference has no local proof references. Its conclusion is the full [conditional summation theorem](README.md#what-s-and-g-mean), including the arithmetic, weight and size hypotheses as antecedents. The surrounding proof must establish any antecedents it discharges. The default verifier builds the rule patterns by replaying the five open LK templates and `certs/rules.dag`. It checks boundedness, freshness and the substitutions at each use. The [primitive checker](check.py) has no rule for these four instructions.
+
 ## Theory leaves
 
 The core language permits $0,1,+,\cdot,<,=,R$ with a binary predicate $R$. The final primes certificate uses no $R$. The checker accepts the following open term instances. In the table $s\le t$ abbreviates $(s=t)\lor(s<t)$. For clarity, arithmetic proof writers also use the equivalent $\neg(t<s)$ in derived formulas and $s<t+1$ for bounded quantification.

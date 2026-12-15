@@ -1,6 +1,11 @@
 __pycache__/
-/certs/*.lk
-/certs/*.changes
-/packed/
+*.lk
 *.xz
 *.xz.[0-9][0-9][0-9]
+/packed/
+/certs/*
+!/certs/wphp.goal
+!/certs/bound.goal
+!/certs/joint.goal
+!/certs/unbounded.goal
+!/certs/route.goal

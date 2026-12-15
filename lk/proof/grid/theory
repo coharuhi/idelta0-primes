@@ -1,0 +1,8 @@
+use capacity/descend capacity/places capacity/smooth grid/cells grid/columns grid/coordinates interpolation/curves interpolation/product interpolation/restriction interpolation/slots words/tile
+
+cells32 curves/tape interpolation/determined = cells out 32
+full cells32 curves/tape lines32
+layout capacity/maximum8 stride supply/transfer words/room
+lines32 curves/tape interpolation/determined = lines out 32
+margin
+stride
