@@ -1,14 +1,17 @@
-"""Restore the proof streams from Git and check their SHA-256 digests."""
+"""Restore the certificates from pinned Git data, checking compressed and plain bytes."""
+import argparse
 import hashlib
 import io
 import lzma
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-PACKED = ROOT / 'packed'
+ARCHIVE = '38eb9c277adae435db4aba890c5e99cdf3a54ae1'
+REPOSITORY = 'https://github.com/coharuhi/idelta0-primes.git'
 CERTS = ROOT / 'certs'
 
 
@@ -19,10 +22,38 @@ def check(path, expected):
         raise ValueError(f'SHA-256 mismatch for {path} (got {digest})')
 
 
-def expand(parts, dest, decoder):
-    # The largest xz stream is split for transport. Only the compressed
-    # bytes are joined in memory. The text goes straight to a staged file.
-    data = io.BytesIO(b''.join(p.read_bytes() for p in parts))
+def archive_repository(tmp, offline):
+    """Use existing Git objects when available. Never change the user's refs."""
+    if shutil.which('git') is None:
+        raise SystemExit('Install Git to retrieve the compressed certificate data.')
+    found = subprocess.run(['git', 'cat-file', '-e', ARCHIVE + ':lk/packed'],
+                           cwd=ROOT, stderr=subprocess.DEVNULL)
+    if found.returncode == 0:
+        return ROOT
+    if offline:
+        raise SystemExit('Missing certificate history. Use a full clone or omit --offline.')
+    print('Fetching certificate data from', REPOSITORY, 'at', ARCHIVE, flush=True)
+    repo = tmp / 'archive.git'
+    subprocess.run(['git', 'init', '-q', '--bare', repo], check=True)
+    subprocess.run(['git', 'fetch', '-q', '--no-tags', '--depth=1', REPOSITORY, ARCHIVE],
+                   cwd=repo, check=True)
+    return repo
+
+
+def compressed_bytes(repo, parts):
+    """Check each piece before joining it. Only the compressed bytes stay in memory."""
+    data = io.BytesIO()
+    for name, digest in parts:
+        obj = f'{ARCHIVE}:lk/packed/{name}'
+        piece = subprocess.check_output(['git', 'cat-file', 'blob', obj], cwd=repo)
+        if hashlib.sha256(piece).hexdigest() != digest:
+            raise ValueError(f'SHA-256 mismatch for {name}')
+        data.write(piece)
+    data.seek(0)
+    return data
+
+
+def expand(data, dest, decoder):
     with lzma.open(data, 'rb') as src, dest.open('xb') as out:
         if dest.suffix == '.changes':
             shutil.copyfileobj(src, out)
@@ -43,38 +74,50 @@ def unpack_wphp(directory, base, changes, dest):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--offline', action='store_true',
+                        help='require local certificate data and disable Git network access')
+    args = parser.parse_args()
+    if args.offline:
+        # Even a partial clone may try to fetch a missing object on demand.
+        os.environ['GIT_NO_LAZY_FETCH'] = '1'
+        os.environ['GIT_ALLOW_PROTOCOL'] = ''
+
     hashes = {}
     for line in (ROOT / 'SHA256SUMS').read_text().splitlines():
         digest, name = line.split('  ', 1)
         hashes[ROOT / name] = digest
 
     parts = {}
-    for path, digest in sorted(hashes.items()):
-        if path.parent == PACKED:
-            check(path, digest)
-            name = path.name.split('.xz')[0]
-            parts.setdefault(CERTS / name, []).append(path)
+    for line in (ROOT / 'PACKED.sha256').read_text().splitlines():
+        digest, name = line.split('  ', 1)
+        target = CERTS / name.split('.xz')[0]
+        parts.setdefault(target, []).append((name, digest))
 
+    # Process the WPHP delta only after verifying both of its inputs.
+    wphp = CERTS / 'wphp.lk'
+    parts[wphp] = []
     with tempfile.TemporaryDirectory(dir=CERTS) as tmp:
-        decoder = Path(tmp) / 'columns'
-        # Both inputs must already be restored and verified before applying the delta.
-        wphp = CERTS / 'wphp.lk'
-        parts[wphp] = []
+        work = Path(tmp)
+        decoder = work / 'columns'
+        repo = None
         for target, pieces in parts.items():
-            if not target.exists():
-                if target != wphp and target.suffix == '.lk' and not decoder.exists():
-                    subprocess.run(['g++', '-O3', '-std=c++17', ROOT / 'columns.cpp',
-                                    '-o', decoder], check=True)
-                stage = Path(tmp) / target.name
+            if target.exists():
+                check(target, hashes[target])
+            else:
+                stage = work / target.name
                 if target == wphp:
-                    unpack_wphp(Path(tmp), CERTS / 'unbounded.lk', CERTS / 'doubling.changes', stage)
+                    unpack_wphp(work, CERTS / 'unbounded.lk', CERTS / 'doubling.changes', stage)
                 else:
-                    expand(pieces, stage, decoder)
+                    if repo is None:
+                        repo = archive_repository(work, args.offline)
+                    if target.suffix == '.lk' and not decoder.exists():
+                        subprocess.run(['g++', '-O3', '-std=c++17', ROOT / 'columns.cpp',
+                                        '-o', decoder], check=True)
+                    expand(compressed_bytes(repo, sorted(pieces)), stage, decoder)
                 check(stage, hashes[target])
                 # Publish only a complete file and never replace an existing one.
                 target.hardlink_to(stage)
-            else:
-                check(target, hashes[target])
             print('SHA-256 verified', target.name, flush=True)
 
 

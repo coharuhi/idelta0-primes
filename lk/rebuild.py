@@ -2,7 +2,7 @@
 
 Without --full only the new reduction is generated. The large input for --full
 is a previous, closed WPHP proof. Pass it directly with --doubling, or restore
-the identical bytes from the bundled lossless difference file. No difference
+the identical bytes from the restored lossless difference file. No difference
 file or proof writer is consulted during verification of the final result.
 """
 import argparse,hashlib,shutil,subprocess,sys,tempfile
@@ -56,7 +56,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--full',action='store_true',help='also rebuild the specialized WPHP proof and the closed result')
     parser.add_argument('--doubling',type=Path,help='use an existing, original doubling_full.lk as input')
-    parser.add_argument('--proof',type=Path,default=root/'certs/unbounded.lk',help='base for bundled lossless differences')
+    parser.add_argument('--proof',type=Path,default=root/'certs/unbounded.lk',help='base for restored lossless differences')
     parser.add_argument('--output',type=Path,help='keep artifacts in a new directory')
     args=parser.parse_args()
     if args.doubling:args.full=True

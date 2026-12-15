@@ -8,7 +8,7 @@
 
 ## Quick start
 
-From the repository root, run the following with Python 3.11 or later and g++ with C++17 support. Allow about 2 GiB of disk space and several GiB of RAM.
+From the repository root, use Git, Python 3.11 or later with the standard lzma module, and g++ with C++17 support. Allow about 2 GiB of disk space and several GiB of RAM.
 
 ```sh
 cd lk
@@ -17,7 +17,7 @@ python3 restore.py
 python3 verify.py
 ```
 
-The first check compares the small goal files and the [displayed mathematics](STATEMENTS.md) with the same Python specification. Restoration unpacks the two proof files and checks their SHA-256 digests. The last command checks the full WPHP proof first, then the prime proof.
+The first check compares the small goal files and the [displayed mathematics](STATEMENTS.md) with the same Python specification. Restoration reads the archived certificates from local Git history or fetches them from GitHub if missing. It checks SHA-256 before installing each file. The last command checks the full WPHP proof first, then the prime proof.
 
 To check just one result after restoration, use the corresponding command from `lk/`.
 
@@ -43,10 +43,18 @@ Both certificates use one-sided LK with shared subproofs, arithmetic axioms, bou
 | Declarations of $R$ | 124 | 0 |
 | Proof bytes | 822,334,725 | 843,552,623 |
 
+## Where the proof data comes from
+
+The checkout contains text files for the LK code, statements, rule derivation and checksums. The compressed certificates remain in [the original commit](https://github.com/coharuhi/idelta0-primes/tree/38eb9c277adae435db4aba890c5e99cdf3a54ae1/lk/packed). Use a shallow clone if you only want the current sources and statements.
+
+- A normal clone already has the proof data in Git history. Use `python3 restore.py --offline` to forbid downloads.
+- In a shallow clone or a downloaded source archive, `python3 restore.py` fetches the pinned commit into a temporary directory. It verifies the [compressed parts](PACKED.sha256) before decoding them and the [restored files](SHA256SUMS) afterwards.
+- The [prime generator](PRIMES.md#rebuilding-the-application) takes the relativized proof and earlier lemmas as inputs. A complete build of WPHP from source alone is still missing. Restoration recovers existing proof bytes. Verification checks the actual inferences.
+
+The two proofs share most of their text. To save space, [restore.py](restore.py) first unpacks the prime certificate, then [recovers](relay.cpp) the original WPHP certificate using the stored differences. Once restored, the WPHP checker can run with the prime certificate removed.
+
 ## Other checks
 
 - `python3 verify.py wphp-python` and `python3 verify.py python` replay the respective final sequents with the separate Python implementation of the surface rules. The latter selects unboundedness. Use `primes` to check both projections.
 - `python3 verify.py negative` tests rejection of changed statements and invalid inferences.
 - `sha256sum -c SHA256SUMS` checks the [file digests](SHA256SUMS) after restoration.
-
-The two proofs share most of their text. To save space, [restore.py](restore.py) first unpacks the prime certificate, then [recovers](relay.cpp) the original WPHP certificate using the stored differences. This is a storage dependency only. Once restored, the WPHP replay reads its own proof and goal. It needs no prime theorem or proof as a premise.
