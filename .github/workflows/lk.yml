@@ -1,0 +1,59 @@
+name: LK check
+
+on:
+  push:
+    paths:
+      - 'lk/**'
+      - '.github/workflows/lk.yml'
+  pull_request:
+    paths:
+      - 'lk/**'
+      - '.github/workflows/lk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lk-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+        working-directory: lk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check the published statements against the independent goals
+        run: python3 verify.py targets
+
+      - name: Regenerate and verify WPHP, the prime reduction and the closed arithmetic proof
+        run: python3 prove.py --emit --jobs 2
+
+      - name: Check the small primitive expansions and rejection tests
+        run: |
+          python3 test_factored.py
+          python3 verify.py negative
+
+      - name: Replay WPHP with all shared derivations in the proof file
+        run: |
+          python3 factor.py certs/wphp.lk certs/wphp.flk
+          python3 factored_check.py certs/wphp.goal certs/wphp.flk
+
+      - name: Replay all three arithmetic conclusions with the same verifier
+        run: |
+          python3 factor.py certs/unbounded.lk certs/unbounded.flk
+          python3 factored_check.py --arithmetic \
+            --also 616350 certs/joint.goal --also 616353 certs/bound.goal \
+            certs/unbounded.goal certs/unbounded.flk

@@ -1,6 +1,6 @@
 # The relativized weak pigeonhole principle and unbounded primes
 
-Revision 16, citation update, 13 December 2026
+Revision 17, 16 December 2026
 
 **Abstract.** We prove the weak pigeonhole principle for a free binary relation in bounded arithmetic. A decoder with a short description cannot realize every one-word change. A change that it misses supplies the message for a pseudorandom generator. Two applications of this construction give approximate averages for bounded predicates that may query the relation. Mixing on pairs of binary words then allows a single induction on target intervals. Specializing the relation to bounded arithmetic formulas gives unbounded primes and the four-square theorem in $I\Delta_0$. We formalize the first-order results in Lean. We discuss the propositional consequences separately.
 
@@ -77,7 +77,23 @@ The short iteration and summation arguments of Paris, Wilkie and Woods [1, Theor
 
 For clarity, here are the coding arguments for the two operations, following [1]. For iteration, increase $\beta$ a little within $(0,1)$ to bound the state width by $H^\beta$. Put $h=\lfloor H^{(1-\beta)/2}\rfloor$. Recording $h+1$ successive states fits below $H$ bits, so induction gives a computation through $h$ steps with a bounded definition. This is uniform in the starting time and state. If computation through $h^i$ steps is available, record the states at the boundaries of at most $h$ blocks of length $h^i$, allowing the last block to be shorter. Check consecutive states using the formula for a block, with the appropriate starting time. Bounded induction constructs the boundary record and proves uniqueness by the block formula. The recurrence follows within a block and at its endpoint. This gives a definition through $h^{i+1}$ steps. Take a fixed standard number of these constructions to reach the required polynomial length. One can give out-of-range transitions a default value.
 
-For sums of a polynomial number of one-bit entries, the partial sum itself has $O(\log H)$ bits, so iteration applies. For a sum of $N\le H^{O(1)}$ longer entries of at most $b=O(H)$ bits, compute the sum $s_j$ of their $j$th bits by this first procedure. Starting at $c_0=0$ put
+**The one changing block.** For a sum of bits one can see the recurrence directly. Extend the input $w$ by zeros beyond its length $N\le H^{O(1)}$. For a block $[s,s+L)$ let $P_L(s,t)$ count its ones at positions strictly below $t$. What we need to construct is a bounded graph with initial value zero and
+$$
+ P_L(s,t+1)=P_L(s,t)+
+ \begin{cases}
+ w(t)&s\le t<s+L,\\
+ 0&\text{otherwise}.
+ \end{cases}
+$$
+This formulation lets us use the same cutoff $t$ in every block. For $L=1$ the answer is $w(s)$ if $s<t$ and zero otherwise.
+
+Choose $h=\lfloor H^{1/2}\rfloor$. Given the graph for $L$, define the value for $hL$ by asking for a record of $h+1$ numbers starting with $a_0=0$ and satisfying
+$$
+         a_{j+1}=a_j+P_L(s+jL,t)\qquad(j<h).
+$$
+Return $a_h$. At every fixed stage $a_j\le jL$, so the whole record takes $O(h\log H)$ bits. Bounded induction constructs one digit at a time and proves uniqueness. To compare the records at $t$ and $t+1$, observe that at most one child block contains $t$. Up to that block the records agree. At its right boundary and thereafter the second record equals the first plus $w(t)$. This is an induction on $j$ using the displayed recurrence for the children. It proves exactly the same recurrence for their parent, including the case when $t$ lies outside the parent. The initial value follows by adding zeros. A fixed number of stages gives $L\ge N$, and $P_L(0,t)$ gives the desired prefixes.
+
+**Longer summands.** For $N$ entries of at most $b=O(H)$ bits, compute the sum $s_j$ of their $j$th bits by the preceding construction. Starting at $c_0=0$ put
 $$
         a_j=(c_j+s_j)\bmod 2,\qquad
         c_{j+1}=\lfloor(c_j+s_j)/2\rfloor.
@@ -92,18 +108,14 @@ $$
 $$
 Each row gets $9H_a$ input slots, indexed from zero. Every $y_i$ is at most $a^{11}$, and $\ell(y_i)\ge 9H_a$. Thus every prime divisor of a row is at most $a$. We will encode the input slots using the following facts about divisors. All searches have explicit bounds.
 
-**Prime divisors.** The least divisor greater than one of an integer greater than one is prime. For Euclid's lemma suppose $p$ is prime and $p\nmid x$. Let $r$ be the least positive residue $tx\bmod p$ with $t<p$. The residue $x\bmod p$ shows that one exists. The residues of these multiples are closed under multiplication by any integer, followed by reduction modulo $p$, since we can reduce the coefficient modulo $p$. With $c=\lfloor p/r\rfloor$ we have
-$$
-               r(p-c)=p(r-1)+(p\bmod r).
-$$
-Consequently $p\bmod r$ occurs among the residues and is smaller than $r$, so it is zero. Since $r<p$, primality gives $r=1$. Multiplying by this inverse proves $p\mid xy\Rightarrow p\mid y$ when $p\nmid x$.
+**Prime divisors.** The least divisor greater than one of an integer greater than one is prime. For Euclid's lemma suppose $p$ is prime and $p\nmid x$. Consider the least positive multiplier $m$ such that $p\mid mx$. We can search up to $p$, since $p$ itself works. If $p\mid yx$, write $y=qm+r$ with $r<m$. Then $p\mid rx$, so minimality forces $r=0$. Thus $m$ divides every multiplier that works. In particular $m\mid p$, and $m\ne1$, so $m=p$. This proves $p\mid y$.
 
 Call $v$ a $p$-power if it is positive and each of its prime divisors equals $p$. This bounded condition includes one. Each divisor of such a $v$ is a $p$-power. If $v>1$, write $v=pt$ with $t<v$ by taking a prime divisor. Conversely $pt$ is a $p$-power for any $p$-power $t$, by Euclid's lemma. We need two consequences.
 
 * For $p$-powers $u\le v$, we have $u\mid v$. If $1<u$, strip a factor $p$ from both numbers and use induction on $u$. If $u<v$, the quotient is a nontrivial $p$-power and $pu\le v$.
 * If $u$ is a $p$-power, $p\nmid x$ and $u\mid xy$, then $u\mid y$. Again use induction on $u$. When $u>1$, Euclid's lemma gives $p\mid y$, and one can cancel $p$.
 
-Both inductions are bounded. In the first, quantify the second power only up to the original $v$, and in the second quantify the last factor only up to the original $y$. These proofs are in `LeastResidue.lean` and `PowerOrder.lean`.
+Both inductions are bounded. In the first, quantify the second power only up to the original $v$, and in the second quantify the last factor only up to the original $y$. The Lean development obtains Euclid's lemma by minimizing a positive residue in `LeastResidue.lean` and proves the two consequences in `PowerOrder.lean`.
 
 **Assigning slots without a factorization list.** For $y>0$, let $M_y(p)$ be the largest divisor of $y$ all of whose prime divisors are strictly less than $p$. The number one is eligible. If $u$ is a $p$-power dividing $y$, then $M_y(p)u\mid y$ by the second consequence above. For a prime $p$ and a $p$-power $v$ with $pv\mid y$, put $M=M_y(p)$ and use the interval
 $$
@@ -139,7 +151,11 @@ The target length is at most
 $$
        (\lfloor a/2\rfloor+1)9H_a+a(2H_a)\le 8aH_a ,
 $$
-where the last inequality uses $a\ge6$. The relation just described is bounded, total and has disjoint output sets for distinct inputs. Choosing the least output gives a bounded-definable injection $[9aH_a]\to[8aH_a]$. The Lean theorem `prime_gap_compression` gives exactly this implication. The arithmetic specialization in §9.4 excludes this injection. In particular every $a\ge6$ admits a prime $p$ with $a<p\le a^{11}$.
+where the last inequality uses $a\ge6$. The relation just described is bounded, total and has disjoint output sets for distinct inputs. Choosing the least output gives a bounded-definable injection $[9aH_a]\to[8aH_a]$. The Lean theorem `prime_gap_compression` gives exactly this implication. In fact **doubling alone suffices** here. Put $n=aH_a$. Taking the Cartesian square of the injection three times amounts to applying it to each coordinate of an eight-tuple. Coding the tuples in bases $9n$ and $8n$ respectively gives a bounded injection
+$$
+                   [(9n)^8]\longrightarrow [(8n)^8].
+$$
+Only eight divisions with remainder are needed to recover the digits of either code. Since $9^8>2\cdot8^8$, even the first $2(8n)^8$ inputs contradict (D) for the resulting bounded arithmetic relation. Thus every $a\ge6$ admits a prime $p$ with $a<p\le a^{11}$. Section 9.4 gives the direct deduction from (A) used in Lean.
 
 ### 1.3. Binary fields for short computations
 
@@ -712,6 +728,8 @@ $$
           \exists x<m\ \bigl(a\le f(x)<a+w\ \land\ \pi(x)=y\bigr).
 $$
 The graph of $f$ may query $\mathsf R$. The projection graph uses the computation of §8.1. Assign false to invalid parameters. Apply the family construction of §6.4 to this one predicate, enlarging the ambient witness to fit the codes and precision. This fixes the root function before the induction starts. The same tree entry is used whenever an extended label string and interval are reused.
+
+**Why every projection?** Fix a parent projection and one child interval. To bound that child's contribution in the parent cube, the one-block inequality of §8.2 needs an upper bound after **each** possible next label. These are precisely the projections covered by the induction hypothesis one level down. The inequality then divides the bound, including its accumulated error, by $q$. Adding the $q$ children thus preserves the old error. Only the new errors from projection and union have to be added at this level.
 
 For $j=0$ the interval is empty or a unit interval. Injectivity makes the image empty or a singleton, so the point estimate gives (17).
 

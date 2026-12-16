@@ -92,7 +92,7 @@ This is a proof of admissibility and a description of a finite expansion. The re
 
 ## 5. What Lean verifies
 
-**The WPHP and primes files keep both macros.** Here “pure LK” means the primitive one-sided calculus of [FORMAT.md](FORMAT.md) with its arithmetic leaves and bounded induction. The preceding sections give a mathematical transformation into that calculus. The files are checked in the extended format. No expanded step or induction counts have been computed.
+**The WPHP and primes files keep both macros.** Here “pure LK” means the primitive one-sided calculus of [FORMAT.md](FORMAT.md) with its arithmetic leaves and bounded induction. The preceding sections give a mathematical transformation into that calculus. The files are checked in the extended format. The [factored replay](FACTORED.md) includes both derivations in the proof text. Its guide counts inductions for a specified copying strategy and reports primitive counts for small expansions. There is no full primitive replay.
 
 The [Lean proof](../lean/BoundedPrimes/LK/Provability.lean) independently establishes **first-order provability of the schemas**. Given a bounded formula $W(i,r)$, possibly with number parameters, and a fixed external natural number $d$, the graph is a bounded formula. Under the eleven hypotheses in §§2–4 it satisfies the five conclusions in §4. The number parameters are universally closed. Choosing $d=17$ or $42$ gives the two rules. The proof never assumes a total summation or exponentiation function.
 

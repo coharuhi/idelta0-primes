@@ -8,6 +8,8 @@
 
 **Neither output file is a pure LK proof.** Both use one-sided LK with arithmetic axioms and bounded induction, share subproofs and retain [two summation macros](#what-s-and-g-mean). The primitive checker alone cannot replay these files. Each macro is a [provable schema](../lean/BoundedPrimes/LK/Provability.lean). The default replay checks a shared derivation of the schemas and their instantiations. No fully expanded certificate or count of its steps is available.
 
+A [second format](FACTORED.md) includes the proofs of both summation theorems inside each certificate. Its [reader](factored_check.py) checks general bounded definitions and substitution and has no built-in summation rule. The same guide gives [small primitive proofs](FACTORED.md#literal-expansions) checked by the unchanged [check.py](check.py). The [LK workflow](../.github/workflows/lk.yml) rebuilds and checks both formats from source.
+
 ## Quick start
 
 From the repository root, on Linux with Python 3.11 or later and g++ with C++17 support, run

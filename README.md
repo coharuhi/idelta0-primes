@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Lean statements](lean/STATEMENTS.md) · [Lean verification](lean/verification.txt) · [LK certificates with macros](lk/) · [Exact LK statements](lk/STATEMENTS.md)
 
-**Research draft · Revision 16, citation update · 13 December 2026**
+**Research draft · Revision 17 · 16 December 2026**
 
 The main theorem concerns a binary predicate $R$ in bounded arithmetic. The theory $I\Delta_0(R)$ allows $R$ in bounded induction with parameters. Its interpretation need not have an arithmetic definition.
 
@@ -29,13 +29,15 @@ Interpreting $R$ by any bounded arithmetic formula with parameters validates [ev
 | For $x\ge6$ there is a prime $p$ with $x<p\le x^{11}$ | [prime_bound_idelta0](lean/BoundedPrimes/PrimeStatements.lean) |
 | Every natural number is a sum of four squares | [four_squares_idelta0](lean/BoundedPrimes/FourSquares/Main.lean) |
 
-The prime-gap argument (§1.2) produces a bounded injection from $9xH$ objects into $8xH$ slots, where $H=\lfloor\log_2 x\rfloor$. The arithmetic bound at precision 9 excludes it. The [four-square argument](lean/BoundedPrimes/FourSquares/) (§9.5) uses precision 6 to rule out a routing from $6p$ inputs into $5p$ slots for an odd prime $p$.
+The prime-gap argument (§1.2) produces a bounded injection from $9xH$ objects into $8xH$ slots, where $H=\lfloor\log_2 x\rfloor$. The arithmetic bound at precision 9 excludes it. Doubling also suffices by applying the injection to each coordinate of an eight-tuple. The [four-square argument](lean/BoundedPrimes/FourSquares/) (§9.5) uses precision 6 to rule out a routing from $6p$ inputs into $5p$ slots for an odd prime $p$.
 
 ## What is in the proof text?
 
-**Neither generated certificate is a pure LK proof.** The [relativized doubling and arithmetic primes certificates](lk/STATEMENTS.md) use one-sided LK with arithmetic axioms, bounded induction and two summation macros. The text keeps the graph abbreviations `S` and `G` and the derived inferences `sum` and `wide`. The [inference and induction counts](lk/README.md#replay-results) are **before expansion**.
+**The full certificates are not pure LK proofs.** The [relativized doubling and arithmetic primes certificates](lk/STATEMENTS.md) use one-sided LK with arithmetic axioms, bounded induction and two summation macros. The text keeps the graph abbreviations `S` and `G` and the derived inferences `sum` and `wide`. The [inference and induction counts](lk/README.md#replay-results) are **before expansion**.
 
 The macros let the proof reuse a bounded prefix-sum construction whose longer version takes $2^{42}$ growth steps. Each inference supplies a conditional theorem for a bounded weight formula. [Lean proves both schemas](lean/BoundedPrimes/LK/Provability.lean) in the two theories. The [LK admissibility argument](lk/admissibility.md) explains how to eliminate them. Lean does not verify the expansion of a certificate or the checker programs.
+
+The [factored certificates](lk/FACTORED.md) include all five underlying proofs and the derivation of the two theorems. Their [verifier](lk/factored_check.py) checks general bounded definitions and substitution without any summation rule. Only [smaller instances](lk/FACTORED.md#literal-expansions) have been fully inlined and replayed with the primitive checker. The [LK workflow](.github/workflows/lk.yml) builds and verifies the proofs independently of Lean.
 
 ## Reading the proof
 
