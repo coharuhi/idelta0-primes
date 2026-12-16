@@ -7,17 +7,17 @@
 The theory is $I\Delta_0(R)$. The binary predicate $R$ has no extra axioms and may occur in bounded induction formulas. The quantifiers range over numbers. Relativization means that the same proof works for every interpretation of $R$.
 
 $$
-\operatorname{Total}(n) \;:=\; \forall x < (n + n)\,\exists y < n\,R(x,y)
+\mathrm{Total}(n) \;:=\; \forall x < (n + n)\,\exists y < n\,R(x,y)
 $$
 
 $$
-\operatorname{Collision}(n) \;:=\; \exists x < (n + n)\,\exists z < (n + n)\,\exists y < n\,(R(x,y) \land (R(z,y) \land (x \ne z)))
+\mathrm{Collision}(n) \;:=\; \exists x < (n + n)\,\exists z < (n + n)\,\exists y < n\,(R(x,y) \land (R(z,y) \land (x \ne z)))
 $$
 
 The [WPHP goal](certs/wphp.goal) is the single sentence
 
 $$
-\forall n\,((0 < n) \to (\operatorname{Total}(n) \to \operatorname{Collision}(n)))
+\forall n\,((0 < n) \to (\mathrm{Total}(n) \to \mathrm{Collision}(n)))
 $$
 
 Run [`python3 prove.py wphp`](README.md#quick-start) to generate and check it from source. The checker requires this formula alone in the sequent selected by `end`. The [stronger logarithmic bound](../lean/BoundedPrimes/Relativized/Main.lean) is a separate Lean result.
@@ -27,19 +27,19 @@ Run [`python3 prove.py wphp`](README.md#quick-start) to generate and check it fr
 The prime certificate uses arithmetic alone. It includes a proof of the required pigeonhole instance. The factor and quotient in this definition are both bounded by $p$.
 
 $$
-\operatorname{Prime}(p) \;:=\; ((1 < p) \land \forall d < (p + 1)\,((\exists t < (p + 1)\,(p = (d \cdot t))) \to ((d = 1) \lor (d = p))))
+\mathrm{Prime}(p) \;:=\; ((1 < p) \land \forall d < (p + 1)\,((\exists t < (p + 1)\,(p = (d \cdot t))) \to ((d = 1) \lor (d = p))))
 $$
 
 [Prime bound](certs/bound.goal) · For every $a\ge 6$ there is a prime in $(a,a^{11}]$.
 
 $$
-\forall a\,((6 \le a) \to \exists p < (a^{11} + 1)\,((a < p) \land \operatorname{Prime}(p)))
+\forall a\,((6 \le a) \to \exists p < (a^{11} + 1)\,((a < p) \land \mathrm{Prime}(p)))
 $$
 
 [Unbounded primes](certs/unbounded.goal) · Every number has a larger prime.
 
 $$
-\forall k\,\exists p\,((k < p) \land \operatorname{Prime}(p))
+\forall k\,\exists p\,((k < p) \land \mathrm{Prime}(p))
 $$
 
 Here $a^{11}$ abbreviates eleven factors of $a$. Run `python3 prove.py` to generate both proofs and check each result and [their conjunction](certs/joint.goal) with the bound first.

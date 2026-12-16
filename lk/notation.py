@@ -78,5 +78,5 @@ def some(x, limit, f):
 
 def abbreviation(name, variable, body):
     # Only the display uses the short name. The goal contains the entire body.
-    label = rf'\operatorname{{{name}}}({variable.tex})'
+    label = rf'\mathrm{{{name}}}({variable.tex})'
     return Expr(body.node, label), rf'{label} \;:=\; {body.tex}'
