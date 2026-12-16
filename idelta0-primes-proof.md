@@ -207,7 +207,17 @@ $$
                   e=\lfloor L/4\rfloor,\qquad t=O_K(L),
                   \qquad n2^e\le H^{2/3}. \tag{3}
 $$
-Put $Q=2^{8(K+2)}$, a standard constant, and $t=wQ$. Take graphs of words in $[Q]^w$ in the rectangle $[w]\times[Q]$, ordered by the first coordinate. Choose the words successively to have fewer than $e$ agreements with every previous word. For a fixed previous word, at most $2^w Q^{w-e}$ candidates have $e$ or more agreements. Sum over the masks of size $e$ specifying coordinates of agreement. Each such mask permits exactly $Q^{w-e}$ words, by filling the remaining places in order. All these counts are short sums since $Q^w=H^{O_K(1)}$ in the sense of an upper bound. The fraction forbidden by the previous words is at most $n2^w Q^{-e}<1$, since $e\ge L/5$ for large $H$. A list of all $n$ words takes $O_K(H^{1/3}L)$ bits. Bounded induction gives a list, and we take the least suitable list. Finally $n2^e\le H^{1/3}(2H)^{1/4}<H^{2/3}$.
+Put $Q=48K$. Use the rectangle $[w]\times[Q]$ as the seed positions, so $t=wQ\le48K^2L$. Each word in $[Q]^w$ gives a set by taking its graph, ordered by the first coordinate. We build $n$ words successively. Intersections of their graphs count agreements.
+
+**Choosing one symbol at a time.** While writing a new word, give each earlier word weight $4^a$, where $a$ is the number of agreements with the prefix written so far. Partition the earlier words by their symbol in the next position. If the total weight is $W$, some class has weight at most $W/Q$, allowing empty classes. Choose its symbol. Only the weights in that class quadruple, so the total increases by at most $3W/Q$.
+
+The total at most doubles in any block of at most $8K$ positions. To see this, write $V$ and $V'$ for the totals at its start and end. The total never decreases, so each increase is at most $3V'/Q$. Hence
+$$
+                  V'-V\le 8K\cdot 3V'/Q=V'/2 .
+$$
+The initial total is at most $n$, and there are at most $\lceil L/8\rceil$ blocks. Thus the final total is at most $n2^{\lceil L/8\rceil}<4^e$. The strict inequality follows by cubing, since $n^3\le H\le 2^L$ and $L+3\lceil L/8\rceil<6\lfloor L/4\rfloor$ for large $L$. A single earlier word with $e$ agreements would already contribute $4^e$, a contradiction.
+
+All weights are bounded by $4^w=H^{O_K(1)}$, and computing a class weight uses a short sum. A list of all $n$ words takes $O_K(H^{1/3}L)$ bits. Bounded induction constructs each prefix and then the list, choosing the least eligible symbol at each step. Finally $n2^e\le H^{1/3}(2H)^{1/4}<H^{2/3}$.
 
 **Second pass.** For $1\le n\le CH$, with $C$ fixed, we can use
 $$
@@ -797,6 +807,8 @@ Thus $S(p)$ holds for every odd prime, and $S(2)$ is immediate. Setting the shif
 ## 10. Formal statements and verification
 
 The [formalization for this revision](https://github.com/coharuhi/idelta0-primes/tree/6a67dca037b745e2e05bfb850e399b3c20f46f32/lean) uses Lean 4 [23], Mathlib [24] and the Foundation library of Saitou and Noguchi [25]. Foundation supplies the first-order syntax, proof system, soundness and completeness, and the arithmetic infrastructure, including the bounded graph of exponentiation.
+
+The separate [LK certificates](https://github.com/coharuhi/idelta0-primes/tree/1d9876320a2b68b9102a01c574903340647c263f/lk) cover (D) and the two prime statements. Their full replay uses shared proofs with bounded definitions and substitution. A fully expanded primitive LK proof has not been produced. Some intermediate constructions differ across presentations. The first design in §3 adapts the weighted choice in the LK argument to selecting one symbol at a time. The bound $48K^2L$ is for this presentation. The formal proofs retain their own parameters.
 
 Foundation presents bounded induction both as $I\Sigma_0$ and as $I\Delta_0$. The formal equivalence used here is `IDeltaZero_equiv_ISigmaZero`. The module `Relativized/Language.lean` adds one binary symbol, the equality axioms for the expansion, the lifted arithmetic theory and bounded induction with parameters in the expanded language. `Relativized/Models.lean` proves the equivalence between first-order provability and truth in all the expansions used above. `Relativized/Targets.lean` defines (D) and (A) directly with the new atom.
 
