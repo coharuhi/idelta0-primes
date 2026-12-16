@@ -1,6 +1,6 @@
 # The relativized weak pigeonhole principle and unbounded primes
 
-**[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Lean statements](lean/STATEMENTS.md) · [Lean verification](lean/verification.txt) · [LK proofs](lk/) · [Exact LK statements](lk/STATEMENTS.md)
+**[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Lean statements](lean/STATEMENTS.md) · [Lean verification](lean/verification.txt) · [LK certificates with macros](lk/) · [Exact LK statements](lk/STATEMENTS.md)
 
 **Research draft · Revision 16, citation update · 13 December 2026**
 
@@ -31,6 +31,12 @@ Interpreting $R$ by any bounded arithmetic formula with parameters validates [ev
 
 The prime-gap argument (§1.2) produces a bounded injection from $9xH$ objects into $8xH$ slots, where $H=\lfloor\log_2 x\rfloor$. The arithmetic bound at precision 9 excludes it. The [four-square argument](lean/BoundedPrimes/FourSquares/) (§9.5) uses precision 6 to rule out a routing from $6p$ inputs into $5p$ slots for an odd prime $p$.
 
+## What is in the proof text?
+
+**Neither generated certificate is a pure LK proof.** The [relativized doubling and arithmetic primes certificates](lk/STATEMENTS.md) use one-sided LK with arithmetic axioms, bounded induction and two summation macros. The text keeps the graph abbreviations `S` and `G` and the derived inferences `sum` and `wide`. The [inference and induction counts](lk/README.md#replay-results) are **before expansion**.
+
+The macros let the proof reuse a bounded prefix-sum construction whose longer version takes $2^{42}$ growth steps. Each inference supplies a conditional theorem for a bounded weight formula. [Lean proves both schemas](lean/BoundedPrimes/LK/Provability.lean) in the two theories. The [LK admissibility argument](lk/admissibility.md) explains how to eliminate them. Lean does not verify the expansion of a certificate or the checker programs.
+
 ## Reading the proof
 
 1. **The missed update (§4).** The [update lemma](lean/BoundedPrimes/Relativized/Update.lean) supplies a change that the decoder cannot realize.
@@ -40,13 +46,11 @@ The prime-gap argument (§1.2) produces a bounded injection from $9xH$ objects i
 
 ## What was checked
 
-The [proof guide](lean/BoundedPrimes/Relativized/) traces the common argument. [Foundation](https://github.com/FormalizedFormalLogic/Foundation) supplies first-order soundness and completeness. The local verification replayed 1,556 audited declarations. Nanoda independently checked a fresh export of ten principal conclusions and their 16,242 declarations in total. The [CI audit](lean/CI/MainAxioms.lean) checks that the prime and four-square results actually use the general theorem.
+The [proof guide](lean/BoundedPrimes/Relativized/) traces the common argument. [Foundation](https://github.com/FormalizedFormalLogic/Foundation) supplies first-order soundness and completeness. The [original verification record](lean/verification.txt) covers 1,556 audited declarations. The [extended audit](lean/Audit.lean) includes 17 additional results on the summation schemas. Nanoda independently checked a fresh export of ten principal conclusions and their 16,242 declarations in total. The [CI audit](lean/CI/MainAxioms.lean) checks that the prime and four-square results actually use the general theorem.
 
 Independent review of the statements and exposition is welcome. The Lean results concern first-order provability. Section 11 discusses the Paris–Wilkie translation and the dependence of Frege depth on the fixed exponent. The Lean project does not verify that translation or the standalone LK checkers.
 
-The [standalone LK proofs](lk/) start with **relativized WPHP** in $I\Delta_0(R)$, the $2n$-to-$n$ result for an arbitrary binary relation. A separate certificate proves unbounded primes and the $x^{11}$ bound in $I\Delta_0$. See the [exact statements](lk/STATEMENTS.md) and [verification commands](lk/README.md#quick-start). Both certificates share subproofs and use two [derived rules for bounded summation](lk/admissibility.md).
-
-Run `cd lk` followed by `python3 prove.py` to generate and check both proofs offline from source. Add `--emit` to keep the inspectable LK text. [A short example](lk/example.py) shows how the tactics work.
+Run `cd lk` followed by `python3 prove.py` to generate and check both proofs offline from source. Add `--emit` to keep the proof text with macros. [A short example](lk/example.py) shows how the tactics work.
 
 ## Rebuilding and earlier versions
 

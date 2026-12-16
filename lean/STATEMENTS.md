@@ -16,6 +16,24 @@ The original definition `Target` remains unchanged. The theorem `idelta0_iff_tar
 
 For arithmetic schemas we work in arbitrary models of `𝗜𝚺₀`. For the expanded language we also require bounded induction with the new predicate. Induction on an element of the model requires an explicit proof of definability. A second theorem relates the first-order sentence to the model statement. Foundation's completeness theorem then yields provability. Formula variables in the schema are external Lean parameters. Free number variables of an input formula are universally closed in each derived sentence. This is one theorem per bounded formula, with no internal truth predicate.
 
+## Summation in the LK certificates
+
+The generated files use two derived inference schemas, `sum` and `wide`, and the corresponding graph abbreviations `S` and `G`. Neither certificate is a pure LK derivation. The results here concern the schemas themselves. The main WPHP and prime proofs in Lean are independent of the LK files.
+
+Fix a bounded weight formula $W(i,r)$ with any additional number parameters. Let $p_0=h$ and $p_{d+1}=p_d^2$. The [precise hypotheses](../lk/admissibility.md#2-open-interval-invariant) give room for the code and a unique weight below $B$ at every index, bounded by $K$. Assume also $p_d K<B$ and $N\le p_d$. For every $t$ the [constructed graph](BoundedPrimes/LK/Formulas.lean) has a unique value $v<B$, with $v\le NK$. Below $B$ the value at zero is zero, the value at $t+1$ adds the weight at $t$ for $t<N$, and the graph definition returns zero for $t>N$.
+
+In namespace `LKSum`, [Provability.lean](BoundedPrimes/LK/Provability.lean) proves the following statements with all number parameters closed universally.
+
+```lean
+provable {W : Semiformula lang ℕ 2} (hw : ℬ[<, lang].Hierarchy 𝚺 0 W) (d : ℕ) :
+    theory ⊢ sentence W d
+
+idelta0 {W : ArithmeticSemiformula ℕ 2} (hw : ℬ[<, ℒₒᵣ].Hierarchy 𝚺 0 W) (d : ℕ) :
+    𝗜𝚫₀ ⊢ sentence W d
+```
+
+The external inputs are $W$ and $d$. The specializations `sum_and_wide` and `sum_and_wide_idelta0` take $d=17,42$. The theorem `graph_bounded` ensures that these formulas may themselves occur in bounded induction. The [comparison test and limits of verification](../lk/admissibility.md#5-what-lean-verifies) distinguish these results from verification of an LK proof expander.
+
 ## Relativized WPHP
 
 [Language.lean](BoundedPrimes/Relativized/Language.lean) defines $I\Delta_0(R)$ by adding a binary predicate, including its equality axioms, and allowing it in bounded induction with parameters. [Targets.lean](BoundedPrimes/Relativized/Targets.lean) uses the predicate itself. There is no assumption that its interpretation has a bounded definition in arithmetic.

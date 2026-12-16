@@ -1,6 +1,6 @@
 # From relativized WPHP to unbounded primes
 
-The [two arithmetic conclusions](STATEMENTS.md) follow by applying WPHP to a bounded arithmetic relation. To check the closed proof, run `python3 verify.py primes` after [restoration](README.md#quick-start).
+The [two arithmetic conclusions](STATEMENTS.md) follow by applying WPHP to a bounded arithmetic relation. The complete arithmetic proof inherits both [summation macros](admissibility.md) from WPHP. It is not a pure LK file. The separate reduction with the WPHP premise left open uses only primitive steps. Run `python3 prove.py --emit` to build both, then `python3 verify.py primes` to recheck the closed proof.
 
 ## Reduction
 

@@ -16,6 +16,10 @@
 
 The statements use the syntax and provability relation of [Foundation at 14119ba5](https://github.com/FormalizedFormalLogic/Foundation/tree/14119ba5988abb0b18853362c94f7cde76673b50). The proof works in arbitrary models and applies first-order completeness. The arithmetic consequences are stated in Foundation's literal `𝗜𝚫₀`. See §10 of the paper for the scope of the verification.
 
+## Summation in the generated proofs
+
+The [two generated certificates](../lk/) use LK with two summation macros. Neither file is pure LK. [Provability.lean](BoundedPrimes/LK/Provability.lean) separately proves the conditional summation theorems for every bounded weight formula in each language. See the [statements](STATEMENTS.md#summation-in-the-lk-certificates) and [comparison test](../lk/admissibility.md#5-what-lean-verifies). Lean does not check the generated certificates or verify an algorithm that expands them.
+
 ## First build
 
 Use Git, curl, Bash, Python 3 and [Elan](https://lean-lang.org/install/manual/) on Linux. The pinned Lean toolchain and dependencies require several GiB. Allow about 20 GiB of free space. From the repository's `lean/` directory, run

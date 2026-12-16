@@ -73,7 +73,7 @@ The administrative line `keep p q ...` retains exactly the listed sequents and r
 
 ## The two summation macros
 
-The full certificates also use the following four instructions. The upper-case instructions declare formulas and the lower-case instructions introduce singleton sequents.
+A file containing any of these instructions is **not a pure LK file**. The two full certificates use all four. Their [Lean formalization](../lean/BoundedPrimes/LK/Provability.lean) proves first-order provability of the summation schemas. It does not check files or produce a primitive expansion. The upper-case instructions declare formulas and the lower-case instructions introduce singleton sequents.
 
 | Formula declaration | Derived inference | Squarings |
 | --- | --- | ---: |

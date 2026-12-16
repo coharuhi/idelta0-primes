@@ -1792,3 +1792,27 @@ open FFL.FirstOrder.Arithmetic.BoundedPrimes
 #print axioms Relativized.Proof.bounded_pick
 #print axioms Relativized.Proof.relational_compression
 #print axioms Relativized.Proof.relational_weak_pigeonhole
+
+#print axioms LKSum.places
+#print axioms LKSum.read_iff
+#print axioms LKSum.tape_compare
+#print axioms LKSum.tape_exists
+#print axioms LKSum.grow
+#print axioms LKSum.seed
+#print axioms LKSum.compose
+#print axioms LKSum.clip
+#print axioms LKSum.summation
+#print axioms LKSum.pass_bounded
+#print axioms LKSum.graph_bounded
+#print axioms LKSum.eval_graphF
+#print axioms LKSum.models_sentence
+#print axioms LKSum.provable
+#print axioms LKSum.idelta0
+#print axioms LKSum.sum_and_wide
+#print axioms LKSum.sum_and_wide_idelta0
+#check LKSum.graph_bounded
+#check LKSum.models_sentence
+#check LKSum.provable
+#check LKSum.idelta0
+#check LKSum.sum_and_wide
+#check LKSum.sum_and_wide_idelta0

@@ -1,5 +1,7 @@
 # What the LK checker proves
 
+**The two proof files retain macros.** Their final sentences contain no sum symbols. The derivations use `S`, `G`, `sum` and `wide`, so neither file is pure LK. See the [schema statements and elimination argument](admissibility.md), [Lean provability theorems](../lean/BoundedPrimes/LK/Provability.lean) and [counts before expansion](README.md#replay-results).
+
 ## Main theorem · Relativized WPHP
 
 **If each of $2n$ inputs has at least one of $n$ outputs, two distinct inputs share an output.** Here $n>0$. An input may have many outputs.

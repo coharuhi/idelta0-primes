@@ -6,7 +6,7 @@
 
 **Application.** A second proof in $I\Delta_0$ gives a prime above every number and a prime in $(a,a^{11}]$ whenever $a\ge 6$. It includes the required pigeonhole argument in the language of arithmetic. [How WPHP yields primes](PRIMES.md)
 
-**Proof format.** The certificates use one-sided LK with bounded induction, shared subproofs and [two derived rules for bounded sums](#what-s-and-g-mean). They retain those rules as macros. A fully expanded primitive LK file would require a further expansion step.
+**Neither output file is a pure LK proof.** Both use one-sided LK with arithmetic axioms and bounded induction, share subproofs and retain [two summation macros](#what-s-and-g-mean). The primitive checker alone cannot replay these files. Each macro is a [provable schema](../lean/BoundedPrimes/LK/Provability.lean). The default replay checks a shared derivation of the schemas and their instantiations. No fully expanded certificate or count of its steps is available.
 
 ## Quick start
 
@@ -54,9 +54,11 @@ The [last WPHP step](proof/doubling/doubling_full.py) closes the hypotheses of [
 
 ## What S and G mean
 
-Both are abbreviations for bounded formulas. Write $F(i,r)$ for the graph of a weight $w(i)=r$. With the other arguments suppressed, $S(t,v)$ or $G(t,v)$ says that $v$ is the prefix sum at $t$, for $t\le N$. The corresponding proof instructions are `sum` and `wide`.
+The proof repeatedly needs running totals for short sequences of bounded weights. The graph definitions let a later sum refer to an earlier one. Writing out even one wide graph would nest $2^{42}$ growth steps.
 
-Each instruction proves a **conditional** statement. Its hypotheses include the coding conditions on $h,B,U,b$, total and single-valued weights below $B$ with cap $K$, and enough room for both the length and the sum. Under these hypotheses the prefix value $P(t)$ exists uniquely below $B$, is at most $NK$, and satisfies
+`S` and `G` abbreviate bounded formulas. Write $F(i,r)$ for the graph of a weight $w(i)=r$. With the other arguments suppressed, $S(t,v)$ or $G(t,v)$ says that $v$ is the prefix sum at $t$, for $t\le N$. The corresponding proof instructions are `sum` and `wide`.
+
+Each is a **schema of conditional theorems**. For each fixed bounded $F$ with any additional number parameters, the instruction gives one first-order implication. The theory has no sum axiom and does not quantify over formulas. Its hypotheses include the coding conditions on $h,B,U,b$, total and single-valued weights below $B$ with cap $K$, and enough room for both the length and the sum. Under these hypotheses the prefix value $P(t)$ exists uniquely below $B$, is at most $NK$, and satisfies
 
 $$
 P(0)=0,\qquad P(t+1)=P(t)+w(t)\quad(t<N).
@@ -72,11 +74,11 @@ The [C++ checker](prime_verify.cpp) constructs the expected conclusions independ
 
 The default [verification command](verify.py) first checks the five templates with [open_lk.py](open_lk.py). It then [replays the rule derivation](trace_check.py) using [schema_kernel.py](schema_kernel.py) and passes the resulting patterns to the C++ checker. At each use the checker validates the arguments and instantiates the corresponding implication. Running the C++ binary with externally supplied patterns would skip the derivation check.
 
-This adds the bounded-definition and substitution machinery to the trusted code. The run does not replay a primitive expansion of every macro occurrence. The elimination argument and the implementation have no separate formal verification in Lean or PRA.
+This adds the bounded-definition and substitution machinery to the trusted code. The [independent Lean proof](../lean/STATEMENTS.md#summation-in-the-lk-certificates) establishes boundedness of the graph and first-order provability of each implication. The [comparison test](admissibility.md#5-what-lean-verifies) checks the syntax on small expansions and the recurrence at all 42 stages. The parser, checker and conversion of a complete proof to primitive LK remain outside the Lean verification.
 
 ## Replay results
 
-Counts include the two derived rules as single inferences and count shared subproofs once.
+**All counts are before expansion.** Each `sum` or `wide` contributes one inference. The induction row counts explicit `ind` lines. It excludes inductions inside the derivations of the macros. Shared subproofs count once. The figures give neither the number of primitive inferences nor the number of bounded inductions after expansion.
 
 | | Relativized WPHP | Primes |
 | --- | ---: | ---: |

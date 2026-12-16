@@ -89,3 +89,30 @@ denotes $Q_{17}(t,v)$ with $W(i,r)$ defined by $F$. The declaration `G` uses $Q_
 For a `sum` or `wide` inference, instantiate the just-proved implication with the displayed weight and terms. The reserved variables of the rule are checked fresh for every argument. For every other inference apply §1 to the definitions. Reordering or retaining sequents changes no derivability assertion. The final closed formula contains neither abbreviation, so the resulting ordinary derivation proves precisely the original target.
 
 This is a proof of admissibility and a description of a finite expansion. The reported inference counts refer to the shared proofs with the two derived rules retained.
+
+## 5. What Lean verifies
+
+**The WPHP and primes files keep both macros.** Here “pure LK” means the primitive one-sided calculus of [FORMAT.md](FORMAT.md) with its arithmetic leaves and bounded induction. The preceding sections give a mathematical transformation into that calculus. The files are checked in the extended format. No expanded step or induction counts have been computed.
+
+The [Lean proof](../lean/BoundedPrimes/LK/Provability.lean) independently establishes **first-order provability of the schemas**. Given a bounded formula $W(i,r)$, possibly with number parameters, and a fixed external natural number $d$, the graph is a bounded formula. Under the eleven hypotheses in §§2–4 it satisfies the five conclusions in §4. The number parameters are universally closed. Choosing $d=17$ or $42$ gives the two rules. The proof never assumes a total summation or exponentiation function.
+
+| Part of the rule | Lean construction or theorem |
+| --- | --- |
+| Power of two, rank witness and least digit position | [Places.lean](../lean/BoundedPrimes/LK/Places.lean), `places` and `read_iff` |
+| Existence and comparison of coded partial sums | [Tapes.lean](../lean/BoundedPrimes/LK/Tapes.lean), `tape_exists` and `tape_compare` |
+| From length $L$ to $hL$ | [Growth.lean](../lean/BoundedPrimes/LK/Growth.lean), `grow` |
+| Seed, repeated composition and clipping | [Summation.lean](../lean/BoundedPrimes/LK/Summation.lean), `summation` |
+| Syntax, boundedness and meaning of $Q_d$ | [Formulas.lean](../lean/BoundedPrimes/LK/Formulas.lean), `graph_bounded` and `eval_graphF` |
+| Universally closed implications in both theories | [Provability.lean](../lean/BoundedPrimes/LK/Provability.lean), `sum_and_wide` and `sum_and_wide_idelta0` |
+
+For the key growth step, a single number $c<BU$ stores the $h+1$ cumulative totals as base-$B$ digits. The rank witness supplies the necessary place values up to the last digit. Bounded induction constructs a code one digit at a time. Comparing two codes at successive times shows that only the interval containing the new index contributes a change. These arguments work in arbitrary models with possibly nonstandard $h$. First-order completeness then gives a derivation for each fixed input formula.
+
+To reproduce the checks from the repository root with the pinned Lean dependencies installed, run
+
+```sh
+(cd lk && python3 prove.py rules --emit)
+(cd lean && bash scripts/verify.sh --replay)
+(cd lean && python3 scripts/check-lk-schemas.py)
+```
+
+The [comparison script](../lean/scripts/check-lk-schemas.py) checks all 42 composition equations in the replayed trace. For each of the two published patterns it replaces the depth and its matching square term together by test depths 0 and 1, expands the resulting formulas and compares them with [Lean output](../lean/scripts/LKSample.lean) for an atomic weight, up to bound variable names and in negation normal form. This is a regression test. The Lean proof applies to all external depths. It does not formalize this script, the parser, checker correctness, or the proof transformation in §1 for arbitrary input files.

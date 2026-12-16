@@ -117,3 +117,9 @@ import BoundedPrimes.Relativized.Intervals
 import BoundedPrimes.Relativized.Pigeonhole
 import BoundedPrimes.Relativized.Main
 import BoundedPrimes.Relativized.Recovery
+import BoundedPrimes.LK.Places
+import BoundedPrimes.LK.Tapes
+import BoundedPrimes.LK.Growth
+import BoundedPrimes.LK.Summation
+import BoundedPrimes.LK.Formulas
+import BoundedPrimes.LK.Provability
