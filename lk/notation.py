@@ -59,24 +59,24 @@ def R(x, y):
 
 
 def forall(x, f):
-    return Expr(c.ALL(x.node, f.node), rf'\forall {x.tex}\,{f.tex}')
+    return Expr(c.ALL(x.node, f.node), rf'\forall {x.tex}\ {f.tex}')
 
 
 def exists(x, f):
-    return Expr(c.make('E', x.node, f.node), rf'\exists {x.tex}\,{f.tex}')
+    return Expr(c.make('E', x.node, f.node), rf'\exists {x.tex}\ {f.tex}')
 
 
 def every(x, limit, f):
     node = forall(x, implies(lt(x, limit), f)).node
-    return Expr(node, rf'\forall {x.tex} < {limit.tex}\,{f.tex}')
+    return Expr(node, rf'\forall {x.tex} < {limit.tex}\ {f.tex}')
 
 
 def some(x, limit, f):
     node = exists(x, both(lt(x, limit), f)).node
-    return Expr(node, rf'\exists {x.tex} < {limit.tex}\,{f.tex}')
+    return Expr(node, rf'\exists {x.tex} < {limit.tex}\ {f.tex}')
 
 
 def abbreviation(name, variable, body):
     # Only the display uses the short name. The goal contains the entire body.
     label = rf'\mathrm{{{name}}}({variable.tex})'
-    return Expr(body.node, label), rf'{label} \;:=\; {body.tex}'
+    return Expr(body.node, label), rf'{label} := {body.tex}'
