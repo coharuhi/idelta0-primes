@@ -1,5 +1,7 @@
 # Reading the primitive LK expansion
 
+The [extraction report (PDF)](../proof-extraction.pdf) has a diagram of the main lemmas, a statement of the summation schemas and a comparison of both wide depths. Its last four pages discuss induction complexity and how to reproduce the measurements.
+
 The [primes proof](STATEMENTS.md) includes its WPHP instance in arithmetic. Neither WPHP nor a summation principle is an axiom. There is a practical way to check the proof with sharing, and a way to inspect the individual LK instructions it describes.
 
 **The complete line-by-line check is still out of reach.** The main files contain abbreviations. The original depth-42 graph has 4,398,046,511,104 successive layers on one path. The [shorter proof](#a-shorter-summation-range) reduces this to 549,755,813,888. The compact replay checks blocks with formal inputs and verifies their connections. Running the literal checker on one short arithmetic summation already takes over a billion inferences.
@@ -121,9 +123,14 @@ The [logical fragments](repeated/logic.py) handle identity, change of bound name
 
 ```sh
 python3 -m repeated.measure certs/program/steps.txt certs/wphp.lk certs/unbounded.lk
+python3 -m repeated.profile certs/program/steps.txt certs/wphp.lk certs/unbounded.lk --test
 c++ -O3 -std=c++17 repeated/upper.cpp -o certs/upper
 certs/upper certs/unbounded.lk
 ```
+
+The [profile counter](repeated/profile.py) scans verified inputs. It reports exact cut and induction counts for both orders below. It also measures the quantifier rank and bounds the alternating blocks of each induction matrix, including those inside repeated blocks. For the shorter construction run it in the depth-39 build. The optional test compares the shortcut with direct scans of primitive streams at depths 1, 2 and 3.
+
+The output labelled **atomic** treats each graph abbreviation as a single atom. **Literal** expands the original graph and includes a separate row for inductions inside the sums. Each triple gives rank, existential-first level and universal-first level. **Positive** and **universal** give pairs of level estimates for the alternative graphs on pages 8–9 of the report. Those estimates require the accompanying mathematical arguments. The counter alone establishes no translation into a weaker theory.
 
 These are **calculated counts for a particular ordering**. They include cuts and reuse the original proof references. They exclude declarations, address changes and `end`. The last column counts only the bounded induction instances. The base arithmetic axioms do not contribute to that column.
 

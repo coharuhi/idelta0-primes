@@ -4,6 +4,8 @@
 
 **Research draft · Revision 17 · 16 December 2026**
 
+**[LK extraction report (PDF)](proof-extraction.pdf)** · 17 December 2026. The [report source](scripts/build-extraction.py) includes the dependency diagram. Pages 3–4 explain the summation rules and the checks completed so far. Pages 5–6 give inference, induction and cut counts before and after expansion. Pages 7–9 discuss the $T_1^i(\alpha)$ hierarchy and distinguish the [measured formulas](lk/repeated/profile.py) from bounds that require a different definition of a sum.
+
 The main theorem concerns a binary predicate $R$ in bounded arithmetic. The theory $I\Delta_0(R)$ allows $R$ in bounded induction with parameters. Its interpretation need not have an arithmetic definition.
 
 Write $[m]$ for the integers $0\le i<m$. Assume that each input in $[m]$ has at least one related output in $[b]$. A collision means that two distinct inputs share an output.
