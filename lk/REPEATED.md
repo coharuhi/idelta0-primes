@@ -82,6 +82,14 @@ The first numbers after an inference name are earlier proof addresses, or the ar
 
 [The whole-proof writer](repeated/stream.py) uses the same addresses. It takes a program and the main file and writes literal `check.py` text to standard output. It resolves both kinds of abbreviation, all applications, identities and equality transports, and replaces local references by absolute ones. It retains the source reference tables and works in batches. On a long formula it emits each successive layer using a reference to the previous one. A complete output would be physically impractical. Its full command is `python3 -m repeated.stream certs/program/steps.txt certs/unbounded.lk`. Adding `--share` reuses more subproofs and changes the numbering. Use the lookup commands above to inspect a distant step without printing the stream.
 
+Within one application the writer declares a chain of interval formulas once. It can refer to any earlier layer even after discarding temporary syntax. Suppose $b$ declarations precede the chain and $w$ declarations per layer describe its fixed logical structure. Layer $j$, starting at zero, also needs one multiplication per set bit of $j$ to form its interval length. The declaration for the conjunction after $n$ layers has number
+
+$$
+b+nw+\sum_{j<n}\mathrm{popcount}(j).
+$$
+
+The writer computes the last term by splitting at powers of two. Below $2^k$ each of the $k$ bits is set exactly half the time. This calculation only locates a previous line in the text. It contributes no axiom or proof instruction.
+
 For a manageable extract use a **test depth**. This intentionally changes the length bound and all nested graph depths. Only the local implication for the changed input is asserted. These tests do not turn the main argument into a proof at a smaller depth.
 
 ```sh

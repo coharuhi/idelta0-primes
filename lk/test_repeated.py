@@ -240,6 +240,17 @@ def test_link(library, work):
 
 
 def suite(work):
+    from repeated.stream import products_before
+    count = 0
+    for j in range(4097):
+        if products_before(j) != count:
+            raise ValueError('wrong product count in an interval prefix')
+        count += j.bit_count()
+    for d in (17, 39, 42):
+        n = 1 << d
+        expected = d * (n // 2)
+        if products_before(n) != expected or products_before(n - 1) + d != expected:
+            raise ValueError('wrong address of a final layer')
     shorter = work/'shorter'
     python('-m', 'repeated.shorter', shorter)
     python('prove.py', '--lemma', 'summation/seedcost', cwd=shorter)

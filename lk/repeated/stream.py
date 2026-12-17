@@ -23,6 +23,23 @@ def signed(table, i):
     return table[i] if i > 0 else -table[-i]
 
 
+def products_before(n):
+    """Number of set bits in the integers 0 through n-1.
+
+    Below a power of two, each bit is set half the time. In the tail,
+    remove the new leading bit and repeat on a shorter interval.
+    """
+    if n < 0:
+        raise ValueError('negative layer count')
+    total = 0
+    while n:
+        d = n.bit_length() - 1
+        power = 1 << d
+        n -= power
+        total += d * power // 2 + n
+    return total
+
+
 class Output:
     def __init__(self, out):
         self.out = out
@@ -50,6 +67,12 @@ class Printer:
         self.layout = layout
         self.memo = {}
         self.templates = {}
+        # Syntax IDs in W.expr can be recycled at batch boundaries. Use
+        # exact structural keys for chains that survive those boundaries.
+        from .share import Book
+        self.keys = Book()
+        self.numbers = {}
+        self.chains = {}
 
     def emit(self, i):
         if isinstance(i, Template):
@@ -123,28 +146,47 @@ class Printer:
                     table.append(self.dest.declare(tag, *(signed(table, x) for x in refs)))
             return signed(table, top)
 
-        return apply
+        if top != -len(instructions) - 2:
+            raise ValueError('the layer conjunction must be declared last')
+        return apply, sum(tag is not None for tag, *_ in instructions)
 
     def interval(self, tag, n, g):
-        """Bottom up, including when n has trillions of predecessors."""
-        _, h, B, U, b, N, t, v, x, r, f = W.expr[g]
+        """Locate a prefix of an already declared interval by its length."""
         d = self.layout.count.depths[tag]
+        if not 1 <= n <= 1 << d or W.expr[g][0] != tag:
+            raise ValueError('invalid layer request')
+        key = self.keys.number(g, self.numbers)
+        if key not in self.chains:
+            self.chains[key] = self.chain(g, d)
+        base, width = self.chains[key]
+        return -(base + n * width + products_before(n))
+
+    def chain(self, g, d):
+        """Declare a chain once, without storing an address per layer."""
+        _, h, B, U, b, N, t, v, x, r, f = W.expr[g]
         banks = self.layout.names.banks(self.layout.level(g))
         start, u = banks[0][-2:]
         inner = self.emit(graph.seed(start, u, self.layout.e, W.sub(W.sub(f, x, start), r, u)))
         scale = list(map(self.emit, graph.powers(h, d)))
         one = self.emit(W.O)
-        patterns = {}
-        for j in range(n):
-            key = j % 2, j + 1 == 1 << d
-            if key not in patterns:
-                patterns[key] = self.tape(banks[j % 2], banks[1 - j % 2], g, key[1])
+        # Compile all three shapes before starting the contiguous range.
+        # Static terms and formulas can have arbitrary sizes. The part
+        # using the length or the preceding layer has a fixed size.
+        layers = 1 << d
+        shapes = [(0, False), (1, False), ((layers - 1) % 2, True)]
+        programs = [self.tape(banks[k], banks[1 - k], g, final) for k, final in shapes]
+        (width,) = {count for _, count in programs}
+        base = self.dest.syntax
+        for j in range(layers):
             length = one
             for k in reversed(range(d)):
                 if j & (1 << k):
                     length = self.dest.declare('*', scale[k], length)
-            inner = patterns[key](length, inner)
-        return inner
+            apply, _ = programs[2 if j + 1 == layers else j % 2]
+            inner = apply(length, inner)
+        if inner != -(base + layers * width + products_before(layers)):
+            raise ValueError('unexpected chain size')
+        return base, width
 
     def template(self, i):
         if i < 0:
@@ -180,6 +222,7 @@ class Printer:
             yield
         finally:
             self.memo.clear()
+            self.numbers.clear()
             for row in W.expr[first:]:
                 W.names.pop(row, None)
             del W.expr[first:]
