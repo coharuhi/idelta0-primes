@@ -2,7 +2,7 @@
 
 The full proofs can be checked without any instruction specific to summation. The writer puts the derivations of both running-total theorems in the same file as their uses. The reader knows how to check proofs with **bounded definitions and uniform substitution**. It has no list of accepted theorems or formulas for summation.
 
-**This still falls short of a full primitive LK file.** The original [check.py](check.py) reads neither the default certificates nor these factored certificates. It checks the [small literal expansions](#literal-expansions) below. The full factored replay uses additional, general proof operations. Lean proves the two [provability statements](../lean/BoundedPrimes/LK/Provability.lean) independently. It does not certify any of the programs below.
+**This still falls short of a full primitive LK file.** The original [check.py](check.py) reads neither the default certificates nor these factored certificates. It checks the [small literal expansions](#literal-expansions) below. The [indexed expansion](REPEATED.md) also provides a streaming primitive checker and a full-depth short example. The full factored replay uses additional, general proof operations. Lean proves the two [provability statements](../lean/BoundedPrimes/LK/Provability.lean) independently. It does not certify any of the programs below.
 
 ## Reproduce the full checks
 
@@ -66,7 +66,7 @@ At depth 17 this gives 2,883,603 inductions. At depth 42 it gives 96,757,023,244
 
 ## Literal expansions
 
-[flat.py](flat.py) constructs a fresh LK proof at small depth directly from the five template proofs. It replaces each predicate by its formula, expands compound identities and equalities into ordinary inferences, and joins the proofs by logical steps. The writer currently supports depths 0 through 6. The original templates can be built separately. From `lk/` run
+[flat.py](flat.py) constructs a fresh LK proof at small depth directly from the five template proofs. It replaces each predicate by its formula, expands compound identities and equalities into ordinary inferences, and joins the proofs by logical steps. The writer accepts depths 0 through 42 and alternates two sets of binders. Its in-memory expansion is practical only at small depths. The independent small-goal comparison below accepts 0 through 6. The original templates can be built separately. From `lk/` run
 
 ```sh
 python3 prove.py rules --emit
@@ -82,7 +82,7 @@ The example uses the arithmetic weight $w(i)=1$ for $i=0$ and zero otherwise. Om
 | ---: | ---: | --- | ---: | ---: |
 | 0 | 1 | Arithmetic | 128,228 | 41 |
 | 1 | 2 | Free relation | 199,370 | 63 |
-| 3 | 8 | Free relation | 631,385 | 195 |
-| 5 | 32 | Arithmetic | 2,360,293 | 723 |
+| 3 | 8 | Free relation | 627,943 | 195 |
+| 5 | 32 | Arithmetic | 2,342,979 | 723 |
 
 These are literal proofs of smaller summation implications. Neither final theorem follows by simply replacing 17 and 42 by these test depths. The [workflow](../.github/workflows/lk.yml) regenerates both full proofs, checks the separate reduction, runs the small examples and rejection tests, and replays both complete factored certificates.

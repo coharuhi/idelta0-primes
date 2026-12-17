@@ -37,7 +37,9 @@ The prime-gap argument (§1.2) produces a bounded injection from $9xH$ objects i
 
 The macros let the proof reuse a bounded prefix-sum construction whose longer version takes $2^{42}$ growth steps. Each inference supplies a conditional theorem for a bounded weight formula. [Lean proves both schemas](lean/BoundedPrimes/LK/Provability.lean) in the two theories. The [LK admissibility argument](lk/admissibility.md) explains how to eliminate them. Lean does not verify the expansion of a certificate or the checker programs.
 
-The [factored certificates](lk/FACTORED.md) include all five underlying proofs and the derivation of the two theorems. Their [verifier](lk/factored_check.py) checks general bounded definitions and substitution without any summation rule. Only [smaller instances](lk/FACTORED.md#literal-expansions) have been fully inlined and replayed with the primitive checker. The [LK workflow](.github/workflows/lk.yml) builds and verifies the proofs independently of Lean.
+The [factored certificates](lk/FACTORED.md) include all five underlying proofs and the derivation of the two theorems. Their [verifier](lk/factored_check.py) checks general bounded definitions and substitution without any summation rule. The [LK workflow](.github/workflows/lk.yml) builds and verifies the proofs independently of Lean.
+
+The [primitive expansion and its limits](lk/REPEATED.md) give a third way to inspect the proof. A small program describes the primitive inferences, with an index for looking up a single step of the expanded proof. Two depth-17 arithmetic summations have been replayed one inference at a time. The depth-42 case and the two final proofs have been checked in compressed form. Even with sharing and a [shorter summation range](lk/REPEATED.md#a-shorter-summation-range), the present expansion is much too long for a complete literal replay. The Lean metaproof is independent of these programs.
 
 ## Reading the proof
 

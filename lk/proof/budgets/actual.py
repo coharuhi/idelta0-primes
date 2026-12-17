@@ -1,4 +1,5 @@
 """Realize bounded prefix tables by concrete tape formulas and LK proofs."""
+from wide_depth import WIDE_DEPTH
 from sums import *
 import sums as S, ranks, smooth, blocks as bl, reuse
 from row import many
@@ -100,7 +101,7 @@ class Actual:
         smooth.a, smooth.c, smooth.k = vs(240, 3)
         ranks.Z, ranks.O = W.Z, W.O
         a, b, c, d = span.frame(self.real, self.big, self.U, self.m)
-        depth = 42 if wide_sum else 17
+        depth = WIDE_DEPTH if wide_sum else 17
         P = span.up(self.real, depth)
         requirements = [AND(LT(W.Z, self.real), a), AND(b, LT(W.O, self.big)),
                       AND(LT(W.Z, self.B), c), conj(d, LE(self.H, P), LT(mul(P, self.B), self.big))]

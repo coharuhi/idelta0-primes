@@ -1,6 +1,7 @@
 """Average of a test on the aligned block of width d at seed x."""
 from halves import *
 import span
+from wide_depth import WIDE_DEPTH
 
 
 def end(f):
@@ -32,7 +33,7 @@ def prove():
     d, x, y, v, w, s, l, k = vv(2380, 8)
     Z, O = W.Z, W.O
     fr = span.frame(h, b, u, r)
-    base = [*fr, LT(Z, h), LE(n, span.up(h, 42))]
+    base = [*fr, LT(Z, h), LE(n, span.up(h, WIDE_DEPTH))]
     source = apply(at(reuse.copy('rootavg'), h, b, u, r, n, c), *map(hyp, base))
     (total, uniq, leaves, join), rate, avg = prepare(source, n, c)
     dn, dd = hyp(Y.dy(n)), hyp(Y.dy(d))

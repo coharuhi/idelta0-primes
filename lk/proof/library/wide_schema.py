@@ -1,7 +1,10 @@
 """One fixed derived theorem. The S node binds only in its last argument."""
 
 
-def rule(mk, sub, h, B, U, b, N, K, i, r, F, depth=42):
+from wide_depth import WIDE_DEPTH
+
+
+def rule(mk, sub, h, B, U, b, N, K, i, r, F, depth=WIDE_DEPTH):
     def var(j):
         return mk('v', j)
     zero, one = mk('0'), mk('1')

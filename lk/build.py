@@ -11,7 +11,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 PROOF = ROOT / 'proof'
-LIBRARY = 'write emit_lk inst reuse arithmetic common polynomial digits blocks amplify'.split()
+LIBRARY = 'wide_depth write emit_lk inst reuse arithmetic common polynomial digits blocks amplify'.split()
 
 
 @dataclass

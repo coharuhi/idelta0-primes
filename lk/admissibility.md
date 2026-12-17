@@ -71,6 +71,18 @@ $$
 $$
 Only finitely many copies are involved. The two depths are $17$ and $42$, representing $131072$ and $4398046511104$ growth steps. No variable iteration axiom is being added to arithmetic.
 
+### Why a fixed supply of variable names suffices
+
+In the growth formula the old graph occurs once. At row $j$ of a tape starting at $s$, the old interval begins at $s+jL$. Bind this number to a fresh $a$ before calling the old graph. If $x,y$ are the two successive tape entries, the addition clause is
+
+$$
+\forall u<B\,\big((\exists a\le s+jL\,(a=s+jL\land P(a,t,u)))\to y=x+u\big).
+$$
+
+The invariant supplies existence and uniqueness of the old value, so this single implication suffices. The old graph sees $a,t,u$. It never sees the whole expression for the offset. When we descend another level, the new start and value replace the preceding two. Only the cutoff $t$ passes through unchanged. This explains both why the formula has one long chain and why two alternating sets of names suffice along that chain. Nested sums inside the weight have their own names for the start and value.
+
+The same observation helps with proofs. The next layer needs the old graph at particular arguments, together with some identity and equality sequents for it. We can keep those sequents at the end of one layer and refer to their proofs at the next. The [repeated-block construction](REPEATED.md) checks the entire list of such references.
+
 ## 4. Clipping and application
 
 Put $P_*=T_d(P_0,1)$. For an additional length $N$ define
@@ -80,6 +92,14 @@ $$
 $$
 The clipping template applied at $L=p_d,A=p_dK$ under $\Gamma,p_dK<B,N\le p_d$ gives the three graph conditions for $Q_d$ with cap $NK$, the zero condition and the addition condition at every $t<N$. The [rule generator](derive_rules.py) writes `certs/rules.dag`. This derivation record is checked by `trace_check.py` with the rules in `schema_kernel.py`. It composes and instantiates the five proofs, using 46 bounded definitions in dependency order. The C++ replay uses the resulting patterns. The second replay in Python constructs the two summation statements directly.
 
+### Why the weight bound is outside the graph
+
+The same prefix graph works with every valid cap $K$. This matters even for a sum of bits. Suppose the weight is zero outside $[0,N)$ and one knows $NK<C$ for some positive $C$. When $N>0$, this gives $K<C$. When $N=0$, the inequality tells us nothing about $K$, but the weight is identically zero and we may use cap zero. Both cases yield statements about exactly the same graph. There is no change of definition to reconcile when the cases are joined.
+
+This is why the [application code](proof/budgets/actual.py) can apply a single theorem twice. A proof with its cap universally quantified supports both instantiations by the usual quantifier rules and cut.
+
+### Applying the two schemas
+
 An occurrence of the surface declaration
 ```text
 S h B U b N t v i r F
@@ -88,7 +108,7 @@ denotes $Q_{17}(t,v)$ with $W(i,r)$ defined by $F$. The declaration `G` uses $Q_
 
 For a `sum` or `wide` inference, instantiate the just-proved implication with the displayed weight and terms. The reserved variables of the rule are checked fresh for every argument. For every other inference apply §1 to the definitions. Reordering or retaining sequents changes no derivability assertion. The final closed formula contains neither abbreviation, so the resulting ordinary derivation proves precisely the original target.
 
-This is a proof of admissibility and a description of a finite expansion. The reported inference counts refer to the shared proofs with the two derived rules retained.
+This is a proof of admissibility and a description of a finite expansion. The original body counts retain the two derived rules. The [indexed expansion](REPEATED.md) gives separate counts after elimination.
 
 ## 5. What Lean verifies
 

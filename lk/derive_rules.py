@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import sys
 
+from wide_depth import WIDE_DEPTH
 import schema_kernel as K
 from schema_kernel import V, call, fn, imp, make, mul, nodes, one, zero
 
@@ -159,7 +160,7 @@ def derive(root):
     target = imp(invariant, I(graph, mul(factor, length), mul(factor, bound)))
     rule = grow.apply(*assumptions).fold(name, target).discharge(gamma)
 
-    for depth in range(1, 43):
+    for depth in range(1, WIDE_DEPTH + 1):
         span, limit = mul(factor, length), mul(factor, bound)
         second = rule.specialize({length: span, bound: limit}, P1=graph)
         twice = fn(name, *numbers, span, graph)
@@ -172,7 +173,7 @@ def derive(root):
         target = imp(invariant, I(graph, mul(factor, length), mul(factor, bound)))
         rule = doubled.fold(name, target).discharge(gamma)
 
-        if depth not in (17, 42):
+        if depth not in (17, WIDE_DEPTH):
             continue
         run = rule.specialize({length: one, bound: cap}, P1=initial).apply(*assumptions)
         final = fn(name, *numbers, one, initial)

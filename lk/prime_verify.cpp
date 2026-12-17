@@ -284,8 +284,12 @@ struct Verifier:Signature {
         }
         require(input.eof()&&!input.bad()&&done,"incomplete pattern");
     }
-    Id instantiate(char kind,const array<Id,9>& args){
-        const auto& pattern=validated.at(kind);
+    // The repeated-block replay additionally checks the explicit
+    // specializations and cuts against the closed program conclusions.
+    virtual Id instantiate(char kind,const array<Id,9>& args){
+        return fill(kind,validated.at(kind),args);
+    }
+    Id fill(char kind,const Pattern& pattern,const array<Id,9>& args){
         Id i=args[6],r=args[7],body=args[8];
         require(var(i)&&var(r)&&i!=r,"weight variables");
         require(formula(body)&&node(body).small,"unbounded input");
@@ -376,7 +380,7 @@ struct Verifier:Signature {
         expr.push_back(result);
         return true;
     }
-    void inference(const Row& row){
+    virtual void inference(const Row& row){
         const auto& a=row.data;
         auto op=row.op;
         auto X=[&](int j){return lookup(a.at(j));};
@@ -483,6 +487,7 @@ struct Verifier:Signature {
         }catch(const exception& e){throw runtime_error(path+":"+to_string(lines)+" "+e.what());}
     }
 };
+#ifndef LK_VERIFIER_LIBRARY
 int main(int argc,char** argv){
     try{
         // The original four-argument invocation always checks pure arithmetic.
@@ -508,3 +513,4 @@ int main(int argc,char** argv){
             <<checker.wides<<" G instantiations, "<<checker.keeps<<" keep lists\n";
     }catch(const exception& e){cerr<<"REJECT  "<<e.what()<<'\n';return 1;}
 }
+#endif

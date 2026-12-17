@@ -5,7 +5,7 @@ import write as W
 from pathlib import Path
 
 
-def copy(name, atom, rename=None):
+def copy(name, atom, rename=None, *, directory=None):
     arity = {op: i for i, ops in enumerate(('id refl eq pa ind sum wide', 'w c or ex all', 'and cut'))
            for op in ops.split()}
 
@@ -45,5 +45,5 @@ def copy(name, atom, rename=None):
                 else:
                     k = arity[op]
                     proofs.append(W.line(op, *[proofs[i] for i in args[:k]], *map(remap, args[k:])))
-    root = Path(__file__).parent / 'certs' / name
+    root = (directory or Path(__file__).parent / 'certs') / name
     return W.fact(expand(root.with_suffix('.goal')), expand(root.with_suffix('.lk')))

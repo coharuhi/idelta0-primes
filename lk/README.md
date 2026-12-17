@@ -6,9 +6,11 @@
 
 **Application.** A second proof in $I\Delta_0$ gives a prime above every number and a prime in $(a,a^{11}]$ whenever $a\ge 6$. It includes the required pigeonhole argument in the language of arithmetic. [How WPHP yields primes](PRIMES.md)
 
-**Neither output file is a pure LK proof.** Both use one-sided LK with arithmetic axioms and bounded induction, share subproofs and retain [two summation macros](#what-s-and-g-mean). The primitive checker alone cannot replay these files. Each macro is a [provable schema](../lean/BoundedPrimes/LK/Provability.lean). The default replay checks a shared derivation of the schemas and their instantiations. No fully expanded certificate or count of its steps is available.
+**Neither output file is a pure LK proof.** Both use one-sided LK with arithmetic axioms and bounded induction, share subproofs and retain [two summation macros](#what-s-and-g-mean). The primitive checker alone cannot replay these files. Each macro is a [provable schema](../lean/BoundedPrimes/LK/Provability.lean). The default replay checks a shared derivation of the schemas and their instantiations. The [primitive expansion](REPEATED.md) now has a program, an inference index and separate counts. A full line-by-line replay remains out of reach.
 
 A [second format](FACTORED.md) includes the proofs of both summation theorems inside each certificate. Its [reader](factored_check.py) checks general bounded definitions and substitution and has no built-in summation rule. The same guide gives [small primitive proofs](FACTORED.md#literal-expansions) checked by the unchanged [check.py](check.py). The [LK workflow](../.github/workflows/lk.yml) rebuilds and checks both formats from source.
+
+The [repeated-block replay](REPEATED.md) derives the two conclusions from a small program of primitive instructions. The same program can be run literally. Two arithmetic applications from the prime proof have been checked line by line at the original short depth. The wide construction is checked by verifying the repeating blocks and their connections. No WPHP or summation axiom is added. A [shorter construction](REPEATED.md#a-shorter-summation-range) reduces the number of layers in each wide sum by a factor of eight.
 
 ## Quick start
 
@@ -76,11 +78,11 @@ The [C++ checker](prime_verify.cpp) constructs the expected conclusions independ
 
 The default [verification command](verify.py) first checks the five templates with [open_lk.py](open_lk.py). It then [replays the rule derivation](trace_check.py) using [schema_kernel.py](schema_kernel.py) and passes the resulting patterns to the C++ checker. At each use the checker validates the arguments and instantiates the corresponding implication. Running the C++ binary with externally supplied patterns would skip the derivation check.
 
-This adds the bounded-definition and substitution machinery to the trusted code. The [independent Lean proof](../lean/STATEMENTS.md#summation-in-the-lk-certificates) establishes boundedness of the graph and first-order provability of each implication. The [comparison test](admissibility.md#5-what-lean-verifies) checks the syntax on small expansions and the recurrence at all 42 stages. The parser, checker and conversion of a complete proof to primitive LK remain outside the Lean verification.
+This adds the bounded-definition and substitution machinery to the trusted code. The [independent Lean metaproof](../lean/STATEMENTS.md#summation-in-the-lk-certificates) establishes boundedness of the graph and first-order provability of each implication. The [comparison test](admissibility.md#5-what-lean-verifies) checks the syntax on small expansions and the recurrence at all 42 stages. The parser, checker and conversion of a complete proof to primitive LK remain outside the Lean verification.
 
 ## Replay results
 
-**All counts are before expansion.** Each `sum` or `wide` contributes one inference. The induction row counts explicit `ind` lines. It excludes inductions inside the derivations of the macros. Shared subproofs count once. The figures give neither the number of primitive inferences nor the number of bounded inductions after expansion.
+**The following table counts the original files before expansion.** Each `sum` or `wide` contributes one inference. The induction row counts explicit `ind` lines. It excludes inductions inside the derivations of the macros. Shared subproofs count once. For the corresponding primitive counts and a bound with additional proof sharing, see [Counting the expansion](REPEATED.md#counting-the-expansion).
 
 | | Relativized WPHP | Primes |
 | --- | ---: | ---: |
