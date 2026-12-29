@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[From the local conditions to a contradiction](conflict/README.md)** uses the recovered words to contradict the first missed edit. The proof includes both readers. Run `bash cells/transfer/replay.sh conflict`.
+
 **[Combined proof through column recovery](through/README.md)** determines every long column separately or one short polynomial. Run `bash cells/transfer/replay.sh through`.
 
 **[Packing the identifying evaluations](selector/README.md)** uses the arithmetic tape and a proof that every requested rank occurs. Run `bash cells/transfer/replay.sh selector`.

@@ -20,6 +20,8 @@ case "$case" in
     selector) audit=audit_selector.py ;;
     recover) audit=audit_recover.py ;;
     through) audit=audit_through.py ;;
+    whole) audit=audit_whole.py ;;
+    conflict) audit=audit_conflict.py ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -33,12 +35,12 @@ mkdir "$out/inputs" "$out/short"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH=$repo/lk
 export WPHP_WORK=$out/objects
-for item in capacity frame tape; do
+for item in capacity frame tape reader; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
 # Optional native writer for the larger cases. Its output is untrusted.
-if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || ${FAST_WRITER:-0} == 1 ) ]] &&
+if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || ${FAST_WRITER:-0} == 1 ) ]] &&
    command -v python3-config >/dev/null && python3 -c 'import sysconfig,os
 assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))'; then
     export ORBIT_TOOLS=$out/objects
