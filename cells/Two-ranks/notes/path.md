@@ -1,6 +1,6 @@
 # Two smaller matrices for a missed prefix edit
 
-This is an experiment accompanying Appendix B. It reproduces actual formulas for two induction arguments. There is no derivation here of their base cases or steps. The complete checked derivation of the missed edit remains the one in `proofs/decoded`.
+Appendix B of [the paper](../../Moving-digit/Moving-digit.pdf) uses the [moving-digit reader](../../Moving-digit/reader/README.md#can-we-shorten-the-induction). The default experiment here extracts the earlier graph from the `decoded` proof. In both cases the experiment checks formulas and induction axioms. The base and successor proofs remain to be supplied.
 
 ## How to measure
 

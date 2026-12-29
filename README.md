@@ -2,7 +2,7 @@
 
 [![Primitive WPHP](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml/badge.svg)](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml)
 
-**[Two ranks suffice (PDF)](cells/Two-ranks/Two-ranks.pdf)** · **[The moving digit (PDF)](cells/Moving-digit/Moving-digit.pdf)** · [LK progress and short check](cells/README.md)
+**[The moving digit (PDF)](cells/Moving-digit/Moving-digit.pdf)** · [LaTeX source](cells/Moving-digit/Moving-digit.tex) · [LK progress and short check](cells/README.md)
 
 **[One shear per section (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [LaTeX](lk/leanless/OneShear.tex) · [Two numbers for a fold (PDF)](two-numbers.pdf) · [Addendum source](lk/leanless/Label.tex)
 
@@ -12,7 +12,7 @@
 
 Assume every input below $2n$ is related to at least one output below $n$, with $n>0$. Two distinct inputs share an output. The relation $R$ can be many-valued and can occur in bounded induction.
 
-The **cell argument** counts distinct holes in a block up to a cutoff $K$. If the count is $a$, a digit $x_j<K^2$ tests whether $(K-a)^2\le x_j$. At the next round that digit becomes a condition on the holes and the next digit takes over the test. [The moving digit](cells/Moving-digit/Moving-digit.pdf) gives a three-page introduction to this simplification of [Two ranks suffice](cells/Two-ranks/Two-ranks.pdf).
+The **cell argument** counts distinct holes in a block up to a cutoff $K$. If the count is $a$, a digit $x_j<K^2$ tests whether $(K-a)^2\le x_j$. At the next round that digit becomes a condition on the holes and the next digit takes over the test. The [paper](cells/Moving-digit/Moving-digit.pdf) follows this digit through the proof, starting with a four-digit example.
 
 **LK translation in progress.** The new argument has [checked components](cells/README.md), including the [moving-digit decoder's missed edit](cells/Moving-digit/reader/README.md). Its final induction proves WPHP from an explicit hypothesis. The main remaining task is to prove the eight clauses of that hypothesis for the constructed parameters. Run `bash cells/check.sh` for the short offline check.
 
@@ -84,7 +84,7 @@ Run `cd lk` followed by `python3 prove.py` to generate and check both proofs off
 
 ## Rebuilding and earlier versions
 
-For the cell argument compile [Two-ranks.tex](cells/Two-ranks/paper/Two-ranks.tex) and [Moving-digit.tex](cells/Moving-digit/Moving-digit.tex) twice each with pdfLaTeX. Run `bash scripts/build-paper.sh` from the repository root with pdfLaTeX, Latin Modern and standard LaTeX extras installed to build the one-shear paper, its addendum and the verification guide. Use `python3 scripts/paper-markdown.py` with Pandoc 3 to refresh the GitHub reading copy. The [historical build script](revision-17/build-paper.sh) rebuilds the earlier paper. For Lean, see the [build instructions](lean/README.md).
+Compile [Moving-digit.tex](cells/Moving-digit/Moving-digit.tex) twice with pdfLaTeX to rebuild the cell argument. Run `bash scripts/build-paper.sh` from the repository root with pdfLaTeX, Latin Modern and standard LaTeX extras installed to build the one-shear paper, its addendum and the verification guide. Use `python3 scripts/paper-markdown.py` with Pandoc 3 to refresh the GitHub reading copy. The [historical build script](revision-17/build-paper.sh) rebuilds the earlier paper. For Lean, see the [build instructions](lean/README.md).
 
 The [arithmetic development at revision 15](https://github.com/coharuhi/idelta0-primes/tree/407e1e2a7ff02eb3468795e101c63779f3cce069) and the [separate relativized draft](https://github.com/coharuhi/idelta0-primes/blob/d229beb49a72dd037a1f838cb9b1bbb6527f63ca/relativized-wphp.pdf) remain available in the history. The [earlier sieve note](earlier-sieve-note/) records a preliminary approach.
 

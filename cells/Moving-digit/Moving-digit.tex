@@ -2,8 +2,8 @@
 \usepackage[margin=22mm,top=25mm,bottom=25mm,headheight=25pt,headsep=13pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype,fancyhdr}
-\usepackage[bookmarks=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
-\hypersetup{pdftitle={The moving digit. Addendum to Two ranks suffice},pdfauthor={coharuhi}}
+\usepackage[bookmarks=true,bookmarksopen=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={The moving digit. A cell argument for the weak pigeonhole principle},pdfauthor={coharuhi}}
 \definecolor{ink}{HTML}{142E40}
 \definecolor{accent}{HTML}{006858}
 \definecolor{muted}{HTML}{435D6B}
@@ -22,7 +22,7 @@
 \setlength{\abovedisplayshortskip}{2pt}
 \setlength{\belowdisplayshortskip}{4pt}
 \raggedbottom
-\newcommand{\sect}[2]{\clearpage{\sffamily\bfseries\color{accent}\large #1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sect}[2]{\clearpage\pdfbookmark[0]{#1. #2}{sec#1}{\sffamily\bfseries\color{accent}\large #1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\vspace{2pt}}
 \newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{accent}#1}\par\nopagebreak}
 \newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
 \newcommand{\panel}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par\medskip}
@@ -35,19 +35,28 @@
 \newcommand{\rb}{\mathrm{bit}}
 \newcommand{\eps}{\varepsilon}
 \begin{document}
-\thispagestyle{plain}
-{\sffamily\bfseries\color{accent}RESEARCH ADDENDUM \quad / \quad 29 DECEMBER 2026}\par\vspace{8pt}
+\thispagestyle{plain}\pdfbookmark[0]{The moving digit}{title}
+{\sffamily\bfseries\color{accent}RESEARCH DRAFT \quad / \quad 29 DECEMBER 2026}\par\vspace{8pt}
 {\sffamily\bfseries\color{ink}\fontsize{29}{32}\selectfont The moving digit}\par
-{\large A shorter way to organize the proof in \emph{Two ranks suffice}}\par
+{\large A cell argument for the weak pigeonhole principle in $\I$}\par
 {\sffamily\color{muted}coharuhi}\par
 \medskip
 
-The square of a shortfall between zero and $K$ suggests a natural size for a digit. Use base $q=K^2$. A single digit can now test the whole square. The same digit becomes a hole label in the very next round.
+\panel{\textbf{Theorem (free-relation doubling).} Write $[n]=\{0,\ldots,n-1\}$. In $\I$, bounded induction may use the free binary relation $R$. We claim that for every $n>0$,
+\[
+ \bigl(\forall x<2n\ \exists y<n\ R(x,y)\bigr)
+ \ \Longrightarrow\
+ \exists x,z<2n\ \exists y<n\
+   \bigl(R(x,y)\land R(z,y)\land x\ne z\bigr).
+\]
+Each pigeon may be related to several holes.}
 
-\panel{Write down $J+1$ digits $x_0,\ldots,x_J$. At stage $j$ the digits to the left of $x_j$ describe the restrictions already imposed on holes. Those to its right tell us which block of pigeons to inspect. The digit $x_j$ itself tests how many holes are missing from the block.}
+Suppose no two pigeons share a hole. Each block of $K$ pigeons can then point to $K$ distinct holes. Join $q$ blocks and keep only the holes giving one specified reading out of $q$. How much of the original supply of holes survives?
 
-\sub{One step on four digits}
-Let $J=3$. The notation in the table lists digits in order of increasing significance. The hole restrictions also use a pair of field elements at each position.
+We stop each count at $K$. A bucket with a surplus cannot compensate for one with too few holes. For a clipped count $a$, measure the loss by $(K-a)^2$. Pairs of holes with equal readings control its increase. Take $q=K^2$ so that a single digit $x_j\in[q]$ can test whether $(K-a)^2\le x_j$.
+
+\sub{How one digit changes jobs}
+Use one word throughout. In this example the digits run from low to high.
 \begin{center}
 \begin{tabular}{@{}clcl@{}}
 \toprule
@@ -60,49 +69,438 @@ Stage & Required readings & Test & Source block digits\\
 \bottomrule
 \end{tabular}
 \end{center}
-For example, look at stages 1 and 2. At first $x_2$ specifies the child and $x_1$ gives the test. Then $x_1$ specifies the bucket of the merged parent and $x_2$ gives the test. Just one average over this pair of digits works on both sides.
+From stage 1 to 2, $x_1$ becomes the required reading on the merged block. The digit $x_2$ that selected its child takes over the test. Averaging over the same two digits compares the two stages exactly.
 
-\sub{The test}
-Let $a$ be the number of different holes in the cell, clipped at $K$, in the sense of Section 1 of the main paper. Accept if
+\sub{Why we need a short list}
+Averaging over every word could require counting as many objects as in the original problem. Sections 1--3 reduce the proof to finding one short list of words on which the tests barely change in mean under a single bit flip. Sections 4--7 construct it. Sections 8--11 justify the bounded arithmetic.
+
+\lead{Status} This is a mathematical proof draft. Sections 12--17 describe the LK translation. Its final induction still assumes eight conditions on the construction. Appendix A treats smaller gaps. Appendix B studies a shorter induction.
+
+\sect{1}{Counting holes up to a cutoff}
+
+Take $n>0$ and suppose every pigeon below $2n$ has a hole below $n$, with no hole shared by distinct pigeons. We first specify the sizes used in the proof. Section 8 verifies the estimates and Section 10 explains how we use powers of two.
+
+Choose a padded bit length $H=2^h$ with $4\mid h$, $h\ge512$ and $\logb(4n)\le 2^{-510}H$. This is a fixed-factor enlargement of the input length. Put
 \[
-                        (K-a)^2\le x_j .
+ v=4h,\quad p=2^v=H^4,\quad K=2^k,\quad q=K^2,
+ \qquad K v\le H<2K v .
 \]
-When $K=4$ and $a=3$, every digit except zero succeeds. In general precisely $(K-a)^2$ of the $K^2$ digits fail. There is no rounding error. The test can ask for some $m<K$ with $m^2\le x_j$ and a short witness for $K-m$ holes. If $a=0$ it necessarily fails.
+Thus $K$ is the largest power of two for which a list of $K$ field elements fits in $H$ bits. Work in a binary field $\F$ of size $p$ with a fixed binary basis. For $y<2^{Kv}$, read its $K$ blocks of $v$ bits as coefficients of $P_y$, starting with the constant term. Different numbers give different polynomials of degree less than $K$. Their values agree at fewer than $H$ field points by the root bound of Section 11.
 
-This is a variant of the mathematical proof. Its two new checked final inductions are conditional, with the same kind of missing parameter proof as in Section 13.
+\sub{Padding the relation}
+Take $A=Kq^J$ with $J$ least positive such that $A\ge4n$. For $2ni+x<A$, $x<2n$ and $y<n$, join $2ni+x$ to $ni+y$ exactly when $R(x,y)$. There are no other edges. Every input in $[A]$ has an output, all outputs are below $A/2+n\le3A/4$, and equal outputs force the same copy number and the same original hole. Distinct inputs still have disjoint sets of outputs. We will have $A<2^{Kv}$.
 
-\sect{1}{The calculation with these digits}
-Keep $H,h,v,p,K$ and the binary field of the main paper. Change $q$ to $K^2$. With $J$ least positive such that $A=Kq^J\ge4n$, copy the relation as before. Write $k=\logb K$. At stage $j$ the source block has length $Kq^j$ and index $\sum_{i=j+1}^J x_iq^{i-j-1}$. For $i<j$ keep the holes $y$ satisfying
+\sub{A short witness for distinct holes}
+A \emph{cell} consists of the holes reached from a specified block of inputs and satisfying specified restrictions. For $\ell\le K$ ask the following question.
+
+\panel{Is there a point $t\in\F$ and a strictly increasing list of $\ell$ field values in binary order such that each entry equals $P_y(t)$ for some hole $y$ in the cell?}
+
+The list takes $\ell v\le H$ bits. Each entry has its own existential witnesses. The least witness at each position gives a bounded rule for $\ell$ distinct holes. Conversely, given such a rule, fewer than $K^2 H<p$ choices of $t$ identify a pair. This counts only pairs of short indices and field points. At a remaining $t$, insert the values in order into the short list.
+
+The \emph{clipped count} $a$ is the largest $\ell\le K$ passing this test. For representatives take the least witnessing code and the least witness for each entry. We never need to store $K$ entire holes.
+
+\sect{2}{What one merge costs}
+At level $j$ the source blocks have size $Kq^j$. The first $j$ base-$q$ digits of each hole, starting at the low end, have been tested. A test fixes one reading after scrambling the digit with the higher part of the hole. To choose the next reading write
 \[
-        \big(\lfloor y/q^i\rfloor\bmod q\big)
-           \xor \pi(c_iP_{\lfloor y/q^{i+1}\rfloor}(b_i))=x_i,
+ y=q^{j+1}z+q^j e+r,\qquad e<q,\quad r<q^j .
 \]
-where $\pi$ now takes $2k$ bits. Let $F_j$ be the result of the square test on this cell.
+A triple $(b,c,d)\in\F^2\times[q]$ keeps the hole when
+\[
+                 e\xor\pi(cP_z(b))=d,                                      \tag{1}
+\]
+where $\pi$ reads the low $2k$ bits and $\xor$ means bitwise exclusive-or. For fixed $z$ and triple, just one digit $e$ passes. In particular two holes passing the same first $j$ tests and having the same quotient by $q^j$ agree. Starting at that quotient, recover the $j$ digits from high to low.
 
-\sub{Vary only two digits and one pair}
-Hold everything fixed except $x_j,x_{j+1},b_j,c_j$. The mean of $F_j$ is the mean of $w(a_i)/K^2$ over the $q$ children with $i=x_{j+1}$, where $w(a)=K^2-(K-a)^2$. The new mean is that of $w(a'_d)/K^2$ over $b_j,c_j$ and the reading $d=x_j$. At that point $x_{j+1}$ is the test digit. The two averages therefore match the two sides of the merge estimate exactly.
+Consequently two different accepted holes have equal next readings with frequency at most $1/q+H/p$ over $(b,c)$. If their higher parts $z$ agree, their digits must differ. Otherwise the two polynomials agree at fewer than $H$ choices of $b$. At every other $b$, multiplication by the nonzero difference permutes the field as $c$ varies, and $\pi$ gives each $2k$-bit word equally often.
 
-Indeed the chance that two distinct representatives agree on the new reading is still at most $1/q+H/p$. The only numerical requirement in the second moment calculation is $HqK=HK^3\le H^4=p$. Consequently the new mean is at least the old mean minus $2/K$. Initially $F_0=1$ under the counterexample assumption. At the end at most $3K/4$ quotients are possible, so the mean over $x_J$ is at most $15/16$.
+\sub{The calculation}
+Fix the previous readings and field pairs and a parent block. Its $q$ children have clipped counts $a_i$. Take their $M=\sum_i a_i\le qK$ representatives. They are distinct even across children, by absence of a collision. For fixed $b,c$ let $m_d$ count these representatives with reading $d$. Let $a'_d$ be the new clipped count. The first $\min(m_d,K)$ such representatives in index order certify $a'_d\ge\min(m_d,K)$ by Section 1.
 
-\sub{Use the same short sample}
-Each local average above changes at most $4k+2v\le3v$ bits. Use all shifted tests for either incident merge at each stage, together with the final digit test. A stage, a side and a mask fit in $4v$ bits. Thus the same sampling argument applies with these new tests. The sample itself is constructed afresh. With $U=p^2$ entries, each bit flip costs at most $1/(16H)$ in the mean.
+Put $\rho(a)=K^2-(K-a)^2=2Ka-a^2$. We also use this polynomial at arguments above $K$. The preceding inequality gives $\rho(a'_d)\ge \rho(m_d)$ even for $m_d>K$. Count ordered pairs with the same reading, separating out equal indices. This gives
+\[
+ \av_{b,c}\sum_d m_d^2
+ \le M+(1/q+H/p)M^2
+ \le \sum_i a_i^2+2qK .
+\]
+Indeed $M^2\le q\sum_i a_i^2$ by summing $(qa_i-M)^2\ge0$. The diagonal costs $M\le qK$ and the remaining error satisfies
+\[
+ (H/p)M^2\le (HqK/p)\,qK\le qK,\qquad HqK=HK^3\le p .
+\]
+Since $\sum_d m_d=M$, subtracting the bound from $2KM$ and dividing by $qK^2$ gives the whole one-step estimate
+\[
+ \boxed{\displaystyle
+ \av_{b,c,d} \frac{\rho(a'_d)}{K^2}
+       \ \ge\ \av_i\frac{\rho(a_i)}{K^2}-\frac2K .}                          \tag{2}
+\]
+All these averages are exact. Even the list of representatives is accessed only through a pair of indices $(i,\text{position})$ by a fixed bounded rule.
 
-For $h\ge512$ we have $h/2<k<h$, $2kJ\le\logb(4n)+2k$ and $3J+1<K/16$. The word uses $2k(J+1)+2vJ<H$ bits. The new $J$ is the positive ceiling of $\logb(4n/K)/(2k)$, with minimum one. Relative to the earlier divisor $h$, this approaches half as many rounds for large inputs. The bound concerns mathematical rounds. The proof uses induction on their number.
+\sect{3}{The moving digit}
 
-\sect{2}{What is actually checked}
-Use a mask of $3v$ bits per merge, ordered as the two digits followed by the two field elements, then unused padding. For the last mask allow only the first digit. As in Section 12, choose a mask witnessing the comparison of the two empirical counts for each merge, then choose a final mask giving the endpoint estimate. Store all these masks in $(J+1)3v<H$ bits.
+Use an $H$-bit word $x$ containing $J+1$ consecutive base-$q$ digits $x_0,\ldots,x_J$ followed by $J$ pairs $(b_i,c_i)\in\F^2$. Read low positions first and ignore unused bits. At stage $j\le J$ take the block of length $Kq^j$ with zero-based index
+\[
+ \sum_{i=j+1}^{J}x_iq^{i-j-1}.
+\]
+For each $i<j$ keep the holes passing (1) with triple $(b_i,c_i,x_i)$ at position $i$. For the resulting cell with clipped count $a$, set
+\[
+             F_j(x)=1\quad\Longleftrightarrow\quad (K-a)^2\le x_j .
+\]
+Equivalently, guess $m<K$ with $m^2\le x_j$ and witness $K-m$ holes as in Section 1. When $a=0$ no digit passes. When $K=4$ and $a=3$, every digit except zero passes. In general exactly $\rho(a)$ of the $K^2$ digits pass.
 
-\sub{A particularly simple change of mask}
-At stage $j$ start with the mask from the preceding merge, or the zero mask at the start. In the first $3v$ ticks turn off its bits one at a time. In the next $3v$ ticks turn on the chosen mask for this stage. At every instant all active bits belong to a single permitted mask. This costs at most $6v/(16H)\le 1/K$. The merge costs $2/K$. The invariant of Section 13 therefore works with $6v$ ticks. It gives the same contradiction $K/16\le 3J+1$.
+\sub{Two endpoints and one comparison}
+\lead{Start} $F_0$ is identically one. For each of the $K$ inputs take the least output. These are distinct.
 
-\sub{A different score formula}
-The literal word starts with $J+1$ consecutive base-$q$ digits and continues with $J$ pairs of field elements. In particular, if $d=q^j$, then the source index is the digit at place $qd=K^2d$ with radix $A/(Kd)$. The test digit sits at place $d$. For $i<j$ the two field elements start at places $q^{J+1}p^{2i}$ and $q^{J+1}p^{2i+1}$. This works with the power tests of the main implementation since $q=K^2>H$ and $p>H$. The list of $K-m$ colors uses independent hole witnesses as before.
+\lead{End} A remaining hole is determined by its quotient by $q^J$, below $3K/4$. Counting the distinct quotients of the representatives gives $a\le3K/4$. Thus averaging $F_J$ over $x_J$ gives at most $15/16$.
+
+\lead{Step} For $j<J$ let $B_j$ consist of the bits of $x_j,x_{j+1},b_j,c_j$. Let $B_J$ consist of the bits of $x_J$. Write $\alpha\subseteq B_j$ for an XOR mask supported there. For each fixed $x$, (2) gives
+\[
+ \av_{\alpha\subseteq B_j} F_{j+1}(x\xor\alpha)
+ \ \ge\ \av_{\alpha\subseteq B_j} F_j(x\xor\alpha)-2/K.                          \tag{3}
+\]
+Indeed $x_{j+1}$ selects the child and $x_j$ tests its count. After merging, $x_j$ selects the reading and $x_{j+1}$ tests the new count. XOR makes all four fields uniform, so the two means are exactly those in (2).
+
+\panel{\textbf{Sampling claim.} There is a boundedly described list of $U=p^2$ words such that the empirical mean of each masked test in (3), or at the end, changes by at most $1/(16H)$ when one mask bit is toggled.}
+
+Write $\nu$ for the list mean. Average (3) over the list and interchange the two short sums. Each mask has at most $4k+2v\le3v$ positions. Turning off its bits one at a time costs at most $3v/(16H)$ on each side. Since $6v/(16H)\le1/K$, this gives
+\[
+ \nu F_{j+1}\ge\nu F_j-3/K,\qquad \nu F_J\le15/16+1/K .
+\]
+Bounded induction on $j$ gives $1-3J/K\le\nu F_J$, impossible since $3J+1<K/16$.
+
+\sect{4}{A bit that makes a fair choice}
+
+The tests we need form a short \emph{menu}. At stage $j$ include $F_j(\cdot\xor a)$ for masks supported on $B_j$ or, when $j>0$, on $B_{j-1}$. These are the two sides of the adjacent comparisons in (3), including the endpoint at $J$. A stage, a side and at most $3v$ mask bits fit in $4v$ bits.
+
+We will build a list of seeds and turn each seed into a whole word. The same choice principle does both jobs, on two different domains.
+
+\sub{The two uses of choice}
+Put $\eta=H^{-3/2}$, $w=3v$, $d_0=\lceil(2H)^{1/3}\rceil$ and $t=d_0w^3$. For a word length $B$ put $r_B=\lceil\logb(B+1)\rceil$. Use the following scales.
+\[
+ \begin{array}{c|cc}
+     & B & \text{domain }\Omega\\ \hline
+ \text{long}  & v\lceil16H/v\rceil & \F^3\\
+ \text{short} & 2t & \F^2
+ \end{array}
+\]
+
+\panel{\textbf{Choice lemma.} Suppose a bounded rule assigns to each index of $B-6(r_B+1)v$ bits a pair of tests $A_0,A_1\colon\Omega\to\{0,1\}$. There is a boundedly described bit $\beta\colon\Omega\to\{0,1\}$ such that, for every indexed pair,
+\[
+ \av_{\omega} A_{\beta(\omega)}(\omega)
+   < \av_{\omega}\tfrac12(A_0(\omega)+A_1(\omega)) + \eta .
+\]
+When a reversed pair also occurs in the family, the two means differ by less than $\eta$.}
+
+Indeed, reversing the pair negates the difference from the fair mean. The tests can see $\omega$ itself. They must be specified before $\beta$ is chosen. Sections 6--7 prove the lemma. Section 8 checks the space for the indices.
+
+\sub{A seed shared among many positions}
+Give each of the $H$ output bits a row of $w$ positions in a seed of length $t$. Write its index as $i_0+d_0i_1+d_0^2 i_2$, with digits below $d_0$. Use the positions
+\[
+  (l,i_0+i_1l+i_2l^2),\quad 0\le l<w,\quad
+          \text{in }[w]\times[d_0w^2].
+\]
+The second coordinate fits since $1+l+l^2\le(1+l)^2$. Two rows meet in at most two places. Three meetings would give three distinct integer roots of a nonzero polynomial of degree at most two. Subtract the equations in pairs to see this.
+
+Identify a row with an element of $\F^3$. Apply the same long choice bit to each row to form the word $G(s)$. With one row free and the remaining seed bits fixed, every other output depends on at most two free bits.
+
+\sect{5}{Freeing a row}
+
+Fix a menu test $F$ and a position $i$ with $F(\cdot\xor e_i)$ also in the menu. Hold the seed outside row $i$ fixed, and write $\omega$ for the free row. Call the readings of $F$ with output bit $i$ forced to zero and one $A_0(\omega),A_1(\omega)$. Thus the two tests read $A_{\beta(\omega)}(\omega)$ and $A_{1-\beta(\omega)}(\omega)$.
+
+\sub{Avoiding a circular choice}
+Take \emph{arbitrary} four-bit tables for all the other outputs, each addressed by the at most two common seed bits. Repeat arguments or use zeros when fewer are shared. The index specifies the test, $i$, an orientation and at most $4H$ table bits. This fits at the long scale $B=v\lceil16H/v\rceil$. The tests so described make no call to $\beta$. After the choice, every actual outside assignment gives particular tables among those allowed. The tables store only the four possible values per output, without any account of how to compute them. Each orientation is within $\eta$ of the same fair mean, so the two readings differ in mean by at most $2\eta$ over the free row.
+
+\sub{Building the seed list}
+Now fix $G$. For the tests $V=F\circ G$ of $t$ bits, build one list $S(\omega)$ indexed by $\omega\in\F^2$ such that
+\[
+ \left|\av_\omega V(y\xor S(\omega))-\av_\omega V(S(\omega))\right|
+ \le 2t\eta\quad\text{for every }y.                                      \tag{4}
+\]
+Start with the zero list. After filling $j$ bits denote it by $S_j$ and write $M_j(y)=\av_\omega V(y\xor S_j(\omega))$. Use the choice lemma at $B=2t$ on the two tests
+\[
+       V(y\xor S_j(\omega)),\qquad V(y\xor S_j(\omega)\xor e_j)
+\]
+in both orders. The index gives $y$, the menu test and the orientation. Earlier list bits are fixed parameters. Write the new choice as bit $j$. The lemma says precisely
+\[
+ \left|M_{j+1}(y)-\tfrac12(M_j(y)+M_j(y\xor e_j))\right|\le\eta .
+\]
+For shifts differing only in the first $j$ bits the values $M_j$ differ by at most $2j\eta$. In the step match the two terms by their $j$th bit, and charge the two errors. This proves (4). The short rows specifying the successive choices fit together in one code.
+
+\sub{Combining the two steps}
+Use $G(S(\omega))$ as the sample. XOR a uniform $w$-bit word into row $i$ of each seed. This averages over $p^3$ masks and $p^2$ seeds in succession. By (4) this costs at most $2t\eta$ for each of the two tests. For every fixed original seed this frees the required row. The total difference of the original averages is at most $(4t+2)\eta\le1/(16H)$, as claimed.
+
+\sect{6}{A row missed by a reader}
+
+How can one make a fair choice against so many pairs of tests without counting them? We first show that a short description cannot support every edit of a row of long words. Section 7 turns a successful prediction into precisely such a description.
+
+A state is a $B$-bit word. A reader $D(c,i)$ gives the state in slot $i$ of the row described by state $c$. It is a fixed total bounded rule, possibly with parameters. It allows all edits if every change to one slot of a described row is again described, with the other slots left unchanged.
+
+\panel{\textbf{Missed edit.} For $r=r_B$, a reader with slots $0,\ldots,r$ must miss some edit. We can still read the edited row using the old description, the exceptional slot and the replacement word.}
+
+\sub{What all edits would buy}
+Suppose for a moment that $D$ has slots $0,\ldots,k$, with $1\le k\le B$, and allows all edits. On reading a bit $s$ move from state $u$ to state $D(u,s)$. For a path $\sigma$ of length $j\le k$, a record $c$ of this computation satisfies
+\[
+ D(c,0)=u,\qquad D(c,i+1)=D(D(c,i),\sigma_i)\quad(i<j).
+\]
+Set the first slot and then each next slot by an edit. Induction on the number filled gives a record. Its code is one state, even though its slots can be read as a long computation. Induction on position proves agreement between records. Call the final state $T_j^D(u,\sigma)$. Comparing records one position apart gives
+\[
+ T_{j+1}^D(u,s\sigma)=T_j^D(D(u,s),\sigma).
+\]
+For \emph{any fixed bounded rule} $g$ assigning a state to a $k$-bit path, some state $u$ gives $T_k^D(u,\sigma)=g(\sigma)$ on every path. Indeed, induct on $j$ to realize $g(\pi\sigma)$ for every fixed prefix $\pi$ of length $k-j$ and all $j$-bit suffixes. At zero take $g(\pi)$. To join the two states for $\pi0$ and $\pi1$, put them in the first two slots by two edits. The displayed recurrence proves the step.
+
+\sub{Two applications}
+If our original reader allows every edit, take $k=r$. Define $D'(u,i)=T_r^D(u,i)$, reading $i$ as an $r$-bit path. There is room for the slots $0,\ldots,B$. This reader too allows every edit. Apply the preceding construction to the rule reading the old row except at the requested slot, with arbitrary zero padding.
+
+Now take $k=B$ for $D'$ and the rule $g(x)=(T_B^{D'}(x,x)+1)\bmod 2^B$. Evaluate at its representing state itself. A state would be its own successor, a contradiction.
+
+\sect{7}{One point identifies a polynomial}
+
+Use the long scale first. Take the missed edited row of Section 6, with $r+1$ words of $B$ bits, $r=r_B$. The reader will be specified independently of this row. Read its words as polynomials $P_i(X)$ of degree at most $d=B/v-1$. With $\lambda$ the low binary coordinate, use
+\[
+ Q_y(X)=\sum_{i=0}^r y^iP_i(X),\qquad
+ \beta(x,y,u)=\lambda(uQ_y(x)).
+\]
+One slice polynomial $Q_y$ fits in $B$ bits. The entire row need never fit.
+
+Suppose a pair of tests gains at least $\eta$ over the fair mean by letting $\beta$ choose. At each $(x,y,u)$ predict zero if $A_0=1$, one otherwise. Also predict one if $A_1=1$, zero otherwise. The number of correct predictions of bit $b$ is $1+A_b-A_{1-b}$. Thus the fraction correct for $\beta$ is at least $1/2+\eta$.
+
+On at least $r+1$ slices $y$ the fraction is at least $1/2+\eta/2$. Otherwise even scoring one on the exceptional $r$ slices gives too little since $r/p<\eta/2$. Call a polynomial $Q$ of degree at most $d$ good on a slice if $\lambda(uQ(x))$ meets the latter threshold there.
+
+\sub{Count agreeing pairs}
+Suppose no evaluation identifies a good $Q_y$ among the good polynomials. For each $s$ take the least other good $U_s$ with $U_s(s)=Q_y(s)$. No polynomial occurs more than $d$ times by the root bound. Two distinct polynomials give equal bits on at most a fraction $1/2+d/(2p)$ of the coordinates. Away from the roots of their difference, multiplication by that difference permutes the field as $u$ varies. Including repetitions, two independently chosen list entries agree on average at most $1/2+d/p$.
+
+At each coordinate $(x,u,\text{prediction number})$, let $a$ be the fraction of list entries matching that prediction. The fraction of agreeing ordered pairs is $a^2+(1-a)^2$. Since $\av a\ge1/2+\eta/2$, expanding the square around the mean gives
+\[
+ \tfrac12+\tfrac{\eta^2}{2}\le\tfrac12+2(\av a-\tfrac12)^2
+ \le\av\bigl(a^2+(1-a)^2\bigr)\le\tfrac12+d/p ,
+\]
+contradicting $2d/p<\eta^2$. Only the short indices are summed.
+
+\sub{Recover the long row}
+Store the test index and $r+1$ triples $(y,s,Q_y(s))$ for distinct good slices with identifying points. Each triple specifies one polynomial. For each coefficient position recover the column of $r+1$ coefficients by its evaluations in $y$, unique by the root bound. Section 11 gives a total reader for these descriptions. The recovered description of the missed row is impossible. This proves the long case.
+
+\sect{7.1}{The short choice uses one polynomial}
+
+At the short scale $B=2t$, the entire edited row fits in one code. In fact the $t$ rows needed for the construction in Section 5 fit together. With $r=r_B$ concatenate the field coefficients of the row in slot order into one polynomial $Q$ with
+\[
+        D=(r+1)B/v\quad\text{coefficients}.
+\]
+There is no need to evaluate in a second variable to bring the row down to size. Our domain is $\F^2$. Use the bit
+\[
+                   \beta(x,u)=\lambda(uQ(x)).
+\]
+
+\sub{Define the reader before choosing the bit}
+Read a $B$-bit description as a test index and two field elements $s,z$, ignoring any unused bits. The pair of tests gives two predictions at each $(x,u)$ by the preceding rule. Search among polynomials of degree less than $D$ for one that takes value $z$ at $s$ and agrees with at least $1/2+\eta/2$ of the predictions. If there is a unique such polynomial, return the requested block of $B/v$ coefficients. Otherwise return zero.
+
+This is a bounded rule. The search ranges over words of $Dv\le H$ bits. We count the predictions for a single candidate at a time. We need no count of the candidates themselves.
+
+\sub{Why the edited row works}
+Take a row obtained by a missed edit for this reader and form $Q$ as above. If a pair of tests gains at least $\eta$, the fraction of predictions correct for $\beta$ is at least $1/2+\eta$. In particular $Q$ is a candidate. The agreeing-pairs argument of Section 7 applies now with $d=D-1$ and no slice coordinate. Indeed
+\[
+          2(D-1)/p< H^{-3}=\eta^2
+\]
+since $Dv\le H$ and $v>2$. Thus some $s$ identifies $Q$ uniquely. Supplying the test index with $s,Q(s)$ would describe the entire missed row. This is impossible.
+
+\panel{The long choice supplies a common rule on the $p^3$ possible readings of a free row. Each short choice supplies one more bit on the same set of $p^2$ sample indices. Their roles in Section 5 explain why the final list has length $p^2$.}
+
+\sect{8}{Room for the codes}
+
+All inequalities involving logarithms or roots can be read with denominators cleared, using integer powers and bounded searches. Only a fixed power of the input is available for coding.
+
+\sub{Choosing the scales}
+Square $4n$ successively 516 times to obtain $Y$. Let $H$ be the largest power of 16 at most $\lfloor\logb Y\rfloor$. Then $2^H\le Y$ and
+$\logb(4n)\le 2^{-510}H$. This is an instruction for forming arithmetic witnesses. Writing out the term for $Y$ by duplicating each subterm would itself be prohibitive. Use fresh variables for successive squares. Section 10 gives a direct bounded graph of the logarithm.
+
+Write $H=2^h$. Then $h\ge512$, $4\mid h$, and
+\[
+  H/2<Kv\le H,\qquad h/2<k<h,\qquad
+  2kJ\le\logb(4n)+2k .
+\]
+Indeed $K>H/(8h)>\sqrt H$. If $J>1$ use $Kq^{J-1}<4n$ for the last bound. For $J=1$ it holds directly. Thus $q=K^2>H$ and $HqK=HK^3\le p$.
+
+In particular $Jh/H<1/1024$ since $Jh<2kJ$ and $2h/H<1/2048$. Hence $J/K<8Jh/H<1/128$ and $3J+1<K/16$. The bit lengths of the word and the mask list in Section 12 satisfy
+\[
+     2k(J+1)+2vJ<H,\qquad 3v(J+1)<H.
+\]
+Also $\logb A=k+2kJ<H/2<Kv$, as needed for the hole polynomials.
+
+\sub{The two uses of the choice lemma}
+We have $w=3v=12h$ and $d_0\le 3H^{1/3}$. Thus
+\[
+        4(h+6)t^2\le H,\qquad 16(4t+2)\le\sqrt H .
+\]
+For example, prove $2^{14}(h+6)t^2\le H$ by cubing after substituting the upper bound on $d_0$. The remaining inequality $2^{42}3^6(h+6)^3(12h)^{18}\le 2^h$ holds at $512$, and the left side grows by a factor at most $(513/512)^{21}<2$ per step. Only available powers or their fixed powers occur.
+
+For $B=2t$ or $B=v\lceil16H/v\rceil\le17H$, $v$ divides $B$ and $r_B\le h+5$. For the long scale, $d<B/v$ gives $2dH^3<p$ and $2r_B H^{3/2}<p$, as used in Section 7. Even $6(r_B+1)v$ advice bits fit in $H$ at the long scale and $t/2$ at the short scale, using $t\ge(3v)^3$. At the long scale, an entire $H$-bit mask may be supplied in addition to the truth tables and control bits. At the short scale the shift, menu index and orientation fit in $3t/2$ bits.
+
+Finally the $t$ short message rows specifying $S$ together take at most $2t^2(h+6)\le H$ bits. At each step of Section 5 the next edited row can be copied into this code by bounded induction on the slots. The long row is always read from its edit.
+
+\sect{9}{Which finite sums are available?}
+
+All long objects used here are coded in at most a fixed multiple of $H$ bits. Consequently their quantifiers can be bounded by arithmetic terms using $Y$. For instance a string of $k$ entries, each of $a$ bits, with $ka\le cH$ for a fixed $c$, can be specified by one number below $Y^c$. Read a digit by quotient and remainder. Append a digit by adding its contribution at the next power of two. This gives bounded induction for filling such a string one entry at a time by any fixed bounded rule.
+
+\sub{Short computations}
+We need at most $H^{12}$ entries in any one sum, taking sums on different indices in turn. Allow weights up to $H^{512}$, ample even for products of short counts. Put $b=H^{3/4}$, an integer. A tape of $b+1$ consecutive partial sums, with $1024h$ bits per entry, fits in $H$ bits since $(b+1)1024h<H$ for $h\ge512$. Bounded induction fills this tape, and another induction compares any two.
+
+Group entries into consecutive blocks of $b$, padding by zeros. Use the same construction for the totals of $b$ blocks and repeat a \emph{fixed} number of times. Sixteen levels suffice since $b^{16}=H^{12}$. This describes a fixed formula for any required prefix total. At each of the finitely many levels the proof of existence fills one tape by invoking the lower formula at each position. Uniqueness follows by comparing its consecutive entries. The lower formula for position $i$ needs only the block address, the proposed value and the original parameters. The starts and lengths have polynomial bounds in $H$. This verifies the zero and successor equations for the total, by following the block containing the new entry. No array of all the entries is required.
+
+By bounded induction on the prefix these equations give addition and comparison of sums. For interchange of two sums, induct on one side length and use addition on the other. Signed values use differences of nonnegative sums. Nonnegative variance follows by expanding the sum of squares around the mean. Uniform averages abbreviate integer inequalities with denominators cleared. For example there are at most $(qK)^2=K^6\le H^6$ ordered representative pairs, $2p^2$ prediction coordinates on a slice and $p^3=H^{12}$ free-row masks. In Section 5 the average over these masks and the one over $p^2$ seeds are taken in succession. We never sum over the space of long descriptions.
+
+\sub{Uniformity of the inductions}
+A least witness is selected by bounded search. In Section 6 the second reader is one new fixed formula built from the first. In Section 5 the long choice rule is chosen first, and each step of the short construction uses the same formula with the existing packed rows as parameter. In Section 3 one formula for a sample bit uses this final code and the long edit, with the level as a variable. Thus each required induction is on a bounded formula with $R$ allowed.
+
+\sect{10}{Binary powers within a bound}
+
+Here is a short way to justify the power graph used above. Call a positive number dyadic if it has no odd divisor greater than one. Halving gives comparability by divisibility for dyadics, closure under products and closure under exact quotients. For a dyadic $B\ge2$ write $P_B(U)$ for the condition that $U$ is dyadic and $B-1$ divides $U-1$. Any such $U>1$ is at least $B$, hence divisible by $B$. Its quotient passes the same test. Multiplying by $B$ preserves the test.
+
+\sub{Align two adjacent bases}
+For dyadic $v\le B$ let $C_B(v)$ be the least $U$ with $P_B(U)$ and $P_{2B}(Uv)$, whenever a witness is available. We have $C_B(1)=1$ and
+\[
+ C_B(2v)=B C_B(v)\qquad(2v\le B).
+\]
+Indeed a witness at $2v$ must exceed one, and dividing it by $B$ gives a witness at $v$. The converse multiplies by $B$. With $D_B=C_B(B)$ available, all the earlier minima are bounded by $D_B$, by halving. The same recurrence gives $C_{2B}(v)=vC_B(v)$ for $v\le B$, by induction on the dyadics in that range with witnesses bounded by $BD_B$. One further step gives $D_{2B}=2B^2D_B$.
+
+Given $X\ge1$, take the largest dyadic $B\ge2$ with $B,D_B\le X+2$, starting from $D_2=2$. Double this base. For the new base, again called $B$, we have $B\ge4$ and $X<D_B\le2(X+2)^3$, since otherwise the doubled base would also qualify.
+
+\sub{Read an index}
+For $P_B(U)$ take the remainder $i(U)$ of $(U-1)/(B-1)$ modulo $B-1$. It advances by one modulo $B-1$ on multiplication by $B$. For $U=C_B(v)$ it starts at zero and stays below $v$, with no wrap since the next index is at most $v\le B/2<B-1$ when $v$ doubles. Every $P_B$ value through $D_B$ occurs in this way, as none lies strictly between $U$ and $BU$ for such a $U$. Indeed the dyadic quotient of two such values passes the same divisibility test.
+
+Factor a dyadic $d\le X$ as $Uv$ using the largest $P_B(U)$ with $U\le d$. Then $v<B$. Assign $d$ the index
+\[
+                       i(D_B)i(U)+i(C_B(v)).
+\]
+This starts at zero and increases by one on doubling, including the carry at $2v=B$. For general positive $x\le X$ take the largest dyadic $d\le x$. The index of $d$ gives $\lfloor\logb x\rfloor$. Bounded induction by halving shows agreement between any two choices of ambient bound. The graph on dyadics also reads $2^i$ whenever it fits.
+
+\sect{11}{Fields, polynomials and the decoder}
+
+\sub{Making the field by a short count}
+Write $I_j$ for the number of monic irreducible polynomials of degree $j$ over the two-element field. For $1\le l\le v$ we have
+\[
+  l\,2^l=\sum_{1\le j\le l}jI_j\sum_{a=1}^{\lfloor l/j\rfloor}2^{l-aj}.
+\]
+Sum the degrees of the monic polynomials of degree $l$. A fixed monic irreducible of degree $j$ contributes $j$ once for each positive power dividing such a polynomial. Its $a$th power has $2^{l-aj}$ multiples, by taking the monic quotient of degree $l-aj$.
+
+For clarity, division with remainder and the Euclidean algorithm use polynomials of degree at most $v$, for at most $v+1$ successive divisions. Tracking the coefficients in the extended algorithm needs degree at most $(v+1)^2$. These histories fit in a polynomial in $v$ bits. Thus an irreducible dividing a product divides a factor, by the Bezout identity. Induct on degree, splitting a reducible polynomial and adding the multiplicities, to obtain the degree formula just used. Each monic search has size at most $2^v=H^4$.
+
+Subtract twice the identity at $l-1$, with zero at $l=0$. This gives $2^l=\sum_{j\mid l}jI_j$, so $jI_j\le 2^j$. At $l=v$ the proper divisors contribute at most $\sum_{j=1}^{\lfloor v/2\rfloor}2^j<2^v$. Reduction modulo any monic irreducible of degree $v$ now gives the required binary field.
+
+\sub{Root bounds}
+Horner evaluation of $l$ coefficients uses $l+1$ field states. A polynomial of degree at most $d$ that vanishes at $a$ factors as $(X-a)Q(X)$ by the same downward scan of coefficients. The final state is the remainder and the earlier states give the quotient. If the polynomial is nonzero, every other root is a root of this nonzero quotient. Bounded induction on the degree, counting roots over the short field, gives the bound $d$.
+
+\sub{A total reader without a long tuple}
+Given the edit in Section 7, form $Q_y$ one coefficient at a time. Conversely, to recover column $j$ of the row from the advice, look for a vector of $r+1$ field elements. For each triple $(y,s,z)$ require a good polynomial taking value $z$ at $s$ whose coefficient of degree $j$ is the evaluation of this vector at $y$. Each triple gets its own existential witness. With successful advice all the polynomials are unique and the distinct $y$'s determine the column.
+
+If every column has a unique answer, assemble the requested word by bounded induction on its coefficients. Otherwise return zero in every slot. Reserve a code for the zero row. This is a total reader independent of the edit used to choose the bit. In particular a malformed description in a missed edit can be replaced by the reserved code without changing its row.
+
+\sect{12}{One mask for each merge}
+
+The contradiction in Section 3 completes the mathematical argument. For the LK translation we want an induction that counts just the $U=p^2$ sample entries. We can avoid a second average inside the induction by choosing a single mask in advance for each merge.
+
+\sub{Select a column}
+Fix the sample constructed in Sections 4--7. Each word gives one row of (3) and each mask gives one column. Interchange the short averages. For $j<J$ some mask $\alpha_j$ on $B_j$ satisfies
+\[
+ \nu F_{j+1}(\cdot\xor\alpha_j)
+        \ge \nu F_j(\cdot\xor\alpha_j)-2/K .                           \tag{5}
+\]
+Indeed a strict reverse inequality in every column would persist after summing. We need (5) only when distinct pigeons have disjoint sets of holes. When a collision already exists we can use zero masks for these merges. In all cases choose $\alpha_J$ supported on $x_J$ giving final mean at most $15/16$.
+
+Store the least choices in $J+1$ slots of $w=3v$ bits each. Slot $j<J$ gives the mask for $x_j,x_{j+1},b_j,c_j$, in that order. Pad with zeros. In the final slot use only the first $2k$ bits. Section 8 shows that one word suffices.
+
+\sub{Change the shift one bit at a time}
+At stage $j$ start with $\alpha_{j-1}$, or zero when $j=0$. Remove this mask in the first $w$ ticks, one position at a time. Apply $\alpha_j$ in the next $w$ ticks. The two masks may overlap. At every instant all active positions belong to just one of the two allowed sets, so Section 4 covers every intermediate test. A tick involving a zero or padding bit has no cost.
+
+\panel{Write $\tau=2w=6v$ for the number of ticks. Their combined cost is at most $\tau/(16H)\le 1/K$. The comparison (5) costs another $2/K$. It passes the same masked word to the next stage.}
+
+\sub{Read the word arithmetically}
+Write $d=q^j$. The test digit sits at place $d$ and the block index is the digit at place $qd$ with radix $A/(Kd)$. At $j=J$ the radix is one and the index is zero. Pair $i$ occupies places $q^{J+1}p^{2i}$ and $q^{J+1}p^{2i+1}$ with radix $p$. Each digit is read by division with remainder. For positions $i<j$, the required digit is $x_i$ itself. Thus the index, field pairs, readings and threshold are all determined by $j$ and the one word $x$.
+
+\sect{13}{The precise conditional proof}
+
+Set $U=p^2$ and $\tau=6v$. Write $E(j,i,z)$ for a bounded formula certifying that at least $z$ of the sample entries succeed after tick $i$ at stage $j$ of Section 12. It is enough that an accepted $z$ never exceeds the true count and that the true count can be supplied. Put $C=KU/(16H)$, $g=K/16$ and $B_*=H^{32}$. Both quotients are integers.
+
+\sub{What has to be proved}
+For every $n>0$ the parameter hypothesis asks for values of the parameters of $E$, including those defining the sample and masks, satisfying these eight conditions. Write $T$ for totality and $D$ for a collision in the original relation. In the last three clauses $z<B_*$ is arbitrary.
+\[
+\begin{gathered}
+  0<U,\qquad U<B_*,\qquad \tau C\le U,\qquad 3J+1<g,\\[2pt]
+  T\land\neg D\ \Longrightarrow\ E(0,0,U),\\[2pt]
+  j\le J,\ i<\tau,\ E(j,i,z)\ \Longrightarrow\
+  \exists m<B_* \ \bigl(E(j,i+1,m)\land Kz\le Km+C\bigr),\\[2pt]
+  \neg D,\ j<J,\ E(j,\tau,z)\ \Longrightarrow\
+  \exists m<B_* \ \bigl(E(j+1,0,m)\land Kz\le Km+2U\bigr),\\[2pt]
+  E(J,\tau,z)\ \Longrightarrow\ Kz+gU\le KU .
+\end{gathered}
+\]
+Sections 1--12 give the intended witnesses and inequalities. At a successor one may always supply the actual count. The tick estimate uses no hypothesis on $R$. The merge uses disjointness, and the final bound uses only the padded range.
+
+\sub{What the conditional derivations establish}
+The following is the invariant, first for the stages at tick zero and then for the ticks of a given stage, under $T\land\neg D$.
+\[
+ \exists z<B_*\ \bigl(E(j,i,z)\land KU\le Kz+3jU+iC\bigr).
+\]
+In a tick substitute the new count using $Kz\le Km+C$. In a merge use $Kz\le Km+2U$. Since $\tau C\le U$, a complete stage costs at most $3U$. At $(J,\tau)$ we obtain $gU\le(3J+1)U$, a contradiction.
+
+\panel{The checked sequent has the form $\text{parameter hypothesis}\Rightarrow\W$. The formula for $E$ is written out in the original language, including $R$, on both sides of each transfer. An audit reconstructs all eight clauses and the exact free-relation conclusion. Proving the hypothesis in LK remains essential.}
+
+\sect{14}{A test for a lower bound}
+
+The following implementation keeps one positive occurrence of $R$ in the main induction matrix. This concerns that matrix alone. Other parts of the proof use negation.
+
+\sub{A short game with prefix sums}
+For $p^2$ entries use a tree with branching factor $K$ and nine levels. Pad the remaining leaves with zeros. Indeed $H\ge (8h)^9$ for $h\ge512$, and $K>H/(8h)$, so $K^9\ge H^8$. At a leaf the allowed weight is zero or one. A weight of one requires the predicate to hold. Thus the largest allowed weight is the actual indicator.
+
+A tape is a proposed list of $K+1$ prefix sums starting at zero. Entries are below $H^{32}$. The final entry is its total. Increments may have either sign.
+
+\begin{enumerate}
+\item To claim a lower bound $m$, the first player offers a tape with total at least $m$.
+\item The second player chooses an increment and offers a tape for that child with total strictly \emph{below} the increment. The first player can answer by choosing an increment in this tape and offering a child tape with total strictly \emph{above} it. Continue in alternation.
+\item The last tape is an offer by the first player. For every choice of an increment the first player must be able to give an allowed leaf weight at least that large.
+\end{enumerate}
+
+Failure to make a legal move loses. If the claim is true, the first player uses the true prefixes. Every refutation then has a total too small and hence an increment too small. If the claim is false, the second player uses the true prefixes and wins in the same way. This argument uses a fixed number of levels. The index of the challenged child fits in the unused zeroth place of the next tape. A tape takes at most $(K+1)32h\le 9H$ bits. Each move therefore needs one bounded quantifier.
+
+\sub{One test in the decoder}
+On each slice $y$ put the least integer $l$ with $2l\ge \sum_{x,u}(A_0+A_1)+\eta p^2$ into the advice. By the prediction identity in Section 7, a candidate bit rule $b=b(x,u)$ is good exactly when $\sum_{x,u} A_b\ge l$. The threshold costs three field digits in addition to the three of the identifying triple. This explains the allowance in Section 4. For valid advice the values of all coefficients are unique. A selector lets the same cell test serve inside the decoder and on the final sampled word. The \href{https://github.com/coharuhi/idelta0-primes/blob/main/cells/Two-ranks/notes/one.md}{coding notes} give the transformation. These semantic arguments still need LK derivations.
+
+\sect{15}{What has been proved in LK}
+
+Each row below is a separate theorem. The set-LK streams are proof trees. There is no reuse of premises and every formula in every sequent is written in full. Depth is the largest quantifier depth of a bounded-induction matrix in that proof. The counts include arithmetic terms, with a variable as one symbol and a binder followed by its variable. The table counts sequent symbols alone. The replay kit also counts rule arguments.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Set-LK tree & Inferences & Depth & Sequent symbols\\
+\midrule
+Prefix counter & $131\,386$ & $82$ & $922\,744\,888$\\
+Rectangle counter & $172\,338$ & $147$ & $2\,402\,222\,788$\\
+Short ordinary PHP & $133\,050$ & $82$ & $963\,857\,187$\\
+Interchange two sums & $229\,467$ & $147$ & $4\,940\,803\,776$\\
+Select one column & $339\,683$ & $147$ & $10\,256\,662\,210$\\
+Earlier merge bound & $12\,268$ & $3$ & $984\,710$\\
+Agreement arithmetic & $35\,997$ & $2$ & $8\,189\,648$\\
+One-bit comparison & $7\,468$ & $4$ & $645\,104$\\
+Missed edit & $48\,032$ & $23$ & $131\,297\,887$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Counting} The prefix theorem is unconditional. The rectangle and interchange results allow both sides up to the twelfth power of a bit length, with the ambient length at least $2^{256}$. The selection result concerns two indicator arrays. If every row obeys $a\sum F\le b\sum G+d\,(\text{row length})$, then some column obeys the corresponding inequality with its own length, provided there is a column. This is the arithmetic required for selecting one mask.
+
+\lead{An actual pigeonhole theorem} For every $X$, put $l=1+\lfloor\logb(X+1)\rfloor$. For $n\le l^{12}$ and \emph{arbitrary} $M>n$, every total relation from $[M]$ into $[n]$ has a collision. Count the holes occupied by the first $i$ pigeons. Without collisions the count rises by at least one with each pigeon. Removing the length restriction by choosing an exponentially large $X$ would require an existence argument.
+
+\lead{The merge bound} The table calculations use explicit hypotheses about prefix sums. The earlier merge certificate asks for more slack than (2). In the notation of the \href{https://github.com/coharuhi/idelta0-primes/blob/main/cells/Two-ranks/notes/records.md}{table laws}, the natural substitution $P=p^2$, $T=p^2/q+Hp$, $U_{\rm err}=qHp$ would require $Hq^2K\le p$. This fails for $q=K^2$ here. Section 2 only needs $HqK\le p$. That calculation still needs its own LK justification.
+
+\lead{The reader} The missed-edit row above treats a general partial reader and preserves earlier defined slots. The concrete decoder is measured separately in Section 16.
+
+\sect{16}{Proof sizes for the moving digit}
+
+\sub{The conditional final induction}
+Both versions prove the implication of Section 13. The direct formula uses nine tapes for each of the two threshold tests. The grouped version stores consecutive variables with like quantifiers in one tuple, retaining the original bounds as guards. Each of the two matrices below has a single occurrence of $R$, with positive sign.
 
 \begin{center}
 \small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Formula & Symbols & Depth & Set steps & Strict steps\\
+Construction & Matrix symbols & Depth & Set steps & Strict steps\\
 \midrule
 Direct & $24\,991$ & $101$ & $2\,268$ & $270\,393$\\
 Grouped & $50\,686$ & $45$ & $2\,284$ & $507\,241$\\
@@ -110,8 +508,143 @@ Grouped & $50\,686$ & $45$ & $2\,284$ & $507\,241$\\
 \end{tabular}
 \end{center}
 
-The table gives the largest induction matrix and the number of inferences of each proof tree. The analogous direct matrix in the main version has $24\,982$ symbols. The new direct proof saves 256 strict inferences but uses slightly more symbols. The advantage here is the simpler description of a round.
+The strict checker requires atomic identities, explicit weakening and contraction, and equal side contexts at conjunction. Its sequents are multisets. Both checkers use atomic substitution of equals. The following counts are for fully written trees, including three bounded inductions in each case.
 
-\panel{The proofs have conclusion $\text{parameter hypothesis}\Rightarrow\W$. The audit checks the eight clauses and the exact free-relation consequent. In this variant it is parameter 14 that gives the number of ticks. Proving the hypothesis for this formula in primitive LK is still required.}
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Construction & Calculus & Sequent symbols & Argument symbols\\
+\midrule
+Direct  & Set    & $54\,653\,357$ & $28\,078\,194$\\
+Direct  & Strict & $494\,211\,932$ & $240\,108\,740$\\
+Grouped & Set    & $115\,589\,351$ & $61\,750\,497$\\
+Grouped & Strict & $1\,156\,941\,250$ & $566\,737\,482$\\
+\bottomrule
+\end{tabular}
+\end{center}
 
+\sub{The specialized reader}
+Write $N=2^B$, $L=2^{r_B}$. Slot $i$ has address $2^i N+c$ in state $c<N$. A guard ensures that an answer, when defined, is unique. The \href{https://github.com/coharuhi/idelta0-primes/tree/main/cells/Moving-digit/reader}{specialized proof} finds a state, a slot and a proposed answer for which no state gives that answer and preserves every earlier defined answer. The formula includes the cell test of Section 3.
+
+The checked proofs use shared expressions. The set tree has $52\,809$ inferences. The strict derivation also reuses premises and has $108\,565$ inferences. Both have 14 bounded inductions. Written out, the largest matrix has $12\,781\,583$ symbols at depth 91. The largest formula has $51\,126\,341$ symbols.
+
+\panel{Counting the steps of a proposed strict conversion of the set tree gives $174\,043\,650$ inferences and about $822$ GB of expression data before framing. This is a projection for the reader alone. The converted stream has not been replayed.}
+
+\sect{17}{What remains}
+
+\panel{\textbf{The digital gap.} Establish the parameter hypothesis of Section 13 in primitive LK. Its size is still unknown. The complete LK certificate in the repository follows an earlier argument.}
+
+\sub{From the predicates to the eight clauses}
+First prove that the expressions for the field, polynomials and clipped cell test have their stated meanings. For the merge, use the actual representatives to supply the finite tables. The calculation needed in place of the stronger hypothesis of Section 15 can be written without fractions. With $E$ the number of ordered off-diagonal agreements summed over all $P=p^2$ field pairs,
+\[
+ qE\le (P+qHp)M^2\le PM^2+Pq^2K .
+\]
+Indeed $M\le qK$ and $HqK\le p$. After division by $q$, the last term costs $PqK$, the same allowance as the diagonal. Connect the digit test to the two arrays in the column-selection theorem to obtain (5).
+
+For the sample, prove that the coefficient tests identify the intended polynomials, supply the agreement tables, and connect recovery to the checked missed edit. Construct the short message list and supply the two orders of summation in the one-bit comparison. Finally show that the threshold games accept exactly the lower bounds needed for the eight clauses.
+
+\sub{How to inspect the results}
+The \href{https://github.com/coharuhi/idelta0-primes/tree/main/cells}{project guide} links the goals, proof data, checker specifications and replay commands. From the repository root, \texttt{bash cells/check.sh} audits the statements and replays both shared reader proofs. The literal trees are available separately. The checkers have rejection tests but no formal correctness proof.
+
+\sub{Sources and context}
+The \href{https://github.com/coharuhi/idelta0-primes/tree/81a68f80addc7173d927fd2e983dd30aa730120b}{earlier argument and digital proof} include a predecessor of the missed-edit construction. The row construction uses the method of Nisan and Wigderson. The polynomial prediction argument belongs to the hardness-amplification tradition.
+
+\small
+J.\ B.\ Paris, A.\ J.\ Wilkie and A.\ R.\ Woods. \href{https://doi.org/10.2307/2274618}{Provability of the pigeonhole principle and the existence of infinitely many primes.} \emph{Journal of Symbolic Logic} 53 (1988), 1235--1244.
+
+N.\ Nisan and A.\ Wigderson. \href{https://doi.org/10.1016/S0022-0000(05)80043-1}{Hardness vs randomness.} \emph{Journal of Computer and System Sciences} 49 (1994), 149--167.
+
+M.\ Sudan, L.\ Trevisan and S.\ Vadhan. \href{https://people.seas.harvard.edu/~salil/research/noxor-abs.html}{Pseudorandom generators without the XOR lemma.} \emph{Journal of Computer and System Sciences} 62 (2001), 236--266.
+
+\sect{A}{Smaller gaps between the two sizes}
+
+The same proof allows gaps much smaller than doubling. This appendix is a mathematical extension. The proof files concern doubling.
+
+\panel{Fix an ordinary nonnegative integer $a$. Let $X\ge2$, $n>0$ and $D=\lfloor\logb X\rfloor^a$. If $DN\ge(D+1)n$, then every total relation from $[N]$ into $[n]$ has a collision. Here $X$ is an independent parameter.}
+
+Take $H=2^h$ as in Section 8, starting with $4(X+N+n)$ and increasing the fixed number of squarings as needed for $a$. Put
+\[
+ K=H^{2a+4},\quad q=K^2,\quad c=8a+32,\quad
+ v=ch,\quad p=H^c,\quad \eta=H^{-2a-6}.
+\]
+Thus $D\le H^a$. Choose $J$ least positive with $A=Kq^J\ge4(D+1)N$. Copy each input $x$ and its output $y$ as $Ni+x$ and $ni+y$, cutting off inputs at $A$. Each copied output satisfies
+\[
+ ni+y<A\,n/N+n \le A\left(1-\frac{3}{4(D+1)}\right).
+\]
+Put $k=(2a+4)h$. Since $2kJ\le\logb(4(D+1)N)+2k$, fixed padding ensures $2k(J+1)+2vJ<H$, $3v(J+1)<H$ and $\logb A<H$. We have $4k\le v$, so the digit and mask layouts of Sections 3 and 12 still fit. For hole polynomials use $\lceil H/v\rceil$ coefficients, padding the high bits by zeros.
+
+\sub{Count colors instead of listing them}
+Here a list of $K$ colors can exceed one word. At a fixed field point $t$ count the occupied colors, meaning the values $P_y(t)$ realized by at least one member $y$ of the cell. Take the largest such count over $t$ and clip it at $K$. This is a short sum since $p=H^c$. As $K^2 H<p$, every bounded family of at most $K$ distinct holes admits a separating point. Conversely, at the least maximizing point take the first color prefix reaching each desired rank and the least witness for that color. This gives the same representative rule as before.
+
+The merge calculation applies since $HqK=H^{6a+13}\le p$. All sums still have length bounded by fixed powers of $H$, so Section 9 applies with more levels. The bit construction uses $w=3v$ and $t=\lceil(2H)^{1/3}\rceil w^3$. For large enough initial padding, $2d/p<\eta^2$, $r_B/p<\eta/2$, and the per-bit error is at most $(4t+2)\eta\le H^{-2a-5}$. The two masks together change at most $6v\le H$ bits, so the two comparisons cost at most $1/K$ in total.
+
+There are at most $K(1-3/(4(D+1)))+1\le K(1-1/(2(D+1)))$ final quotients, allowing for rounding since $K\ge4(D+1)$. Compare the squared shortfall with the accumulated error.
+\[
+ \frac{1}{4(D+1)^2}\le\frac{3J+1}{K}\le
+ \frac{4H}{H^{2a+4}}<\frac{1}{16H^{2a}}\le\frac{1}{4(D+1)^2}.
+\]
+This is a contradiction for each fixed $a$. No induction on $a$ inside the theory is required.
+
+\sect{B}{A smaller diagonal induction}
+
+This appendix gives a different implementation of Section 6, including the case of the partial reader used by the checked proof. The new implementation has been measured at the level of formulas and induction axioms. The checked derivation of Section 16 still uses the original induction.
+
+\sub{Fill the missing entries}
+Let $N=2^b\ge2$ be the number of states. Let $L=2^r>b$. Number slots by dyadics $k=1,2,4,\ldots,L$. The old graph $D(c,k,y)$ gives at most one answer $y<N$. Suppose that for any $c,k,u$ there is $z$ with $D(z,k,u)$ preserving every \emph{defined} answer in the earlier slots of $c$.
+
+Take any total completion $P$ of $D$. In particular, if the raw test $W(c,k,y)$ has the sole answer $y$ whenever $D(c,k,y)$ holds, use for each bit of $P(c,k)$ the disjunction of that bit over all answers to $W$. This is a bounded existential test, even if $W$ has many answers. The word exists by induction on its bit positions. The empty set of answers gives zero. The test $W$ is the middle conjunct of the checked decoder graph. It includes the cell predicate once.
+
+The completion admits every prefix edit. To prescribe a prefix, fill it from the start in a fresh state using $D$. At each slot take the desired value from the old completed row, except for the replacement at the last slot. Every earlier slot of the new row is defined in $D$ and so is preserved. This uses bounded induction and stores only the new state.
+
+\sub{Read the record backwards}
+Write $T(m,u,x,y)$ if from $u$ the transitions of $P$ on the low $\logb m$ bits of $x$, most significant first, end at $y$. Here $m$ is dyadic, $m\le L$. Number positions in the record backwards, so the state at place 1 is $y$ and the state at $m$ is $u$. At $m=1$ require $u=y$. Otherwise ask for a state $c$ such that at every dyadic $k<m$ some states $a,f$ satisfy
+\[
+ P(c,2k)=a,\quad P(c,k)=f,\quad P(a,1+s)=f,
+ \qquad s=\lfloor x/k\rfloor\bmod 2,
+\]
+with $a=u$ at $2k=m$ and $f=y$ at $k=1$. One copy of the graph of $P$ suffices. Require it for every argument and result triple equal to one of the three displayed requests.
+
+Adjacent steps agree by functionality. To double $m$ append just one new state at the high end of a record. Thus for $s=\lfloor x/m\rfloor\bmod2$,
+\[
+ T(2m,u,x,y)\ \longleftrightarrow\ T(m,P(u,1+s),x,y).
+\]
+When $m=1$ first write the lower endpoint. This proves totality and uniqueness by bounded induction. Reversing the record is what lets us preserve just the earlier slots.
+
+\sect{B.1}{One path test in each matrix}
+
+Define $Q(c,i)$ as the unique $y$ with $T(L,c,i,y)$, for $i<L$. To edit $Q$ at $e<L$ with new value $z$, maintain the following statement for each dyadic $m\le L$. For every block $[hm,(h+1)m)$ of indices in $[L]$ there is one starting state $u$ such that for every $x$ in this block,
+\[
+ \left.\begin{aligned}
+    T(m,u,x,v)\\
+    T(L,c,x,w)
+ \end{aligned}\right\}
+ \Longrightarrow
+ \big((x=e\to v=z)\land(x<e\to v=w)\big) .
+\]
+Quantify universally over both results $v,w<N$. For a singleton choose the requested state, or zero when unconstrained. For a double block put its child states in the first two slots of $P$ and apply the recurrence. At $m=L$ this gives the desired prefix edit of $Q$.
+
+Now use $Q(c,\logb k)$ for dyadic slots $k\le N$. These exist since $b<L$. They admit all prefix edits. Repeat the path construction with this reader, writing $E$ for the resulting graph on widths $m\le N$. For each block of width $m$ in $[N]$ maintain the assertion
+\[
+ \exists u<N\ \forall x\text{ in the block}\ \forall v,w<N\
+ \big(E(m,u,x,v)\land E(N,x,x,w)\to v\ne w\big).
+\]
+At a singleton choose a state different from the unique second answer. Join blocks as before. At $m=N$, take $x=u$ and use the same answer twice. This is impossible.
+
+\sub{What we measured}
+In each antecedent, demand the path test on every tuple equal to either of the two indicated tuples. Thus the formula uses the path test once. The path test in turn uses its reader once. At the bottom the bit of the completed reader must agree with the bit test, giving two occurrences of $W$. The two main inductions range over all dyadic widths up to the current induction index, bounded also by the final width.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Prefix edit} & \multicolumn{2}{c}{Diagonal}\\
+Matrix & Symbols & Depth & Symbols & Depth\\
+\midrule
+Direct & $30\,269$ & $94$ & $32\,143$ & $103$\\
+Grouped & $66\,723$ & $40$ & $79\,264$ & $40$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest matrix of the existing specialized proof has $12\,781\,583$ symbols at depth $91$. The strict checker accepts the new induction axioms. This verifies boundedness. The base, step and supporting arguments of this appendix have yet to be translated to LK.
 \end{document}

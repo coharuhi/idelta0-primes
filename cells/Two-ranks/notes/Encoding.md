@@ -2,7 +2,7 @@
 
 The tests use only $0,1,+,\cdot,<,=,R$ and first-order logic. A name in a Python script is a way of building a formula from those symbols. There is no field symbol, sum, array lookup, function variable or game instruction in the checked language.
 
-Start with [the paper](../paper/Two-ranks.tex), Sections 1–3, 5 and 12–14. The numbers below are the intended parameters. The formulas assert existence of parameters meeting eight clauses. They do not assume axioms giving names to these numbers or to the intended operations. To finish a primitive proof one would have to exhibit parameters and prove the clauses for the actual formulas.
+The [paper](../../Moving-digit/Moving-digit.pdf) gives the moving-digit proof. For its two final inductions, apply the [updated entries](../../Moving-digit/README.md#parameters-of-the-moving-digit-proof) to the dictionary below. The six earlier implications in this directory use the values below unchanged. The formulas assert existence of parameters meeting eight clauses. They do not assume axioms giving names to these numbers or to the intended operations. To finish a primitive proof one would have to exhibit parameters and prove the clauses for the actual formulas.
 
 ## Parameter dictionary
 
@@ -49,7 +49,7 @@ For the long choice the bit layout inside a description is as follows.
 
 The $w$-bit row is $x+py+p^2u$. In the seed, row $(a,b,c)$ reads the bit at $k+w(a+bk+ck^2)$ for $k<w$, using ordinary integer arithmetic. The bounded decoder for the long bit uses its own success test on the forced word. In the actual sample test the same cell predicate must also apply to the masked word. The selector in `cells/positive.py` keeps one positive occurrence of $R$. In the odd games the selector asks $H$ questions about the output bits and one last question about the masked cell. The last question is active only if the proposed weight is one. When this branch is selected the other conditions on the unique path to the oracle are disabled and its quantifier domains made nonempty.
 
-For the square sample (`square` and `pair`), write the index $x+pu$. Let $d=(r_0+1)B_0/v$. The $i$th short choice uses the $i$th consecutive block of $d$ field coefficients from the short-row code, as one polynomial $Q_i$. The bit is the low bit of $uQ_i(x)$ in the chosen binary basis. The total storage is $tdv\le H/2$ by Section 8, so the powers used to extract each block are strictly below $X$. Section 12 explains why a pin identifies the whole polynomial in this case. For the other four variants the sample index has three field components and both choices use bivariate slices.
+For the square sample (`square` and `pair`), write the index $x+pu$. Let $d=(r_0+1)B_0/v$. The $i$th short choice uses the $i$th consecutive block of $d$ field coefficients from the short-row code, as one polynomial $Q_i$. The bit is the low bit of $uQ_i(x)$ in the chosen binary basis. The total storage is $tdv\le H/2$ by Section 8, so the powers used to extract each block are strictly below $X$. Section 7.1 explains why a pin identifies the whole polynomial in this case. For the other four variants the sample index has three field components and both choices use bivariate slices.
 
 ## The specialized edit theorem
 

@@ -1,8 +1,8 @@
-# Counting holes up to a fixed cutoff
+# The moving digit
 
-[The moving digit · 3 pages](Moving-digit/Moving-digit.pdf) · [Two ranks suffice · 21 pages](Two-ranks/Two-ranks.pdf) · [Main source](Two-ranks/paper/Two-ranks.tex) · [Addendum source](Moving-digit/Moving-digit.tex)
+**[Read the paper (PDF, 22 pages)](Moving-digit/Moving-digit.pdf)** · [LaTeX source](Moving-digit/Moving-digit.tex) · [Short offline check](#short-offline-check)
 
-These drafts give a different argument for the weak pigeonhole principle with a free binary relation. The mathematical argument and its LK translation are at different stages. **The final LK inductions still have a hypothesis.** The [complete LK proof](../primitive/README.md) follows the earlier argument.
+This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **The final LK inductions still assume the eight conditions in Section 13.** The [complete LK proof](../primitive/README.md) follows the earlier argument.
 
 ## The idea
 
@@ -10,20 +10,20 @@ Each of the $2n$ pigeons has at least one hole below $n$. Suppose different pige
 
 Why measure the square $(K-a)^2$ of the shortfall? In a merge, the change in this quantity depends on pairs of holes giving the same reading. We can bound that frequency directly. A uniform digit $d<K^2$ passes the test $(K-a)^2\le d$ with probability $1-(K-a)^2/K^2$.
 
-In the addendum a single list of digits describes the whole calculation. At round $j$, the earlier digits impose conditions on the holes and the later digits specify the source block. Digit $j$ tests the shortfall. In the next round that same digit becomes a required reading of the holes. The digit that just selected a child becomes the new test. For a worked example see the first page of [The moving digit](Moving-digit/Moving-digit.pdf).
+A single list of digits describes the whole calculation. At round $j$, the earlier digits impose conditions on the holes and the later digits specify the source block. Digit $j$ tests the shortfall. In the next round that same digit becomes a required reading of the holes. The digit that just selected a child becomes the new test. For a worked example see the first page of [The moving digit](Moving-digit/Moving-digit.pdf).
 
-Sections 1–3 of [Two ranks suffice](Two-ranks/Two-ranks.pdf) explain the estimate. Sections 4–11 construct a short sample and justify the bounded arithmetic. Sections 12–17 distinguish the proof obligations from the checked results. Appendix A considers smaller gaps. Appendix B gives a candidate for reducing the largest induction formula in the missed-edit argument.
+Sections 1–3 explain the estimate. Sections 4–11 construct a short sample and justify the bounded arithmetic. Sections 12–17 distinguish the proof obligations from the checked results. Appendix A considers smaller gaps. Appendix B gives a candidate for reducing the largest induction formula in the missed-edit argument.
 
 ## Current formalization
 
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
-| [Local estimates](Two-ranks/notes/records.md) | Merge, agreement and sample inequalities follow from explicit finite-table laws. | Supply the tables from the actual predicates. |
+| [Local estimates](Two-ranks/notes/records.md) | The earlier merge, agreement and sample inequalities follow from explicit finite-table laws. | Supply the tables from the actual predicates. The moving-digit merge needs the bound in Sections 2 and 17 for $q=K^2$. |
 | [Moving-digit reader](Moving-digit/reader/README.md) | The actual guarded decoder misses a prefix edit under its numerical hypotheses. This proof includes the moving-digit cell predicate. | Prove its intended decoding and sampling properties. |
 | [Final induction](Moving-digit/README.md) | The exact parameter hypothesis implies the published unrestricted WPHP goal. | Derive the eight clauses of Section 13 for the constructed parameters. |
 
-The two direct versions illustrate why inference count and formula size should be reported together. The number of mathematical rounds is smaller in the moving-digit version. These figures measure only the final conditional proofs.
+The paper uses the moving-digit construction. The two-rank proofs remain available for comparison. These figures measure only the final conditional proofs.
 
 | Final induction | Largest matrix in symbols | Matrix depth | Strict LK inferences |
 | --- | ---: | ---: | ---: |
@@ -59,6 +59,6 @@ Only the assembled directories contain the literal streams and conversion inputs
 bash ../cell-replay/Two-ranks/replay.sh merge strict
 ```
 
-[Two-ranks instructions](Two-ranks/README.md) · [Moving-digit instructions](Moving-digit/README.md) · [Main stream sizes](Two-ranks/sizes.tsv) · [Addendum stream sizes](Moving-digit/sizes.tsv)
+[Moving-digit instructions](Moving-digit/README.md) · [Moving-digit stream sizes](Moving-digit/sizes.tsv) · [Earlier construction and shared tools](Two-ranks/README.md) · [Earlier stream sizes](Two-ranks/sizes.tsv)
 
-The full sets of 29 and 4 streams read about 146 GB and 5.45 GB after decompression. The much larger optional strict conversion described in Section 17 of the paper is a separate experiment on the two-rank decoder. It is not part of either kit or the short check.
+The 29 streams in `Two-ranks` read about 146 GB after decompression. The four in `Moving-digit` read about 5.45 GB. The [large strict replay](Two-ranks/README.md#re-export-a-literal-proof) for the earlier decoder is a separate experiment, outside both kits and the short check.

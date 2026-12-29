@@ -14,7 +14,9 @@ Use three tables and the parameters in order $q,K,P,T,U,B,M,V,W,E$. The terminal
 | 1 | $Pq:(PM,PM+E,W)$ | $(m,m^2,2Kb-b^2)$ with $b\le K$ and either $m\le b$ or $b=K$ |
 | 2 | $M^2:E$ | $x\le T$ |
 
-With $q>0$, $UqK\le P$, and $qT\le P+U$, the conclusion is $PV\le W+2PqK$. The first table uses the tangent bound obtained by adding $(qx-M)^2\ge0$. At the end $qV+M^2\le2qKM$ and $M\le qK$. In the second, the clipping inequality gives $2KPM\le W+PM+E$. The last table gives $E\le M^2 T$. In the intended application $P=p^2$, $T=p^2/q+Hp$, $U=qHp$. The last table is indexed by ordered representative pairs, with zero contribution on the diagonal. The displayed hypotheses hold for the parameters in Section 8 of the paper. The proof generator is cells/local.py.
+With $q>0$, $UqK\le P$, and $qT\le P+U$, the conclusion is $PV\le W+2PqK$. The first table uses the tangent bound obtained by adding $(qx-M)^2\ge0$. At the end $qV+M^2\le2qKM$ and $M\le qK$. In the second, the clipping inequality gives $2KPM\le W+PM+E$. The last table gives $E\le M^2 T$. In the intended application $P=p^2$, $T=p^2/q+Hp$, $U=qHp$. The last table is indexed by ordered representative pairs, with zero contribution on the diagonal. The displayed hypotheses hold for the earlier choice $q=H$. The proof generator is cells/local.py.
+
+For the moving-digit argument, $q=K^2$ and the substitution above would require $Hq^2K\le p$, which fails. The [paper](../../Moving-digit/Moving-digit.pdf) uses $HqK\le p$ in Sections 2 and 17. In the notation of these tables one can replace $UqK\le P$ by $UK\le P$ in the mathematical argument. Indeed $qE\le (P+U)M^2\le PM^2+Pq^2K$ because $M\le qK$. Adding the first two terminal inequalities after scaling gives $PqV\le qW+PqM+qE-PM^2\le qW+2Pq^2K$. This weaker hypothesis is still to be handled in LK. The distributed `merge` stream proves the earlier statement.
 
 ## The identifying point
 

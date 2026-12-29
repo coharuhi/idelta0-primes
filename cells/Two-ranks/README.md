@@ -1,16 +1,16 @@
-# Two ranks suffice
+# Shared tools and earlier two-rank proofs
 
-[Research draft (PDF)](Two-ranks.pdf) and literal replay kit, 29 December 2026. See also [The moving digit](../Moving-digit/README.md) for a shorter description of each round.
+The [paper](../Moving-digit/Moving-digit.pdf) presents the moving-digit construction throughout. This directory contains the common tools, arithmetic lemmas and earlier two-rank proofs. The [moving-digit proofs](../Moving-digit/README.md) use the same tools.
 
-**The new argument is a mathematical proof draft. The last six derivations in this kit are conditional.** They establish an implication from the parameter statement in Section 13 to doubling for a free binary relation. Proving that statement for the constructed tests in primitive LK is still open work. None of the auxiliary results should be added up and described as the size of a complete proof.
+**The last six derivations in this kit are conditional.** Their parameter statements follow the pattern of Section 13, with different tests and masks. A proof of their hypotheses in primitive LK is still open. The sizes of these components do not give a bound for a complete proof.
 
 The input assumption says each of the $2n$ pigeons has at least one of the $n$ holes. A collision uses distinct pigeons and a common hole. There is no assumption of functionality. The only induction in the checker is first-order bounded induction with $R$ allowed.
 
 ## Where to start
 
-Read [the paper source](paper/Two-ranks.tex), especially Sections 1–3. The compiled paper accompanies the kit. The starting question is what happens to $q$ blocks of $K$ pigeons when they are joined and just one of $q$ possible readings of a hole digit is retained. The test only has to count up to $K$. Two ranks make the loss proportional to the squared shortfall. A single list of experiments then suffices for all levels. The list construction is the more substantial part of the proof.
+The [paper](../Moving-digit/Moving-digit.pdf) uses a single digit to test the squared shortfall. In the earlier version here two ranks $r,s<K$ test $\min(r,s)<a$ for a clipped count $a$. Exactly $(K-a)^2$ of the $K^2$ pairs fail. The [encoding notes](notes/Encoding.md) describe how these ranks, the source digits and the labels are stored.
 
-For an actual unconditional pigeonhole calculation, try `php`. For the new final induction, compare `square` with `pair`. To inspect the exact consequent without calling a generator, run
+For an actual unconditional pigeonhole calculation, try `php`. For the two-rank final induction, compare `square` with `pair`. To inspect the exact consequent without calling a generator, run
 
 ```bash
 python3 tools/look.py proofs/pair/target.bin --consequent
@@ -63,7 +63,7 @@ The stack checker is [literal/flatcheck.cpp](literal/flatcheck.cpp). The optiona
 | `light`, `shallow` | Conditional final induction on $p^3$ entries using odd tape counts, then a grouped version. |
 | `square`, `pair` | Conditional final induction on $p^2$ entries with a single short polynomial and two nine-level games, then a grouped version. |
 
-The `php` result is a genuine theorem in the weak system. Turning it into the unrestricted goal by choosing a sufficiently large $X$ would require a growth principle. Section 12 of the paper instead exploits clipped counts and a short list.
+The `php` result is a genuine theorem in the weak system. Turning it into the unrestricted goal by choosing a sufficiently large $X$ would require a growth principle. Sections 1–5 of the paper instead use clipped counts and a short list.
 
 ### What the sizes mean
 
@@ -87,7 +87,7 @@ The files `proofs/weights.goal`, `count.goal`, `log_total_full.goal` and `log_ru
 
 ## A more compact possible proof of the missed edit
 
-Appendix B and [the implementation note](notes/path.md) describe a further change to the proof of `decoded`. Write the computation record backwards. Then an extra transition is added at the end, preserving the existing prefix. One universally selected request suffices for the three reads at a step. After completing a partial reader by taking the bitwise union of its possible raw answers, two path tests in an antecedent can share a single formula in the same way.
+Appendix B of the paper uses the moving-digit graph. The [implementation note](notes/path.md) describes the analogous change for `decoded`. Write the computation record backwards. Then an extra transition is added at the end, preserving the existing prefix. One universally selected request suffices for the three reads at a step. After completing a partial reader by taking the bitwise union of its possible raw answers, two path tests in an antecedent can share a single formula in the same way.
 
 The candidate diagonal matrix has 32,693 symbols at depth 104, or 91,292 symbols at depth 43. The new induction axioms have been checked for admissibility. The new base and successor proofs remain mathematical arguments. Neither of the changes is counted as a replacement for the existing verified derivation. To measure and check the new syntax separately, run
 

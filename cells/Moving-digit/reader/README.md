@@ -24,7 +24,7 @@ From the repository root run `bash cells/check.sh`. This reads the two small loc
 
 In both editions the largest induction matrix has 12,781,583 symbols at quantifier depth 91. The largest formula has 51,126,341 symbols when written out.
 
-**Estimate for a different, fully written strict proof.** Trimming the set tree and counting the steps of the strict conversion gives 174,043,650 inferences, 278,394,884,099 sequent tokens and 132,801,050,180 argument tokens. At two bytes per token this would take 822,391,868,558 bytes before record framing. This conversion has only been costed. The verified strict proof above uses sharing. The separate large replay in Section 17 of the paper was for the earlier cell predicate.
+**Estimate for a different, fully written strict proof.** Trimming the set tree and counting the steps of the strict conversion gives 174,043,650 inferences, 278,394,884,099 sequent tokens and 132,801,050,180 argument tokens. At two bytes per token this would take 822,391,868,558 bytes before record framing. This conversion has only been costed. The verified strict proof above uses sharing. Section 16 of [the paper](../Moving-digit.pdf) reports these figures. The [separate large replay](../../Two-ranks/README.md#re-export-a-literal-proof) used the earlier cell predicate.
 
 ## Can we shorten the induction?
 
