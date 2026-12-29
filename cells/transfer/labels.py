@@ -132,3 +132,20 @@ class Labels:
         end=upper(N,last,self.indicator(off,length),ln)
         def final(A):return le_le(take(proof,x,A),take(end,A))
         return claim([x],read([(last,N,V(4628))],final))
+
+
+    def inject(self,off,N,ln,length,slots):
+        """Every source position takes a fresh label. Thus length<=N."""
+        a=V(4640)
+        def first(xs):return pa(5,xs[0][0])
+        def advance(lt,prev,old,now):
+            r=V(4644)
+            def chosen(lr,data):
+                edge=self.gain(off,N,ln,a,(r,lr,*split(data)))
+                return le_le(D.add_r(prev,W.O),take(edge,old[0],now[0]))
+            return get(inst(slots,a,lt),r,chosen)
+        rows=lambda u:[(self.occ(off,u),N)]
+        proof=fold(length,a,4641,rows,lambda i,x:(i,x),first,advance)
+        last=self.occ(off,length)
+        end=upper(N,last,self.indicator(off,length),ln)
+        return read([(last,N,V(4645))],lambda A:le_le(take(proof,A),take(end,A)))

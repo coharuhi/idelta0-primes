@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[A large change on one tick](drift/README.md)** uses the unmasked counts for the stage induction. It includes the merge and endpoint derivations and forces a violation of stability from local witnesses. Run `bash cells/transfer/replay.sh drift`.
+
 **[One mask for all sample words](mask/README.md)** connects the threshold test to this calculation and selects a common column. It includes the merge derivation. Run `bash cells/transfer/replay.sh mask`.
 
 **[Merge from incidence and fresh labels](packing/README.md)** proves the score estimate without assuming any counting tables. Run `bash cells/transfer/replay.sh packing` for the shared strict proof. The smaller calculation below uses explicit table hypotheses and has a fully expanded proof.

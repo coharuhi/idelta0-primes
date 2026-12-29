@@ -10,7 +10,9 @@ case "$case" in
     packing) audit=audit_packing.py ;;
     digit_step) audit=audit_digit.py ;;
     mask) audit=audit_mask.py ;;
-    *) echo "Use packing, digit_step or mask" >&2; exit 2 ;;
+    endpoint) audit=audit_endpoint.py ;;
+    drift) audit=audit_drift.py ;;
+    *) echo "Use packing, digit_step, mask, endpoint or drift" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
     out=$(mktemp -d)

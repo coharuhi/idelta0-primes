@@ -20,7 +20,9 @@ class Choose(Digit):
         assert a==self.close([self.offset,self.M],[self.le(self.M,self.limit)],f)
         return self.counter('row',f,[self.s],self.M,self.one,lambda x,v:self.bit(self.edge(self.s,x),v))
 
-    def relabel(self,u):
+    def address(self,k,u):return self.add(self.double(u),k)
+
+    def relabel(self,u,pre,post):
         add,rel=self.add,self.rel
         each,some,imp,both=self.every,self.some,self.imp,self.both
         r,v,s=self.variables(4600,3)
@@ -32,18 +34,18 @@ class Choose(Digit):
             legal=each(z,self.L,imp(used(self.L,z),rel(dst,z)))
             return [fresh,legal]
         first=self.inc(self.new)
-        return [*spec(first,add(self.double(u),self.zero),self.old),
-                *spec(add(first,self.L),self.new,add(self.double(u),self.one))]
+        return [*spec(first,self.address(pre,u),self.old),
+                *spec(add(first,self.L),self.new,self.address(post,u))]
 
-    def per_word(self,row):
+    def per_word(self,row,pre,post):
         u,=self.variables(4820,1)
-        body=self.conj(*self.requirements(),*self.links(row),*self.relabel(u))
+        body=self.conj(*self.requirements(),*self.links(row),*self.relabel(u,pre,post))
         return self.every(u,self.P,self.some(self.offset,self.X,self.some(self.M,self.inc(self.limit),body)))
 
     def columns(self,b):
         k,a=self.variables(4801,2)
         return self.counter('mask',b,[k,a],self.P,self.one,
-                            lambda x,v:self.bit(self.rel(self.add(self.double(x),k),a),v))
+                            lambda x,v:self.bit(self.rel(self.address(k,x),a),v))
 
     def claim(self,part):
         a,b,rest=self.unpair(part,3)
@@ -54,7 +56,7 @@ class Choose(Digit):
         new=counts(self.P,y,self.one,mask)
         le=self.le(self.mul(self.K,x),self.add(self.mul(self.K,y),self.double(self.P)))
         target=self.some(mask,self.L,self.some(x,self.B,self.some(y,self.B,self.conj(old,new,le))))
-        assert rest==self.imp(self.per_word(row),target),'common mask mismatch'
+        assert rest==self.imp(self.per_word(row,self.zero,self.one),target),'common mask mismatch'
 
 
 if __name__=='__main__':

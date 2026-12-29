@@ -1,0 +1,12 @@
+mode full
+interned 324465 inferences 964001 inductions 148 occurrences 2831681
+maximum_rank 152 maximum_matrix_rank 148
+term_intern_index 32769 at 48515 rank 0
+matrix 55962 at 817817 rank 144
+induction_axiom 223878 at 817817 rank 145
+cut 272305 at 523532 rank 145
+formula 272305 at 523529 rank 145
+sequent 595039 at 106654 rank 18
+all_sequents 18199241924
+tree_inferences 71532215231656
+tree_sequents 22078373958622678

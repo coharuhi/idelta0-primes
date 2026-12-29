@@ -9,6 +9,8 @@ from labels import used,new_labels
 class Initial:
     """Restrict the step rule of a counter to a shorter prefix."""
     def __init__(self,col,le):self.col,self.le,self.total=col,le,col.total
+    def same(self,i,x,y):return self.col.same(i,x,y)
+    def graph(self,i,x):return self.col.graph(i,x)
     def given(self,i,x):return self.col.given(i,x)
     def zero(self,A):return self.col.zero(A)
     def step(self,i,lt,*args):return self.col.step(i,lt_le(lt,self.le),*args)
@@ -16,6 +18,7 @@ class Initial:
 
 class Mask(DigitStep):
     def __init__(self,C):
+        self.early,self.late=W.Z,W.O
         C.offset=V(4800)
         super().__init__(C)
         self.lu=D.factor(C.high[2],self.P)
@@ -38,8 +41,8 @@ class Mask(DigitStep):
             slots=new_labels(tag,self.L,self.L,lambda i:R(src,i))
             target=Ball(z,self.L,IF(used(tag,self.L,z),R(dst,z)))
             return [slots,target]
-        return given([*spec(self.tag0,self.address(W.Z,u),self.before),
-                      *spec(self.tag1,self.after,self.address(W.O,u))])
+        return given([*spec(self.tag0,self.address(self.early,u),self.before),
+                      *spec(self.tag1,self.after,self.address(self.late,u))])
 
     def transport(self,tag,src,dst,slots,legal):
         proof=self.labels.cover(tag,self.L,self.ll,self.L,self.tests(src),self.observed(src),slots)
@@ -68,14 +71,14 @@ class Mask(DigitStep):
 
     def rate(self,u,lu,assumption):
         x,y,v,w=vs(4821,4)
-        X=self.tests(self.address(W.Z,u)).given(self.L,x)
-        Y=self.tests(self.address(W.O,u)).given(self.L,y)
+        X=self.tests(self.address(self.early,u)).given(self.L,x)
+        Y=self.tests(self.address(self.late,u)).given(self.L,y)
         def ready(_,lm,body):
             *conditions,slots0,legal0,slots1,legal1=split(body,10)
             small=D.from_succ(self.M,self.C.below(),lm)
             mid=apply(self.array_bound(),*conditions)
-            low=self.transport(self.tag0,self.address(W.Z,u),self.before,slots0,legal0)
-            high=self.transport(self.tag1,self.after,self.address(W.O,u),slots1,legal1)
+            low=self.transport(self.tag0,self.address(self.early,u),self.before,slots0,legal0)
+            high=self.transport(self.tag1,self.after,self.address(self.late,u),slots1,legal1)
             stats('both mask orders')
             def combine0(A,B):
                 start=P.scale(self.K,take(low,X,A))
@@ -86,9 +89,9 @@ class Mask(DigitStep):
         witness=inst(assumption,u,lu)
         return claim([X,Y],wrap_ex(witness,[self.C.offset,self.M],ready))
 
-    def horizontal(self,k,u,lu):
+    def horizontal(self,k,u,lu,cutoff=None):
         """The sum of column totals increases by the new row total."""
-        def terms(x,y,d):return (y,add(x,d)) if k==W.Z else (add(x,d),y)
+        def terms(x,y,d):return (y,add(x,d)) if k==self.early else (add(x,d),y)
         def local(a,la,done):
             col=self.col(k,a)
             def vals(A,B):
@@ -96,11 +99,14 @@ class Mask(DigitStep):
                     inc=self.at_mask(k,a).value(u,p)
                     d=self.observed(self.address(k,u)).value(a,p)
                     e=col.step(u,lu,B,A,inc)
-                    return done([A,B,d],same_le(e if k==W.Z else flip(e)))
+                    return done([A,B,d],same_le(e if k==self.early else flip(e)))
                 return decide(R(self.address(k,u),a),act,act)
             return read([(col,u,V(4830)),(col,suc(u),V(4831))],vals)
         cols=[self.grid(k,u),self.grid(k,suc(u)),self.tests(self.address(k,u))]
-        return linear(self.C,self.L,cols,terms,local)
+        if cutoff:
+            le=check(LE(cutoff,self.L),self.q_small)
+            cols=[Initial(c,le) for c in cols]
+        return linear(self.C,cutoff or self.L,cols,terms,local)
 
     def combined(self,assumption):
         C,L,K=self.C,self.L,self.K
@@ -108,29 +114,29 @@ class Mask(DigitStep):
         def terms(t,x,y):return mul(K,x),add(mul(K,y),twice(mul(t,L)))
         def first(xs):
             def local(a,la,done):
-                col=self.col(W.Z,a)
+                col=self.col(self.early,a)
                 return read([(col,W.Z,V(4848))],lambda A:done([A],same_le(col.zero(A))))
-            base=linear(C,L,[self.grid(W.Z,W.Z)],lambda x:(x,W.Z),local)
+            base=linear(C,L,[self.grid(self.early,W.Z)],lambda x:(x,W.Z),local)
             x,y=xs
             return C.derive(*terms(W.Z,x[0],y[0]),P.scale(K,take(base,x)),pa(5,mul(K,y[0])))
         def advance(lu,prev,old,now):
             def ready(X,Y):
                 inc=take(self.rate(u,lu,assumption),X,Y)
-                low=take(self.horizontal(W.Z,u,lu),old[0],now[0],X)
-                high=take(self.horizontal(W.O,u,lu),old[1],now[1],Y)
+                low=take(self.horizontal(self.early,u,lu),old[0],now[0],X)
+                high=take(self.horizontal(self.late,u,lu),old[1],now[1],Y)
                 return C.derive(*terms(suc(u),now[0][0],now[1][0]),prev,inc,
                                 P.scale(K,low),P.scale(K,high))
-            return read([(self.tests(self.address(W.Z,u)),L,V(4846)),
-                         (self.tests(self.address(W.O,u)),L,V(4847))],ready)
-        columns=lambda t:[(self.grid(k,t),L) for k in (W.Z,W.O)]
+            return read([(self.tests(self.address(self.early,u)),L,V(4846)),
+                         (self.tests(self.address(self.late,u)),L,V(4847))],ready)
+        columns=lambda t:[(self.grid(k,t),L) for k in (self.early,self.late)]
         return fold(self.P,u,4841,columns,terms,first,advance)
 
     def select(self):
         """Every column bad would add at least one unit per mask."""
         a,x,y=vs(4850,3)
         C,U,L,K,B=self.C,self.P,self.L,self.K,self.C.B
-        old=self.col(W.Z,a).graph(U,x)
-        new=self.col(W.O,a).graph(U,y)
+        old=self.col(self.early,a).graph(U,x)
+        new=self.col(self.late,a).graph(U,y)
         budget=lambda x,y:LE(mul(K,x),add(mul(K,y),twice(U)))
         target=some([(a,L),(x,B),(y,B)],conj(old,new,budget(x,y)))
         no=hyp(-target)
@@ -140,7 +146,7 @@ class Mask(DigitStep):
         def terms(t,u,v):
             return add(add(mul(K,v),twice(mul(t,U))),t),mul(K,u)
         def local(mask,lt,done):
-            p,q=self.col(W.Z,mask),self.col(W.O,mask)
+            p,q=self.col(self.early,mask),self.col(self.late,mask)
             def ready(A,B1):
                 u,bu,ou=A
                 v,bv,ov=B1
@@ -150,7 +156,7 @@ class Mask(DigitStep):
                 le=C.adj(lt0(bad),*terms(W.O,u,v))
                 return done([A,B1],le)
             return read([(p,U,V(4853)),(q,U,V(4854))],ready)
-        m0,m1=self.grid(W.Z,U),self.grid(W.O,U)
+        m0,m1=self.grid(self.early,U),self.grid(self.late,U)
         allbad=affine(C,L,[m0,m1],terms,local)
         def contradiction(A,B1):
             fail=take(allbad,A,B1)
