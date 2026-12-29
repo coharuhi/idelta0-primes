@@ -1,5 +1,5 @@
-"""An exact prefix sum up to H^256 where H = floor(log_2 X) >= 2^512.
-Bring in the previously proved height-to-capacity result and all 2048
+"""An exact prefix sum up to H^256 or H^192 at the two respective log thresholds.
+Bring in the previously proved height-to-capacity result and all the
 literal levels, then eliminate the capacity guards from the conclusion.
 """
 from leanless.orbit.logspace import *
@@ -21,7 +21,8 @@ def weights(A,K,small):
 A0=A
 
 
-def run():
+def run(short=False):
+    depth=9 if short else 11
     start('weights')
     W.out.name=path('weights')
     O,Z=W.O,W.Z
@@ -36,12 +37,12 @@ def run():
     def use_frame(lu,lb,lm,data):
         ample,base,dy,rk,pos,one,limit,span,inside=split(data,9)
         pp=pos
-        for _ in range(11):pp=product(pp,pp)
-        fits=le_lt(P.scale(squares(h,11),cap),limit)
+        for _ in range(depth):pp=product(pp,pp)
+        fits=le_lt(P.scale(squares(h,depth),cap),limit)
         small=le_lt(D.factor(pp,K),fits)
         qs,steps=weights(B,K,small)
         arguments.extend(qs)
-        length=hyp(LE(N,squares(H,8)))
+        length=hyp(LE(N,length_bound(H,short)))
         result=apply(at(counter,h,B,X,m,N,K),ample,base,dy,rk,one,*steps,pos,fits,le_le(length,span))
         sums=gen(N,intro(length.f,result))
         block=pack(inside,small,sums)
@@ -53,4 +54,5 @@ def run():
 
 if __name__=='__main__':
     packed.install()
-    run()
+    import sys
+    run('--short' in sys.argv)

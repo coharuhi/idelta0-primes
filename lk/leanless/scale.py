@@ -7,6 +7,11 @@ from proof.library.large_normal import setup_normal
 import polynomial as P
 import sys
 
+# The default values reproduce the original scale certificate. The
+# --short run needs K <= H^(2^16), so H <= r^16 gives K <= r^(2^20).
+# Two more squarings cover the products in credit().
+BITS,POWER=64,52
+
 
 def doublings(x,d):
     for _ in range(d):x=twice(x)
@@ -44,43 +49,44 @@ def pad(n):return suc(n)
 
 
 def enough(u,r,pr,K,lr,large):
-    # Output 2^52 (K+1)<u.  K is floor log_2 r, r=u+1.
-    table=grow_digit(64,lg.zero)
-    z,pz,lz=table[64]
+    # Output 2^POWER (K+1)<u. K is floor log_2 r, r=u+1.
+    table=grow_digit(BITS,lg.zero)
+    z,pz,lz=table[BITS]
     lower=lg.monotone(pz,pr,lz,lr,large)
     k0=D.data(lz)[1]
-    # Log 1=0, so k0 is succ iterated 64 times on 0, not on 1.
-    base=f.num(64)
+    # Log 1=0, so k0 is succ iterated BITS times on 0, not on 1.
+    base=f.num(BITS)
     eq=norm(k0,base)
     base_le=left(eq,lower)
     n,v,t=vs(1500,3)
     p2r=twice_pos(pr)
     l2r=proj(law(lg.step,r,K,lr),0)
     def target(j):
-        return Bex(v,twice(r),AND(R(v,j),LE(doublings(suc(j),54),v)))
+        return Bex(v,twice(r),AND(R(v,j),LE(doublings(suc(j),POWER+2),v)))
     def I(j):
         return chain(LE(base,j),LE(j,K),target(j))
     def put(j,x,px,logx,credit,fit):
         bound=f.log_smaller(px,p2r,logx,l2r,D.bounded_succ(fit))
         return give(target(j),x,bound,pair(logx,credit))
-    # Compare 65 to 128 by seven elementary logarithm steps.
+    # Compare BITS+1 to the next power of two by elementary log steps.
     def literal(j):
         if j==1:return O,pa(6),lg.zero
         v0,p0,l0=literal(j//2)
         q=proj(law(lg.step,v0,D.data(l0)[1],l0),j%2)
         if j%2:return suc(twice(v0)),at(D.zgt,twice(v0)),q
         return twice(v0),twice_pos(p0),q
-    a,pa0,la=literal(65)
+    a,pa0,la=literal(BITS+1)
     a0,n0=D.data(la)
-    x7,p7,l7=table[7]
-    n7=D.data(l7)[1]
-    compare=f.log_smaller(pa0,p7,la,l7,at(D.gt,n0))
-    assert n7==suc(n0)
+    width=BITS.bit_length()
+    _,positive,log_end=table[width]
+    levels=D.data(log_end)[1]
+    compare=f.log_smaller(pa0,positive,la,log_end,at(D.gt,n0))
+    assert levels==suc(n0)
     step0=weak_lt(L(norm(a,suc(base)),compare))
-    for j in range(7,10):step0=le_le(step0,D.in_sum(table[j][0],table[j][0]))
-    credit0=increase(step0,54)
+    for j in range(width,BITS-POWER-2):step0=le_le(step0,D.in_sum(table[j][0],table[j][0]))
+    credit0=increase(step0,POWER+2)
     started=put(base,z,pz,rw(eq,lambda i:R(z,i),lz),credit0,base_le)
-    init=intros([LE(base,Z),LE(Z,K)],absurd(lt_le(at(D.zgt,f.num(63)),hyp(LE(base,Z))),pa(15,Z),target(Z)))
+    init=intros([LE(base,Z),LE(Z,K)],absurd(lt_le(at(D.zgt,f.num(BITS-1)),hyp(LE(base,Z))),pa(15,Z),target(Z)))
     low=hyp(LE(base,suc(n)))
     high=hyp(LE(suc(n),K))
     earlier=weak_lt(lt_le(at(D.gt,n),high))
@@ -90,9 +96,9 @@ def enough(u,r,pr,K,lr,large):
             lv,prior=split(data)
             # v>0 by the explicit numerical lower bound.
             pv=at(D.zgt,n)
-            for _ in range(54):pv=twice_pos(pv)
+            for _ in range(POWER+2):pv=twice_pos(pv)
             pv=lt_le(pv,prior)
-            credit=increase(D.plus_l(suc(n),use(pa(7,suc(n)),at(D.zgt,n))),54)
+            credit=increase(D.plus_l(suc(n),use(pa(7,suc(n)),at(D.zgt,n))),POWER+2)
             c=le_le(credit,plus_bounds(prior,prior))
             return put(suc(n),twice(v),twice_pos(pv),proj(law(lg.step,v,n,lv),0),c,high)
         return get(available,v,got)
@@ -100,11 +106,11 @@ def enough(u,r,pr,K,lr,large):
     last=law(induction(n,I(n),init,nxt),K,base_le,pa(15,K))
     def conclude(lt,d0):
         bound=le_lt(proj(d0,1),lt)
-        x=doublings(suc(K),52)
+        x=doublings(suc(K),POWER)
         y=twice(x)
         assert bound.f==LT(twice(y),twice(r))
         gr=prove_by_contra(LE(r,y),bound,plus_bounds(hyp(LE(r,y)),hyp(LE(r,y))))
-        return lt_le(add_pos_left(x,positive_double(suc(K),at(D.zgt,K),52)),D.from_succ(y,u,gr))
+        return lt_le(add_pos_left(x,positive_double(suc(K),at(D.zgt,K),POWER)),D.from_succ(y,u,gr))
     return get(last,t,conclude)
 
 
@@ -125,25 +131,25 @@ def test():
     start()
     u,K=vs(1510,2)
     r=suc(u)
-    large=hyp(LE(doublings(O,64),r))
+    large=hyp(LE(doublings(O,BITS),r))
     lr=hyp(R(r,K))
     e=enough(u,r,at(D.zgt,u),K,lr,large)
     W.finish(intros(lg.log_axioms(),gens([u,K],intros([large.f,lr.f],e))))
 
 
 def growth():
-    # If r>=2^64 and 0<y<=r^(2^52) then the binary logarithm of y is <r-1.
+    # If r>=2^BITS and 0<y<=r^(2^POWER) then floor(log_2 y) < r-1.
     u,y,j=vs(1510,3)
     r=suc(u)
-    large=hyp(LE(doublings(O,64),r))
+    large=hyp(LE(doublings(O,BITS),r))
     py=hyp(LT(Z,y))
     ly=hyp(R(y,j))
-    room=hyp(LE(y,squares(r,52)))
+    room=hyp(LE(y,squares(r,POWER)))
     pr=at(D.zgt,u)
     def with_log(K,_,lr):
         bound=enough(u,r,pr,K,lr,large)
         def raise0(x,px,lx,upper,h):
-            if h==52:
+            if h==POWER:
                 small=lg.monotone(py,px,ly,lx,room)
                 return le_lt(le_le(small,weak_lt(at(D.gt,D.data(lx)[1]))),le_lt(upper,bound))
             xx=mul(x,x)
@@ -187,7 +193,7 @@ def dimensions(u,r,large):
     r34=fix(D.factor(p,r3),r3,r4)
     r13=le_le(r12,r23)
     small=large
-    for j in reversed(range(1,64)):
+    for j in reversed(range(1,BITS)):
         x=doublings(O,j)
         small=le_le(D.in_sum(x,x),small)
         if j==4:floor=small
@@ -209,14 +215,14 @@ def dimensions(u,r,large):
 
 def credit(u,r,large,T,w,Vmax):
     pr=at(D.zgt,u)
-    z=squares(r,50)
+    z=squares(r,POWER-2)
     cost,m8,c8,two=dimensions(u,r,large)
     x=r
     p=pr
-    for depth in range(52):
+    for depth in range(POWER):
         if depth==3:span=pa(15,x)
-        if 3<=depth<50:span=le_le(span,D.factor(p,x))
-        if depth==50:
+        if 3<=depth<POWER-2:span=le_le(span,D.factor(p,x))
+        if depth==POWER-2:
             z2=D.factor(p,x)
             x2=le_le(two,le_le(D.factor(pr,r),le_le(D.factor(f.prod(pr,pr),mul(r,r)),D.factor(p4,squares(r,2)))))
             floor=le_le(x2,span)
@@ -242,8 +248,8 @@ def budget():
     print('growth',W.total_lines,flush=True)
     u,X,T,w,Vmax,k=vs(1520,6)
     r=suc(u)
-    large=hyp(LE(doublings(O,64),r))
-    z=squares(r,50)
+    large=hyp(LE(doublings(O,BITS),r))
+    z=squares(r,POWER-2)
     high=hyp(LE(squares(r,3),k))
     tx,tw,tv=map(hyp,[LE(T,z),LE(w,z),LE(Vmax,z)])
     px,pT,pw,pv=map(f.yes,[X,T,w,Vmax])
@@ -296,20 +302,23 @@ def raise_squares(p,n):
     return p
 
 
-def root(H,high):
+def root(H,high,sharp=False):
     # First crossing of the eighth power threshold, via ordinary bounded induction.
     from leanless.tiny import ors,decide
     t,u=vs(1540,2)
-    R0=doublings(O,64)
+    R0=doublings(O,BITS)
     def lo(r):return LE(R0,r)
     def ok(r):return LE(squares(r,3),H)
-    def caps(r):return conj(lo(r),ok(r),LE(H,squares(r,4)))
+    def caps(r):
+        bounds=[lo(r),ok(r),LE(H,squares(r,4))]
+        if sharp:bounds.append(LE(H,squares(suc(r),3)))
+        return conj(*bounds)
     witness=Bex(u,H,caps(suc(u)))
     def pred(r):return OR(ok(r),witness)
     def I(x):return IF(lo(suc(x)),pred(suc(x)))
     two=twice(O)
     l2=pa(15,two)
-    for k in range(1,64):
+    for k in range(1,BITS):
         v=doublings(O,k)
         l2=le_le(l2,D.in_sum(v,v))
     wrong=le_le(l2,hyp(lo(suc(Z))))
@@ -327,41 +336,45 @@ def root(H,high):
                      left(norm(mul(r,two),twice(r)),P.scale(r,le_le(l2,small))))
             def huge(big):
                 hh=le_le(weak_lt(big),raise_squares(r2,3))
-                ok0=give(witness,t,l,pack(small,upper,hh))
+                bounds=[small,upper,hh]
+                if sharp:bounds.append(weak_lt(big))
+                ok0=give(witness,t,l,pack(*bounds))
                 return ors(ok0,ok(suc(r)),False)
             return decide(ok(suc(r)),lambda good:ors(good,witness),huge)
         return cases(old,done(hyp(ok(r))),ors(hyp(witness),ok(suc(r)),False))
     def equal(eq):
         return ors(rw(eq,ok,high),witness)
     step=intro(low.f,with_le(low,if_smaller,equal))
-    reached=use(at(induction(t,I(t),initial,step),H),le_le(le_le(up8(R0,positive_double(O,pa(6),64)),high),weak_lt(at(D.gt,H))))
+    reached=use(at(induction(t,I(t),initial,step),H),le_le(le_le(up8(R0,positive_double(O,pa(6),BITS)),high),weak_lt(at(D.gt,H))))
     impossible=le_le(up8(suc(H),at(D.zgt,H)),hyp(ok(suc(H))))
     return cases(reached,absurd(at(D.gt,H),impossible,witness),hyp(witness))
 
 
-def full():
+def full(sharp=False):
     lemma=budget()
     X,H,u,T,w,Vmax=vs(1530,6)
-    R0=doublings(O,64)
+    R0=doublings(O,BITS)
     large=hyp(LE(squares(R0,3),H))
     px=f.yes(X)
     lx=hyp(R(X,H))
     r=suc(u)
-    z=squares(H,46)
+    z=squares(H,POWER-6)
     PT,PW,PV=map(f.yes,[T,w,Vmax])
     t1,w1,v1=[hyp(LE(x,z)) for x in (T,w,Vmax)]
     def given(lu,data):
-        low,high,room=split(data,3)
-        cap=raise_squares(room,46)
+        low,high,room,*_=split(data,4 if sharp else 3)
+        cap=raise_squares(room,POWER-6)
         result=law(lemma,u,X,T,w,Vmax,H,low,high,px,PT,PW,PV,le_le(t1,cap),le_le(w1,cap),le_le(v1,cap),lx)
         answer=pair(data,f.close([T,w,Vmax],[PT,PW,PV,t1,w1,v1],result))
         return give(Bex(u,H,answer.f),u,lu,answer)
-    out=get(root(H,large),u,given)
+    out=get(root(H,large,sharp),u,given)
     return f.close([X,H],[px,lx,large],out)
 
 
 if __name__=='__main__':
     sys.setrecursionlimit(50000)
+    short="--short" in sys.argv
+    if short:BITS,POWER=32,22
     start()
-    p=full()
+    p=full(sharp=short)
     W.finish(intros(lg.log_axioms(),p))

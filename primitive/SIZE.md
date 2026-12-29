@@ -2,6 +2,20 @@
 
 The estimates below distinguish **strict multiset LK** from **set LK**. Both editions reuse previously proved sequents. No complete certificate for the [new argument](../idelta0-primes-proof.pdf) exists yet.
 
+The [measured symbol counts of the existing proofs](size/README.md) answer a separate question. Reducing the number of literal levels can have a much larger effect on depth than on step count.
+
+## Updated estimate with 512 levels
+
+The [new counter](size/COUNTER.md) reaches $H^{192}$ at 512 levels. The original 2,048-level experiment and the projection method are preserved below. Replacing the standalone counter frame in the same twelve-group model gives the following estimates.
+
+| Quantity | Strict LK | Set LK |
+| --- | ---: | ---: |
+| Pruned standalone 512-level frame, measured | 87,854 | 35,615 |
+| Projected total with other costs fixed | 61,909,677 | 14,200,270 |
+| Projected residual if the old interval groups disappear, before paying for replacements | 51,099,405 | 10,192,070 |
+
+A path through twelve old blocks accounts for $12\cdot131{,}072=1{,}572{,}864$ quantifiers out of the measured maximum matrix rank of 1,575,790, **if** it traverses each block in full. Replacing only those levels in this model gives $2{,}926+12\cdot512=9{,}070$. This illustrates the potential saving on that path. Other paths, including interval groups, could become deeper, and the new proof may have different dependencies. No complete rank or expanded symbol count follows from this calculation.
+
 ## Measure the part that changes
 
 The old proof has 115,472,649 inferences. The [per-fragment counts](strict/profile.txt) give 92,508,411 in the first fifteen fragments and 22,964,238 in the last. Fragments 4, 9 and 11 are the three interval groups, with 10,810,272 steps combined. The other twelve groups cover short exact sums. These totals include the work of selecting different weights and instantiating the results.
@@ -44,7 +58,7 @@ From the repository root with the same inputs installed, run `bash primitive/cal
 | 17 | 131,072 | 4,659,540 | 4,551,435 | 2,390,910 |
 | Difference, 17 minus 11 | 129,024 | 4,410,297 | 4,408,721 | 2,326,497 |
 
-The difference per level removed is 34.17 steps in strict LK and 18.03 in set LK. The two projections below use the respective measured differences, without assuming the two editions shrink in the same proportion.
+The difference per level removed is 34.17 steps in strict LK and 18.03 in set LK. The two 2,048-level projections below use the respective measured differences, without assuming the two editions shrink in the same proportion.
 
 ## Estimate the effect on doubling
 

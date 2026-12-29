@@ -1,6 +1,6 @@
 # Verify WPHP(R) in primitive LK
 
-[Workflow](../.github/workflows/primitive.yml) · [Runs](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml) · [Verification guide](guide.pdf) · [Size estimates](SIZE.md)
+[Workflow](../.github/workflows/primitive.yml) · [Runs](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml) · [Verification guide](guide.pdf) · [Symbol counts](size/README.md) · [One-shear estimates](SIZE.md)
 
 For every positive $n$, if each input below $n+n$ is related to an output below $n$, some output has two distinct inputs. The binary predicate $R$ is free and can occur in bounded induction. There is no functionality hypothesis. Inspect the [28-declaration goal](../lk/certs/wphp.goal) or the [short independent description](../lk/leanless/orbit/claim.py).
 
@@ -26,6 +26,10 @@ bash primitive/check.sh ../wphp-data/certificates set
 ```
 
 The two replay commands are independent. Require exit status zero and the final OK record with the expected inference and induction counts. The workflow runs each in its own 60-minute job on proof-related pushes and pull requests. It can also be started manually. The data branch is `wphp-certificates`. Only compressed data is read from the pinned commit. The goal, code and SHA-256 manifests come from the source checkout. CI does not restore a saved verifier result.
+
+## Reading the counts
+
+The inference counts use shared syntax and allow references to previous proof lines. The [expanded sizes](size/README.md) are enormous. The largest set-LK formula costs about $2.17\times10^{241}$ primitive symbols with all syntax written out. See also the [512-level counter](size/COUNTER.md) for a separate attempt to reduce depth and formula size in the one-shear approach.
 
 ## What to audit
 

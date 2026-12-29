@@ -14,7 +14,9 @@ The **December 2026 research draft** gives a simpler mathematical argument. All 
 
 The **complete digital proof** follows the earlier argument with revised counting constructions. The [strict checker](lk/leanless/orbit/linecheck.cpp) replays 115,472,649 ordinary LK inferences, including 2,948 bounded inductions. A second [set-sequent proof](primitive/set/Calculus.md) uses 42,463,810 inferences. Neither relies on a summation rule. The [workflow](.github/workflows/primitive.yml) checks both streams from a pinned data commit against the published goal, independently of Lean. The large files live on the [certificate branch](https://github.com/coharuhi/idelta0-primes/tree/wphp-certificates/certificates).
 
-The one-shear route has [separate auxiliary proofs](primitive/README.md#what-to-audit). Its complete formalization is open. The [proof size estimate](primitive/SIZE.md) is a projection for that route.
+The inference counts use shared formula syntax and reusable sequents. The [expanded symbol counts](primitive/size/README.md) are enormous. A single formula in the set proof would occupy about $2.17\times10^{241}$ symbols without sharing.
+
+The one-shear route has [separate auxiliary proofs](primitive/README.md#what-to-audit), including a [512-level counter](primitive/size/COUNTER.md). Its complete formalization is open. The [proof size estimate](primitive/SIZE.md) is a projection for that route.
 
 ## Earlier paper and formalization
 

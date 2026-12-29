@@ -99,7 +99,7 @@ class Audit:
             else:todo.extend(zip(a,b))
         assert len(set(rename.values()))==len(rename)
 
-    def verify(self,logpath,goalpath,indicator,paddedpath=None):
+    def verify(self,logpath,goalpath,indicator,paddedpath=None,short=False):
         mk=self.mk
         V=lambda i:mk('v',i)
         zero,one=mk('0'),mk('1')
@@ -127,6 +127,11 @@ class Audit:
         def repeat(fn,x,n):
             for _ in range(n):x=fn(x,x)
             return x
+        def length(x):
+            if not short:return repeat(mul,x,8)
+            y=repeat(mul,x,6)
+            return mul(y,mul(y,y))
+        power=192 if short else 256
         root=self.read(goalpath)
         X,H,u,B,b,N,K=map(V,range(1900,1907))
         a=V(1930)
@@ -139,7 +144,7 @@ class Audit:
         premise=ith(statement,1,1)
         log=-self.nodes[premise][1]
         self.log(self.read(logpath),log)
-        size=repeat(mul,repeat(add,one,64),3)
+        size=repeat(mul,repeat(add,one,32 if short else 64),3)
         args=[X,H,a if indicator else K]
         cond=[lt(zero,X),log,le(size,H)]
         if indicator:
@@ -167,30 +172,32 @@ class Audit:
         single=all0(t,every(x,B,every(y,B,imp(S(t,x),imp(S(t,y),eq(x,y))))))
         base=read(c,S(zero,c),eq(c,zero))
         move=every(i,N,read(c,S(inc(i),c),read(d,S(i,d),read(w,weight(i,w),eq(c,add(d,w))))))
-        conclusion=all0(N,imp(le(N,repeat(mul,H,8)),conj(exist,bounded,single,base,move)))
+        conclusion=all0(N,imp(le(N,length(H)),conj(exist,bounded,single,base,move)))
         wanted=some(u,H,some(B,X,some(b,inc(B),conj(le(h,H),lt(K,B),conclusion))))
         assert root==wrap(all0,args,wrap(imp,cond,wanted))
-        print(Path(goalpath).name,'bounded prefix graph verified at every occurrence, length H^256')
+        print(Path(goalpath).name,f'bounded prefix graph verified at every occurrence, length H^{power}')
 
         if paddedpath:
             assert indicator
             n,A,j,h0,u0,b0,m0,N0=map(V,range(1970,1978))
             sample=self.read(paddedpath)
-            Y=repeat(mul,add(inc(n),inc(n)),512)
+            Y=V(1978) if short else repeat(mul,add(inc(n),inc(n)),512)
             sub={X:Y,H:h0,a:A,u:u0,B:b0,b:m0,N:N0}
             read_j=self.change(log,{X:inc(n),H:j})
             read_h=self.change(log,{X:Y,H:h0})
             cap=le(self.change(h,{u:u0}),h0)
             prefix=self.change(facts,sub)
-            bound0=le(N0,repeat(mul,inc(j),8))
+            bound0=le(N0,length(inc(j)))
             final=conj(read_j,read_h,cap,lt(one,b0),all0(N0,imp(bound0,prefix)))
             for xi,limit in reversed([(j,inc(n)),(h0,Y),(u0,h0),(b0,Y),(m0,inc(b0))]):
                 final=some(xi,limit,final)
-            assert sample==all0(n,all0(A,final))
-            print(Path(paddedpath).name,'no hypotheses, length (1 + floor(log2(n+1)))^256')
+            section=all0(A,final)
+            assert sample==all0(n,ex(Y,section) if short else section)
+            print(Path(paddedpath).name,f'no hypotheses, length (1 + floor(log2(n+1)))^{power}')
 
 if __name__=='__main__':
     if not __debug__:sys.exit('run with assertions enabled')
-    log,weighted,count,padded=sys.argv[1:]
-    Audit().verify(log,weighted,False)
-    Audit().verify(log,count,True,padded)
+    short=sys.argv[1:2]==["--short"]
+    log,weighted,count,padded=sys.argv[2 if short else 1:]
+    Audit().verify(log,weighted,False,short=short)
+    Audit().verify(log,count,True,padded,short)

@@ -1,11 +1,11 @@
 """An unconditional arithmetic counting graph for a section of R.
-The exponent 256 is a standard fixed integer. The tape parameters are
+The exponent is fixed at 256 or 192. The tape parameters are
 existentially quantified and the proof includes their construction.
 """
 from leanless.orbit.logspace import *
 
 
-def count():
+def count(short=False):
     start('count')
     W.out.name=path('count')
     X,H,a=vs(1900,2)+[V(1930)]
@@ -15,7 +15,7 @@ def count():
     core=specialize.copy('weights',pulse,directory=ROOT)
     conditions,read=open_n(at(core,X,H,O),3)
     # Positivity of H gives 1 <= H^65536.
-    lower=positive_double(O,pa(6),64)
+    lower=positive_double(O,pa(6),32 if short else 64)
     for _ in range(3): lower=product(lower,lower)
     p=lt_le(lower,conditions[2])
     for _ in range(16):p=product(p,p)
@@ -44,4 +44,5 @@ def count():
 
 if __name__=='__main__':
     packed.install()
-    count()
+    import sys
+    count('--short' in sys.argv)
