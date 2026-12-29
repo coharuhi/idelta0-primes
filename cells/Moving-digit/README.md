@@ -6,6 +6,8 @@ This directory contains the direct and grouped final inductions from Section 16 
 
 **Both implications are conditional.** Their antecedents require the existence of parameters meeting the eight conditions. Each consequent is precisely the free-relation doubling statement. There are no rules for sampling, counting, fields or games in the checker. A proof of the antecedent in primitive LK is still needed.
 
+Sections 15.1–15.2 and 16.1 describe a [second conditional route](../transfer/unshift/README.md) with one locally chosen mask at a time. Its table-based derivation includes both guarded readers. To finish by this route, interpret the tables by bounded formulas in the original pigeon relation and establish their local conditions. Run `bash cells/transfer/replay.sh unshift` from the repository root to regenerate and check it.
+
 ## Standalone check
 
 For the four literal streams, [assemble the kits](../README.md#optional-literal-proof-kits) first and change to the assembled `Moving-digit` directory.

@@ -2,7 +2,7 @@
 
 [Exact statement](statement.goal) · [Proof](../menu.py) · [Statement audit](../audit_menu.py) · [Paper](../../Moving-digit/Moving-digit.pdf)
 
-**This is the most extensive single derivation of the new argument here.** Under numerical guards it gives arithmetic counters and proves that a list of local conditions on finite tables implies $0<0$. The relation symbol represents the tables. The next major task is to interpret them by bounded formulas in the original pigeon relation and establish these conditions under the no-collision hypothesis. The [complete WPHP proof](../../../primitive/README.md) still uses the earlier argument.
+The [next proof](../unshift/README.md) also handles the change from mask order to field order. Under numerical guards it gives arithmetic counters and proves that a list of local conditions on finite tables implies $0<0$. The relation symbol represents the tables. The next major task is to interpret them by bounded formulas in the original pigeon relation and establish these conditions under the no-collision hypothesis. The [complete WPHP proof](../../../primitive/README.md) still uses the earlier argument.
 
 ## What runs in a single proof
 

@@ -15,6 +15,13 @@ class Menu(Geometry):
     def all_args(self):
         return [*super().all_args(),self.rows0.mark,self.rows0.long_mark]
 
+    def long_entry(self,k,h,y):
+        part=self.ledger(k,add(k,self.P),mul(y,self.P),self.long_offset(h,y))
+        return Ball(y,self.p,part)
+
+    def decode_entry(self,gain,k,h,data,bad):
+        return self.long_result(gain,h,data,bad,source=k)
+
     def assignments(self):
         t=self.rows0
         U=self.C.codes
@@ -26,8 +33,7 @@ class Menu(Geometry):
             return Bex(h,U,AND(self.seen(suc(i),h),table))
         response=AND(entry(False),entry(True))
         short=every([(i,self.T0),(g,U)],IF(t.seen(suc(i),g),response))
-        part=self.ledger(k,add(k,self.P),mul(y,self.P),self.long_offset(h,y))
-        covered=Bex(h,U,AND(self.long(h),Ball(y,self.p,part)))
+        covered=Bex(h,U,AND(self.long(h),self.long_entry(k,h,y)))
         long=Ball(k,U,IF(t.long(k),covered))
         return given([short,long])
 
@@ -61,7 +67,7 @@ class Menu(Geometry):
             mark,bad=split(data)
             def assignment(lh,entry):
                 active,ledgers=split(entry)
-                many0=self.long_result(gain,h,ledgers,bad,source=k)
+                many0=self.decode_entry(gain,k,h,ledgers,bad)
                 return ors(give(full,h,lh,pair(active,many0)),brief,False)
             return get(use(inst(large,k,lk),mark),h,assignment)
         result=cases(failure,wrap_ex(hyp(t.short_failure()),[i,g],one),

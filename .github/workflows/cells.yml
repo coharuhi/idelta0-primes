@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [packing, digit_step, mask, endpoint, drift, freed, agreement, isolate, slices, route, selector, recover, through, whole, conflict, roots, rank_roots, factor_isolation, division, factor_merge, geometry, menu]
+        case: [packing, digit_step, mask, endpoint, drift, freed, agreement, isolate, slices, route, selector, recover, through, whole, conflict, roots, rank_roots, factor_isolation, division, factor_merge, geometry, menu, unshift]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

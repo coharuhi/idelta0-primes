@@ -7,6 +7,10 @@ import sys
 class Audit(Previous):
     def parameters(self):return [*super().parameters(),*self.variables(6810,2)]
 
+    def long_entry(self,k,h,y):
+        point=self.ledger(k,self.add(k,self.P),self.mul(y,self.P),self.long_offset(h,y))
+        return self.every(y,self.p,point)
+
     def premises(self,row):
         table=copy(self)
         table.mark,table.long_mark=self.variables(6810,2)
@@ -20,8 +24,7 @@ class Audit(Previous):
             return self.some(h,U,good)
         ok=self.imp(table.seen(self.inc(i),g),self.both(entry(False),entry(True)))
         brief=self.every(i,self.steps,self.every(g,U,ok))
-        point=self.ledger(k,self.add(k,self.P),self.mul(y,self.P),self.long_offset(h,y))
-        covered=self.some(h,U,self.both(self.rel(self.long_mark,h),self.every(y,self.p,point)))
+        covered=self.some(h,U,self.both(self.rel(self.long_mark,h),self.long_entry(k,h,y)))
         full=self.every(k,U,self.imp(self.rel(table.long_mark,k),covered))
         return [*table.hypotheses(row),*table.structure(),*table.bridges(),brief,full]
 

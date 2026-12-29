@@ -74,7 +74,7 @@ From stage 1 to 2, $x_1$ becomes the required reading on the merged block. The d
 \sub{Why we need a short list}
 Averaging over every word could require counting as many objects as in the original problem. Sections 1--3 reduce the proof to finding one short list of words on which the tests barely change in mean under a single bit flip. Sections 4--7 construct it. Sections 8--11 justify the bounded arithmetic.
 
-\lead{Status} This is a mathematical proof draft. Sections 12--17 describe the LK translation. Its final induction still assumes eight conditions on the construction. Appendix A treats smaller gaps. Appendix B studies a shorter induction.
+\lead{Status} Sections 12--17 describe two conditional LK proofs. The new one reaches a contradiction from local table conditions. The interpretation of the tables in the pigeon relation remains open in LK. Appendices A and B discuss smaller gaps and shorter inductions.
 
 \sect{1}{Counting holes up to a cutoff}
 
@@ -392,7 +392,7 @@ If every column has a unique answer, assemble the requested word by bounded indu
 
 \sect{12}{One mask for each merge}
 
-The contradiction in Section 3 completes the mathematical argument. For the LK translation we want an induction that counts just the $U=p^2$ sample entries. We can avoid a second average inside the induction by choosing a single mask in advance for each merge.
+The contradiction in Section 3 completes the mathematical argument. For the LK translation we want an induction that counts just the $U=p^2$ sample entries. Here we choose a single mask in advance for each merge. Section 15.1 gives a second induction which chooses its mask locally.
 
 \sub{Select a column}
 Fix the sample constructed in Sections 4--7. Each word gives one row of (3) and each mask gives one column. Interchange the short averages. For $j<J$ some mask $\alpha_j$ on $B_j$ satisfies
@@ -487,9 +487,47 @@ Missed edit & $48\,032$ & $23$ & $131\,297\,887$\\
 
 \lead{An actual pigeonhole theorem} For every $X$, put $l=1+\lfloor\logb(X+1)\rfloor$. For $n\le l^{12}$ and \emph{arbitrary} $M>n$, every total relation from $[M]$ into $[n]$ has a collision. Count the holes occupied by the first $i$ pigeons. Without collisions the count rises by at least one with each pigeon. Removing the length restriction by choosing an exponentially large $X$ would require an existence argument.
 
-\lead{The merge bound} The table calculations use explicit hypotheses about prefix sums. The earlier merge certificate asks for more slack than (2). In the notation of the \href{https://github.com/coharuhi/idelta0-primes/blob/main/cells/Two-ranks/notes/records.md}{table laws}, the natural substitution $P=p^2$, $T=p^2/q+Hp$, $U_{\rm err}=qHp$ would require $Hq^2K\le p$. This fails for $q=K^2$ here. Section 2 only needs $HqK\le p$. That calculation still needs its own LK justification.
+\lead{The merge bound} The earlier merge in the table needs $Hq^2K\le p$ with the natural substitution in the \href{https://github.com/coharuhi/idelta0-primes/blob/main/cells/Two-ranks/notes/records.md}{table laws}. This fails for $q=K^2$. The new strict proof uses $HqK\le p$, as required in (2). Its numerical part alone, with three tally conditions, takes $19\,427$ inferences and $2\,540\,930$ sequent symbols in a fully written tree. The combined argument below derives the tallies.
 
-\lead{The reader} The missed-edit row above treats a general partial reader and preserves earlier defined slots. The concrete decoder is measured separately in Section 16.
+\lead{The seed design} A second strict tree proves the two-position covering property of Section 4 in arithmetic. It takes $14\,860$ inferences, two inductions and $1\,162\,441$ sequent symbols. The two covering positions may coincide.
+
+\lead{The reader} The missed-edit row treats a general partial reader and preserves earlier defined slots. Section 16 measures the specialized reader separately.
+
+\sect{15.1}{A local mask is enough}
+
+There is a second way to organize the LK proof. Keep only the unmasked count $Z_j$ of successful sample entries at stage $j$. Within the step from $j$ to $j+1$, choose one mask, use it for the comparison, then forget it. This removes the list of masks from the induction and lets us use the short counters directly.
+
+\sub{From representatives to a single tick}
+Write $P=p^2=U$. For each sample entry, each of its $M$ representatives belongs to one child and gives one reading at each field pair. Distinct slots in a child have fresh labels below $K$. For two representatives, outside the zeros of a nonzero polynomial of degree at most $H$, joint readings have fresh labels below $P/q$. A fresh label at a hit is one unused at all earlier positions.
+
+At a zero there is at most one joint reading per multiplier. Dividing out one root at a time bounds the number of zeros by $H$. Thus a pair costs at most $P/q+pH$ agreements. Insert representatives one by one and count occupied labels. With $V$ the sum of child scores and $W$ the sum of clipped scores over all $Pq$ new buckets, the resulting estimate is
+\[
+                       PV\le W+2PqK .
+\]
+Here the new buckets count just the representatives. Two injections on successful tests transfer this inequality to the mask order. Summing over the sample gives a single mask with old and new counts $x,y$ satisfying $Kx\le Ky+2P$.
+
+\sub{What failure of stability would look like}
+Put $e=P/(16H)$. Suppose applying this mask one bit at a time never decreases the old count by more than $e$ per bit, and removing it never decreases the new count by more than $e$ per bit. In at most $w$ ticks each way,
+\[
+ KZ_j\le Kx+wKe\le Ky+2P+wKe\le KZ_{j+1}+3P
+\]
+since $2wKe\le P$. Induction now gives $KP\le KZ_J+3JP$. Apply a final mask with count $z$ satisfying $16z+P\le16P$, using the distinct quotient labels at the endpoint. If that sweep too has no excessive loss, $KP\le Kz+(3J+1)P$, contradicting $16(3J+1)<K$.
+
+\panel{The conclusion at this point is an actual directed tick with a drop greater than $e$. The proof can follow this one comparison back through the construction of the sample.}
+
+\sect{15.2}{From that tick to a missed edit}
+
+\lead{Follow the two orders} Put $b=\eta P$. Without a short choice beating its complement by more than $2b$ hits, two shifts differing only in the first $i$ bits have counts differing by at most $2ib$. The proof pairs the two children at each seed, allowing the pairing to reverse from one seed to another. At $i=t$ apply this bound on both sides of the bad tick.
+
+The free row has two useful orders. At a fixed seed its original contents are $s$. The short comparison runs through masks $z$, while the polynomial argument reads the row $\omega=s\xor z$. The same $z$ must serve all seeds in a short comparison. A different permutation may be needed at each seed before using the long reader.
+
+For the first test send a successful $z$ to $\omega$. For the second send a successful $\omega$ to $z$. Each map is injective on its successes. Counting occupied labels therefore transfers a lower bound on the difference of the two totals. If the long comparison gave at most $2pb$ excess hits per seed, the original drop would be at most $(4t+2)b\le e$. Thus one of the two choices has an excess.
+
+\lead{Which test does the reader see?} The proof gives the comparison and its description separate indices. At a short step each orientation need describe only one shift. For the long step one menu entry must work for all slices of a free row. The menu can contain every possible four-bit table of Section 5. The reader need never see the address of the seed that selected a particular table.
+
+\lead{Decode the excess} The prediction count forces a good target on the short domain or on more than $r$ long slices. Counting agreements and taking the least competitor at each point proves isolation. A single division condition gives the root bounds here, in the merge, and in recovering each long column. The proof packs the first $r+1$ identifying triples by rank. It applies the missed-edit argument to two guarded readers, one for each scale, choosing the first missed edit in lexicographic order. The recovered description realizes that edit and preserves every earlier defined answer.
+
+\panel{\textbf{What is checked.} The single derivation concludes $0<0$ from numerical and local table conditions. The relation symbol describes the tables. Section 17 explains what must still be proved to start this argument with the original pigeon relation.}
 
 \sect{16}{Proof sizes for the moving digit}
 
@@ -531,21 +569,50 @@ The checked proofs use shared expressions. The set tree has $52\,809$ inferences
 
 \panel{Counting the steps of a proposed strict conversion of the set tree gives $174\,043\,650$ inferences and about $822$ GB of expression data before framing. This is a projection for the reader alone. The converted stream has not been replayed.}
 
+\sect{16.1}{Size of the combined derivation}
+
+The \href{https://github.com/coharuhi/idelta0-primes/tree/main/cells/transfer/unshift}{combined derivation} follows Sections 15.1--15.2. It starts with arithmetic proofs for capacity, prefix counting, tape access and the general reader. Their primitive inferences are included. Everything from the comparison of the two digits to the contradiction about the edited word is checked against one external statement.
+
+The generated strict stream has $5\,987\,710$ inferences and $157\,893\,338$ text bytes. Trimming to the required premises gives the following figures. The last column writes every formula out at each occurrence in a sequent, counting the sequent of each retained inference once. It excludes rule arguments.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Calculus & Inferences & Inductions & Sequent symbols\\
+\midrule
+Set & $577\,391$ & $289$ & $43\,838\,062\,396$\\
+Strict & $2\,062\,382$ & $289$ & $145\,426\,904\,027$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Two kinds of sharing}
+Both streams refer to previously declared formulas. The largest formula has $20\,286\,917$ symbols when written out. The largest induction matrix has $5\,071\,727$. Maximum quantifier depths are 221 overall and 217 among the induction matrices. Size and depth attain their maxima at different places.
+
+The streams also refer to earlier inferences. To estimate the cost of copying a proof for every use, start with multiplicity one at the end and zero elsewhere. Visit the inferences in reverse order, adding each multiplicity to that of every immediate premise, once for each use. Weighting sequent lengths by these multiplicities gives
+\[
+  532\,011\,371\,481\,266\,064
+\]
+sequent symbols in the strict tree. This is a calculation on the dependency graph. No such tree was written out. Cuts arranged to prove a lemma once and carry its statement forward can give a different tree.
+
+\panel{These sizes belong to the conditional argument with table predicates. They give no bound on the size of a proof after the definitions are substituted and the local conditions proved. The final inductions on the preceding page use a different organization and their sizes should not be added here.}
+
 \sect{17}{What remains}
 
-\panel{\textbf{The digital gap.} Establish the parameter hypothesis of Section 13 in primitive LK. Its size is still unknown. The complete LK certificate in the repository follows an earlier argument.}
+\panel{\textbf{The digital gap.} The complete LK certificate in the repository follows an earlier argument. The moving-digit proof now has two possible completions. One could establish the eight clauses of Section 13, or supply the local data for Sections 15.1--15.2. Either route would suffice.}
 
-\sub{From the predicates to the eight clauses}
-First prove that the expressions for the field, polynomials and clipped cell test have their stated meanings. For the merge, use the actual representatives to supply the finite tables. The calculation needed in place of the stronger hypothesis of Section 15 can be written without fractions. With $E$ the number of ordered off-diagonal agreements summed over all $P=p^2$ field pairs,
-\[
- qE\le (P+qHp)M^2\le PM^2+Pq^2K .
-\]
-Indeed $M\le qK$ and $HqK\le p$. After division by $q$, the last term costs $PqK$, the same allowance as the diagonal. Connect the digit test to the two arrays in the column-selection theorem to obtain (5).
+\sub{Interpreting the tables}
+Work under totality and absence of a collision in the given pigeon relation. Define the table relation by a bounded formula with that relation as a parameter. The same definition has to serve all uses of each address. The main obligations for the second route are these.
 
-For the sample, prove that the coefficient tests identify the intended polynomials, supply the agreement tables, and connect recovery to the checked missed edit. Construct the short message list and supply the two orders of summation in the one-bit comparison. Finally show that the threshold games accept exactly the lower bounds needed for the eight clauses.
+\lead{Cells and labels} Construct the field and verify the division property. Give the representatives, their readings, the fresh labels for ordinary agreements and the two injections on digit tests. Check the initial successes and the endpoint quotient labels. Verify the numerical bounds and enough space for disjoint addresses.
+
+\lead{Readers and rows} Fix the long test menu before choosing the long bit. Define the candidate evaluations, predictions and word projections independently of the intended target. Show that the marked target data give the requested word and preserve earlier defined answers at the first missed edit. Construct the short rows in order and prove the analogous facts at each step. Verify the description bounds, including the test indices.
+
+\lead{Sample} Supply the paired shifts, the tables for other outputs when freeing a row, and the two injections changing the order of its readings. Show that each tick changes at most one bit. Finally substitute the definitions throughout the LK proof, including in its bounded inductions, and check the original doubling sequent.
 
 \sub{How to inspect the results}
-The \href{https://github.com/coharuhi/idelta0-primes/tree/main/cells}{project guide} links the goals, proof data, checker specifications and replay commands. From the repository root, \texttt{bash cells/check.sh} audits the statements and replays both shared reader proofs. The literal trees are available separately. The checkers have rejection tests but no formal correctness proof.
+The \href{https://github.com/coharuhi/idelta0-primes/tree/main/cells}{project guide} links the goals, proofs and checker specifications. For the local contradiction run \texttt{bash cells/transfer/replay.sh unshift}. For the earlier audits and shared reader proofs run \texttt{bash cells/check.sh}. The checkers have rejection tests but no formal correctness proof.
 
 \sub{Sources and context}
 The \href{https://github.com/coharuhi/idelta0-primes/tree/81a68f80addc7173d927fd2e983dd30aa730120b}{earlier argument and digital proof} include a predecessor of the missed-edit construction. The row construction uses the method of Nisan and Wigderson. The polynomial prediction argument belongs to the hardness-amplification tradition.
