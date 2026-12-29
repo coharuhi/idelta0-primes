@@ -24,6 +24,8 @@ case "$case" in
     conflict) audit=audit_conflict.py ;;
     roots) audit=audit_roots.py ;;
     division|factor_isolation|rank_roots) audit=audit_division.py ;;
+    geometry|factor_merge) audit=audit_geometry.py ;;
+    menu) audit=audit_menu.py ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -42,7 +44,7 @@ for item in capacity frame tape reader; do
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
 # Optional native writer for the larger cases. Its output is untrusted.
-if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
+if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
    command -v python3-config >/dev/null && python3 -c 'import sysconfig,os
 assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))'; then
     export ORBIT_TOOLS=$out/objects

@@ -12,7 +12,7 @@ export PYTHONPATH=$repo/lk:$base/cells:$base/tools
 export PYTHONDONTWRITEBYTECODE=1
 export WPHP_WORK=$out/objects
 "${CXX:-g++}" -std=c++17 -O2 "$repo/lk/leanless/orbit/linecheck.cpp" -o "$out/check"
-for case in merge; do
+for case in merge design; do
     d="$out/$case"
     mkdir -p "$d/short"
     p="$d/short/padded"

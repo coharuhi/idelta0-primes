@@ -35,6 +35,24 @@ class Syntax(Audit):
     def conj(self,*xs):return self.fold(self.both,xs[:-1],xs[-1])
     def close(self,xs,hs,r):return self.fold(self.all,xs,self.fold(self.imp,hs,r))
 
+    def design(self):
+        d,w=self.variables(145,2)
+        A,B=self.variables(147,3),self.variables(150,3)
+        u,i=self.variables(153,2)
+        a,b,_,_,t=self.variables(140,5)
+        lt,eq,add,mul=self.lt,self.eq,self.add,self.mul
+        def value(A,x):return add(A[0],mul(x,add(A[1],mul(x,A[2]))))
+        digits=eq(i,value(A,d))
+        for v in reversed(A):digits=self.some(v,d,digits)
+        ready=self.close([i],[lt(i,mul(d,self.sq(d)))],digits)
+        terms=[*[lt(v,d) for v in A],lt(u,w)]
+        width=self.close([*A,u],terms,lt(value(A,u),mul(d,self.sq(w))))
+        meet=eq(value(A,t),value(B,t))
+        cover=self.every(t,w,self.imp(meet,self.either(eq(t,a),eq(t,b))))
+        two=self.some(a,w,self.some(b,w,cover))
+        loc=self.close([*A,*B],[-eq(value(A,d),value(B,d))],two)
+        return self.close([d,w],[lt(self.zero,d),lt(self.zero,w)],self.conj(ready,width,loc))
+
     def merge(self):
         z=self.zero
         add,mul,sq,inc,two=self.add,self.mul,self.sq,self.inc,self.double

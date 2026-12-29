@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Combined proof with separate menu indices](menu/README.md)** uses division in the merge, isolation and recovery. Each comparison can refer to an independently indexed test. Run `bash cells/transfer/replay.sh menu` to check the full local contradiction.
+
 **[Divide out one root](division/README.md)** derives the degree estimates for both readers from the zero-degree and division conditions, and includes the resulting contradiction. Run `bash cells/transfer/replay.sh division`.
 
 **[From the local conditions to a contradiction](conflict/README.md)** uses the recovered words to contradict the first missed edit. The proof includes both readers. Run `bash cells/transfer/replay.sh conflict`.
@@ -21,6 +23,14 @@
 **[One mask for all sample words](mask/README.md)** connects the threshold test to this calculation and selects a common column. It includes the merge derivation. Run `bash cells/transfer/replay.sh mask`.
 
 **[Merge from incidence and fresh labels](packing/README.md)** proves the score estimate without assuming any counting tables. Run `bash cells/transfer/replay.sh packing` for the shared strict proof. The smaller calculation below uses explicit table hypotheses and has a fully expanded proof.
+
+## Two positions cover all intersections
+
+[Exact goal](design/statement.goal) · [Proof](design.py) · [Literal strict replay](design/strict.txt)
+
+For positive $d,w$ every index below $d^3$ has three digits $a,b,c<d$. The row uses the seed coordinates $(t,a+bt+ct^2)$ for $t<w$. The second coordinate is below $dw^2$. Distinct row indices admit two positions $s_0,s_1<w$ covering every shared coordinate. The proof allows repeated positions if the rows meet at most once.
+
+Equality at $x,y$ with $x\ne y$ gives equality of $b+c(x+y)$ for the two rows. Three different points would give equal leading coefficients and then equal rows. This arithmetic argument has no field or root assumptions. The fully written strict proof has 14,860 inferences, two bounded inductions, 1,162,441 sequent symbols and 526,948 rule-argument symbols. It is checked alongside the numerical merge below. The application to the four-bit tables of the sample still needs a formal construction.
 
 ## The merge at the new radix
 

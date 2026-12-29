@@ -199,9 +199,10 @@ class Advice:
             return read([(f,W.Z,a),(g,W.Z,b),(self.read_score(o,W.Z),self.n,z)],got)
         return wrap_ex(excess,[x,y],open0)
 
-    def long_result(self,gain,k,ledgers,excess):
+    def long_result(self,gain,k,ledgers,excess,source=None):
         C,n,p=self.C,self.P,self.p
-        l,r=k,add(k,n)
+        l=k if source is None else source
+        r=add(l,n)
         f,g=self.plain(l),self.plain(r)
         count=self.howmany(k)
         i=V(6340)
