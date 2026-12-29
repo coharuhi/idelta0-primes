@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the proof from two small prefix inputs and check the whole result.
+# Build the proof from small prefix inputs and check the whole result.
 set -euo pipefail
 ulimit -s 262144
 unset PYTHONOPTIMIZE
@@ -31,7 +31,7 @@ mkdir "$out/inputs" "$out/short"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH=$repo/lk
 export WPHP_WORK=$out/objects
-for item in capacity frame; do
+for item in capacity frame tape; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done

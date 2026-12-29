@@ -19,7 +19,7 @@ A candidate passes if it is positively indexed below $U$, gives the reported val
 
 If no certified slice starts with prefix count $i$, induction keeps the count at most $i$. Thus if the final count exceeds $r$, for each $i\le r$ there is a certified $y$ with count $i$ just before it. Two different ranks cannot have the same $y$, by uniqueness of the prefix graph.
 
-The capacity proof gives $H^{12}\le h^{16}$ for the tape height $h$. Hence $r+1\le h$. The [arithmetic tape proof](../../../lk/certs/curves/tape.lk) is copied as primitive lines. Its update writes a new slot and preserves the earlier digits. Bounded induction fills slot $i+1$ with $p(py+s)+z<B$ at the requested rank. Slot zero is zero. For the short outcome use $ps+z$ directly.
+The capacity proof gives $H^{12}\le h^{16}$ for the tape height $h$. Hence $r+1\le h$. The [arithmetic tape proof](../inputs/tape.lk.xz) is copied as primitive lines. Its update writes a new slot and preserves the earlier digits. Bounded induction fills slot $i+1$ with $p(py+s)+z<B$ at the requested rank. Slot zero is zero. For the short outcome use $ps+z$ directly.
 
 Run `bash cells/transfer/replay.sh selector` from the repository root. The generated proof has 719,404 strict inferences. With unused lines removed the [strict](padded-strict.txt) and [set](padded-set.txt) proofs have 348,281 and 121,568 steps respectively, each with 44 bounded inductions. The strict sequent total with formulas written in full and premises reused is 7,126,702,349 symbols.
 

@@ -6,7 +6,8 @@ from bias import Paired,compare_rows
 
 
 def tape_of(C):
-    t=Tape([C.h,C.B,C.X,C.m])
+    source=reuse.copy(C.kit.resolve()/'tape')
+    t=Tape([C.h,C.B,C.X,C.m],source)
     for key in ('seed','update','total','unique','width','one'):
         f=getattr(t,key)
         for src in C.frame[:4]:f=cut(src,f)
