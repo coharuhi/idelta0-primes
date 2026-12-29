@@ -11,7 +11,7 @@ class Readings(Children):
     def frequency(self):
         j,b,r,t=vs(4500,4)
         q=self.q
-        def at0(d):return R(add(mul(b,q),d),j)
+        def at0(d):return self.C.edge(add(mul(b,q),d),j)
         only=Ball(t,q,IF(at0(t),EQ(t,r)))
         return hyp(Ball(j,self.M,Ball(b,self.P,Bex(r,q,AND(at0(r),only)))))
 
@@ -33,7 +33,7 @@ class Readings(Children):
                 def base(A,B):return d.same(start,move_index(d,pa(1,start),A),B)
                 def increments(t,lt,old,now,eq,comp,done):
                     k=add(start,t)
-                    yes=at_unique(t,r,lt,comp,hit,only,lambda x:R(add(start,x),j))
+                    yes=at_unique(t,r,lt,comp,hit,only,lambda x:self.C.edge(add(start,x),j))
                     inc=self.column(j).value(k,yes)
                     lk=lt_le(D.add_l(start,lt),top)
                     up=move_index(d,C.norm(add(start,suc(t)),suc(k)),now[0])

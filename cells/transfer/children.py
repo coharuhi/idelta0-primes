@@ -76,7 +76,7 @@ class Children(Board):
 
     def child(self,t):return self.row(add(self.S,t))
 
-    def assigned(self,t,j):return R(add(self.S,t),j)
+    def assigned(self,t,j):return self.C.edge(add(self.S,t),j)
 
     def partition(self):
         j,r,t,x=vs(4410,4)

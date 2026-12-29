@@ -20,6 +20,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
 | [Local merge](transfer/packing/README.md) | For $q=K^2$ the [score inequality](transfer/README.md) follows from ownership, unique readings and fresh labels. The proof derives the counts. | Construct the data from actual cells and field elements. |
+| [Selecting a mask](transfer/mask/README.md) | The digit comparison and a common mask follow from local data for each word, including two injections on successful tests. | Verify the data for the actual XOR masks and cell tests. |
 | [Other estimates](Two-ranks/notes/records.md) | Agreement and sample inequalities follow from finite-table laws. | Supply the tables from the actual predicates. |
 | [Moving-digit reader](Moving-digit/reader/README.md) | The actual guarded decoder misses a prefix edit under its numerical hypotheses. This proof includes the moving-digit cell predicate. | Prove its intended decoding and sampling properties. |
 | [Final induction](Moving-digit/README.md) | The exact parameter hypothesis implies the published unrestricted WPHP goal. | Derive the eight clauses of Section 13 for the constructed parameters. |

@@ -37,9 +37,9 @@ class Board:
         self.cross=build('cross',[i,j],ls,self.gated(i,j),1)
         self.score=build('score',[i],ls,self.reward(i),1)
 
-    def entry(self,s):return Indicator(self.C,lambda i:R(s,i))
-    def column(self,j):return Indicator(self.C,lambda s:R(s,j))
-    def agree(self,i,j):return Indicator(self.C,lambda s:AND(R(s,i),R(s,j)))
+    def entry(self,s):return Indicator(self.C,lambda i:self.C.edge(s,i))
+    def column(self,j):return Indicator(self.C,lambda s:self.C.edge(s,j))
+    def agree(self,i,j):return Indicator(self.C,lambda s:AND(self.C.edge(s,i),self.C.edge(s,j)))
     def gated(self,i,j):return GatedRow(self.C,self.row,self.M,i,j)
     def reward(self,i):return RowReward(self.C,self.row,self.pay,i)
 
@@ -51,7 +51,7 @@ class Board:
                     inc=self.gated(W.Z,j).value(s,p,A)
                     le=same_le(self.row(s).zero(A)) if p.f>0 else pa(15,W.Z)
                     return done([inc],le)
-                return decide(R(s,j),run,run)
+                return decide(self.C.edge(s,j),run,run)
             return read([(self.row(s),W.Z,V(4240))],ready)
         return linear(self.C,self.S,[self.cross(W.Z,j)],lambda x:(x,W.Z),local)
 
@@ -59,7 +59,7 @@ class Board:
         """One new representative contributes at most its overlap with j."""
         def terms(x,y,z):return x,add(y,z)
         def local(s,lt,done):
-            f,g=R(s,i),R(s,j)
+            f,g=self.C.edge(s,i),self.C.edge(s,j)
             def ready(A,B):
                 def gate(p):
                     X=self.gated(suc(i),j).value(s,p,B)
@@ -85,7 +85,7 @@ class Board:
         def terms(y,x,d,g):
             return add(y,twice(mul(self.K,d))),add(add(x,d),twice(g))
         def local(s,lt,done):
-            f=R(s,i)
+            f=self.C.edge(s,i)
             def ready(A,B):
                 a,b=A[0],B[0]
                 def scores(T,U):

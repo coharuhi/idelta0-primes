@@ -8,7 +8,9 @@ repo=$(realpath "$here/../..")
 case=$1
 case "$case" in
     packing) audit=audit_packing.py ;;
-    *) echo "Use packing" >&2; exit 2 ;;
+    digit_step) audit=audit_digit.py ;;
+    mask) audit=audit_mask.py ;;
+    *) echo "Use packing, digit_step or mask" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
     out=$(mktemp -d)

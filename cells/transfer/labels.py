@@ -103,7 +103,7 @@ class Labels:
         xs=[A.given(N,V(4617)),B.given(N,V(4618))]
         return claim(xs,use(proj(take(p,*xs),1),lr))
 
-    def bound(self,off,N,ln,length,col,indicator,labels):
+    def cover(self,off,N,ln,length,col,indicator,labels):
         """There are at most N hits. The assumption only mentions R."""
         a=V(4620)
         def first(xs):return left(flip(col.zero(xs[0])),pa(5,xs[1][0]))
@@ -123,7 +123,10 @@ class Labels:
                 return left(flip(e),le)
             return decide(indicator.pred(a),step,step)
         rows=lambda u:[(col,u),(self.occ(off,u),N)]
-        proof=fold(length,a,4621,rows,lambda i,x,y:(x,y),first,advance)
+        return fold(length,a,4621,rows,lambda i,x,y:(x,y),first,advance)
+
+    def bound(self,off,N,ln,length,col,indicator,labels):
+        proof=self.cover(off,N,ln,length,col,indicator,labels)
         x=col.given(length,V(4627))
         last=self.occ(off,length)
         end=upper(N,last,self.indicator(off,length),ln)

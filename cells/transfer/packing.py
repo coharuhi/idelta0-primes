@@ -13,7 +13,7 @@ class Packing(Readings):
         self.labels=Labels(C,self.build)
 
     def child_space(self,t):
-        return add(add(self.S,self.q),mul(t,self.M))
+        return self.C.shift(add(add(self.S,self.q),mul(t,self.M)))
 
     def pair_space(self,i,j):
         return add(self.child_space(self.q),mul(add(mul(i,self.M),j),self.S))
@@ -22,7 +22,7 @@ class Packing(Readings):
         i,j,t=vs(4630,3)
         cap=Ball(t,self.q,new_labels(self.child_space(t),self.K,self.M,lambda x:self.assigned(t,x)))
         sep=Ball(j,self.M,Ball(i,j,new_labels(self.pair_space(i,j),self.N,self.S,
-                                              lambda x:AND(R(x,i),R(x,j)))))
+                                              lambda x:AND(self.C.edge(x,i),self.C.edge(x,j)))))
         return self.partition()[0],self.frequency(),hyp(cap),hyp(sep)
 
     def small_children(self,slots):

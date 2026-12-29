@@ -65,6 +65,7 @@ class Statement(Syntax):
         assert len(set(names))==8 and all(5000<=self.nodes[r][1]<6200 for r in names)
         graph=self.after(body(a))
         allowed={1900,1901,1902,1903,1904,4000,4002,4006,*[self.nodes[r][1] for r in [t,v,*params]]}
+        if hasattr(self,"offset") and name=="row":allowed.add(4800)
         assert self.bounded[abs(graph)] and self.free[abs(graph)]<=allowed
         def call(s,r,*args):
             assert len(args)==len(params)
@@ -95,8 +96,12 @@ class Statement(Syntax):
         child=self.counter('children',blocks[2],[],self.q,self.q,lambda u,v:weight(self.add(self.S,u),self.M,v))
         return row,parent,child
 
+    def shift(self,r):return r
+    def edge(self,s,j):return self.rel(self.shift(s),j)
+    def parameters(self):return [self.K,self.M,self.N]
+
     def requirements(self):
-        each,some,eq,imp,both,rel=self.every,self.some,self.eq,self.imp,self.both,self.rel
+        each,some,eq,imp,both,rel=self.every,self.some,self.eq,self.imp,self.both,self.edge
         add,mul=self.add,self.mul
         M,N,q,S=self.M,self.N,self.q,self.S
         j,r,t=self.variables(4410,3)
@@ -108,10 +113,10 @@ class Statement(Syntax):
         i,j,t=self.variables(4630,3)
         a,u,s=self.variables(4600,3)
         def labels(offset,n,length,test):
-            row=lambda x:rel(add(offset,x),u)
+            row=lambda x:self.rel(add(offset,x),u)
             fresh=both(row(s),-some(a,s,row(a)))
             return each(s,length,imp(test(s),some(u,n,fresh)))
-        base=lambda x:add(S,q,mul(x,M))
+        base=lambda x:self.shift(add(S,q,mul(x,M)))
         slots=each(t,q,labels(base(t),self.K,M,lambda x:rel(add(S,t),x)))
         off=add(base(q),mul(add(mul(i,M),j),S))
         sep=each(j,M,each(i,j,labels(off,N,S,lambda x:both(rel(x,i),rel(x,j)))))
@@ -140,10 +145,10 @@ class Statement(Syntax):
         for _ in range(3):f=self.after(f)
         _,each=self.pair(f)
         part=each
-        for _ in range(3):part=self.body(part)
+        for _ in self.parameters():part=self.body(part)
         for _ in self.inputs():part=self.tail(part)
         self.claim(part)
-        all_cases=self.close([self.K,self.M,self.N],self.inputs(),part)
+        all_cases=self.close(self.parameters(),self.inputs(),part)
         low=self.one
         for _ in range(32):low=self.mul(low,self.double(self.one))
         for _ in range(3):low=self.sq(low)

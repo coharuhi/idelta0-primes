@@ -93,18 +93,18 @@ class GatedRow:
         self.C,self.row,self.cap,self.i,self.j=C,row,M,i,j
 
     def graph(self,s,v):
-        f=R(s,self.j)
+        f=self.C.edge(s,self.j)
         return AND(IF(f,self.row(s).graph(self.i,v)),IF(-f,EQ(v,W.Z)))
 
     def value(self,s,p,A):
-        f=R(s,self.j)
+        f=self.C.edge(s,self.j)
         x,b,g=A if p.f==f else (W.Z,self.C.zero,refl(W.Z))
         return x,b,branch(f,self.row(s).graph(self.i,x),EQ(x,W.Z),p,g)
 
     def pick(self,s,fn):
         def yes(p):
             return read([(self.row(s),self.i,V(4160))],lambda A:fn(self.value(s,p,A)))
-        return decide(R(s,self.j),yes,lambda p:fn(self.value(s,p,None)))
+        return decide(self.C.edge(s,self.j),yes,lambda p:fn(self.value(s,p,None)))
 
     def bound(self,s,U):
         x,b,g=U
@@ -112,7 +112,7 @@ class GatedRow:
         def yes(p):
             le=self.row(s).bound_at(self.i,(x,b,use(on,p)))
             return right(pa(10,self.cap),le)
-        return decide(R(s,self.j),yes,lambda p:left(flip(use(off,p)),pa(5,self.cap)))
+        return decide(self.C.edge(s,self.j),yes,lambda p:left(flip(use(off,p)),pa(5,self.cap)))
 
     def same(self,s,U,V0):
         x,b,g=U
@@ -121,7 +121,7 @@ class GatedRow:
         yes,no=split(h)
         def eq(p):
             return self.row(s).same(self.i,(x,b,use(on,p)),(y,c,use(yes,p)))
-        return decide(R(s,self.j),eq,lambda p:trans(use(off,p),flip(use(no,p))))
+        return decide(self.C.edge(s,self.j),eq,lambda p:trans(use(off,p),flip(use(no,p))))
 
 
 class RowReward:

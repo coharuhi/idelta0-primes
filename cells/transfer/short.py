@@ -119,6 +119,11 @@ class Sums:
         assert len(names)<400
         self.ranks={n:i for i,n in enumerate(names)}
 
+    def shift(self,s):
+        return add(self.offset,s) if hasattr(self,'offset') else s
+
+    def edge(self,s,j):return R(self.shift(s),j)
+
     def below(self):
         y=squares(self.H,2)
         return mul(y,mul(y,y))
