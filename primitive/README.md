@@ -9,6 +9,8 @@ For every positive $n$, if each input below $n+n$ is related to an output below 
 | [Strict multiset LK](strict/Calculus.md) | 115,472,649 | 2,948 | 8m 15s | 2,292 MiB |
 | [Set LK](set/Calculus.md) | 42,463,810 | 2,948 | 6m 41s | 2,210 MiB |
 
+The [first GitHub Actions run](https://github.com/coharuhi/idelta0-primes/actions/runs/52489709940) finished in **2m 15s** with the two jobs running in parallel. The [strict step](https://github.com/coharuhi/idelta0-primes/actions/runs/52489709940/job/162384496647) took 2m 05s and the [set step](https://github.com/coharuhi/idelta0-primes/actions/runs/52489709940/job/162384497084) took 1m 41s. These step times include compilation and controls. The table above gives separate local measurements. Timings depend on the machine.
+
 Strict LK starts identity at atoms and records weakening and contraction. The second version uses set contexts and general identity. Both allow cuts, reuse of proved sequents and shared expression syntax. Neither has a built-in counting rule. The input text contains 4,801,654,337 bytes and 2,771,733,899 bytes respectively. Each job streams its own complete proof to a single verifier process.
 
 ## Quick reproduction

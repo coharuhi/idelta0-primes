@@ -1,6 +1,6 @@
 # How much could the one-shear argument save?
 
-These are estimates for **strict multiset LK** with explicit structural steps and reuse. No complete certificate for the [new argument](../idelta0-primes-proof.pdf) exists yet.
+The estimates below distinguish **strict multiset LK** from **set LK**. Both editions reuse previously proved sequents. No complete certificate for the [new argument](../idelta0-primes-proof.pdf) exists yet.
 
 ## Measure the part that changes
 
@@ -33,16 +33,39 @@ for d in 9 10 11 12 13 14 15 17; do
 done
 ```
 
-## Estimate by differences
+## Repeat after proof pruning
 
-Using the measured difference for each of the twelve short-sum groups gives
+From the repository root with the same inputs installed, run `bash primitive/calibrate.sh`. This [experiment](calibrate.sh) builds a fresh counter, measures the original proof, prunes it in two different ways and verifies both outputs against its goal. The set edition uses the same general identity and set contexts as the complete set proof. The tables count inferences, not syntax declarations or references.
+
+| Depth | Levels | Strict before pruning | Strict after pruning | Set after pruning |
+| ---: | ---: | ---: | ---: | ---: |
+| 11 | 2,048 | 249,243 | 142,714 | 64,413 |
+| 15 | 32,768 | 1,303,994 | 1,196,479 | 620,228 |
+| 17 | 131,072 | 4,659,540 | 4,551,435 | 2,390,910 |
+| Difference, 17 minus 11 | 129,024 | 4,410,297 | 4,408,721 | 2,326,497 |
+
+The difference per level removed is 34.17 steps in strict LK and 18.03 in set LK. The two projections below use the respective measured differences, without assuming the two editions shrink in the same proportion.
+
+## Estimate the effect on doubling
+
+Suppose twelve short-sum groups survive, each saving about as much as the standalone lemma. Hold all other costs fixed for the moment. For strict LK this gives
 
 $$
-115{,}472{,}649 - 12(4{,}659{,}540 - 249{,}243) = 62{,}549{,}085.
+115{,}472{,}649 - 12(4{,}551{,}435 - 142{,}714) = 62{,}567{,}997.
 $$
 
-This holds the remaining work fixed. It assumes that the cost difference survives sharing and pruning in the combined derivation. As a cross-check, the measured difference is about 34.18 steps per level removed, close to the 34-step repeated transition in the strict construction.
+For set LK the corresponding [fragment counts](set/profile.txt) give a much smaller residual.
 
-If the new sampler removes all three old interval groups, the same calculation leaves 51,738,813 steps **before charging any replacement for those groups**. The second calculation is a way of organizing the estimate. It is neither an upper nor a lower bound. For example, allowing a net saving of 10 million steps elsewhere or a net cost of 20 million steps moves the estimate to roughly 42–72 million. A planning figure of 50–60 million seems plausible if specialization stays cheap. A factor of 64 in literal levels does not scale the whole proof by 64.
+| Calculation | Strict LK | Set LK |
+| --- | ---: | ---: |
+| Existing proof, measured | 115,472,649 | 42,463,810 |
+| Projected saving in the twelve groups | 52,904,652 | 27,917,964 |
+| Projected size with everything else fixed | 62,567,997 | 14,545,846 |
+| Present interval groups, measured | 10,810,272 | 4,008,200 |
+| Projected size if those groups disappear, **before paying for replacements** | 51,757,725 | 10,537,646 |
 
-The chief unknown is how many separate groups are needed to count the new menus, their translates and the local records used by the decoder. The 1,902,475-step unconditional prefix theorem includes padding, and the 123,707-step reading lemma assumes records. Adding those two counts does not implement a menu. The most useful next measurement would be a full expansion of the estimates for one pair of sections, including the construction of the record tables. The set-sequent translation can save a different fraction here, so no fixed conversion ratio is assumed.
+A planning estimate is **50–60 million strict steps or around 15 million set steps** if the number of groups stays comparable and the new interval and sampling work fits roughly within the previous cost. These figures are sensitive to specialization, sharing and how the work is grouped. Neither column is a bound.
+
+The most promising saving comes from the smaller exact counts. The new decoder and fold can affect the remaining proof in either direction. A factor of 64 in literal levels does not scale the whole proof by 64. The main unknown is the cost of constructing the records for menus of many tests and their translates. The 1,902,475-step unconditional prefix theorem includes padding. The 123,707-step reading lemma assumes records. Adding their counts does not implement a menu.
+
+A useful next measurement would be a full expansion for one pair of sections, including the construction of the record tables.
