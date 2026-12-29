@@ -21,15 +21,15 @@ class Freed(Paired,Drift):
         h=R(self.address(two[0],u),two[1])
         left=Ball(u,self.P,IF(f,R(g,u)))
         right=Ball(u,self.P,IF(R(suc(g),u),h))
-        return Ball(omega,self.D,Bex(g,self.C.X,conj(self.seen(self.T0,g),left,right)))
+        return Ball(omega,self.D,Bex(g,self.C.codes,conj(self.seen(self.T0,g),left,right)))
 
     def data(self,l,r,a):
         c,u,omega=vs(6054,3)
         k=self.address(c,u)
-        long=Ball(u,self.P,AND(LT(k,self.C.X),self.long(k)))
+        long=Ball(u,self.P,AND(LT(k,self.C.codes),self.long(k)))
         pre=self.links_to_pair((l,a),(c,omega),omega)
         post=self.links_to_pair((suc(c),omega),(r,a),omega)
-        return Bex(c,self.C.X,conj(long,pre,post))
+        return Bex(c,self.C.codes,conj(long,pre,post))
 
     def bridges(self):
         j,t,a=vs(6057,3)

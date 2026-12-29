@@ -17,6 +17,7 @@ case "$case" in
     isolate) audit=audit_isolate.py ;;
     slices) audit=audit_slices.py ;;
     route) audit=audit_route.py ;;
+    selector) audit=audit_selector.py ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then

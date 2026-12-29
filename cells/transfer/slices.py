@@ -66,11 +66,11 @@ class Advice:
     def fields(self):return [self.max_degree,self.start0,self.stride,self.r]
 
     def short_offset(self,i,g,second):
-        loc=twice(add(mul(i,self.C.X),g))
+        loc=twice(add(mul(i,self.C.codes),g))
         return add(self.start0,mul(self.stride,suc(loc) if second else loc))
 
     def long_offset(self,k,y):
-        loc=add(twice(mul(self.T0,self.C.X)),add(mul(k,self.p),y))
+        loc=add(twice(mul(self.T0,self.C.codes)),add(mul(k,self.p),y))
         return add(self.start0,mul(self.stride,loc))
 
     def qualified(self,o):
@@ -97,9 +97,9 @@ class Advice:
         v=twice(W.O)
         pre=self.ledger(g,add(g,v),W.Z,self.short_offset(i,g,False))
         post=self.ledger(add(suc(g),v),suc(g),W.Z,self.short_offset(i,g,True))
-        short=every([(i,self.T0),(g,self.C.X)],IF(self.seen(suc(i),g),AND(pre,post)))
+        short=every([(i,self.T0),(g,self.C.codes)],IF(self.seen(suc(i),g),AND(pre,post)))
         one=self.ledger(k,add(k,self.P),mul(y,self.P),self.long_offset(k,y))
-        long=Ball(k,self.C.X,IF(self.long(k),Ball(y,self.p,one)))
+        long=Ball(k,self.C.codes,IF(self.long(k),Ball(y,self.p,one)))
         return given([short,long])
 
     def collapse(self,comparison,X,Y,A,B):
@@ -259,8 +259,8 @@ class Advice:
         i,g,k=vs(6353,3)
         one=self.certified(self.short_offset(i,g,False))
         two=self.certified(self.short_offset(i,g,True))
-        short=some([(i,self.T0),(g,self.C.X)],AND(self.seen(suc(i),g),OR(one,two)))
-        long=Bex(k,self.C.X,AND(self.long(k),self.many_slices(k)))
+        short=some([(i,self.T0),(g,self.C.codes)],AND(self.seen(suc(i),g),OR(one,two)))
+        long=Bex(k,self.C.codes,AND(self.long(k),self.many_slices(k)))
         return short,long
 
     def promote(self,failure,short_tables,long_tables):

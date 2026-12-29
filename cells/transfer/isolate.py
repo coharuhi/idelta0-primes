@@ -30,15 +30,15 @@ class Isolate(Agreement):
 
     def selected(self,t,s):
         v=V(6203)
-        return Bex(v,self.C.X,AND(self.pick(s,v),self.bit(v,t)))
+        return Bex(v,self.C.codes,AND(self.pick(s,v),self.bit(v,t)))
 
     def duplicate(self,i,j):
         v=V(6203)
-        return Bex(v,self.C.X,AND(self.pick(i,v),self.pick(j,v)))
+        return Bex(v,self.C.codes,AND(self.pick(i,v),self.pick(j,v)))
 
     def isolated(self):
         s=V(6204)
-        return Bex(s,self.p,self.none(s,self.C.X))
+        return Bex(s,self.p,self.none(s,self.C.codes))
 
     def least(self,no):
         s,u,v,i=V(6204),V(6202),V(6205),V(6206)
@@ -61,10 +61,10 @@ class Isolate(Agreement):
         keep=get(hyp(present(i)),v,lambda lv,p:give(present(suc(i)),v,lt_trans(lv,next_gt(i)),p))
         step=cases(hyp(inv(i)),decide(self.eligible(s,i),good,empty),ors(keep,self.none(s,suc(i)),False))
         all0=induction(i,inv(i),start,step)
-        full=at(all0,self.C.X)
+        full=at(all0,self.C.codes)
         available=inst(no,s,ls)
-        out=cases(full,absurd(hyp(self.none(s,self.C.X)),available,present(self.C.X)),
-                  hyp(present(self.C.X)))
+        out=cases(full,absurd(hyp(self.none(s,self.C.codes)),available,present(self.C.codes)),
+                  hyp(present(self.C.codes)))
         return intro_all([(s,self.p)],out)
 
     def unique(self,a,b,A,B):
@@ -84,14 +84,14 @@ class Isolate(Agreement):
         return get(seen,z,read0)
 
     def roots_at(self,v):return add(add(add(self.o,self.n),self.p),mul(v,self.p))
-    def agree_at(self,v,w):return add(self.roots_at(self.C.X),mul(add(mul(v,self.C.X),w),self.n))
+    def agree_at(self,v,w):return add(self.roots_at(self.C.codes),mul(add(mul(v,self.C.codes),w),self.n))
 
     def active(self,v):
         s=V(6225)
         return Bex(s,self.p,self.root(v,s))
 
     def requirements(self):
-        X=self.C.X
+        X=self.C.codes
         v,w=vs(6208,2)
         roots=new_labels(self.roots_at(v),self.d,self.p,lambda s:self.root(v,s))
         eq=new_labels(self.agree_at(v,w),self.cut,self.n,lambda t:matches(self.bit(v,t),self.bit(w,t)))

@@ -6,6 +6,7 @@ import sys
 class Choice(Audit):
     def __init__(self):
         super().__init__()
+        self.codes=self.X
         self.steps,self.err,self.mark,self.long_mark=self.variables(6000,4)
 
     def inputs(self):
@@ -20,15 +21,15 @@ class Choice(Audit):
         each,R,imp=self.every,self.rel,self.imp
         inc,add=self.inc,self.add
         ex,both=self.some,self.both
-        low=each(g,self.X,imp(self.seen(self.zero,g),each(u,self.P,imp(R(g,u),R(inc(g),u)))))
+        low=each(g,self.codes,imp(self.seen(self.zero,g),each(u,self.P,imp(R(g,u),R(inc(g),u)))))
         def pol(a,b,c,d):
             pair=lambda x,y:both(imp(R(a,u),R(x,u)),imp(R(b,u),R(y,u)))
             return each(u,self.P,self.either(pair(c,d),pair(d,c)))
         v=self.double(self.one)
         plus=pol(g,add(g,v),r,s)
         minus=pol(inc(r),inc(s),inc(g),add(inc(g),v))
-        frame=ex(r,self.X,ex(s,self.X,self.conj(self.seen(i,r),self.seen(i,s),plus,minus)))
-        more=each(i,self.steps,each(g,self.X,imp(self.seen(inc(i),g),frame)))
+        frame=ex(r,self.codes,ex(s,self.codes,self.conj(self.seen(i,r),self.seen(i,s),plus,minus)))
+        more=each(i,self.steps,each(g,self.codes,imp(self.seen(inc(i),g),frame)))
         return [low,more]
 
     def data(self,l,r,a):
@@ -41,12 +42,12 @@ class Choice(Audit):
             h=R(self.address(t,j),w)
             left=each(j,self.P,imp(f,R(g,j)))
             right=each(j,self.P,imp(R(inc(g),j),h))
-            return each(omega,self.limit,ex(g,self.X,self.conj(self.seen(self.steps,g),left,right)))
+            return each(omega,self.limit,ex(g,self.codes,self.conj(self.seen(self.steps,g),left,right)))
         k=self.address(c,u)
-        long=each(u,self.P,self.both(self.lt(k,self.X),R(self.long_mark,k)))
+        long=each(u,self.P,self.both(self.lt(k,self.codes),R(self.long_mark,k)))
         pre=links(l,a,c,omega)
         post=links(inc(c),omega,r,a)
-        return ex(c,self.X,self.conj(long,pre,post))
+        return ex(c,self.codes,self.conj(long,pre,post))
 
     def bridges(self):
         j,t,a=self.variables(6057,3)
@@ -73,9 +74,9 @@ class Choice(Audit):
         first=gain(g,plus(g),self.P,bias)
         last=gain(plus(self.inc(g)),self.inc(g),self.P,bias)
         member=self.both(self.seen(self.inc(i),g),self.either(first,last))
-        short=self.some(i,self.steps,self.some(g,self.X,member))
+        short=self.some(i,self.steps,self.some(g,self.codes,member))
         high=gain(k,self.add(k,self.P),self.limit,self.double(self.mul(self.p,self.err)))
-        long=self.some(k,self.X,self.both(self.rel(self.long_mark,k),high))
+        long=self.some(k,self.codes,self.both(self.rel(self.long_mark,k),high))
         return self.either(short,long)
 
     def claim(self,part):

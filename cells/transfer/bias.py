@@ -47,7 +47,7 @@ class Paired:
 
     def structure(self):
         i,g,r,s,u=vs(6010,5)
-        Z,X,P=W.Z,self.C.X,self.P
+        Z,X,P=W.Z,self.C.codes,self.P
         low=Ball(g,X,IF(self.seen(Z,g),Ball(u,P,IF(R(g,u),R(suc(g),u)))))
         def pol(a,b,c,d):
             return Ball(u,P,address_pair(R(a,u),R(b,u),R(c,u),R(d,u)))
@@ -88,12 +88,12 @@ class Paired:
         def fail(k):return self.excess(k,add(k,twice(W.O)),self.P,twice(self.err))
         # At the other member of the pair the complement has the gain.
         fail2=self.excess(add(suc(g),twice(W.O)),suc(g),self.P,twice(self.err))
-        return some([(i,self.T0),(g,self.C.X)],AND(self.seen(suc(i),g),OR(fail(g),fail2)))
+        return some([(i,self.T0),(g,self.C.codes)],AND(self.seen(suc(i),g),OR(fail(g),fail2)))
 
     def long_failure(self):
         k=V(6024)
         bias=twice(mul(self.p,self.err))
-        return Bex(k,self.C.X,AND(self.long(k),self.excess(k,add(k,self.P),self.D,bias)))
+        return Bex(k,self.C.codes,AND(self.long(k),self.excess(k,add(k,self.P),self.D,bias)))
 
     def exhibit(self,a,b,n,budget,X,Y,bad):
         x,bx,gx=X
@@ -117,7 +117,7 @@ class Paired:
         return LE(x,add(y,twice(mul(i,self.err))))
 
     def compare_pairs(self,low,more,no):
-        C,T,X,n=self.C,self.T0,self.C.X,self.P
+        C,T,X,n=self.C,self.T0,self.C.codes,self.P
         i,g,x,y=vs(6030,4)
         lg=hyp(LT(g,X))
         A,B=self.plain(g).given(n,x),self.plain(suc(g)).given(n,y)

@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Packing the identifying evaluations](selector/README.md)** uses the arithmetic tape and a proof that every requested rank occurs. Run `bash cells/transfer/replay.sh selector`.
+
 **[Combined proof through the identifying evaluations](route/README.md)** includes all the following steps in one derivation. Run `bash cells/transfer/replay.sh route`. The hypotheses and remaining work are set out on that page.
 
 **[Isolating a good polynomial](isolate/README.md)** uses the actual correctness bits, agreement labels and a bounded search at each evaluation point. It gives the combinatorial isolation step used in both choice arguments. Run `bash cells/transfer/replay.sh isolate`.

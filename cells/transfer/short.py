@@ -113,6 +113,7 @@ class Sums:
     def __init__(self,kit):
         self.kit=kit
         self.X,self.H,self.h,self.B,self.m=vs(1900,5)
+        self.codes=self.X  # A larger bound may be needed for long candidates.
         self.norm,self.adj,self.derive=setup_normal()
         with (kit/'frame.lk').open() as fp:
             names=sorted({int(r[2:]) for r in fp if r.startswith('v ')})

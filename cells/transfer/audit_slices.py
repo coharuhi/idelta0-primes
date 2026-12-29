@@ -19,11 +19,11 @@ class Slices(Choice):
         return [self.steps,self.err,self.mark,self.long_mark,self.d,self.base,self.stride,self.r]
 
     def short_offset(self,i,g,second):
-        loc=self.double(self.add(self.mul(i,self.X),g))
+        loc=self.double(self.add(self.mul(i,self.codes),g))
         return self.add(self.base,self.mul(self.stride,self.inc(loc) if second else loc))
 
     def long_offset(self,k,y):
-        loc=self.add(self.double(self.mul(self.steps,self.X)),self.add(self.mul(k,self.p),y))
+        loc=self.add(self.double(self.mul(self.steps,self.codes)),self.add(self.mul(k,self.p),y))
         return self.add(self.base,self.mul(self.stride,loc))
 
     def labels(self,offset,n,length,pred):
@@ -36,7 +36,7 @@ class Slices(Choice):
     def root(self,o,v,s):return self.rel(self.add(o,self.n,s),v)
 
     def ledger(self,l,r,start,o):
-        p,n,X=self.p,self.n,self.X
+        p,n,X=self.p,self.n,self.codes
         v,w=self.variables(6208,2)
         add,mul,imp=self.add,self.mul,self.imp
         space=lambda a:add(o,n,p,mul(a,p))
@@ -63,9 +63,9 @@ class Slices(Choice):
         left=self.ledger(g,add(g,two),self.zero,self.short_offset(i,g,False))
         right=self.ledger(add(inc(g),two),inc(g),self.zero,self.short_offset(i,g,True))
         test=self.imp(self.seen(inc(i),g),self.both(left,right))
-        short=self.every(i,self.steps,self.every(g,self.X,test))
+        short=self.every(i,self.steps,self.every(g,self.codes,test))
         each=self.ledger(k,add(k,self.P),self.mul(y,self.P),self.long_offset(k,y))
-        long=self.every(k,self.X,self.imp(self.rel(self.long_mark,k),self.every(y,self.p,each)))
+        long=self.every(k,self.codes,self.imp(self.rel(self.long_mark,k),self.every(y,self.p,each)))
         return [short,long]
 
     def scores(self,b):
@@ -81,7 +81,7 @@ class Slices(Choice):
             return self.some(x,self.B,self.both(score(self.n,x,o,v),le))
         v,_,s=self.variables(6202,3)
         other=self.both(good(v,6201),self.root(o,v,s))
-        point=self.some(s,self.p,self.every(v,self.X,-other))
+        point=self.some(s,self.p,self.every(v,self.codes,-other))
         return self.both(good(self.zero,6304),point)
 
     def count(self,b,score):
@@ -94,9 +94,9 @@ class Slices(Choice):
         result=lambda side:self.recognized(score,self.short_offset(i,g,side))
         either=self.either(result(False),result(True))
         tagged=self.both(self.seen(self.inc(i),g),either)
-        short=self.some(i,self.steps,self.some(g,self.X,tagged))
+        short=self.some(i,self.steps,self.some(g,self.codes,tagged))
         many=self.some(x,self.B,self.both(valid(self.p,x,k),self.lt(self.r,x)))
-        long=self.some(k,self.X,self.both(self.rel(self.long_mark,k),many))
+        long=self.some(k,self.codes,self.both(self.rel(self.long_mark,k),many))
         return self.either(short,long)
 
     def claim(self,part):
