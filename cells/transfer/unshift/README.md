@@ -50,3 +50,14 @@ Run `bash cells/transfer/check-tree.sh` from the checkout root. It audits the go
 The checked tree uses 289 bounded inductions and has maximum quantifier depth 238 overall and 217 in induction matrices. The 36,999,337-byte text stream shares formulas. With two bytes per symbol the set proof would occupy 339.5 GB before framing. Expanding general identities down to atoms, inserting weakenings to equalize contexts at conjunction and contracting duplicates gives an estimated 33.8 TB for the direct strict conversion. This calculation omits the optional trimming pass. It costs a particular translation. A different arrangement of cuts can change the size substantially.
 
 The [tree converter](../../Two-ranks/tools/tree.py) ran with parameters `2 36` on the trimmed set proof, introducing 3,385 cuts. It closes the disjunction of each selected sequent universally and places the cut above the uses of the corresponding lemma. Copying all premises recursively in the original set proof would have cost 7,046,310,000,720,730 sequent symbols. A separate [measurement program](../tree_cost.cpp) adds the sizes of both premise-free identities and their recursively expanded atomic proofs using a table indexed by formula. In the strict projection it adds each weakening and contraction separately. No expanded stream of either size was generated.
+
+## Further reduction by commuting cuts
+
+The figures in Section 16.1 of the paper are for the direct conversion above. An optional [rewrite](../reduce.cpp) moves a cut down a single branch to remove an identity. It rechecks side conditions on the new path and keeps the replacement only when its conclusion agrees and its estimated cost falls. This removed 100,039 identities and the corresponding cuts in one pass. The rewritten set proof was checked locally. To reproduce it and check both trees, run `bash cells/transfer/check-tree.sh --reduce`. The default check and CI use the first tree.
+
+| [After one pass](reduced-cost.txt) | Steps | Sequent symbols | Rule argument symbols |
+| --- | ---: | ---: | ---: |
+| Checked set tree | 931,213 | 95,475,475,778 | 39,444,209,871 |
+| Projected strict tree | 834,655,024 | 1,936,196,372,559 | 924,518,387,666 |
+
+At two bytes per symbol before framing these are 269.8 GB and 5.72 TB respectively. Both estimates expand the formulas. Only the set tree with shared syntax was replayed in this experiment.

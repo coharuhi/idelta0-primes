@@ -17,3 +17,12 @@ cat tree_cost.cpp >> "$tmp/measure.cpp"
 "${CXX:-g++}" -std=c++17 -O2 "$tmp/measure.cpp" -o "$tmp/measure"
 "$tmp/measure" unshift/statement.goal "$tmp/tree.lk" | tee "$tmp/results"
 cmp unshift/tree-cost.txt "$tmp/results"
+if [[ ${1:-} == --reduce ]]; then
+    sed '/^void countTree(/,$d' "$tmp/measure.cpp" > "$tmp/reduce.cpp"
+    cat reduce.cpp >> "$tmp/reduce.cpp"
+    "${CXX:-g++}" -std=c++17 -O2 "$tmp/reduce.cpp" -o "$tmp/reduce"
+    "$tmp/reduce" unshift/statement.goal "$tmp/tree.lk" "$tmp/smaller.lk"
+    "$tmp/check" unshift/statement.goal "$tmp/smaller.lk"
+    "$tmp/measure" unshift/statement.goal "$tmp/smaller.lk" | tee "$tmp/reduced"
+    cmp unshift/reduced-cost.txt "$tmp/reduced"
+fi
