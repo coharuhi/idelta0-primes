@@ -25,3 +25,4 @@ jobs:
           persist-credentials: false
       - run: timeout 60s bash cells/check.sh
       - run: timeout 30s bash cells/transfer/check.sh
+      - run: timeout 60s bash cells/transfer/replay.sh packing

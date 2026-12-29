@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Merge from incidence and fresh labels](packing/README.md)** proves the score estimate without assuming any counting tables. Run `bash cells/transfer/replay.sh packing` for the shared strict proof. The smaller calculation below uses explicit table hypotheses and has a fully expanded proof.
+
 ## The merge at the new radix
 
 [Exact goal](merge/statement.goal) · [Generator](merge.py) · [Statement audit](audit.py) · [Strict replay report](merge/strict.txt)
