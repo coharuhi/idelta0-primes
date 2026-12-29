@@ -2,6 +2,8 @@
 
 [![Primitive WPHP](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml/badge.svg)](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml)
 
+**[Two ranks suffice (PDF)](cells/Two-ranks/Two-ranks.pdf)** · **[The moving digit (PDF)](cells/Moving-digit/Moving-digit.pdf)** · [LK progress and short check](cells/README.md)
+
 **[One shear per section (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [LaTeX](lk/leanless/OneShear.tex) · [Two numbers for a fold (PDF)](two-numbers.pdf) · [Addendum source](lk/leanless/Label.tex)
 
 **[Replay the full LK proof](primitive/README.md)** · [Verification guide (PDF)](primitive/guide.pdf) · [Exact statement](lk/certs/wphp.goal) · [Lean project](lean/) · [Earlier paper with arithmetic applications](revision-17/idelta0-primes-proof.pdf)
@@ -10,13 +12,15 @@
 
 Assume every input below $2n$ is related to at least one output below $n$, with $n>0$. Two distinct inputs share an output. The relation $R$ can be many-valued and can occur in bounded induction.
 
-The **December 2026 research draft** gives a simpler mathematical argument. All sections of a fold move in one common direction. In a pairwise overlap, the difference between the two moves is uniform. A second simplification reads a whole row of words from one column of field values. The [addendum](two-numbers.pdf) shortens the labels further.
+The **cell argument** counts distinct holes in a block up to a cutoff $K$. If the count is $a$, a digit $x_j<K^2$ tests whether $(K-a)^2\le x_j$. At the next round that digit becomes a condition on the holes and the next digit takes over the test. [The moving digit](cells/Moving-digit/Moving-digit.pdf) gives a three-page introduction to this simplification of [Two ranks suffice](cells/Two-ranks/Two-ranks.pdf).
+
+**LK translation in progress.** The new argument has [checked components](cells/README.md), including the [moving-digit decoder's missed edit](cells/Moving-digit/reader/README.md). Its final induction proves WPHP from an explicit hypothesis. The main remaining task is to prove the eight clauses of that hypothesis for the constructed parameters. Run `bash cells/check.sh` for the short offline check.
 
 The **complete digital proof** follows the earlier argument with revised counting constructions. The [strict checker](lk/leanless/orbit/linecheck.cpp) replays 115,472,649 ordinary LK inferences, including 2,948 bounded inductions. A second [set-sequent proof](primitive/set/Calculus.md) uses 42,463,810 inferences. Neither relies on a summation rule. The [workflow](.github/workflows/primitive.yml) checks both streams from a pinned data commit against the published goal, independently of Lean. The large files live on the [certificate branch](https://github.com/coharuhi/idelta0-primes/tree/wphp-certificates/certificates).
 
 The inference counts use shared formula syntax and reusable sequents. The [expanded symbol counts](primitive/size/README.md) are enormous. A single formula in the set proof would occupy about $2.17\times10^{241}$ symbols without sharing.
 
-The one-shear route has [separate auxiliary proofs](primitive/README.md#what-to-audit), including a [512-level counter](primitive/size/COUNTER.md). Its complete formalization is open. The [proof size estimate](primitive/SIZE.md) is a projection for that route.
+The earlier [one-shear argument](idelta0-primes-proof.pdf) moves all sections of a fold in one common direction. In a pairwise overlap, the difference between the two moves is uniform. A second simplification reads a whole row of words from one column of field values. The [addendum](two-numbers.pdf) shortens the labels further. This route has [separate auxiliary proofs](primitive/README.md#what-to-audit), including a [512-level counter](primitive/size/COUNTER.md). Its complete formalization is open. The [proof size estimate](primitive/SIZE.md) is a projection for that route.
 
 ## Earlier paper and formalization
 
@@ -80,7 +84,7 @@ Run `cd lk` followed by `python3 prove.py` to generate and check both proofs off
 
 ## Rebuilding and earlier versions
 
-Run `bash scripts/build-paper.sh` from the repository root with pdfLaTeX, Latin Modern and standard LaTeX extras installed. It builds the main paper, the addendum and the verification guide. Use `python3 scripts/paper-markdown.py` with Pandoc 3 to refresh the GitHub reading copy. The [historical build script](revision-17/build-paper.sh) rebuilds the earlier paper. For Lean, see the [build instructions](lean/README.md).
+For the cell argument compile [Two-ranks.tex](cells/Two-ranks/paper/Two-ranks.tex) and [Moving-digit.tex](cells/Moving-digit/Moving-digit.tex) twice each with pdfLaTeX. Run `bash scripts/build-paper.sh` from the repository root with pdfLaTeX, Latin Modern and standard LaTeX extras installed to build the one-shear paper, its addendum and the verification guide. Use `python3 scripts/paper-markdown.py` with Pandoc 3 to refresh the GitHub reading copy. The [historical build script](revision-17/build-paper.sh) rebuilds the earlier paper. For Lean, see the [build instructions](lean/README.md).
 
 The [arithmetic development at revision 15](https://github.com/coharuhi/idelta0-primes/tree/407e1e2a7ff02eb3468795e101c63779f3cce069) and the [separate relativized draft](https://github.com/coharuhi/idelta0-primes/blob/d229beb49a72dd037a1f838cb9b1bbb6527f63ca/relativized-wphp.pdf) remain available in the history. The [earlier sieve note](earlier-sieve-note/) records a preliminary approach.
 

@@ -1,0 +1,12 @@
+mode R
+interned 7815 inferences 10379 inductions 4 occurrences 23596
+maximum_rank 17 maximum_matrix_rank 4
+term_intern_index 0 at 1 rank 0
+matrix 1 at 1616 rank 2
+induction_axiom 4 at 1616 rank 3
+cut 5 at 8870 rank 12
+formula 18 at 10369 rank 9
+sequent 31 at 10021 rank 9
+all_sequents 7059
+tree_inferences 10379
+tree_sequents 7059

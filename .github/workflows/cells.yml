@@ -1,0 +1,26 @@
+name: Cell proof checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cells/**'
+      - '.github/workflows/cells.yml'
+  pull_request:
+    paths:
+      - 'cells/**'
+      - '.github/workflows/cells.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  small:
+    name: Audit goals and replay the moving-digit reader
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: timeout 60s bash cells/check.sh

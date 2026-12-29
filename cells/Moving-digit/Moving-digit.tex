@@ -1,0 +1,117 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm,top=25mm,bottom=25mm,headheight=25pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype,fancyhdr}
+\usepackage[bookmarks=false,colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={The moving digit. Addendum to Two ranks suffice},pdfauthor={coharuhi}}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{accent}{HTML}{006858}
+\definecolor{muted}{HTML}{435D6B}
+\definecolor{rulec}{HTML}{BDD0CF}
+\definecolor{tint}{HTML}{EAF4F0}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}BOUNDED ARITHMETIC}
+\fancyhead[R]{\small\sffamily\color{accent}The moving digit}
+\fancyfoot[L]{\small\sffamily\color{muted}Research draft \quad 29 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height .4pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 0.6pt minus 0.6pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\sect}[2]{\clearpage{\sffamily\bfseries\color{accent}\large #1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\large\color{accent}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\panel}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\I}{I\Delta_0(R)}
+\newcommand{\W}{\mathrm{WPHP}(R)}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\logb}{\log_2}
+\newcommand{\rb}{\mathrm{bit}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{accent}RESEARCH ADDENDUM \quad / \quad 29 DECEMBER 2026}\par\vspace{8pt}
+{\sffamily\bfseries\color{ink}\fontsize{29}{32}\selectfont The moving digit}\par
+{\large A shorter way to organize the proof in \emph{Two ranks suffice}}\par
+{\sffamily\color{muted}coharuhi}\par
+\medskip
+
+The square of a shortfall between zero and $K$ suggests a natural size for a digit. Use base $q=K^2$. A single digit can now test the whole square. The same digit becomes a hole label in the very next round.
+
+\panel{Write down $J+1$ digits $x_0,\ldots,x_J$. At stage $j$ the digits to the left of $x_j$ describe the restrictions already imposed on holes. Those to its right tell us which block of pigeons to inspect. The digit $x_j$ itself tests how many holes are missing from the block.}
+
+\sub{One step on four digits}
+Let $J=3$. The notation in the table lists digits in order of increasing significance. The hole restrictions also use a pair of field elements at each position.
+\begin{center}
+\begin{tabular}{@{}clcl@{}}
+\toprule
+Stage & Required readings & Test & Source block digits\\
+\midrule
+0 & none & $x_0$ & $x_1,x_2,x_3$\\
+1 & $x_0$ & $x_1$ & $x_2,x_3$\\
+2 & $x_0,x_1$ & $x_2$ & $x_3$\\
+3 & $x_0,x_1,x_2$ & $x_3$ & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, look at stages 1 and 2. At first $x_2$ specifies the child and $x_1$ gives the test. Then $x_1$ specifies the bucket of the merged parent and $x_2$ gives the test. Just one average over this pair of digits works on both sides.
+
+\sub{The test}
+Let $a$ be the number of different holes in the cell, clipped at $K$, in the sense of Section 1 of the main paper. Accept if
+\[
+                        (K-a)^2\le x_j .
+\]
+When $K=4$ and $a=3$, every digit except zero succeeds. In general precisely $(K-a)^2$ of the $K^2$ digits fail. There is no rounding error. The test can ask for some $m<K$ with $m^2\le x_j$ and a short witness for $K-m$ holes. If $a=0$ it necessarily fails.
+
+This is a variant of the mathematical proof. Its two new checked final inductions are conditional, with the same kind of missing parameter proof as in Section 13.
+
+\sect{1}{The calculation with these digits}
+Keep $H,h,v,p,K$ and the binary field of the main paper. Change $q$ to $K^2$. With $J$ least positive such that $A=Kq^J\ge4n$, copy the relation as before. Write $k=\logb K$. At stage $j$ the source block has length $Kq^j$ and index $\sum_{i=j+1}^J x_iq^{i-j-1}$. For $i<j$ keep the holes $y$ satisfying
+\[
+        \big(\lfloor y/q^i\rfloor\bmod q\big)
+           \xor \pi(c_iP_{\lfloor y/q^{i+1}\rfloor}(b_i))=x_i,
+\]
+where $\pi$ now takes $2k$ bits. Let $F_j$ be the result of the square test on this cell.
+
+\sub{Vary only two digits and one pair}
+Hold everything fixed except $x_j,x_{j+1},b_j,c_j$. The mean of $F_j$ is the mean of $w(a_i)/K^2$ over the $q$ children with $i=x_{j+1}$, where $w(a)=K^2-(K-a)^2$. The new mean is that of $w(a'_d)/K^2$ over $b_j,c_j$ and the reading $d=x_j$. At that point $x_{j+1}$ is the test digit. The two averages therefore match the two sides of the merge estimate exactly.
+
+Indeed the chance that two distinct representatives agree on the new reading is still at most $1/q+H/p$. The only numerical requirement in the second moment calculation is $HqK=HK^3\le H^4=p$. Consequently the new mean is at least the old mean minus $2/K$. Initially $F_0=1$ under the counterexample assumption. At the end at most $3K/4$ quotients are possible, so the mean over $x_J$ is at most $15/16$.
+
+\sub{Use the same short sample}
+Each local average above changes at most $4k+2v\le3v$ bits. Use all shifted tests for either incident merge at each stage, together with the final digit test. A stage, a side and a mask fit in $4v$ bits. Thus the same sampling argument applies with these new tests. The sample itself is constructed afresh. With $U=p^2$ entries, each bit flip costs at most $1/(16H)$ in the mean.
+
+For $h\ge512$ we have $h/2<k<h$, $2kJ\le\logb(4n)+2k$ and $3J+1<K/16$. The word uses $2k(J+1)+2vJ<H$ bits. The new $J$ is the positive ceiling of $\logb(4n/K)/(2k)$, with minimum one. Relative to the earlier divisor $h$, this approaches half as many rounds for large inputs. The bound concerns mathematical rounds. The proof uses induction on their number.
+
+\sect{2}{What is actually checked}
+Use a mask of $3v$ bits per merge, ordered as the two digits followed by the two field elements, then unused padding. For the last mask allow only the first digit. As in Section 12, choose a mask witnessing the comparison of the two empirical counts for each merge, then choose a final mask giving the endpoint estimate. Store all these masks in $(J+1)3v<H$ bits.
+
+\sub{A particularly simple change of mask}
+At stage $j$ start with the mask from the preceding merge, or the zero mask at the start. In the first $3v$ ticks turn off its bits one at a time. In the next $3v$ ticks turn on the chosen mask for this stage. At every instant all active bits belong to a single permitted mask. This costs at most $6v/(16H)\le 1/K$. The merge costs $2/K$. The invariant of Section 13 therefore works with $6v$ ticks. It gives the same contradiction $K/16\le 3J+1$.
+
+\sub{A different score formula}
+The literal word starts with $J+1$ consecutive base-$q$ digits and continues with $J$ pairs of field elements. In particular, if $d=q^j$, then the source index is the digit at place $qd=K^2d$ with radix $A/(Kd)$. The test digit sits at place $d$. For $i<j$ the two field elements start at places $q^{J+1}p^{2i}$ and $q^{J+1}p^{2i+1}$. This works with the power tests of the main implementation since $q=K^2>H$ and $p>H$. The list of $K-m$ colors uses independent hole witnesses as before.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Formula & Symbols & Depth & Set steps & Strict steps\\
+\midrule
+Direct & $24\,991$ & $101$ & $2\,268$ & $270\,393$\\
+Grouped & $50\,686$ & $45$ & $2\,284$ & $507\,241$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table gives the largest induction matrix and the number of inferences of each proof tree. The analogous direct matrix in the main version has $24\,982$ symbols. The new direct proof saves 256 strict inferences but uses slightly more symbols. The advantage here is the simpler description of a round.
+
+\panel{The proofs have conclusion $\text{parameter hypothesis}\Rightarrow\W$. The audit checks the eight clauses and the exact free-relation consequent. In this variant it is parameter 14 that gives the number of ticks. Proving the hypothesis for this formula in primitive LK is still required.}
+
+\end{document}
