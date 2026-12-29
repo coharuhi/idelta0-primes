@@ -53,6 +53,38 @@ class Syntax(Audit):
         loc=self.close([*A,*B],[-eq(value(A,d),value(B,d))],two)
         return self.close([d,w],[lt(self.zero,d),lt(self.zero,w)],self.conj(ready,width,loc))
 
+    def lookup(self):
+        d,w=self.variables(145,2)
+        A,B=self.variables(147,3),self.variables(150,3)
+        n,x,y,t,_,_,c=self.variables(156,7)
+        a,b=self.variables(163,2)
+        u,v=self.variables(165,4),self.variables(169,4)
+        add,mul,eq,lt=self.add,self.mul,self.eq,self.lt
+        both,imp,R=self.both,self.imp,self.rel
+        def forall(args,f):
+            for i,limit in reversed(args):f=self.every(i,limit,f)
+            return f
+        def same(f,g):return both(imp(f,g),imp(g,f))
+        def value(A,x):return add(A[0],mul(x,add(A[1],mul(x,A[2]))))
+        def out(z):return R(add(n,n),z)
+        xy=[(x,n),(y,n)]
+        meet=eq(value(A,t),value(B,t))
+        agree=imp(meet,same(R(x,t),R(y,t)))
+        effect=same(R(add(n,x),t),R(add(n,y),t))
+        local=forall(xy+[(t,w)],imp(agree,effect))
+        output=forall(xy,imp(self.every(t,w,effect),imp(out(y),out(x))))
+        two=add(self.one,self.one)
+        cap=mul(two,mul(two,mul(two,two)))
+        def encoded(z):return add(mul(two,add(mul(two,add(mul(two,z[3]),z[2])),z[1])),z[0])
+        real=eq(c,encoded(u))
+        for i in reversed(u):real=self.some(i,two,real)
+        f,g=R(x,a),R(x,b)
+        pairs=[(-f,-g),(f,-g),(-f,g),(f,g)]
+        cases=[self.every(x,n,imp(both(*pair),same(eq(bit,self.one),out(x)))) for pair,bit in zip(pairs,v)]
+        decodes=forall([(i,two) for i in v],imp(eq(c,encoded(v)),self.conj(*cases)))
+        table=self.some(a,w,self.some(b,w,self.some(c,cap,both(real,decodes))))
+        return self.close([d,w,*A,*B,n],[lt(self.zero,w),-eq(value(A,d),value(B,d)),local,output],table)
+
     def merge(self):
         z=self.zero
         add,mul,sq,inc,two=self.add,self.mul,self.sq,self.inc,self.double

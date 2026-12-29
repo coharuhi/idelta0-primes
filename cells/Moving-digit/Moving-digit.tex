@@ -489,7 +489,7 @@ Missed edit & $48\,032$ & $23$ & $131\,297\,887$\\
 
 \lead{The merge bound} The earlier merge in the table needs $Hq^2K\le p$ with the natural substitution in the \href{https://github.com/coharuhi/idelta0-primes/blob/main/cells/Two-ranks/notes/records.md}{table laws}. This fails for $q=K^2$. The new strict proof uses $HqK\le p$, as required in (2). Its numerical part alone, with three tally conditions, takes $19\,427$ inferences and $2\,540\,930$ sequent symbols in a fully written tree. The combined argument below derives the tallies.
 
-\lead{The seed design} A second strict tree proves the two-position covering property of Section 4 in arithmetic. It takes $14\,860$ inferences, two inductions and $1\,162\,441$ sequent symbols. The two covering positions may coincide.
+\lead{The seed design} A second strict tree proves the two-position covering property of Section 4 in arithmetic. It takes $14\,860$ inferences, two inductions and $1\,162\,441$ sequent symbols. A \href{https://github.com/coharuhi/idelta0-primes/tree/main/cells/transfer/lookup}{third tree} proves that one neighbouring output has a four-bit table under the local dependence hypotheses. It checks all decodings of the code below 16 in $18\,049$ strict inferences.
 
 \lead{The reader} The missed-edit row treats a general partial reader and preserves earlier defined slots. Section 16 measures the specialized reader separately.
 
@@ -594,7 +594,10 @@ The streams also refer to earlier inferences. To estimate the cost of copying a 
 \[
   532\,011\,371\,481\,266\,064
 \]
-sequent symbols in the strict tree. This is a calculation on the dependency graph. No such tree was written out. Cuts arranged to prove a lemma once and carry its statement forward can give a different tree.
+sequent symbols in the strict tree. This is a calculation on the dependency graph. No such tree was written out.
+
+\sub{A checked tree with cuts}
+Closing shared lemmas and inserting $3\,385$ cuts gives a set-LK tree with $1\,131\,291$ steps. Each premise is used once. Expanding its formulas gives $118\,785\,957\,352$ sequent symbols and $50\,967\,215\,408$ rule argument symbols. The checker used shared syntax. A direct conversion of this tree to strict rules, including atomic identities, is projected to cost $5\,404\,702\,403$ steps and about $33.8$ TB at two bytes per symbol before framing. Only the set tree was replayed in this experiment.
 
 \panel{These sizes belong to the conditional argument with table predicates. They give no bound on the size of a proof after the definitions are substituted and the local conditions proved. The final inductions on the preceding page use a different organization and their sizes should not be added here.}
 

@@ -35,3 +35,18 @@ Run `bash cells/transfer/replay.sh unshift` from the checkout root. The full gen
 | [Set](padded-set.txt) | 577,391 | 289 | 217 | 43,838,062,396 |
 
 The largest formula has 20,286,917 symbols. The largest induction matrix has 5,071,727 symbols. Maximum quantifier depth is 221. Sequent totals count every formula occurrence in full and exclude rule arguments. Duplicating every earlier inference for every use would give 532,011,371,481,266,064 strict sequent symbols. This is a calculation on the dependency graph. No tree of that size was replayed.
+
+## Checked set tree with cuts
+
+[Tree with shared syntax](tree.lk.xz) · [Measurements](tree-set.txt) · [Single-use audit and projection](tree-cost.txt) · [Run the check](../check-tree.sh)
+
+Run `bash cells/transfer/check-tree.sh` from the checkout root. It audits the goal, runs the standard set checker on the included proof, verifies each premise has exactly one use and counts the symbols. It needs no generation of the original shared proof. The final row below is a projection.
+
+| Representation | Steps | Sequent symbols | Rule argument symbols |
+| --- | ---: | ---: | ---: |
+| Checked set tree | 1,131,291 | 118,785,957,352 | 50,967,215,408 |
+| Projected strict tree | 5,404,702,403 | 11,299,192,630,470 | 5,610,202,645,400 |
+
+The checked tree uses 289 bounded inductions and has maximum quantifier depth 238 overall and 217 in induction matrices. The 36,999,337-byte text stream shares formulas. With two bytes per symbol the set proof would occupy 339.5 GB before framing. Expanding general identities down to atoms, inserting weakenings to equalize contexts at conjunction and contracting duplicates gives an estimated 33.8 TB for the direct strict conversion. This calculation omits the optional trimming pass. It costs a particular translation. A different arrangement of cuts can change the size substantially.
+
+The [tree converter](../../Two-ranks/tools/tree.py) ran with parameters `2 36` on the trimmed set proof, introducing 3,385 cuts. It closes the disjunction of each selected sequent universally and places the cut above the uses of the corresponding lemma. Copying all premises recursively in the original set proof would have cost 7,046,310,000,720,730 sequent symbols. A separate [measurement program](../tree_cost.cpp) adds the sizes of both premise-free identities and their recursively expanded atomic proofs using a table indexed by formula. In the strict projection it adds each weakening and contraction separately. No expanded stream of either size was generated.
