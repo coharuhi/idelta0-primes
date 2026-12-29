@@ -250,12 +250,12 @@ def replace(values,eqs,terms,p):
     return p
 
 
-def affine(C,N,cols,terms,local):
+def affine(C,N,cols,terms,local,offset=4200):
     """Lift a pointwise affine inequality to all N rows.
     local(s,lt,done) supplies the increments and their comparison.
     The first argument of terms counts rows, with unit increment.
     """
-    s=V(4200)
+    s=V(offset)
     def first(vals):
         zeros=[W.Z]*len(cols)
         p=same_le(C.norm(*terms(W.Z,*zeros)))
@@ -268,7 +268,7 @@ def affine(C,N,cols,terms,local):
             merged=C.adj(plus_bounds(prev,cmp),*terms(suc(s),*val))
             return replace(val,list(map(flip,es)),lambda *xs:terms(suc(s),*xs),merged)
         return local(s,lt,done)
-    return fold(N,s,4201,lambda u:[(c,u) for c in cols],
+    return fold(N,s,offset+1,lambda u:[(c,u) for c in cols],
                 terms,first,step)
 
 

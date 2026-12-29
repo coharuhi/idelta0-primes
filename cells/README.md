@@ -19,6 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [Sampling reduction](transfer/freed/README.md) | The local data and paired seed construction force a biased short or long choice. | Realize the bit tables and exclude these witnesses by decoding. |
 | [Unmasked stage induction](transfer/drift/README.md) | From local merge and final quotient witnesses it finds a single tick whose count changes too much. It needs no list of masks. | Obtain the local witnesses and prove stability for a common sample. |
 | [Local merge](transfer/packing/README.md) | For $q=K^2$ the [score inequality](transfer/README.md) follows from ownership, unique readings and fresh labels. The proof derives the counts. | Construct the data from actual cells and field elements. |
 | [Selecting a mask](transfer/mask/README.md) | The digit comparison and a common mask follow from local data for each word, including two injections on successful tests. | Verify the data for the actual XOR masks and cell tests. |

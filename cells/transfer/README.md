@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[From merge witnesses to a biased choice](freed/README.md)** uses the paired seed comparisons and the two free-row sums to force a violation of one of the choice bounds. It includes the unmasked derivation. Run `bash cells/transfer/replay.sh freed`.
+
 **[A large change on one tick](drift/README.md)** uses the unmasked counts for the stage induction. It includes the merge and endpoint derivations and forces a violation of stability from local witnesses. Run `bash cells/transfer/replay.sh drift`.
 
 **[One mask for all sample words](mask/README.md)** connects the threshold test to this calculation and selects a common column. It includes the merge derivation. Run `bash cells/transfer/replay.sh mask`.
