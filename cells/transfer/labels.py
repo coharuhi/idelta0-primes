@@ -36,12 +36,14 @@ def upper(N,col,indicator,small):
 
 
 class Labels:
+    used=staticmethod(used)
+
     def __init__(self,C,make):
         self.C=C
         off,a=vs(4606,2)
         self.occ=make('occupied labels',[off,a],pa(15,C.below()),self.indicator(off,a))
 
-    def indicator(self,off,a):return Indicator(self.C,lambda x:used(off,a,x))
+    def indicator(self,off,a):return Indicator(self.C,lambda x:self.used(off,a,x))
 
     def gain(self,off,N,ln,a,extra=None):
         """Occupied prefixes grow. At a fresh label they grow strictly."""
@@ -74,10 +76,10 @@ class Labels:
                 def yes(p):
                     k=V(4616)
                     def present(lk,tag):
-                        return give(used(off,suc(a),t),k,lt_trans(lk,next_gt(a)),tag)
+                        return give(self.used(off,suc(a),t),k,lt_trans(lk,next_gt(a)),tag)
                     also=get(p,k,present)
                     return same_le(trans(use(on0,p),flip(use(on1,also))))
-                monotone=decide(used(off,a,t),yes,
+                monotone=decide(self.used(off,a,t),yes,
                                 lambda p:left(flip(use(off0,p)),pa(5,e[0])))
                 def move(le):return right(flip(g),left(flip(f),le))
                 ordinary=move(plus_bounds(prior,monotone))
@@ -87,9 +89,9 @@ class Labels:
                     return self.C.adj(plus_bounds(use(strong,p),monotone),
                                       suc(D.data(f)[1]),D.data(g)[1])
                 def here(eq):
-                    found=give(used(off,suc(a),r),a,next_gt(a),hit)
-                    pos=rw(eq,lambda i:used(off,suc(a),i),found)
-                    neg=rw(eq,lambda i:-used(off,a,i),unused)
+                    found=give(self.used(off,suc(a),r),a,next_gt(a),hit)
+                    pos=rw(eq,lambda i:self.used(off,suc(a),i),found)
+                    neg=rw(eq,lambda i:-self.used(off,a,i),unused)
                     zero,one=use(off0,neg),use(on1,pos)
                     return self.C.derive(suc(D.data(f)[1]),D.data(g)[1],prior,
                                          same_le(zero),same_le(flip(one)))

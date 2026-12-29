@@ -19,6 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [Combined recovery](transfer/through/README.md) | The same chain now includes packing and unique recovery of each coefficient column. | Interpret the tables and connect the row to a missed edit. |
 | [Combined route](transfer/route/README.md) | One derivation goes from local data to a certified short target or more than $r$ certified long slices. | Construct the data and connect identifying evaluations to a missed edit. |
 | [Isolation](transfer/isolate/README.md) | The agreement calculation and pointwise least-competitor argument give one isolating point. | Verify the root and agreement labels for the actual polynomials. |
 | [Sampling reduction](transfer/freed/README.md) | The local data and paired seed construction force a biased short or long choice. | Realize the bit tables and exclude these witnesses by decoding. |

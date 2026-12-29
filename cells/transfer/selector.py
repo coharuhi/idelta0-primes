@@ -8,10 +8,10 @@ from catalog import *
 
 
 class Selector(Catalog):
-    def address(self,o):return add(self.valbase,mul(o,suc(self.p)))
-    def target(self,o,v):return R(self.address(o),v)
+    def value_address(self,o):return add(self.valbase,mul(o,suc(self.p)))
+    def target(self,o,v):return R(self.value_address(o),v)
     def value(self,o,v,s,z):
-        addr=add(suc(self.address(o)),s)
+        addr=add(suc(self.value_address(o)),s)
         return R(addr,self.join(v,z))
 
     def bit_at(self,o,v,t):return R(add(o,t),v)
@@ -36,7 +36,7 @@ class Selector(Catalog):
         values=Ball(s,self.p,Bex(z,self.p,AND(self.value(o,u,s,z),others)))
         return Bex(u,self.C.codes,conj(LT(W.Z,u),self.target(o,u),cmp,values))
 
-    def links(self):
+    def value_links(self):
         i,g,k,y=vs(6418,4)
         one=self.link(self.short_offset(i,g,False))
         two=self.link(self.short_offset(i,g,True))
@@ -173,7 +173,7 @@ class Selection(Selector,Local):
 def prove(C):
     t=Selection(C)
     winning=hyp(OR(*t.outcomes()))
-    links=t.links()
+    links=t.value_links()
     proof=t.collect(winning,*links)
     statement=pack(t.raw_family,t.certified_laws,close([],[*links,winning],proof))
     return close(t.parameters(),[t.two,t.space],statement)

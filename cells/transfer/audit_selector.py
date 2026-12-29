@@ -32,10 +32,10 @@ class Catalog:
         return ex(t,inc(self.X),both(both(at(t),each(r,t,-at(r))),ex(q,inc(c),bounds)))
 
     def join(self,x,y):return self.add(self.mul(self.p,x),y)
-    def address(self,o):return self.add(self.valbase,self.mul(o,self.inc(self.p)))
-    def target(self,o,v):return self.rel(self.address(o),v)
+    def value_address(self,o):return self.add(self.valbase,self.mul(o,self.inc(self.p)))
+    def target(self,o,v):return self.rel(self.value_address(o),v)
     def value(self,o,v,s,z):
-        return self.rel(self.add(self.inc(self.address(o)),s),self.join(v,z))
+        return self.rel(self.add(self.inc(self.value_address(o)),s),self.join(v,z))
 
     def trial(self,score,o,s,z,v):
         x,=self.variables(6201,1)
@@ -57,7 +57,7 @@ class Catalog:
         values=self.every(s,self.p,self.some(z,self.p,self.both(self.value(o,u,s,z),same)))
         return self.some(u,self.codes,self.conj(self.lt(self.zero,u),self.target(o,u),cmp,values))
 
-    def links(self):
+    def value_links(self):
         i,g,k,y=self.variables(6418,4)
         test=lambda side:self.link(self.short_offset(i,g,side))
         both=self.imp(self.seen(self.inc(i),g),self.both(test(False),test(True)))
@@ -101,7 +101,7 @@ class Catalog:
 
     def claim(self,part):
         score,count,rest=self.counters(part)
-        inputs=[*self.links(),self.outcomes(score,count)]
+        inputs=[*self.value_links(),self.outcomes(score,count)]
         assert rest==self.close([],inputs,self.collected(score,count))
         assert self.bounded[abs(rest)]
         print('Candidate rule, rank witnesses and packed descriptions confirmed')
