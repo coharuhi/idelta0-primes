@@ -1,0 +1,12 @@
+81d6bdd42418853dafc7ed8a473143aad6f192299f82e665b4d0aa88ec30ca72  ./counters/count.lk.xz
+efabab844932dd455dfae1048927bc258c58a8bb76da4db4a35a75e90c5ea6a0  ./counters/padded.lk.xz
+20bc9790f0bc283b27f1c3afc7b285aa6dda4b8e13ed0fc0f16450442a4face4  ./counters/weights.lk.xz
+08f78366107704a474ffb95e4bc8abe3102210ba77ae7e8a0dd1124b9780e6f7  ./decoder/estimates/bessel.lk.xz
+e3c6a3c8c26e262516b45f07ebc32bfdc1d97b2f591a143bb561b143e19567a8  ./decoder/estimates/cs.lk.xz
+2841774de1e5ae8adeab55dfe8dfa5e12b63ca9a25542dd7c1bc03d7535c03b7  ./decoder/estimates/gram.lk.xz
+5a560bc55a5ad4c82e701c44f713fdcc13c76016d4ac4bc1b16955e70721115e  ./decoder/estimates/pivot.lk.xz
+4a7d441c5c1d30cbb49bfd1979a2b7a87d4c99be0b2e0761c8a2fd65bd28c97b  ./decoder/row/editing.lk.xz
+c7161c53a53b8769e4ec112056fc87e5b048b1f57159e7ec77d4ca1e9a3c1e93  ./decoder/row/logrow.lk.xz
+a58f5291dd464f76e41fd2fae3875d1c0224a6148dc2f48d809e85c2b825a53c  ./decoder/row/orderedrow.lk.xz
+d79fef68bdbcf5a2e53ef77e75dbd0040e94aefd0781403308ab072c6d02539d  ./decoder/row/reading.lk.xz
+153dd9f62376c063a1d17902bef258735e77307a492438eb015ecd3ddf70d53b  ./inputs.tar.xz

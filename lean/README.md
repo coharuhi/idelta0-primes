@@ -1,6 +1,6 @@
 # Bounded primes in Lean 4
 
-[Revision 16](../idelta0-primes-proof.md) uses one proof of the relativized weak pigeonhole principle for all the arithmetic results. See the [PDF](../idelta0-primes-proof.pdf), [formal statements](STATEMENTS.md), [proof guide](BoundedPrimes/Relativized/) and [verification record](verification.txt).
+[Revision 17](../revision-17/idelta0-primes-proof.md) uses one proof of the relativized weak pigeonhole principle for all the arithmetic results. See the [PDF](../revision-17/idelta0-primes-proof.pdf), [formal statements](STATEMENTS.md), [proof guide](BoundedPrimes/Relativized/) and [verification record](verification.txt).
 
 ## The proof and its applications
 
@@ -18,7 +18,9 @@ The statements use the syntax and provability relation of [Foundation at 14119ba
 
 ## Summation in the generated proofs
 
-The [two generated certificates](../lk/) use LK with two summation macros. Neither file is pure LK. [Provability.lean](BoundedPrimes/LK/Provability.lean) separately proves the conditional summation theorems for every bounded weight formula in each language. See the [statements](STATEMENTS.md#summation-in-the-lk-certificates) and [comparison test](../lk/admissibility.md#5-what-lean-verifies). Lean does not check the generated certificates or verify an algorithm that expands them.
+The [two original generated certificates](../lk/) use LK with two summation macros. Neither file is pure LK. [Provability.lean](BoundedPrimes/LK/Provability.lean) separately proves the conditional summation theorems for every bounded weight formula in each language. See the [statements](STATEMENTS.md#summation-in-the-lk-certificates) and [comparison test](../lk/admissibility.md#5-what-lean-verifies). Lean does not check the generated certificates or verify an algorithm that expands them.
+
+The [primitive doubling certificates](../primitive/README.md) are separate, complete LK proofs checked outside Lean. The one-shear manuscript has a different proof.
 
 ## First build
 

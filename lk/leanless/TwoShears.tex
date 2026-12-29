@@ -1,0 +1,465 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype}
+\definecolor{ink}{HTML}{14283E}
+\definecolor{accent}{HTML}{076960}
+\definecolor{muted}{HTML}{4B6073}
+\definecolor{tint}{HTML}{ECF5F2}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus 0.6pt minus 0.6pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\sect}[2]{\clearpage{\sffamily\bfseries\color{accent}\large #1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\vspace{2pt}}
+\newcommand{\parthead}[1]{\par\medskip{\sffamily\bfseries\large\color{accent}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\panel}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\I}{I\Delta_0(R)}
+\newcommand{\W}{\mathrm{WPHP}(R)}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\newcommand{\K}{\mathbb K}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\err}{\varepsilon}
+\newcommand{\sh}{\mathsf S}
+\newcommand{\thh}{\mathsf T}
+\newcommand{\cost}{\tau}
+\newcommand{\logb}{\log_2}
+\newcommand{\row}[2]{\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\textbf{\color{accent}#1}}#2}
+\begin{document}
+\color{ink}
+{\sffamily\color{accent}\bfseries BOUNDED ARITHMETIC\quad /\quad RESEARCH DRAFT\par}
+\vspace{12pt}
+{\sffamily\bfseries\fontsize{29}{34}\selectfont
+Two shears and a short sample\par}
+{\sffamily\large\color{muted}A route to the weak pigeonhole principle for a free relation\par}
+\vspace{9pt}
+Suppose every one of $2n$ pigeons has at least one hole among $n$. Look at the pigeons lying over a single hole. In the absence of a collision this set has at most one element. At the other end, the pigeons lying over \emph{all} the holes fill the entire source. Can we get from the first observation to a contradiction without counting any of the intermediate sets exactly?
+
+\panel{\lead{The target} Write $[m]=\{0,\ldots,m-1\}$. Work with bounded induction in the language of arithmetic extended by the binary relation $R$. For every $n>0$ the desired implication is
+\[
+ (\forall x<2n\ \exists y<n\ R(x,y))
+ \ \Longrightarrow\
+ \exists x,z<2n\ \exists y<n\ (x\ne z\land R(x,y)\land R(z,y)).
+\]
+No row of $R$ is required to be single-valued.}
+
+\parthead{The idea in three steps}
+\row{1}{Give the source some extra space. Fold it into a smaller cube by cutting it into strips and moving each strip before taking the union. A sparse set can be folded with little loss if different strips rarely land on top of each other.}
+\row{2}{To control overlap, use two elementary changes of coordinates. One adds a shifted multiple of the second row to the first. The other exchanges their roles. Revealing one bit at a time reduces the estimate to a cancellation between two distinct slopes.}
+\row{3}{To give this reasoning meaning in weak arithmetic, assign a value to each node in a binary tree. Every node has to approximate the mean of its children. The construction uses a single generator and a list of sample points whose score hardly changes under translation.}
+
+\parthead{How to read this draft}
+Sections 1--4 prove the implication from the local averaging property to doubling. Sections 5--9 construct the averages. Sections 10--11 give the arithmetic coding and Sections 12--15 relate it to the digital certificates.
+
+This is a proposed simplification of the doubling argument in [1]. It is a mathematical draft for scrutiny. The accompanying primitive derivations establish parts of it. A complete primitive derivation of the displayed sentence is still missing.
+\vfill
+{\small\sffamily\color{muted}28 December 2026\qquad Companion to the free-relation LK experiments}
+\sect{1}{The last step comes first}
+Take $X=4n+2^{2^{2048}}$ and $H=1+\lfloor\logb X\rfloor$. The padding term can be written with 2,048 squarings starting at 2, reusing each previous term. Its purpose is only to make the fixed numerical estimates uniform. Take the least power of four $q\ge H$, so $q<4H$. Write
+\[
+ \ell=\logb q,\qquad D=q^6,\qquad
+ A=q^J\ge 4n\quad(J\text{ least}),\qquad \cost=q^{-9}.
+\]
+In particular $1\le J\le q$, $A<4nq$ and $\ell$ is even. All the cubes $[Dq^j]$ have an even number of bits, at most $2H$. We use the high bits first.
+
+\lead{Padding} For $2na+s<A$, $s<2n$ and $t<n$, put
+\[
+      G(2na+s,na+t)\quad\Longleftrightarrow\quad R(s,t).
+\]
+All other pairs are absent. The output is below $A/2+n\le3A/4$. The relation is total on $[A]$. Equal outputs force the same copy number $a$ and the same $t$. A collision would therefore give one in $R$. Regard $[A]$ as the initial part of $[DA]$.
+
+\lead{Two properties of a score} For indicators on a cube write $M(B)$ for a score between zero and one. Put $e=q^{-40}$. We will construct the following tools.
+\row{a}{A point, an initial segment of dyadic length, and the empty set have their usual densities within $e$. A union of $k\le q$ sets has score at most the sum of their scores plus $(k+1)e$.}
+\row{b}{For $B\subseteq[Dq^{j+1}]$, fold the $q$ sections into $[Dq^j]$ using the allowed moves of Section 3. If all resulting images have score at most $t\le 2/D$, then
+\[
+                         qM(B)\le t+\cost. \tag{1}
+\]}
+\lead{The induction} For each aligned target interval $I$ of width $q^j$, project its inverse image under $G$ by \emph{any} sequence of $J-j$ allowed folds. We claim its score is at most
+\[
+                         t_j=D^{-1}+(2j+1)\cost .
+\]
+At $j=0$ the interval is one hole. All the projections are functions, so the set is empty or a point. For a parent split the interval into $q$ children. Project each child's inverse image by the current sequence. Every further fold has score at most $t_j$ by induction. Since $t_j\le 2/D$, (1) bounds each current child by $(t_j+\cost)/q$. Take the union and use $(q+1)e\le\cost$. This gives $t_{j+1}$.
+
+At the root just $3q/4$ children cover the entire source. Its score is at least $1/D-e$. Applying (1) to those children gives
+\[
+       1/D-e\le \tfrac34(1/D+2J\cost)+(q+1)e,
+\]
+which contradicts $J\le q$ and $q\ge 65536$. This argument allows overlapping preimages. Only the upper bound for a union was used.
+
+\panel{The gain occurs at the root. The full source occupies $1/D$ of its padded cube. Each of the $3q/4$ pieces is charged about $1/(qD)$, leaving a gap of nearly $1/(4D)$ for errors.}
+
+\sect{2}{What can replace counting?}
+Consider any fixed bounded test $f$ of $N\le2H$ bits, with parameters. For now suppose that a bounded formula assigns a number $f_j$ to each prefix of length $j$. For an indicator all values belong to $[0,1]$. At a leaf the value is exactly $f$, and
+\[
+ \left| f_j(\sigma)-\tfrac12\big(f_{j+1}(\sigma0)+f_{j+1}(\sigma1)\big)\right|
+                    \le\theta,\qquad \theta=q^{-42}.                    \tag{2}
+\]
+Write $M(f)=f_0(\varnothing)$. Regard $f_j$ also as a function on complete inputs, ignoring the last $N-j$ bits. Expressions such as $M(f_jg_j)$ use a tree for the indicated test. We may choose different trees for different tests. Only (2), the range and the leaf identities enter the comparisons below.
+
+We also need tests in $[-1,1]$ on rational grids of a common denominator polynomial in $H$. For $f=k/B\in[0,1]$, take the average of the $B$ indicators $i<k$ for $i\in[B]$. For signed tests subtract the two corresponding averages for positive and negative parts. The construction in Sections 5--9 gives indicator error $q^{-44}$, leaving room for the factor two. All such averages over polynomially many indices are exact short sums. The node values again lie on a grid with a short denominator.
+
+\parthead{Four useful calculations}
+\lead{Linear inequalities} An inequality at every leaf of the form $\sum a_i f^i\le b$ gives the same inequality at the roots up to $e\sum|a_i|$, since $N\theta\le e$. Indeed, at height $h$ the error is at most $h\theta\sum|a_i|$ by induction from the leaves. Coefficients and the constant are fixed during that comparison. This works also for a uniform short family of trees. It proves the union estimate. Dyadic prefixes have explicit exact trees, obtained by returning zero on a disagreement and otherwise $2^{-k}$ when $k$ required bits remain. The same comparison proves the first assertion of Section 1. Large dyadic denominators occur only on this explicit side of the comparison. They can be cleared by one power of two with at most $N+1$ bits.
+
+\lead{Fixed translations} XOR by a fixed mask permutes child pairs. The translated tree has the same root. If $f$ changes sign under the translation, add the two trees and compare with zero to get $|M(f)|\le e$.
+
+\lead{Controlled bit flips} Suppose $T$ flips a chosen bit according to the other bits. On each pair differing in this bit, $T$ merely permutes the pair. Add the trees for $f$ and for its fixed bit flip, and do the same for $f\circ T$. The leaf sums agree, so the two roots differ by at most $2e$ after division by two.
+
+\lead{Conditioning} If $W$ depends on the first $j$ bits and $|W|\le1$, then
+\[
+                     |M(fW)-M(f_jW)|\le5e.                         \tag{3}
+\]
+At each $j$-prefix compare the first subtree with $W$ times the subtree of $f$. This costs $2e$. The second subtree has constant leaves and costs $e$. Propagating the difference to the root costs a further $2e$. These computations avoid a sum over all prefixes.
+
+\lead{Scope} Each test here is a fixed bounded formula with numerical parameters. Whenever two trees give the same leaves, the linear comparison bounds their root difference by $2e$. No quantification over functions or sets is needed.
+
+\sect{3}{Fold by moving in two directions}
+We use the binary field $\K$ of size $p=2^v$, where $v$ is the least power of two at least $120\ell$. Thus $q^{120}\le p<q^{240}$. View the remaining $N=2r$ bits after discarding a section label as two rows $X,Y$. Read the high bits first, alternating $Y,X$. In each row group the bits from the low end into blocks of $v$ and interpret them as coefficients of a polynomial in $Z$ over $\K$. The leading block can be partial. Keep only the visible $r$ bits in the formulas
+\[
+ \sh_{a,b}(X,Y)=(X+aZY+b,Y),\qquad
+ \thh_{a,b}(X,Y)=(X,Y+aZX+b).
+\]
+Each map is an involution. Within one family composition adds the parameters. Each move consists of at most $r$ controlled bit flips, costing $2re$ on scores. The factor $Z$ ensures that bits lost at the high end cannot later influence surviving bits.
+
+Write $Pf=\av_{a,b} f\circ\sh_{a,b}$ and $Qf=\av_{a,b} f\circ\thh_{a,b}$. Here $a,b$ range independently over $\K$. Thus $Pf$ is exactly invariant under $\sh$, and $Qf$ under $\thh$.
+
+\parthead{Why the shift by one block works}
+Say $h\in[-1,1]$ sees a prefix through a particular $X$ bit and changes sign when that bit is flipped. We claim
+\[
+                         M((Ph)^2)\le p^{-1}+3e.                 \tag{4}
+\]
+If the bit is in block zero, toggling its bit in $b$ cancels the average pointwise. Otherwise let the block be $j>0$, and let $d$ be the field element carrying just the chosen bit. Expand the square with independent parameter pairs $(a,b),(a',b')$.
+
+For $a\ne a'$ put $u=d/(a+a')$. Translate the input by adding $u$ to block $j-1$ of $Y$ and $au$ to block $j$ of $X$, truncating the latter as needed. The changed $Y$ bits lie beyond the prefix. In the first image the two changes to $X$ cancel. In the second image the change is $(a+a')u=d$. Exactly one factor in
+\[
+                         h(\sh_{a,b}z)\,h(\sh_{a',b'}z)
+\]
+changes sign. This is a fixed XOR translation, so the score of the product has magnitude at most $e$. Equal slopes occur with fraction $1/p$ and contribute at most one. Comparing the short expansion with the square costs $2e$, proving (4). A reveal in $Y$ uses $Q$ by the same calculation with the two rows exchanged.
+
+\panel{\lead{The fold} Split off the first $\ell$ high bits as a section $c<q$. Identify the sections with distinct elements of $\K$. For one common label $(a,b,d,f,h,k)\in\K^6$, move section $c$ by
+\[
+                \sh_{ca,cb}\circ\thh_{cd+f,ch+k}.
+\]
+The fold returns the moved point and forgets the section. A label costs $6v=O(\ell)$ bits.}
+
+Why both shears? If two sections occupy the same narrow range of $Y$ values and all $X$ values, the first shear leaves them on top of each other. The second move allows the overlap estimate to respond to reveals in either row.
+
+\sect{4}{Paying for overlaps}
+First compare $U=PQf$ and $V=Qg$ for indicators $f,g$. Set $C_j=M(U_jV_j)$. At the next $X$ bit let $z'$ be $z$ with this bit flipped and put
+\[
+                 h(z)=\tfrac12(V_{j+1}(z)-V_{j+1}(z')).
+\]
+This is exactly odd and differs from $V_{j+1}-V_j$ by at most $\theta$. Use (3) at $j+1$ and $j$, then the linear comparison. This puts $C_{j+1}-C_j$ within $13e+\theta$ of $M(Uh)$. Invariance of $U$ puts the latter within $(2r+2)e$ of $M(UPh)$, by averaging over the first shear. Put $L=q^{16}$. The inequalities
+\[
+                \pm2L\, UPh\le 1+L^2(Ph)^2
+\]
+and (4) give $|M(UPh)|\le L^{-1}+(2L+1)e$, using $L^2\le p$. At the next $Y$ bit use the odd difference of $U_{j+1}$ against $V$. At $j=0$ the product is constant up to the tree error. At $j=N$ take the tree for $UV$. Bounded induction therefore gives
+\[
+ |M(UV)-M(U)M(V)|\le N/L+[N(2r+2L+17)+1]e.
+\]
+For different sections $c,m$, their moved indicators are evaluated at $\thh_c\sh_c z$ and $\thh_m\sh_m z$, using the parameters from Section 3. Change variables by $\sh_m$ at cost $2re$. Now $\sh_c\sh_m$ has uniform parameters $((c+m)a,(c+m)b)$. The two pairs of $\thh$ parameters are independent and uniform, because the two affine evaluations determine the slope and intercept. They are independent of this first pair. Thus the average of the changed products is $UV$ pointwise. Passing this short average through the trees costs $2e$. Moving the two means back costs at most $3(2r+2)e$. Consequently the label average of the intersection scores is at most
+\[
+                    M(f)M(g)+q^{-13},                            \tag{5}
+\]
+since $N\le q^2$ and $e=q^{-40}$.
+
+\parthead{The price of one fold}
+Let $p_c$ denote the score of section $c$ before moving it. Each moved section lies inside the folded union, so $p_c\le t+(4r+2)e\le 3/D$ under the hypothesis of (1). Pointwise, the sum of the moved indicators is bounded by the union indicator plus the sum of the ordered distinct-pair intersections. Compare roots, average over the labels, and use (5). Moving all the sections costs $4rqe$. Comparing the top $\ell$ tree levels with the average of the section roots, and their subtrees with the chosen section trees, costs $2qe$ after scaling. Thus
+\[
+ qM(B)\le t+q^2(9/D^2+q^{-13})+(4rq+1+3q+q^2)e\le t+q^{-9}.
+\]
+This proves (1). For arbitrary $t$ one can retain $t+(4r+2)e$ in place of $3/D$ to get the useful sharper form
+\[
+ qM(B)\le t+q^2(t+\cost)^2+\cost/2.
+\]
+Indeed $(4r+2)e\le\cost$ and the remaining errors are at most $q^{-11}+(4rq+1+3q+q^2)e<\cost/2$. This is the form used in the digital scalar argument.
+
+\sect{5}{One coordinate can identify a polynomial}
+To construct (2), we need two ways to find a string outside a family of descriptions. The first is for short strings that can be stored in full. The second, in Section 8, will work for a much longer message one entry at a time. Both use the following calculation.
+
+Fix a nonzero binary coordinate functional $\lambda$ on $\K$, for instance the low bit. For a polynomial $P$ of degree at most $d$, form its sign table
+\[
+             h_P(x,u)=(-1)^{\lambda(uP(x))},\qquad (x,u)\in T\times\K,
+\]
+where $T$ is either $\K$ or $\K\setminus\{0\}$. Inner products in this section are exact averages over the displayed coordinates. If $P\ne Q$, then
+\[
+                         \langle h_P,h_Q\rangle\le d/|T|.       \tag{6}
+\]
+Indeed, at every $x$ with unequal values, translating $u$ by $a/(P(x)+Q(x))$ for any $a$ with $\lambda(a)=1$ reverses the sign. At most $d$ values of $x$ remain, by the root bound.
+
+\lead{Isolation lemma} Let $g$ be a table with entries in $[-1,1]$. Call $P$ good if
+$\langle g,h_P\rangle\ge\eta>0$. Fix a good $P$. Suppose there are $m>0$ coordinates $z$ in a specified set of field elements where some other good polynomial has value $P(z)$. Then
+\[
+                         \eta^2\le d/m+d/|T|.                      \tag{7}
+\]
+The coordinates can include elements outside $T$. Choose at each such $z$ the least competing polynomial $Q_z$ by bounded search. Each particular one occurs at most $d$ times. Average the $h_{Q_z}$ over these $m$ positions to make $V$. Cauchy's inequality gives
+\[
+ \eta^2\le\langle g,V\rangle^2\le\langle V,V\rangle
+    =\av_{z,z'}\langle h_{Q_z},h_{Q_{z'}}\rangle\le d/m+d/|T|.
+\]
+For the last inequality, fix $z$ and use the repetition bound for equal polynomials and (6) for the other positions. Cauchy's inequality here is just a sum of squares. A restriction to the $m$ coordinates uses an indicator, with the denominator cleared.
+
+\panel{If $T=\K$ and $2d<p\eta^2$, every good polynomial has a coordinate at which its value singles it out among all good polynomials. The proof never counts the good polynomials. It counts only coordinates and pairs of coordinates.}
+
+\lead{A small pigeonhole argument} For $b\ge1$ with $(b+3)^2\le H-1$, a bounded assignment of $b$-bit descriptions to every $(b+1)$-bit string cannot be one-to-one. Otherwise invert on the image and use a default value elsewhere. The resulting map sends a state of $b$ bits onto every pair consisting of a bit and a next state. This is a way of printing a desired bit and then continuing from a prescribed state. The next section explains how this leads to a diagonal contradiction.
+
+\sect{6}{A single list of translations}
+\lead{Finishing the small argument} If the inverse in Section 5 were onto all bit--state pairs, run it forward repeatedly. A state can then print any prescribed $2b$ bits by backward construction. Split that output into two successor states. A binary tree of depth $b$ with this branching rule can realize any given bounded rule $g$ on the $b$-bit paths, by induction upwards from the leaves. Take $g(x)$ to be the successor modulo $2^b$ of the leaf reached from state $x$ on path $x$. Apply the representation to its own root. This is impossible. The $2b$-step records here may take twice $H$ bits, which fit by a fixed power of $X$. Section 8 gives the same tree induction in detail.
+
+\parthead{Choosing a sign against many tests}
+Let $t\le H^{2/5}$, $b=t+2v+1$ and $\eta=q^{-50}$. Thus $(b+3)^2<H-1$ and $2b<p\eta^2$. Given bounded tables $g_y$ on $\K^2$ with entries in $\{-1,0,1\}$, indexed by $t$-bit words $y$, we can choose a binary-coefficient polynomial $P$ of degree at most $b$ such that
+\[
+                     |\langle g_y,h_P\rangle|<\eta\quad\text{for all }y. \tag{8}
+\]
+If every $(b+1)$-bit coefficient string violated this, give it the least advice consisting of $y$, a sign, an isolating position $z$ and the value $P(z)$ for the signed test. Section 5 guarantees such advice, and unique identification makes the assignment one-to-one. Its length is $b$ bits. This contradicts the small argument.
+
+\parthead{Flattening all translates of one test}
+For a test $F$ of $t$ bits, begin with a list $S_0(x,u)=0^t$ indexed by $\K^2$. Let $A_j(y)=\av_{x,u}F(y\xor S_j(x,u))$. At stage $j<t$ apply (8) to
+\[
+     g_y(x,u)=F(y\xor S_j(x,u))-F(y\xor S_j(x,u)\xor e_j),
+\]
+where $e_j$ toggles bit $j$. Set bit $j$ of $S_{j+1}(x,u)$ to $\lambda(uP_j(x))$, leaving the other bits unchanged. Direct expansion gives
+\[
+       2A_{j+1}(y)-A_j(y)-A_j(y\xor e_j)=\langle g_y,h_{P_j}\rangle .
+\]
+For inputs differing only in the first $j$ bits, the scores $A_j$ differ by at most $j\eta$. For the step match the two old pairs by their $j$th bit. The half-sums differ by at most $j\eta$ and the new errors together cost at most $\eta$. At the end every translate is within $t\eta\le q^{-49}$ of the score at zero.
+
+Only $t(b+1)$ coefficient bits are stored. A requested entry is reconstructed by evaluation. Bounded induction appends one polynomial at a time. Use the least successful full description and call the score at zero $s(F)$. Each test can have its own list.
+
+\panel{The test itself can be arbitrarily complicated. During one choice of $P_j$ all lower bits of all shifts are fixed already, so $g_y$ never calls the new polynomial. This order of choice is essential.}
+
+\sect{7}{From three tests to a predictor}
+\lead{A comparison of three scores} Suppose $F,G_0,G_1$ are tests of the same $t$ bits. Use their three lists $S,T,U$ from Section 6. Fix $w$ distinct positions. Let $m(a)$ place the arbitrary $w$ bits $a$ in those positions, zero elsewhere. Evaluate all three tests at
+\[
+               S_i\xor T_j\xor U_k\xor m(a).
+\]
+Average over $i,j,k,a$. In the first term do the $i$ average first, in the second do $j$ first, and in the third do $k$ first. The resulting average of $F-(G_0+G_1)/2$ is within $2q^{-49}$ of $s(F)-(s(G_0)+s(G_1))/2$. Consequently, if the latter has magnitude greater than $q^{-44}$, there is a fixing of all outside bits for which the average over the $w$ positions has magnitude greater than $q^{-44}/2$. For $w=4v$ the joint table has $p^{10}$ columns. These are all short sums.
+
+\parthead{A small family of integer quadratics}
+We will use $N\le2H$ sets of $w=4v$ seed positions. Let $B$ be the least integer with $B^3\ge2H$. Write the output index $i$ in base $B$ as $(a_i,b_i,c_i)$. Its positions are the graph
+\[
+        (x,a_i+b_i x+c_i x^2),\quad 0\le x<w,
+        \qquad \text{in }[w]\times[Bw^2].
+\]
+Indeed $1+x+x^2\le (1+x)^2$. Two distinct rows share at most two positions. If there are three agreements $x<y<z$, the two secants from $x$ have equal slopes in both rows. Cancelling $z-y$ gives identical quadratic coefficients, and then the linear and constant coefficients agree. The seed length $t=B w^3$ is at most $H^{2/5}$.
+
+\parthead{The failed tree identity}
+Let $h$ be a sign function of $4v$ bits to be constructed. A seed generates output bit $i$ by applying $h$ to the restriction to row $i$, with $+1$ meaning zero. At a tree node with $j$ revealed bits, put the fixed prefix there and generate the other $N-j$ bits \emph{in reverse reveal order}, starting with row zero. Use $s$ of that seed test as the node value. Leaves are exact.
+
+If (2) fails even at the tighter tolerance $q^{-44}$, use the three-score comparison on this node and its two children. Vary the row of the newest generated bit. Every earlier output sees at most two variable positions and can be recorded by four truth values. Given these tables, the prefix and the index, query the original test with the new bit set to zero and one to get $A_0,A_1$. The parent minus the child mean at this input is $h(A_0-A_1)/2$. For one overall sign we get a predictor $g=\pm(A_0-A_1)$ with
+\[
+                              \av g h> q^{-44}.                   \tag{9}
+\]
+The evaluator needs no call to $h$ once the tables have been supplied.
+
+\lead{Example} With three unrevealed outputs the suffix is $(h_2,h_1,h_0)$. Revealing the next bit replaces $h_2$ by a constant and leaves rows 1 and 0 in place. Varying the seed positions of row 2 changes each of those two remaining outputs through a table of at most four entries.
+
+\sect{8}{An entry that cannot be changed}
+Now we need a message that defeats every predictor with a short description. Start with a general fact. Let $b\ge1$ be $O(H)$, let $D_0=2^b$, and let $E(c,i)<D_0$ be a fixed total bounded function for $c<D_0$ and $0\le i\le b$. Think of $c$ as a description of a row of $b+1$ words. The function provides one word at a time.
+
+\panel{\lead{Missed update} There are $c,i,w$ for which changing just $E(c,i)$ to $w$ produces a row that no description gives. This holds even when a whole row might occupy order $H^2$ bits.}
+
+Suppose instead that every one-word change can be made. We derive a contradiction in two steps.
+
+\parthead{The rows can record computations}
+From a state $u$ on reading a bit $s$ move to $E(u,s)$. For a path $\sigma$ of length $j\le b$ the final state $T_j(u,\sigma)$ has a witness $c$ satisfying
+\[
+        E(c,0)=u,\qquad E(c,t+1)=E(E(c,t),\sigma_t)\quad(t<j).
+\]
+Set the initial entry first, then change the next unused entry at each step. This is bounded induction on the number of entries filled, retaining only the current description. Any two witnesses agree at all filled positions by induction on the position. Hence the final state is well-defined. Comparing two computations one position apart shows
+\[
+                  T_{j+1}(u,s\sigma)=T_j(E(u,s),\sigma).
+\]
+This only uses agreement of entries. It imposes no closure condition on shifted transcripts.
+
+\parthead{The rows can represent a binary tree}
+Any two states $u_0,u_1$ can be the two immediate successors of some state. Apply the update hypothesis at positions zero and one. For any one bounded rule $g$ on the $b$-bit paths, prove by induction on $j$ that
+\[
+   \forall \pi\in\{0,1\}^{b-j}\ \exists u<D_0
+   \forall \sigma\in\{0,1\}^{j}\qquad T_j(u,\sigma)=g(\pi\sigma).
+\]
+At zero take $g(\pi)$. At the next step pair the two states obtained for $\pi0,\pi1$. One state suffices as the witness at each prefix.
+
+Finally use $g(x)=(T_b(x,x)+1)\bmod D_0$. At $j=b$, apply the assertion to its representing state $u$ on path $u$. This contradicts $D_0\ge2$.
+
+\lead{Order of construction} Fix the decoder $E$ before selecting the least missed triple. The edited row is then a bounded formula for an implicit message. If a predictor could supply the entire row through $E$, that would contradict the choice of triple. We explain next how to arrange this without any reference to the edited row in the decoder.
+
+\sect{9}{Recovering the entire message}
+Set $b=32H$. For any proposed message of $b(b+1)$ bits, put its bits on a grid of side $s=\lceil H^{3/4}\rceil$ in $\K^3$, with zeros at unused points. We have $s^3\ge b(b+1)$. Interpolate to a polynomial $F$ of individual degrees below $s$. Define
+\[
+                h(x,u)=(-1)^{\lambda(uF(x))},\quad x\in\K^3,\ u\in\K .
+\]
+These are the $4v$ inputs from Section 7. Suppose a predictor $g$ satisfies (9). Let $\delta=q^{-44}/4$ and $d=6(s-1)$.
+
+\lead{One request} Besides the predictor, the advice will give $z,B'\in\K^3$ and $F(z)$. For a requested grid point $y$, form the curve
+\[
+               C(t)=y+tA'+t^2B',\qquad A'=z-y-B' .
+\]
+We have $C(0)=y$ and $C(1)=z$. Search for a unique polynomial $P$ of degree at most $d$ with $P(1)=F(z)$ and
+\[
+    \av_{t\ne0,\,u\in\K} g(C(t),u)(-1)^{\lambda(uP(t))}\ \ge\ \delta.     \tag{10}
+\]
+Return $P(0)$ when it is a bit. Use zero on any failure, including ambiguity. The true restriction $P=F\circ C$ has degree at most $d$.
+
+\lead{The true restriction scores well} For fixed $y$ and independent uniform $A',B'$, at two distinct nonzero arguments $t,r$ the curve values are independent and uniform. The determinant is $tr(r-t)\ne0$. At each $t$ first average over $u$. These values are in $[-1,1]$ with common mean greater than $4\delta$. Expanding the squared deviation of their average gives at most $1/(p-1)$, since the off-diagonal terms vanish. The fraction failing (10) is at most $1/((p-1)\delta^2)$.
+
+\lead{The anchor separates} On a fixed curve where the true restriction qualifies, (7) bounds the number of nonzero coordinates with a competing high scorer by $2d/\delta^2$. Scaling $t$ by any nonzero $r$ preserves (10), permutes the candidate polynomials, and sends $(A',B')$ bijectively to $(rA',r^2B')$. Thus the fraction of curves with a competitor at one and a qualifying true restriction is at most $2d/((p-1)\delta^2)$.
+
+Changing variables to $(z,B')$ is bijective for every $y$. The total discarded fraction over $b(b+1)$ requests is at most
+\[
+             \frac{b(b+1)(1+2d)}{(p-1)\delta^2}<1
+\]
+since $p\ge q^{120}$ and $\delta^{-2}=16q^{88}$. So \emph{the same} anchor data recover every bit. The advice fits in $b$ bits, since the tables cost at most $4N$, the prefix at most $N$, and the index, sign and seven field elements cost $O(\log H)$.
+
+Define $E$ to perform this search from advice and assemble a requested word. It calls the original test. Choose the missed edit of Section 8 for this $E$, use its bits as the message and form the generator. A failed tree identity would recover the edited row. This contradiction proves (2).
+
+\sect{10}{Why the calculations are bounded}
+We give the coding details relevant to the modifications. The only assumed arithmetic background is the usual bounded graph of binary powers and its initial-segment laws in $I\Delta_0$ [1,2]. Every occurrence of a power with a variable exponent has an available term bound. A fixed multiple of $H$ bits fits under a fixed power of $2X$. Small integer roots use bounded search with fixed-degree comparisons.
+
+\lead{Short computations} A deterministic transition on $O(H^\beta)$ bits, $\beta<1$, can be iterated a fixed polynomial number of times in $H$. Record $m=\lfloor H^{(1-\beta)/2}\rfloor$ successive states, then $m$ boundary states of blocks of $m$ steps, and so on for a fixed number of levels. The last block can be shorter. Bounded induction constructs one record at each level, and the previous formula checks adjacent entries. This gives existence, uniqueness and the step equation. Short sums in this proof have small summands, and rational comparisons use cleared denominators. Reordering two short sums follows by the recurrence and induction.
+
+\lead{Field arithmetic} Start in $\mathbb F_2$ with $c=1$ outside the image of $a^2+a$. At size $q_0$ adjoin $T$ with $T^2=T+c$. For $a+bT\ne0$ the norm $a(a+b)+cb^2$ cannot vanish, by the choice of $c$. The coefficient of $T$ in $(a+bT)^2+(a+bT)$ is $b^2+b$, so $cT$ is missed in the new field. In the concatenated basis this is always the top bit. For a multiplication at twice the width, verify claims for $aa',ab',ba',bb'$ and $c(bb')$ at the smaller width. Each width-$v$ claim needs at most $v^3$ records by $1+5(v/2)^3\le v^3$. All records fit in $O(v^4)$ bits. Bounded induction on the widths proves existence and the field laws, with inverse given by conjugate divided by norm.
+
+\lead{Interpolation} Use the Lagrange basis $L_i(T)=\prod_{j\ne i}(T-j)/(i-j)$ on the first $s$ field elements. The product of the three basis values, multiplied by the requested message bit and summed over the grid, evaluates $F$. For $F\circ C$, do the same arithmetic on coefficient vectors of degree at most $6(s-1)$. They take $O(sv)$ bits, below $H^{7/8}$ on our scale. There is no record of the full trivariate polynomial. For a coded univariate polynomial the root bound follows by peeling off $T-a$ at a root. Synthetic division computes each quotient coefficient by a short recurrence. Bounded induction constructs the coefficient word and verifies the identity and the decrease of degree.
+
+\lead{Uniformity} A least successful word, list or edited triple is selected by a bounded formula. A parameter such as the interval or a row label can remain free during this selection. The decoder for that test is fixed before the choice. Threshold tests on its values are formed at a later stage. There are finitely many such stages. The induction on target levels uses one formula for all intervals, labels and levels. Its quantifiers range over codes of length $O(H)$.
+
+\lead{Numerical checks} Put $u=\logb H\ge2048$. Then $\ell\le u+2$, $4v<960(u+2)$ and $B\le3H^{1/3}$ in Section 7. The seed length has
+\[
+   \logb(B(4v)^3)\le u/3+2+3\logb(960(u+2))<2u/5.
+\]
+The slack increases with $u$. In particular $b=t+2v+1\le2H^{2/5}$ in Section 6, so both $(b+3)^2$ and $t(b+1)$ are below $H-1$. The table length $p^{10}$ is below $q^{2400}$. These logarithmic comparisons can equivalently be made on dyadic blocks by integer inequalities.
+
+\sect{11}{Keeping the whole sequence of folds}
+A sequence of $J$ full vertices might take far too much space. We must check directly that membership in the projected sets of Section 1 has a bounded definition. This is the last coding issue in the mathematical argument.
+
+\lead{What fits} Since $J\ell=\logb A\le H+\ell$, all $J$ labels, each of $6v$ bits, fit in $O(H)$ bits. So do the section choices. Guess those choices. With a fixed section sequence, apply each pair of shears to untruncated polynomials over $\K$, starting with the two rows of the source point. Keep leading zeros in the partial block when first embedding the point.
+
+If the starting row has $r_0$ bits, the pair after $i$ moves has degrees below
+\[
+                      m_i=\lceil r_0/v\rceil+2i .
+\]
+A candidate pair at that step uses at most $2r_0+2v+4Jv=O(H)$ bits, since $v<240\ell$ and $J\ell\le H+\ell$. The ceiling matters when the initial block is partial. Reducing the pair to its current bit length gives the correct visible rows. Addition respects this reduction. A discarded bit in a partial coefficient can be multiplied by a slope only after a shift to the next whole block, which is already invisible. The affine constant is reduced in the same way.
+
+\lead{How to recognize an intermediate pair} For every $t\in\K$, evaluate the initial polynomials at $t$ and follow the same updates with $Z$ replaced by $t$. This takes two field elements of state and a step index. The formulas of Section 10 give the result at any time $i$. Accept a candidate pair if it has the stated degree bounds and agrees with these evaluations at every field element. Since $m_i<p$, uniqueness follows from the root bound. Existence follows by bounded induction on $i$, extending one correct pair by an ordinary coefficient update. Only one pair is needed as witness for that induction.
+
+\lead{Checking the discarded bits} At each step compare the guessed section with the top $\ell/2$ bits of each visible row immediately before the move. A correct prefix of choices extends by exactly the section read from the unique pair. Bounded induction gives a unique correct sequence. To test membership in a projected inverse image, quantify over a source point, an incident target in the interval, and such a section sequence. Check its final visible point against the requested output.
+
+\lead{Long coefficient words} In the root-bound argument here the candidate pair can have $O(H)$ bits, beyond the small-state convention in Section 10. For a known root, each requested quotient coefficient can still be computed with one field accumulator by descending through the given coefficients. Induction appends the quotient coefficients to one word of the original size. The identity can be checked coefficient by coefficient. A second bounded induction on the degree gives the root bound. Neither induction records all the intermediate polynomials.
+
+\panel{\lead{Conclusion of the draft} This supplies the bounded family for the induction in Section 1. The proof uses a single application of the long-message construction. It needs no exact sum over a long seed and no iteration of a mixing walk. The claim here concerns doubling for the original free relation. It does not by itself give the stronger near-equality versions of counting in [1].}
+
+\sect{12}{The two ends of the digital proof}
+The proof above is a mathematical draft. A primitive certificate is a sequence of one-sided LK inferences in arithmetic with equality, bounded induction and the symbol $R$. Formula sharing, cuts and reuse of earlier sequents are permitted. Every replay checks its own closed conclusion. The following certificates are separate results.
+
+\parthead{The last induction}
+The 4,245-inference \texttt{padding.lk} proves the transfer between the two relations in Section 1. The 30,952-inference \texttt{quarters.lk} also proves the final scalar induction. It consumes three hypotheses on a score table. Here is how they correspond to the mathematical proof.
+
+Take $A=4h$, so $n\le h$. Index the levels of the table by $0,\ldots,J-1$. Use an integer $E$ divisible by $p^2$, put $B=q^9 E$ and $L=q^3E$. The score at every projected interval has an integer numerator over $B$, since the root of an indicator uses a list of length $p^2$. The claim at level $j$ is that the numerator is at most $L+(2j+1)E$.
+
+\row{1}{At zero each numerator is at most $L+E$, or the padded relation already has a collision.}
+\row{2}{For a parent score $w/B$, select the child of greatest current score and call its score $z/(qB)$. Select its best further fold, of score $a/B$. Both maximizations are bounded. The union estimate gives $w\le z+E$. The last estimate of Section 4 gives
+\[
+              2Bz\le 2Ba+2q^2(a+E)^2+BE .
+\]}
+\row{3}{If the padded relation is total, use the same choice among the $3q/4$ active children at the root. The full source score and the union estimate give $4L\le3z+8E$.}
+
+The certificate derives a collision in the original relation under these hypotheses. Producing the table with those properties by the shear and tree arguments remains a formalization task.
+
+\parthead{The diagonal and the seed positions}
+The original project's \texttt{diagonal.py} and \texttt{message.py} yield the missed update and the canonical edited message in 13,547 and 21,144 primitive inferences. Their positions are $1,2,4,\ldots,2^b$. The obstruction already holds if one asks only to retain the earlier positions. The 27,750-inference \texttt{quadratics.lk} proves the position bound and the three-agreements implication in Section 7 without induction.
+
+\parthead{Local estimates suffice}
+The 44,722-inference \texttt{folds.lk} goes further. It replaces the price and the choice of a largest child by comparisons between successive partial unions. Its five bounded inductions include the arithmetic for padding. The next page describes its precise hypotheses. Neither of the conditional proofs needs an extra rule for summation.
+
+\sect{13}{Add one strip at a time}
+The following is another way to organize Section 4. Write $M$ for the score, with all scalar numerators over $B$. Here choose $E$ divisible by $p^6$, to allow for averages over labels after multiplying by $2B^2$. The new proof uses local comparisons with slack
+\[
+                    \lambda=q^6E^2=2B^2/(2q^{12}).
+\]
+Fix one current child with score $z/(qB)$. Let $a/B$ be the best score of a further fold. For the first $c$ sections let $V_c$ denote their union in the current cube, and let $U_{c,s}$ be the union of their moved images under fold label $s$. Define
+\[
+        X_c=2qB^2M(V_c),\qquad Y_c=2B^2\av_s M(U_{c,s}).
+\]
+The endpoint conditions are $X_0\le Y_0$ and $2Bz+Y_q\le X_q+2Ba$.
+
+\lead{The new strip} Let $H'$ be its unmoved numerator. Put $Z_d$ equal to $2B^2$ times the label average of its moved intersection score with $U_{d,s}$, for $0\le d\le c$. The two local comparisons are
+\[
+ X_{c+1}\le X_c+2BH'+\lambda,\qquad
+ Y_c+2BH'\le Y_{c+1}+Z_c+\lambda .
+\]
+The first uses the fixed section prefix. The second uses the union identity and invariance up to error. Start with $Z_0=0$. Each additional intersection is charged by
+\[
+                  Z_{d+1}\le Z_d+2UV+\lambda,\qquad U,V\le a+E .
+\]
+Here $U,V$ are the two unmoved section numerators. This is where (5) enters. Its error $q^{-13}$ and the comparison errors are covered by $\lambda/(2B^2)$.
+
+\lead{What is checked} Induct first on $d$ and then on $c$. The resulting bound is
+\[
+       X_c\le Y_c+c\big(q(2(a+E)^2+\lambda)+2\lambda\big).
+\]
+Since $q(q+2)\lambda\le BE$, the price on the previous page follows. Under the level bound it gives $z\le a+E$.
+
+For a cover of consecutive children, let $b_k$ be the numerator of the union of the first $k$ current children. Start at zero. Require $q b_{k+1}\le q b_k+z+E$ for the added child. Induction gives
+\[
+                   q b_k\le k\big(L+(2j+3)E\big).
+\]
+Putting $k=q$ supplies the next level. At the root $k=3q/4$ together with $L\le b_k+E$ gives the contradiction. The proof checks these inductions directly on tables encoded in the free predicate. Their construction by the score formulas is still needed.
+
+\sect{14}{From a cancelling pair to a collision}
+A further primitive certificate, \texttt{reveals.lk}, derives the intersection increment in Section 13 from local data at each reveal. Its 55,308 inferences include the induction on target levels and the passage back to $R$. We give the intended interpretation so that the residual hypotheses can be assessed.
+
+Take $E=p^{64}$ to make room for the rational denominators. Write $Q=q^2$, $L_*=q^{16}$ and $\Delta=QE^2=B^2/L_*$. For each pair of sections use their unmoved numerators $u,v$. Read $w_i$ as $2B^2 C_i$ from Section 4, padding to $Q$ steps by repetition. The endpoint assumptions are
+\[
+  w_0\le 2uv+\Delta,\qquad Z_{d+1}\le Z_d+w_Q+\Delta .
+\]
+These cover the errors for moving the means, changing variables and adding the new pair to the union.
+
+\lead{At one bit} In the $X$ case take $P'=2B^2\max(0,M(UPh))$ and $Z'=2B^2 L_* M((Ph)^2)$. The other row uses the other shear. The three required comparisons are
+\[
+ w_{i+1}\le w_i+P'+\Delta,\quad 2P'\le 3\Delta+Z',\quad
+                   4Z'+Y'\le 3\Delta+X'.
+\]
+The first uses conditioning and invariance. The second uses the elementary square inequality in Section 4. For the third, choose a product $g$ of two odd tests with distinct slopes whose score is greatest. In the expansion of the square in (4), equal slopes have weight $1/p$. Thus its score is at most $M(g)+2/p+2e$. Use $X',Y'$ equal to $8B^2L_*$ times the root scores of the positive and negative parts of $g$. The remaining error is below $3\Delta$. For a low bit where the average vanishes identically use zero for both.
+
+\lead{What the certificate checks} Translate the negative tree by the fixed mask of Section 3. Its leaves agree with the positive tree. For each marked pair $x,y$ of values require two child pairs satisfying
+\[
+            2x\le x_0+x_1+E^2,\qquad y_0+y_1\le2y+E^2.
+\]
+Here $8B^2 L_*\cdot 2\theta\le E^2$. Duplicate the leaves to pad the height to $Q$. From the leaf comparison $x\le y$, induction gives $X'\le Y'+\Delta$. Thus $Z'\le\Delta$, $P'\le2\Delta$ and $w_{i+1}\le w_i+3\Delta$. Another induction gives the desired bound since $(3Q+2)\Delta\le\lambda$.
+
+\parthead{How to handle conditioning}
+The independent \texttt{conditioning.lk} checks a four-term tree comparison in 29,751 inferences. For nonnegative $f,W$ as in (3), take the difference between the two score trees for $fW$ and $f_j W$. Below the cut at depth $j$, add the correction $(f_j-f_k)W$ at depth $k$. It vanishes at the cut and cancels the difference at the leaves. Both $f_j$ and $W$ are fixed on each subtree below the cut, so only one extra local error is incurred per step. Above the cut use zero correction. This gives a bound of $3N\theta$ for these tests.
+
+The construction of the marked pairs and the three local comparisons still has to be realized in the language of arithmetic. The hypotheses here describe the local data that the arithmetic formulas must supply.
+
+\sect{15}{What remains to be checked}
+\lead{One list} The new \texttt{stripes.lk} proves the four-row counting comparison behind Section 7, conditional on pointwise partition identities and the indicated band estimates. The 4,520,767 inferences include the entire short counting graph. Repeating the parent row twice gives the signed expression $2F-G_0-G_1$.
+
+\lead{Real parameters from the old proof} A separate experiment applies the sampler of Section 6 to the first seed in [1]. This uses the original precision and seed length, which are different from those in the draft. The 6,922,109-inference \texttt{anchor\_separate.lk} derives arithmetic parameters and a doubling tape, the matrix isolation inequality, simultaneous error propagation, least-state selection and the three masked trees with a common sibling. Each root satisfies its own unmasked interval graph.
+
+Four local premises remain for each test. They specify initialization, the initial links, the one-bit transition including matrix rows for any excessive gap, and the final pointwise identities. The accompanying \texttt{Anchors.md} gives the proposed realization by translated samples. Composing those derivations and substituting the resulting arithmetic formulas are still necessary.
+
+\lead{Cyclic shifts for intervals} The 30,046-inference \texttt{positions.lk} proves the interval arithmetic for the proposed realization. For a dyadic domain of size $n$, put $D=\gcd(a,n)$ and $d=a/D$ for each positive width $a$. Sample $R_0(l+d(t\bmod D))$. For $2a\le n$, the divisor doubles with the width. The two residues of $t,t+D$ modulo $2D$ are the two lifts of $t\bmod D$. This gives the join pointwise. The proof also chooses the old shifts for a one-bit transition uniformly in every sample column. The state bits and their field evaluations still have to be supplied.
+
+\lead{The six-layer experiment} The earlier unrestricted stream uses 3,087 short and 32 wide summation rules. Exactly 918 short applications have no wide dependency. The strict checker verified their conjunction in 454,420,765 inferences, across six layers. The replay guide reports the separate results for their conjunction and for the extended stream with the original conclusion.
+
+\panel{The earlier 65,464,954-inference prototype proves a general short counter. The target of this project is the unrestricted doubling sentence on the first page. There is still no complete primitive replay of that sentence here.}
+
+\parthead{Sources and context}
+{\small
+\row{[1]}{coharuhi, \emph{The relativized weak pigeonhole principle and unbounded primes}, revision 17, 16 December 2026. Project source \texttt{idelta0-primes-proof.md}, Sections 1, 4--6 and 8--9.}
+\row{[2]}{J. B. Paris, A. J. Wilkie and A. R. Woods, \emph{Provability of the pigeonhole principle and the existence of infinitely many primes}, Journal of Symbolic Logic 53 (1988), 1235--1244.}
+\row{[3]}{N. Nisan and A. Wigderson, \emph{Hardness vs randomness}, Journal of Computer and System Sciences 49 (1994), 149--167.}
+\row{[4]}{M. Sudan, L. Trevisan and S. Vadhan, \emph{Pseudorandom generators without the XOR lemma}, Journal of Computer and System Sciences 62 (2001), 236--266.}
+}
+\end{document}

@@ -502,7 +502,7 @@ def link(title, target, info):
     paragraph(info, face='S', size=9, leading=12.8, color=DIM, gap=6)
 
 
-link('The relativized weak pigeonhole principle and unbounded primes', BASE+'idelta0-primes-proof.pdf',
+link('The relativized weak pigeonhole principle and unbounded primes', BASE+'revision-17/idelta0-primes-proof.pdf',
      'Companion paper, revision 17. See §1.2 for compression, §§2–6 for averaging and §§7–9 for projection.')
 link('Primitive extraction and the limits of replay', BASE+'lk/REPEATED.md',
      'Writer, indexed lookup, standalone arithmetic checks, shorter construction and accounting conventions.')

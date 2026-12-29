@@ -1,6 +1,8 @@
 # Review of the unified proof
 
-Revision 16 uses the expanded-language proof for both arithmetic WPHP schemas and both number-theory applications. Read §§6.4, 9.4 and 10 of the [paper](../idelta0-primes-proof.md) and the [formal statements](STATEMENTS.md). Preserve the definitions in [Target](BoundedPrimes/Target.lean), [PigeonStatements](BoundedPrimes/PigeonStatements.lean) and [Targets](BoundedPrimes/Relativized/Targets.lean).
+29 December 2026. Section references below point to the archived paper. The standalone [primitive checker](../primitive/README.md) replays the full doubling proof. This documentation change leaves the Lean statements and proofs unchanged. The new one-shear argument is separate.
+
+Revision 16 uses the expanded-language proof for both arithmetic WPHP schemas and both number-theory applications. Read §§6.4, 9.4 and 10 of the [paper](../revision-17/idelta0-primes-proof.md) and the [formal statements](STATEMENTS.md). Preserve the definitions in [Target](BoundedPrimes/Target.lean), [PigeonStatements](BoundedPrimes/PigeonStatements.lean) and [Targets](BoundedPrimes/Relativized/Targets.lean).
 
 The [combined record](verification.txt) includes the results from `bash scripts/verify.sh --replay`, `lake --no-build build --wfail`, `lake env lean CI/MainAxioms.lean`, `python3 CI/check_axioms.py` on its output, and `bash scripts/check-certificate.sh` with Nanoda and with Lean. That audit covered 1,556 declarations. The principal CI audit covers 25 declarations and checks the dependency paths. Nanoda accepted the ten exported conclusions and their dependencies, 16,242 declarations in total.
 

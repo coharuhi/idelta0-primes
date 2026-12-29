@@ -1,8 +1,26 @@
-# The relativized weak pigeonhole principle and unbounded primes
+# The weak pigeonhole principle and unbounded primes
 
-**[Read the paper (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [Lean 4 project](lean/) · [Lean statements](lean/STATEMENTS.md) · [Lean verification](lean/verification.txt) · [LK certificates with macros](lk/) · [Exact LK statements](lk/STATEMENTS.md)
+[![Primitive WPHP](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml/badge.svg)](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml)
 
-**Research draft · Revision 17 · 16 December 2026**
+**[One shear per section (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [LaTeX](lk/leanless/OneShear.tex) · [Two numbers for a fold (PDF)](two-numbers.pdf) · [Addendum source](lk/leanless/Label.tex)
+
+**[Replay the full LK proof](primitive/README.md)** · [Verification guide (PDF)](primitive/guide.pdf) · [Exact statement](lk/certs/wphp.goal) · [Lean project](lean/) · [Earlier paper with arithmetic applications](revision-17/idelta0-primes-proof.pdf)
+
+## Doubling with a free relation
+
+Assume every input below $2n$ is related to at least one output below $n$, with $n>0$. Two distinct inputs share an output. The relation $R$ can be many-valued and can occur in bounded induction.
+
+The **December 2026 research draft** gives a simpler mathematical argument. All sections of a fold move in one common direction. In a pairwise overlap, the difference between the two moves is uniform. A second simplification reads a whole row of words from one column of field values. The [addendum](two-numbers.pdf) shortens the labels further.
+
+The **complete digital proof** follows the earlier argument with revised counting constructions. The [strict checker](lk/leanless/orbit/linecheck.cpp) replays 115,472,649 ordinary LK inferences, including 2,948 bounded inductions. A second [set-sequent proof](primitive/set/Calculus.md) uses 42,463,810 inferences. Neither relies on a summation rule. The [workflow](.github/workflows/primitive.yml) checks both streams from a pinned data commit against the published goal, independently of Lean. The large files live on the [certificate branch](https://github.com/coharuhi/idelta0-primes/tree/wphp-certificates/certificates).
+
+The one-shear route has [separate auxiliary proofs](primitive/README.md#what-to-audit). Its complete formalization is open. The [proof size estimate](primitive/SIZE.md) is a projection for that route.
+
+## Earlier paper and formalization
+
+[Revision 17 (PDF)](revision-17/idelta0-primes-proof.pdf) · [Markdown](revision-17/idelta0-primes-proof.md) · [Lean statements](lean/STATEMENTS.md) · [Lean verification](lean/verification.txt) · [Original LK certificates](lk/) · [Exact LK statements](lk/STATEMENTS.md)
+
+Revision 17, dated 16 December 2026, covers the quantitative theorem and the applications to primes and four squares. Section references below refer to that paper.
 
 **[LK extraction report (PDF)](proof-extraction.pdf)** · 17 December 2026. The [report source](scripts/build-extraction.py) includes the dependency diagram. Pages 3–4 explain the summation rules and the checks completed so far. Pages 5–6 give inference, induction and cut counts before and after expansion. Pages 7–9 discuss the $T_1^i(\alpha)$ hierarchy and distinguish the [measured formulas](lk/repeated/profile.py) from bounds that require a different definition of a sum.
 
@@ -33,17 +51,17 @@ Interpreting $R$ by any bounded arithmetic formula with parameters validates [ev
 
 The prime-gap argument (§1.2) produces a bounded injection from $9xH$ objects into $8xH$ slots, where $H=\lfloor\log_2 x\rfloor$. The arithmetic bound at precision 9 excludes it. Doubling also suffices by applying the injection to each coordinate of an eight-tuple. The [four-square argument](lean/BoundedPrimes/FourSquares/) (§9.5) uses precision 6 to rule out a routing from $6p$ inputs into $5p$ slots for an odd prime $p$.
 
-## What is in the proof text?
+## Earlier LK formats
 
-**The full certificates are not pure LK proofs.** The [relativized doubling and arithmetic primes certificates](lk/STATEMENTS.md) use one-sided LK with arithmetic axioms, bounded induction and two summation macros. The text keeps the graph abbreviations `S` and `G` and the derived inferences `sum` and `wide`. The [inference and induction counts](lk/README.md#replay-results) are **before expansion**.
+The original [relativized doubling and arithmetic primes certificates](lk/STATEMENTS.md) use one-sided LK with arithmetic axioms, bounded induction and two summation macros. The text keeps the graph abbreviations `S` and `G` and the derived inferences `sum` and `wide`. The [inference and induction counts](lk/README.md#replay-results) are **before expansion**.
 
 The macros let the proof reuse a bounded prefix-sum construction whose longer version takes $2^{42}$ growth steps. Each inference supplies a conditional theorem for a bounded weight formula. [Lean proves both schemas](lean/BoundedPrimes/LK/Provability.lean) in the two theories. The [LK admissibility argument](lk/admissibility.md) explains how to eliminate them. Lean does not verify the expansion of a certificate or the checker programs.
 
 The [factored certificates](lk/FACTORED.md) include all five underlying proofs and the derivation of the two theorems. Their [verifier](lk/factored_check.py) checks general bounded definitions and substitution without any summation rule. The [LK workflow](.github/workflows/lk.yml) builds and verifies the proofs independently of Lean.
 
-The [primitive expansion and its limits](lk/REPEATED.md) give a third way to inspect the proof. A small program describes the primitive inferences, with an index for looking up a single step of the expanded proof. Two depth-17 arithmetic summations have been replayed one inference at a time. The depth-42 case and the two final proofs have been checked in compressed form. Even with sharing and a [shorter summation range](lk/REPEATED.md#a-shorter-summation-range), the present expansion is much too long for a complete literal replay. The Lean metaproof is independent of these programs.
+The [original expansion](lk/REPEATED.md) contains a depth-42 construction that is impractical to replay literally. The new [primitive derivation of doubling](lk/leanless/orbit/README.md) replaces it. The standalone arithmetic primes conclusion still uses the older formats.
 
-## Reading the proof
+## Reading revision 17
 
 1. **The missed update (§4).** The [update lemma](lean/BoundedPrimes/Relativized/Update.lean) supplies a change that the decoder cannot realize.
 2. **Approximate averages (§§5–6).** Local decoding and two generator passes give [uniform averaging trees](lean/BoundedPrimes/Relativized/Supply.lean). Section 6.4 spells out the substitution order for predicates containing $R$.
@@ -60,17 +78,17 @@ Run `cd lk` followed by `python3 prove.py` to generate and check both proofs off
 
 ## Rebuilding and earlier versions
 
-Run `bash scripts/build-paper.sh` in the repository root with Pandoc 3, pdfLaTeX, Latin Modern and the standard TeX Live LaTeX extras installed. The [Markdown paper](idelta0-primes-proof.md) is the sole source for the PDF. For Lean, see the [build and verification instructions](lean/README.md).
+Run `bash scripts/build-paper.sh` from the repository root with pdfLaTeX, Latin Modern and standard LaTeX extras installed. It builds the main paper, the addendum and the verification guide. Use `python3 scripts/paper-markdown.py` with Pandoc 3 to refresh the GitHub reading copy. The [historical build script](revision-17/build-paper.sh) rebuilds the earlier paper. For Lean, see the [build instructions](lean/README.md).
 
 The [arithmetic development at revision 15](https://github.com/coharuhi/idelta0-primes/tree/407e1e2a7ff02eb3468795e101c63779f3cce069) and the [separate relativized draft](https://github.com/coharuhi/idelta0-primes/blob/d229beb49a72dd037a1f838cb9b1bbb6527f63ca/relativized-wphp.pdf) remain available in the history. The [earlier sieve note](earlier-sieve-note/) records a preliminary approach.
 
 ## How this was produced
 
-The drafts were written by an AI model (OpenAI GPT-6.3 Astra) over a long autonomous session, with review rounds by another AI model (Anthropic's Claude) relayed by the repository owner. The project welcomes independent human review.
+The earlier drafts were written by an AI model (OpenAI GPT-6.3 Astra) over a long autonomous session, with review rounds by another AI model (Anthropic's Claude) relayed by the repository owner. The simplified draft and the new checker work were also developed with AI assistance. The project welcomes independent human review.
 
 ## Selected references
 
-The [full bibliography](idelta0-primes-proof.md#references) includes the mathematical sources and the software used to formalize and check the proof.
+The [full bibliography](revision-17/idelta0-primes-proof.md#references) includes the mathematical sources and the software used to formalize and check the proof.
 
 - J. B. Paris, A. J. Wilkie, A. R. Woods. *Provability of the pigeonhole principle and the existence of infinitely many primes.* JSL 53 (1988).
 - A. Atserias. *Improved bounds on the weak pigeonhole principle and infinitely many primes from weaker axioms.* TCS 295 (2003).

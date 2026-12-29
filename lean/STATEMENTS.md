@@ -59,7 +59,7 @@ The former drops all four witness bounds. Both are individual sentences. The [pr
 
 ## Reading the module links
 
-The [paper](../idelta0-primes-proof.md) and [proof overview](BoundedPrimes/Relativized/) follow one expanded-language argument. The links below use Lean section names, several of which can occur in a single module. The initial arithmetic syntax and short computations also provide separate arithmetic schemas. From the running-sum calculus through the interval induction, the construction is in `Relativized.Proof`. All bounded-definability and induction hypotheses in this construction permit the added predicate. Numerical bounds remain arithmetic terms.
+The [paper](../revision-17/idelta0-primes-proof.md) and [proof overview](BoundedPrimes/Relativized/) follow one expanded-language argument. The links below use Lean section names, several of which can occur in a single module. The initial arithmetic syntax and short computations also provide separate arithmetic schemas. From the running-sum calculus through the interval induction, the construction is in `Relativized.Proof`. All bounded-definability and induction hypotheses in this construction permit the added predicate. Numerical bounds remain arithmetic terms.
 
 ## The update lemma and message
 
@@ -335,4 +335,4 @@ For §1.2 the [prime powers](BoundedPrimes/PrimePowers.lean) are characterized b
 
 ## Audit boundary
 
-See [verification.txt](verification.txt) for the combined build, checks of the public statements, dependency checks and Nanoda output. The ten principal conclusions are listed in [scripts/nanoda.json](scripts/nanoda.json). Section 11 of the [paper](../idelta0-primes-proof.md) concerns propositional proof complexity. This translation and explicit first-order proof extraction are outside the Lean development.
+See [verification.txt](verification.txt) for the combined build, checks of the public statements, dependency checks and Nanoda output. The ten principal conclusions are listed in [scripts/nanoda.json](scripts/nanoda.json). Section 11 of the [paper](../revision-17/idelta0-primes-proof.md) concerns propositional proof complexity. This translation and explicit first-order proof extraction are outside the Lean development.

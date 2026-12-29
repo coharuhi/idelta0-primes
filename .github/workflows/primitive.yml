@@ -1,0 +1,55 @@
+name: Primitive WPHP
+
+on:
+  push:
+    paths:
+      - '.github/workflows/primitive.yml'
+      - 'primitive/**'
+      - 'lk/certs/wphp.goal'
+      - 'lk/leanless/orbit/**'
+  pull_request:
+    paths:
+      - '.github/workflows/primitive.yml'
+      - 'primitive/**'
+      - 'lk/certs/wphp.goal'
+      - 'lk/leanless/orbit/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: primitive-wphp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    name: Full WPHP(R) / ${{ matrix.edition }} LK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [strict, set]
+    steps:
+      - name: Check out the checkers and published goal
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            primitive
+            lk/certs
+            lk/leanless/orbit
+
+      - name: Get the pinned proof data
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: coharuhi/idelta0-primes
+          ref: 61ab6cd3d134a3b0d38594c6ab55f4cc23259be7
+          persist-credentials: false
+          path: data
+          sparse-checkout: certificates/${{ matrix.edition }}
+
+      - name: Check the target, run controls and replay every inference
+        shell: bash
+        run: time bash primitive/check.sh data/certificates "${{ matrix.edition }}"

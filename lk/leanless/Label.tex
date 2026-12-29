@@ -1,0 +1,159 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,microtype}
+\definecolor{ink}{HTML}{14283E}
+\definecolor{accent}{HTML}{076960}
+\definecolor{muted}{HTML}{4B6073}
+\definecolor{tint}{HTML}{ECF5F2}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus 0.6pt minus 0.6pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\raggedbottom
+\newcommand{\sect}[2]{\clearpage{\sffamily\bfseries\color{accent}\large #1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\vspace{2pt}}
+\newcommand{\parthead}[1]{\par\medskip{\sffamily\bfseries\large\color{accent}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\panel}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\I}{I\Delta_0(R)}
+\newcommand{\W}{\mathrm{WPHP}(R)}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\newcommand{\K}{\mathbb K}
+\newcommand{\Lgeom}{\mathbb L}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\err}{\varepsilon}
+\newcommand{\sh}{\mathsf S}
+\newcommand{\thh}{\mathsf T}
+\newcommand{\cost}{\tau}
+\newcommand{\logb}{\log_2}
+\newcommand{\row}[2]{\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\textbf{\color{accent}#1}}#2}
+\begin{document}
+\color{ink}
+{\sffamily\color{accent}\bfseries BOUNDED ARITHMETIC\quad /\quad ADDENDUM TO ONE SHEAR PER SECTION\par}
+\vspace{12pt}
+{\sffamily\bfseries\fontsize{28}{32}\selectfont Two numbers for a fold\par}
+{\sffamily\large\color{muted}Using the density twice and sampling on a cubic curve\par}
+\vspace{8pt}
+The label for a fold has to fit in the long sequence of projections. Here are two independent savings. The first is a small change in the estimates. The second gives a two-parameter formula. Both are arguments on paper. The LK proofs of doubling use the earlier construction.
+
+\panel{\lead{Drop-in changes to Sections 3--5} Keep $D=q^3$, $N\le2q$, $e=q^{-12}$, and the sample field of size $p=q^{32}$. Use a geometry field $L$ of size $P=q^8$ with $k=8\ell$ bits per element. A section $s$ moves by
+\[
+  z\longmapsto z+(1,c)s\big(aZ(Y+cX)+b\big),\qquad z=(X,Y).
+\]
+Either use all triples $c,a,b$ in $L$, or use just $c,a$ and put $b=a^3$. The label then has $24\ell$ or $16\ell$ bits, respectively. Both choices give the same fold inequality (1) with its original constants.}
+
+\parthead{Why the field can be smaller}
+Suppose two section indicators $F,G$ have scores at most $3/D$. Fix the canonical tree of $G$. Choose one simultaneous sample $\nu$ for the calculation. Let $Y_*$ be the value of the tree after revealing a prescribed number of block pairs. Then
+\[
+             \nu Y_*\le M(G)+2e.
+\]
+Indeed, stop the tree at that level and copy the value down all the branches below. This is a valid tree for $Y_*$ with the original root. Compare it with the sample tree, accumulating at most $2e$ error.
+
+The averages $B_c$, $B_\infty$ and $B$ add a uniform displacement on a line, on the vertical line and on the whole current block pair, respectively. Each displacement is a fixed bit translation, even on a partial pair. It costs $2e$ in a comparison of sample means. A whole shear $T_{c,a,b}$ costs $2Ne$. Consequently
+\[
+ \nu(Y_*\circ T),\quad \nu((B_cY_*)\circ T),\quad
+ \nu(B_\infty Y_*),\quad \nu G,\quad \nu U_c\ \le\ 4/D,
+\]
+where $U_c=P_cF$ averages $F\circ T_{c,a,b}$ over both coefficients. This allows either the identity or one shear for $T$. The largest error needed here is $(2N+4)e$. The point is to use the small mean of the revealed test as well as that of the moving indicator.
+
+\sect{1}{The three-parameter estimate}
+Write $h=Y_*-B_cY_*$. For a positive degree block, use the same vectors $h\circ T_{c,a,b}$ and the same cancellation as in Section 4. Unequal slopes have overlap at most $2e$. For equal slopes, each squared norm is at most $8/D$, because
+\[
+          (Y_*-B_cY_*)^2\le Y_*+B_cY_*.
+\]
+The bound on equal-slope overlaps follows from $2xy\le x^2+y^2$. There are $P$ such terms in each row. Thus its positive sum is at most $8P/D+2eP^2$. For the degree zero block, average first over $b$ with $a$ held fixed. This carries out the line average exactly.
+
+\lead{Along the line} The average form of the row sum estimate in the draft and the invariance of $U_c$ give
+\[
+ \big|\nu(U_ch)\big|\le 2Ne+
+       \sqrt{(4/D)\big(8/(PD)+2e\big)}\le 2Ne+6q^{-7}.
+\]
+\lead{Across lines} Put $W_c=B_cY_*-BY_*$. Move the product $(Y_*-BY_*)W_c$ by all translations on the line. Since $W_c$ is unchanged, its translated product averages to $W_c^2$. As in Section 5,
+\[
+ \begin{split}
+ \av_c\nu(W_c^2)
+  &\le P^{-1}\nu\big((Y_*-BY_*)(Y_*-B_\infty Y_*)\big)+2e\\
+  &\le 8/(PD)+2e .
+ \end{split}
+\]
+The second inequality uses $|Y_*-BY_*|\le1$ and the estimates on page 1. Cauchy's inequality gives $|\av_c\nu(U_cW_c)|\le 6q^{-7}$.
+
+\lead{Number of steps} There are $\lceil N/(2k)\rceil\le q/k+1\le q/64$ block pairs, since $\ell\ge512$. The whole-block average of the revealed test differs from the preceding value by at most $2k\theta\le e$. Sum the two estimates and compare the initial and final values as in the draft. This gives
+\[
+ \left|\av_c\nu(U_cG)-M(F)M(G)\right|
+ \le \frac q{64}\big(12q^{-7}+(2N+1)e\big)+(2N+2)e
+ <\tfrac12q^{-6}.                                                    \tag{A}
+\]
+Undoing one of the two section moves and changing menus costs at most $(2N+2)e$ more. Thus the original allowance of $3q^{-6}$ per ordered pair is ample. This completes the simpler variant with three field elements.
+
+\parthead{Why the small means are available}
+The hypothesis of (1) bounds the folded score for every label by $2/D$. In particular use the label with $a=b=0$. Each original section is contained in this folded union. Comparing the indicator trees costs at most $2e$, so every section has score at most $2/D+2e\le3/D$. This works for the cubic labels too.
+
+\sect{2}{A cubic in place of a plane}
+The constant term matters in the lowest block. Tying it to the slope by $b=a$ would sample just a line. A function constant on its cosets could retain all its variation. We want the average on a translated curve to be close to the average on the whole plane, in mean square over the translation.
+
+\panel{For a real-valued table $f$ of mean zero on $L^2$, put
+\[
+     Cf(r,s)=\av_{a\in L} f(r+a,s+a^3).
+     \qquad \|Cf\|_2^2\le\frac4P\|f\|_2^2 .                         \tag{B}
+\]
+Both squared norms are averages over $r,s$. Rational tables suffice.}
+
+Let $\beta$ be the top bit in the tower basis of Section 11. Then $\beta(t^2+t)=0$ by the construction of the tower, starting in the two-element field. Every value with top bit zero occurs twice. Indeed the kernel of this additive map is $\{0,1\}$, so counting its fibers gives precisely $P/2$ values.
+
+Expand the square and translate by the first point on the curve. Write $u$ for the difference between the two arguments. This gives
+\[
+  \|Cf\|_2^2=\av_{u,a,r,s} f(r,s) f\big(r+u,s+a^3+(a+u)^3\big).
+\]
+The term $u=0$ contributes $\|f\|_2^2/P$. For $u\ne0$, set $t=a/u$. The last displacement is $u^3(1+t+t^2)$. The number of $a$ giving a displacement $v$ is
+\[
+                  1+(-1)^{\beta(1)}\chi_u(v),
+             \qquad \chi_u(v)=(-1)^{\beta(v/u^3)} .
+\]
+The contribution of the constant $1$ over all $u\ne0$ is nonpositive. Including $u=0$ in this uniform part would give the square of the mean, zero. The term being omitted is the nonnegative average of squared row means divided by $P$.
+
+Put $b_u(r)=\av_s f(r,s)\chi_u(s)$. By additivity of the bit, the remaining signed contribution is
+\[
+  \frac{(-1)^{\beta(1)}}P\sum_{u\ne0}\av_r b_u(r)b_u(r+u)
+                   \le\frac1P\sum_{u\ne0}\av_r b_u(r)^2 .
+\]
+Distinct cubes give orthogonal signs, since multiplication by a nonzero difference permutes the field. Each cube occurs at most three times. For each fixed $r$, subtract the projections onto the distinct signs from the row and expand the nonnegative squared norm. Hence $\sum_{u\ne0} b_u(r)^2\le 3\av_s f(r,s)^2$. This proves (B).
+
+\sect{3}{Returning to the fold}
+Hold a direction $c$ fixed. For two distinct sections $s,t$ put $\lambda=s+t\ne0$. After undoing section $t$ the relative move for the cubic labels is $T_{c,\lambda a,\lambda a^3}$. Its coefficients are correlated. Let
+\[
+ V_c(z)=\av_a F(T_{c,\lambda a,\lambda a^3}z),\qquad
+ \Delta_c=V_c-U_c .
+\]
+Here $U_c$ is still the average over the full coefficient plane. We use this full average only in the analysis.
+
+\lead{An exact average at each point} Apply (B) at a fixed point $z$ to the centered table
+\[
+                  f(r,v)=F(T_{c,\lambda r,\lambda v}z)-U_c(z).
+\]
+It has mean zero and squared norm at most $U_c(z)$ because $F$ is an indicator. Composition adds the two parameters, even on a truncated cube, and $U_c$ is invariant. Thus
+\[
+       \av_{r,v}\Delta_c(T_{c,\lambda r,\lambda v}z)^2
+                  \le (4/P)U_c(z).
+\]
+No uniform distribution over the large cube was used.
+
+\lead{Take the sample mean} Each translated square has sample mean within $2Ne$ of $\nu(\Delta_c^2)$. Average the last display on our sample, then use the estimates on page 1 and Cauchy's inequality to obtain
+\[
+ \nu(\Delta_c^2)\le16/(PD)+2Ne\le20q^{-11},
+ \qquad |\nu(G\Delta_c)|\le\sqrt{80}\,q^{-7}.
+\]
+Together with (A) and the $(2N+2)e$ cost of undoing a section and comparing menus, the total error is below $3q^{-6}$. The pair estimate and all charges at the root are unchanged. The labels now use $2k=16\ell$ bits. Each move still increases the degree by at most one.
+
+\lead{Bounded arithmetic} Include the translated squares, their intermediate flips, and the tests of page 1 in the common menu. With the sections fixed, ten field parameters and three indices below $N+1$ more than suffice. Even $10^4P^{10}(N+1)^3<p^6$. All averages here and in (B) use a fixed number of short indices. For the distinct signs choose the least representative of each cube by bounded search. All norm comparisons allow clearing denominators.
+
+\panel{\small\lead{Checks} The companion \texttt{cubic.py} checks the displacement counts and the second moment on pairs of point indicators up to translation over the fields of sizes 2, 4, 16 and 256. These finite checks are separate from the proof of (B) and from the two LK certificates.}
+\end{document}

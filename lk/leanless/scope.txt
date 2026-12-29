@@ -1,0 +1,44 @@
+Instruction, original depth, all wide depths in weight, outermost wide depths in weight, count
+sum 1 - - 170
+sum 2 - - 68
+sum 3 - - 184
+sum 4 - - 268
+sum 5 - - 180
+sum 5 4 4 129
+sum 6 - - 48
+sum 6 4 4 274
+sum 7 4 4 188
+sum 8 4 4 226
+sum 9 4 4 224
+sum 9 4,8 8 92
+sum 10 4 4 114
+sum 10 4,9 9 474
+sum 10 4,8 8 72
+sum 11 4 4 24
+sum 11 4,9 9 208
+sum 11 4,8 8 36
+sum 12 4,9 9 108
+wide 4 - - 16
+wide 8 4 4 8
+wide 9 4 4 8
+sum by all wide depths in weight [('-', 918), ('4', 1179), ('4,8', 200), ('4,9', 790)]
+wide by all wide depths in weight [('-', 16), ('4', 16)]
+S by all wide depths in weight [('-', 33174), ('4', 57513), ('4,8', 8678), ('4,9', 40003)]
+G by all wide depths in weight [('-', 13220), ('4', 9888)]
+Wide law sites grouped by depth and literal weight formula reference
+4 -1465327 (line, argument 6) [(12829135, 2), (12829645, 1)]
+4 -1674667 (line, argument 6) [(13466494, 2), (13466809, 1)]
+4 -1681814 (line, argument 6) [(13496752, 2), (13497067, 1)]
+4 -1684446 (line, argument 6) [(13509211, 2), (13509526, 1)]
+9 -3593362 (line, argument 6) [(18820438, 2), (18820753, 1)]
+9 -3703971 (line, argument 6) [(19141165, 2), (19141480, 1)]
+9 -3706619 (line, argument 6) [(19153696, 2), (19154011, 1)]
+9 -3709251 (line, argument 6) [(19166155, 2), (19166470, 1)]
+8 -6136698 (line, argument 6) [(26354501, 2), (26354816, 1)]
+8 -6247295 (line, argument 6) [(26675213, 2), (26675528, 1)]
+8 -6249943 (line, argument 6) [(26687744, 2), (26688059, 1)]
+8 -6252575 (line, argument 6) [(26700203, 2), (26700518, 1)]
+4 -7301425 (line, argument 6) [(29706719, 2), (29707034, 1)]
+4 -7411518 (line, argument 6) [(30025571, 2), (30025886, 1)]
+4 -7414166 (line, argument 6) [(30038102, 2), (30038417, 1)]
+4 -7416798 (line, argument 6) [(30050561, 2), (30050876, 1)]

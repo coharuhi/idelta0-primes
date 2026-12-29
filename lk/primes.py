@@ -84,7 +84,7 @@ def collision_free():
     q=many_get(hyp(formula),3,hit)
     return close([a,x,e,b,B],[px,pe],prove_by_contra(formula,hyp(formula),q))
 
-def close_gap():
+def close_gap(local=None):
     totality=room_lemma()
     disjoint=collision_free()
     a=V(3015)
@@ -116,12 +116,17 @@ def close_gap():
             pos=prod(positive_num(8),prod(pa0,pe))
             d=twice(twice(two))
             enough=same_le(norm(mul(suc(d),B),mul(d,m)))
-            exists=law(hyp(instance()),a,x,e,b,m,B,pos,enough,full)
+            if local is None:
+                exists=law(hyp(instance()),a,x,e,b,m,B,pos,enough,full)
+            else:
+                exists=local.collision(a,x,e,b,m,B,pa0,pe,le,pos,enough,full)
             return absurd(exists,none,bounded(a))
         return divide(a,two,twice_pos(pa(6)),half)
     proved=log_of(a,pa0,given)
     result=prove_by_contra(bad.f,proved,bad)
-    return close([a],[ha],result)
+    if local is None:
+        return close([a],[ha],result)
+    return local.close(a,ha,result)
 def final():
     bound=close_gap()
     checkpoint('bounded prime implication',intros([*log_axioms(),instance()],bound))

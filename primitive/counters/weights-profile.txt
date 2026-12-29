@@ -1,0 +1,10 @@
+1 1142212 306093 102 2080 2058
+inferences 1142212 inductions 102 declarations 306093
+matrix rank 2080 alternating runs 2058
+declared rank 2089 alternating runs 2059
+depth 17500
+matrices using R 13 rank 2080 runs 2058
+matrices without R 89 rank 21 runs 7
+cuts using R 5253
+all cuts rank 2089 runs 2059
+unfolded 1579409072045585247162892

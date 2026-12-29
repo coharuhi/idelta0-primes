@@ -1,0 +1,151 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,microtype}
+\definecolor{ink}{HTML}{182D42}
+\definecolor{teal}{HTML}{006862}
+\definecolor{slate}{HTML}{445D71}
+\definecolor{paper}{HTML}{ECF5F2}
+\definecolor{line}{HTML}{B7CFCD}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt plus 0.4pt minus 0.3pt}
+\setlength\abovedisplayskip{4pt}
+\setlength\belowdisplayskip{4pt}
+\pagestyle{empty}
+\raggedbottom
+\newcommand{\kicker}[2]{{\sffamily\small\bfseries\color{teal}#1\hfill\color{slate}#2}\par\vspace{-7pt}{\color{line}\rule{\linewidth}{0.85pt}}\par}
+\newcommand{\topline}[2]{\clearpage\kicker{WPHP\enspace/\enspace VERIFICATION NOTES}{#1 \quad / \quad 06}\vspace{4pt}{\sffamily\bfseries\LARGE #2\par}\vspace{4pt}}
+\newcommand{\parthead}[1]{\par\medskip{\sffamily\large\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\boxnote}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{paper}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\foot}[1]{\vfill{\color{line}\rule{\linewidth}{0.7pt}}\par\vspace{-4pt}{\small\color{slate}#1\par}}
+\newcommand{\R}{\mathsf R}
+\newcommand{\T}{I\Delta_0(\R)}
+\newcommand{\N}{\mathbb N}
+\newcommand{\fn}[1]{\texttt{\small #1}}
+\newcommand{\num}[1]{{\sffamily\bfseries #1}}
+\newcommand{\step}[2]{\par\hangindent=1.6em\makebox[1.6em][l]{\color{teal}\sffamily\bfseries #1}#2\par}
+\begin{document}
+\color{ink}
+\kicker{BOUNDED ARITHMETIC\enspace/\enspace DECEMBER 2026}{01 \quad / \quad 06}
+\vspace{12pt}
+{\sffamily\fontsize{28}{32}\selectfont\bfseries Checking the weak\\pigeonhole principle\par}
+{\sffamily\large\color{slate}An ordinary LK derivation with a free binary relation\par}
+\vspace{5pt}
+For each of $2n$ inputs, suppose at least one of $n$ outputs is allowed. Some two inputs must share an allowed output. Here is the full statement that the proof checkers compare against the last sequent.
+\boxnote{\centering
+$\displaystyle \forall n>0\quad
+  \left(\forall x<n+n\ \exists y<n\ \R(x,y)\right)$\\[4pt]
+$\displaystyle \Longrightarrow\quad
+  \exists x,z<n+n\ \exists y<n\
+  \big(\R(x,y)\land\R(z,y)\land x\ne z\big).$\\[6pt]
+\raggedright The universal quantifier scopes over the entire implication.
+The relation can be many-valued. Induction is restricted to bounded formulas and can mention $\R$. There is no upper cutoff on $n$.}
+\parthead{What changed}
+The earlier figure of 65,464,954 inferences referred to a single exact summation result. The first complete multiset proof of the displayed formula used 274,096,110 inferences. Rewriting the counting arguments and pruning repeated derivations more than halved that count.
+\par\medskip
+{\sffamily\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\color{slate}Presentation &\color{slate}Inferences &\color{slate}Inductions\\[5pt]
+Multiset LK, atomic identity & \num{115,472,649} & 2,948\\[3pt]
+Set LK, general identity & \num{42,463,810} & 2,948
+\end{tabular*}}
+\parthead{Try the proof}
+On 64-bit Linux install Bash, Python 3, xz and a C++17 compiler. Extract \fn{WPHP-LK.zip}, enter its directory and run
+\begin{quote}
+\fn{sha256sum -c SHA256SUMS}\\
+\fn{bash replay.sh}
+\end{quote}
+Require exit status zero and the final OK record. Read \fn{wphp.goal} or run \fn{python3 claim.py wphp.goal} to inspect the statement.
+\foot{These counts allow cuts, reuse of previously proved sequents and shared expression syntax. The paper \emph{One shear per section} develops a different route to the same statement. Its new ingredients are only partly formalized.}
+
+\topline{02}{Why the induction runs over holes}
+Suppose totality holds and there is no collision. Choose the least allowed output for each input. A bounded search suffices. This gives an injection $f$ from $[2n]$ to $[n]$, where $[m]=\{0,\dots,m-1\}$. The main difficulty is to compare sizes when the graph of $f$ may not be coded by one number.
+\parthead{The two ends are easy}
+For a target interval $I$ write $A_I=\{x:f(x)\in I\}$. At a single hole this set is empty or a point. At all the holes it fills the whole source. For intermediate intervals we only need an upper bound on a score.
+\parthead{Why projections enter}
+Choose a power of two $q$. An interval of width at most $q^j$ receives a cube with $Dq^j$ points, where $D$ controls the density. A projection removes one block and moves its sections. Several inputs can coalesce. The proof bounds the score after \emph{every} allowed sequence of projections.
+\boxnote{\lead{The key accounting} If all one-step projections of a child have score at most $t$, its current score is at most $(t+\varepsilon)/q$. When $q$ such children cover their parent the factor $q$ cancels. In particular an existing error is carried up once.}
+\step{1}{At the bottom a function sends a singleton to a singleton, so any projection works.}
+\step{2}{At the next level fix a sequence of outer projections. Append any one further move. The hypothesis on the smaller interval covers the extended sequence. Use the one-step estimate and then the union bound.}
+\step{3}{At the root there are no moves left. The estimate charges approximately $n$ inputs to the holes. The known source size is $2n$. The accumulated error is too small to cover the difference.}
+\parthead{What supports that estimate}
+The checked proof uses the project's original mixing and projection argument. Its scores require trees with approximate averaging at splits. The shorter mathematical draft changes how the moves and the samples work. The certificate reaches the original statement independently of that change.
+\foot{For the project manuscript see Sections 8 and 9 of \fn{idelta0-primes-proof.md}. The checked target is the doubling statement, without any further number-theoretic corollary.}
+
+\topline{03}{How to add without a summation rule}
+The proof has to reason about many short sums. A bounded formula for the graph of a prefix sum needs to provide existence, uniqueness, a bound, the initial value and the successor equation. An instruction promising these laws would leave a large part of the proof unchecked.
+\parthead{A small example}
+Take four weights $2,1,3,1$ and split them into two blocks. The proposed boundary totals are $0,3,7$. A move can challenge a row by exhibiting a valid computation inside that block whose result disagrees with the claimed increment.
+\boxnote{\lead{A false history} Replace the last boundary by $8$. The second block is now charged $5$. Its internal history $0,3,4$ witnesses a result of $4$. A further challenge would have to disagree with one of its two single weights.}
+The point of the example is the number of times we need the previous test in the syntax. Put the disputed row and a valid alternative history together in \emph{one response}. A position $z$ records a proposed history. A bounded predicate $E(z,x)$ says $x$ is a legal response. The basic pattern is
+\[
+                H_{i+1}(z)\equiv
+                \forall x<L(z)\,\big(E(z,x)\to\neg H_i(x)\big).
+\]
+There is just one occurrence of $H_i$. The actual formula includes the arithmetic of locating a row, checking digits and bounding the code.
+\parthead{When does the answer stabilize?}
+If the block count is $h$, a problem of length $h b$ passes to a subproblem of length $b$. At length one the terminal test reads a weight. Adjacent tests agree as soon as the available depth is sufficient. Carry the two implications of agreement together. The negation in the move reverses their order at each step.
+\parthead{Where the saving occurs}
+The cost of one repeated step in the final construction is 34 ordinary multiset inferences. A rank bound is specialized while the legal-move premise stays in the context. Products are left nested during the descent and reassociated once at the top. The final length guard is justified by both directions of agreement.
+\foot{The example illustrates an interval ending after all four entries. The actual graph also accepts a cutoff and counts only the requested prefix. See \fn{reply.py}, \fn{spine.py} and \fn{context.py} under \fn{leanless/orbit/}.}
+
+\topline{04}{Which large objects are really present?}
+\parthead{The height is written out}
+For the exact short counter, set $d=2^{17}=131{,}072$. The nested formula really does have that many levels. The code need only express agreement of adjacent depths up to the corresponding rank. This is what the repeated elementary steps on page 3 establish.
+\parthead{The arithmetic argument can be shared}
+Let $I(l,c)$ abbreviate the interval laws for a fixed stabilized graph at length $l$ and cap $c$. One arithmetic proof composes $h$ consecutive blocks, with the necessary capacity and length bounds. Schematically it establishes
+\[
+                       I(l,c)\Longrightarrow I(hl,hc).
+\]
+Use the proved implication twice, instantiating the second copy at the new arguments. This gives a jump by $h^2$. The next composition jumps by $h^4$. After 17 such doublings one has the required jump by $h^d$. The proof file records the specializations and cuts. There is no iteration rule.
+\parthead{The long interval needs a different argument}
+A different request concerns a dyadic interval of length as large as $H^{2^{42}}$ for a padded height $H$. Its consumers need only the following laws for a score $w$ on a scale $C$.
+\step{1}{On valid intervals a score exists, is unique and lies between $0$ and $C$. A unit interval gives either $0$ or $C$ according to its test.}
+\step{2}{For equal adjacent children with scores $x,y$ and parent score $w$, one has $|2w-x-y|\le2$.}
+\step{3}{If the whole test is constant, its root has the corresponding endpoint score.}
+Use lists of cyclic shifts. Sample by adding one shift from each list, with multiplicity. Sixteen compositions of a shortening estimate control the oscillation across $2^{16}$ stages. The final sample length is at most $H^{32768}$. A short exact counter is sufficient to count its hits.
+\boxnote{The two ways to place a parent sample agree, as an unordered pair of tests, with the two child samples. Their counts differ little by the oscillation bound. Taking floors on scale $C$ gives the split estimate.}
+\foot{The construction asks for these laws at the specified scale. It does not assert an exact sum on every long interval. The short counter and the interval argument are both expanded in the certificate.}
+
+
+\topline{05}{Reading an LK certificate}
+\parthead{The proof is a sequence of instructions}
+Term and formula declarations have one counter. Proof inferences have another. A negative formula reference is its negation. A line with \fn{keep} lists precisely which already proved sequents to carry forward in a fresh numbering. No statement is imported at such a boundary.
+\boxnote{\lead{Example} Suppose declarations 1 and 2 have given $1$ and $1=1$. The proof lines \fn{refl 1}, \fn{w 1 2}, \fn{c 2 2}, \fn{end 3} close that goal. The second line adds a second copy of the equality. The third contracts the two copies. The last line designates the theorem.}
+The real goal is a separate file of 28 declarations. The last instruction must designate a sequent with exactly one formula, equal to that goal. A sequent with an extra assumption would fail this check.
+\parthead{What is in the stream}
+Twelve groups discharge 3,087 short-sum calls. Three more discharge 16 interval requests. The groups are arranged in order of dependence. Formulas use ordinary numerical parameters to select a weight. Common parameters can stay free until an actual argument must change.
+\par\medskip
+{\sffamily\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\color{slate}Multiset proof & \color{slate}Inferences\\[4pt]
+Files 01 to 15, after pruning & 92,508,411\\
+File 16, remaining proof & 22,964,238\\
+\hline
+Total & \num{115,472,649}\\
+Of these, explicit weakenings & 41,083,299\\
+Of these, cuts & 8,731,198
+\end{tabular*}}
+\parthead{How much induction uses the relation?}
+Of the 2,948 induction steps, 2,618 have an $\R$ atom in the induction formula. The maximum nested quantifier depth is 1,575,790 in that group and 48 in the others. Boundedness puts no fixed limit on nesting.
+\par The multiset proof has depth 12,607,220. Copying a whole subproof at every use would give about $9.52\times10^{198}$ inferences, keeping cuts. Run \fn{bash profile.sh} to check these counts. They describe this proof alone.
+\foot{The \fn{.sxz} fragments are storage containers. Run \fn{bash replay.sh text} to recover the exact ASCII stream. The multiset stream occupies 4,801,654,337 bytes. Use a pipe to avoid saving that file.}
+
+\topline{06}{What the checks establish}
+\parthead{Two logical presentations}
+\lead{Multiset LK} Identity starts at atoms. Weakening and contraction have their own lines. The conjunction rule requires identical remaining contexts. This is the strictest presentation in this project and the one used for the comparison with the first certificate.
+
+\lead{Set LK} In \fn{WPHP-set-LK.zip} duplicates are identified. Identity is allowed for every formula. Conjunction combines contexts by union. A disjunction can be introduced with one or both disjuncts present. These logical rules have the usual multiset derivations by weakening, contraction and induction on formula structure for identity. Both editions use exactly the same arithmetic, equality substitution on atoms and bounded induction.
+\parthead{Recorded replays}
+{\small\sffamily\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr}
+\color{slate}Mode of \fn{replay.sh} &\color{slate}Multiset &\color{slate}Set\\[5pt]
+\fn{compact} & 6m10s / 683 MiB & 5m33s / 650 MiB\\
+\fn{plain} & 8m15s / 2,292 MiB & 6m41s / 2,210 MiB\\
+\fn{java} & 12m39s / 2,380 MiB & 12m14s / 2,114 MiB
+\end{tabular*}}
+\par{\small\color{slate}Each cell gives wall time and peak resident memory of the verifier. Java uses version 21. These measurements depend on the machine and other running work.}
+\parthead{What needs trust}
+The compact C++ checker can release expressions no longer referenced. Its hints only select earlier declarations. The second C++ checker and the Java checker retain the entire expression graph. All three compare full keys when interning expressions. A successful replay relies on a correct implementation of the stated calculus and on the execution environment. An error in the generator would still have to survive checking of the resulting proof.
+\parthead{What remains on paper}
+The mathematical draft replaces the walk by one shear per section and recovers entire words from a single evaluation column. In the multiset kit, the modes \fn{row}, \fn{estimates} and \fn{edit} check the row obstruction, the common inequality and a conditional decoder result. The source kit also includes exact counts up to the 256th power of the bit length. The complete proof of this new route remains to be formalized.
+\foot{See \fn{Calculus.md} in each proof kit. For the newer argument see the \fn{decoder} and \fn{counters} directories in \fn{WPHP-LK-source.zip}. Each has a separate replay command.}
+\end{document}

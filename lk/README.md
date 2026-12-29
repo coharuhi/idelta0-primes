@@ -1,12 +1,16 @@
 # Relativized weak pigeonhole principle (WPHP)
 
+**29 December 2026.** The [primitive proof and replay instructions](../primitive/README.md) now cover the full doubling theorem with a free relation. The multiset derivation has 115,472,649 LK inferences, including 2,948 bounded inductions. Every weakening and contraction is explicit. No counting instructions remain. A second presentation uses set sequents and general identity, with 42,463,810 inferences and the same arithmetic rules. These results concern WPHP(R) itself.
+
+## Earlier builds
+
 **[See the exact statements that the checker verifies](STATEMENTS.md)** · [Python specification](statements.py)
 
 **Main theorem.** In $I\Delta_0(R)$, let $n>0$. If each of $2n$ inputs is related by $R$ to at least one of $n$ outputs, two distinct inputs share an output. The relation $R$ is arbitrary and may occur in bounded induction formulas. This is the **doubling** form of WPHP. The [stronger quantitative schema](../lean/BoundedPrimes/Relativized/Main.lean) is in the separate Lean development.
 
 **Application.** A second proof in $I\Delta_0$ gives a prime above every number and a prime in $(a,a^{11}]$ whenever $a\ge 6$. It includes the required pigeonhole argument in the language of arithmetic. [How WPHP yields primes](PRIMES.md)
 
-**Neither output file is a pure LK proof.** Both use one-sided LK with arithmetic axioms and bounded induction, share subproofs and retain [two summation macros](#what-s-and-g-mean). The primitive checker alone cannot replay these files. Each macro is a [provable schema](../lean/BoundedPrimes/LK/Provability.lean). The default replay checks a shared derivation of the schemas and their instantiations. The [primitive expansion](REPEATED.md) now has a program, an inference index and separate counts. A full line-by-line replay remains out of reach.
+**The two earlier outputs use extended LK.** Both use one-sided LK with arithmetic axioms and bounded induction, share subproofs and retain [two summation macros](#what-s-and-g-mean). The primitive checker alone cannot replay these files. Each macro is a [provable schema](../lean/BoundedPrimes/LK/Provability.lean). The default replay checks a shared derivation of the schemas and their instantiations. The [primitive expansion](REPEATED.md) now has a program, an inference index and separate counts. A full line-by-line replay of that particular expansion was out of reach.
 
 A [second format](FACTORED.md) includes the proofs of both summation theorems inside each certificate. Its [reader](factored_check.py) checks general bounded definitions and substitution and has no built-in summation rule. The same guide gives [small primitive proofs](FACTORED.md#literal-expansions) checked by the unchanged [check.py](check.py). The [LK workflow](../.github/workflows/lk.yml) rebuilds and checks both formats from source.
 
@@ -94,4 +98,4 @@ This adds the bounded-definition and substitution machinery to the trusted code.
 
 The WPHP file selects `end 33653` after the last `keep`. In the prime file the conjunction and the two projections have references 616350, 616353 and 616356 after the last `keep`. The final `end` selects unboundedness.
 
-After `python3 prove.py --emit`, use `python3 verify.py negative` for rejection tests and `sha256sum -c SHA256SUMS` to compare file digests. The separate Python replays are `python3 verify.py wphp-python` and `python3 verify.py python`. The latter checks the final unboundedness sequent. The C++ replay also checks the bound and conjunction.
+After `python3 prove.py --emit`, use `python3 verify.py negative` for rejection tests and `sha256sum -c GENERATED.sha256` to compare the 25 generated files. The source manifest `SHA256SUMS` can be checked before generation. The separate Python replays are `python3 verify.py wphp-python` and `python3 verify.py python`. The latter checks the final unboundedness sequent. The C++ replay also checks the bound and conjunction.

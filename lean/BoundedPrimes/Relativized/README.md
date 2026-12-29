@@ -1,6 +1,6 @@
 # Relativized weak pigeonhole principle in Lean
 
-[Main.lean](Main.lean) proves both unrestricted statements in the [unified paper](../../../idelta0-primes-proof.pdf). The definitions in [Targets.lean](Targets.lean) are unchanged. The namespace is `FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized`.
+[Main.lean](Main.lean) proves both unrestricted statements in the [unified paper](../../../revision-17/idelta0-primes-proof.pdf). The definitions in [Targets.lean](Targets.lean) are unchanged. The namespace is `FFL.FirstOrder.Arithmetic.BoundedPrimes.Relativized`.
 
 ```lean
 theorem doubling_provable : theory ⊢ doubling
