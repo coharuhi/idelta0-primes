@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Isolating a good polynomial](isolate/README.md)** uses the actual correctness bits, agreement labels and a bounded search at each evaluation point. It gives the combinatorial isolation step used in both choice arguments. Run `bash cells/transfer/replay.sh isolate`.
+
 **[From merge witnesses to a biased choice](freed/README.md)** uses the paired seed comparisons and the two free-row sums to force a violation of one of the choice bounds. It includes the unmasked derivation. Run `bash cells/transfer/replay.sh freed`.
 
 **[A large change on one tick](drift/README.md)** uses the unmasked counts for the stage induction. It includes the merge and endpoint derivations and forces a violation of stability from local witnesses. Run `bash cells/transfer/replay.sh drift`.

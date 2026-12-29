@@ -66,6 +66,7 @@ class Statement(Syntax):
         graph=self.after(body(a))
         allowed={1900,1901,1902,1903,1904,4000,4002,4006,*[self.nodes[r][1] for r in [t,v,*params]]}
         if hasattr(self,"offset") and name=="row":allowed.add(4800)
+        if name=="prediction score":allowed.add(6100)
         assert self.bounded[abs(graph)] and self.free[abs(graph)]<=allowed
         def call(s,r,*args):
             assert len(args)==len(params)

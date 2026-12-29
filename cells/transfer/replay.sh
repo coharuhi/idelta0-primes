@@ -13,7 +13,9 @@ case "$case" in
     endpoint) audit=audit_endpoint.py ;;
     drift) audit=audit_drift.py ;;
     freed) audit=audit_freed.py ;;
-    *) echo "Use packing, digit_step, mask, endpoint, drift or freed" >&2; exit 2 ;;
+    agreement) audit=audit_agreement.py ;;
+    isolate) audit=audit_isolate.py ;;
+    *) echo "Use packing, digit_step, mask, endpoint, drift, freed, agreement or isolate" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
     out=$(mktemp -d)
