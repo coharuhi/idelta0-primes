@@ -19,7 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
-| [Local estimates](Two-ranks/notes/records.md) | The earlier merge, agreement and sample inequalities follow from explicit finite-table laws. | Supply the tables from the actual predicates. The moving-digit merge needs the bound in Sections 2 and 17 for $q=K^2$. |
+| [Local estimates](Two-ranks/notes/records.md) | The [new merge inequality](transfer/README.md) at $q=K^2$, agreement and sample inequalities follow from explicit finite-table laws. | Supply the tables from the actual predicates. |
 | [Moving-digit reader](Moving-digit/reader/README.md) | The actual guarded decoder misses a prefix edit under its numerical hypotheses. This proof includes the moving-digit cell predicate. | Prove its intended decoding and sampling properties. |
 | [Final induction](Moving-digit/README.md) | The exact parameter hypothesis implies the published unrestricted WPHP goal. | Derive the eight clauses of Section 13 for the constructed parameters. |
 
@@ -38,10 +38,11 @@ Run from the repository root on 64-bit Linux with Bash, Python 3.10 or later, xz
 
 ```bash
 bash cells/check.sh
+bash cells/transfer/check.sh
 python3 cells/Two-ranks/tools/look.py cells/Moving-digit/moved/target.bin --consequent
 ```
 
-The first command audits the statements, checks the exact published goal, runs small tests and replays the two **shared** moving-digit reader proofs. It took about 22 seconds on the development machine. It reads no large certificate files. The second prints the 75-symbol consequent. The antecedent is in [assumption.goal](Moving-digit/moved/assumption.goal). The checkers are executable implementations and have no formal correctness proof.
+The first command audits the statements, checks the exact published goal, runs small tests and replays the two **shared** moving-digit reader proofs. It took about 22 seconds on the development machine. It reads no large certificate files. The second checks the new fully written merge proof. The last prints the 75-symbol consequent. The antecedent is in [assumption.goal](Moving-digit/moved/assumption.goal). The checkers are executable implementations and have no formal correctness proof.
 
 ## Optional literal proof kits
 

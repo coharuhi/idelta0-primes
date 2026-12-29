@@ -1,0 +1,39 @@
+# Local steps in the moving-digit argument
+
+[The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
+
+## The merge at the new radix
+
+[Exact goal](merge/statement.goal) · [Generator](merge.py) · [Statement audit](audit.py) · [Strict replay report](merge/strict.txt)
+
+Sections 2, 15 and 17 explain why the earlier arithmetic certificate needed changing. The new result discharges the numerical part for the radix of this paper. It has a fully written strict LK proof with 19,427 inferences, three bounded inductions, 2,540,930 sequent symbols and 993,842 argument symbols.
+
+Let $0<K\le H$. Set $q=K^2$, $p=H^4$, $P=p^2$ and $\rho(x)=2Kx-x^2$. The conclusion is
+
+$$
+ PV \le W + 2PqK .
+$$
+
+Here $V$ is the total score over the children and $W$ the total score over the $P$ field pairs and $q$ readings of a parent. Dividing by $PqK^2$ gives the loss $2/K$. The first two [table laws](../Two-ranks/notes/records.md#the-merge) use the same address encoding as before. In the third law an off-diagonal agreement count $x$ must satisfy $qx\le P+qHp$. A diagonal entry contributes zero in the intended application. There are no ceiling parameters, division symbols or assumptions about rounding.
+
+The second moment uses the sum $M$ of the child counts and the total $E$ in the third table. The first table gives $M\le qK$. The third gives
+
+$$
+ qE\le(P+qHp)M^2\le PM^2+Pq^2K,
+$$
+
+since $qHpK=pHK^3\le pH^4=P$. Combining this with $qV+M^2\le 2qKM$ and $2KPM\le W+PM+E$ gives the stated result by cancellation of $q$.
+
+The universal variables in the goal are $H,K,B,M,V,W,E$ (indices 310, 311, 315–319). The free predicate encodes records using radix $B$. The statement is conditional on the three predecessor laws, base cases and terminal records. Constructing those tables from the cells and field evaluations is a separate obligation. In particular this proof does not establish the entire parameter hypothesis of Section 13.
+
+## Replay
+
+From the repository root run
+
+```bash
+bash cells/transfer/check.sh
+```
+
+This uses Bash, xz, Python 3.10 or later and a C++17 compiler on little-endian 64-bit Linux. The audit reconstructs the formula including all bounds and antecedents, compares the text and binary goals, and imports no proof writer. The strict checker reads only the goal and the decompressed proof. It checks each rule with all formula occurrences written out.
+
+For a separate regeneration of the shared derivation run `bash cells/transfer/regenerate.sh ../transfer-build` with a fresh destination. Setting `ORBIT_TOOLS` to the absolute path of an existing `rebuilt/prefix/tools` from the [upstream rebuild](../Two-ranks/README.md#rebuild-from-the-arithmetic-project) also regenerates and compares the fully expanded bytes.

@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   small:
-    name: Audit goals and replay the moving-digit reader
+    name: Audit goals and replay the reader and local proofs
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
@@ -24,3 +24,4 @@ jobs:
         with:
           persist-credentials: false
       - run: timeout 60s bash cells/check.sh
+      - run: timeout 30s bash cells/transfer/check.sh
