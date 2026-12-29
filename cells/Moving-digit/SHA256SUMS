@@ -30,7 +30,8 @@ baeda80f7dfd48980f36bdcb7e6f0389a6ae18cc874571d288b7bfb7be727370  ./movedpack/tr
 3ec0398eda04e67a9eb676c1294c38f417cba443fb3b8835644d190dbb3ad4b1  ./movedpack/tree.lk
 e43de45bc6f7efee0ab9b56e154b56a77fd51d5ca19827442c3e9ff76176eba2  ./movedpack/tree.trace
 820ca80b2e399726e428c24a1be778923b0e6f9d67242691a6b53ae43ca54858  ./movedpack/tree.txt
-7e97c9dbb768f42195fc4a6be0ef4ebda02d0a1769abbcdadb2149c4d43747bd  ./reader/README.md
+2ede1e68f75b5f51b37a43aaeaaf5efbf492f10aab4e21a365264f7ef9b3e060  ./reader/README.md
+4e48dca5aa81b4e59c54cd23fbec8a1a0971f087e11dfbc63b44a5a0c1de5989  ./reader/path.tsv
 3eb05b9f0c683b0d05413653a56d5aaa4238bfd1a0a5a0e371b0d9cbf3ba80f9  ./reader/set.lk.xz
 9bf3141c2b66a4e77af9f70e8f91ec5e906e6b461015c29bde98339da73b9595  ./reader/set.txt
 a3d4ca0e665acbdf24a75337d9725a92e8ae1da9f727d1ca4b990c1fddd8b517  ./reader/statement.goal

@@ -21,7 +21,7 @@ e62677e2cd2e6ca459711f41dd59961fd57221a07dd4ff9e1e8090ad413eab80  ./cells/words.
 21c8928ab47d4bbbcb3eb5aaf19a1fbff6aa966e63bdf5435c9b44d8f7c2b31e  ./counts.tsv
 a16bba30fc2ad132e48cc55371cf9d9136d15cbb2c06bee8bfa6910d55c49b99  ./experiments/cell_test.py
 4316f68b949885330061559b9f47e554bc8d700ccac759ff021170dcb6bb7547  ./experiments/encoding_test.py
-a46478d5ba5a361101ee588a05e6a2190bccb72b653b335c8f12faf68c2fa704  ./experiments/path.py
+323c3aace01f4e7400f5951add461f3351667b4c202d18aa0da401b4b670102e  ./experiments/path.py
 340abcfdca919fe579b137626cba47508dab5277c20de9e34a77cbf236c8f982  ./export.sh
 bb35eac533f9f9a7ea082967c39e5395ca4791d496ed1d77e393219aae9e7f5c  ./literal/compressed.cpp
 9627377170c63ef03cc8d9eea04cae51b4f905551c3a268b6ae93251e9796245  ./literal/emit.py

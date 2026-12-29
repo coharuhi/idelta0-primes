@@ -26,6 +26,31 @@ In both editions the largest induction matrix has 12,781,583 symbols at quantifi
 
 **Estimate for a different, fully written strict proof.** Trimming the set tree and counting the steps of the strict conversion gives 174,043,650 inferences, 278,394,884,099 sequent tokens and 132,801,050,180 argument tokens. At two bytes per token this would take 822,391,868,558 bytes before record framing. This conversion has only been costed. The verified strict proof above uses sharing. The separate large replay in Section 17 of the paper was for the earlier cell predicate.
 
+## Can we shorten the induction?
+
+The [reversed records construction](../../Two-ranks/notes/path.md) also works as a way to *write down candidate formulas* for this decoder. The record runs backwards so a new transition extends the prefix by one entry. A single universally quantified request checks all three reads needed at each step. The [measurements](path.tsv) use the actual answer predicate extracted from this goal.
+
+| Candidate matrix | Symbols | Quantifier depth |
+| --- | ---: | ---: |
+| Edit | 30,269 | 94 |
+| Diagonal | 32,143 | 103 |
+| Edit with grouped quantifiers | 66,723 | 40 |
+| Diagonal with grouped quantifiers | 79,264 | 40 |
+
+These are the direct and level-40 rows for the completed reader. The strict literal checker accepted the induction axioms for both rows of each construction, including the two other grouping levels in the table of measurements. **This checks admissibility only.** We still need the base and successor derivations and the connection to the stated theorem. These measurements do not bound the eventual proof size.
+
+To reproduce the syntax checks from the repository root, use a temporary directory.
+
+```bash
+set -euo pipefail
+ulimit -s 262144
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+g++ -std=c++17 -O3 -DSTRICT_LK cells/Two-ranks/literal/flatcheck.cpp -o "$tmp/check"
+python3 -B cells/Two-ranks/experiments/path.py \
+    --source cells/Moving-digit/reader/statement.goal --checker "$tmp/check"
+```
+
 ## Optional regeneration
 
 After the [upstream rebuild](../../Two-ranks/README.md#rebuild-from-the-arithmetic-project), run these commands from the directory containing `rebuilt` and the two assembled kits. The destination `new-reader` must be fresh.

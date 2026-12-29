@@ -34,7 +34,15 @@ def extract(file):
     after=lambda u:nodes[u][2]
     first=lambda u:-nodes[-u][1]
     last=lambda u:-nodes[-u][2]
-    for _ in range(21):g=last(g)
+    # The moving-digit graph takes its tape height from K. It omits
+    # parameter 5025, leaving one fewer universal quantifier.
+    params=[]
+    while g<0 and nodes[-g][0]=='E':
+        params.append(nodes[-g][1])
+        g=last(g)
+    original=[V(5000+i) for i in (1,2,3,4,5,6,8,9,11,12,15,16,19,21,24,25,26,27)]
+    moving=[p for p in original if p!=V(5025)]
+    assert params in (original+[N,L,b],moving+[N,L,b])
     facts=[]
     for _ in range(6):
         facts.append(-nodes[g][1])
