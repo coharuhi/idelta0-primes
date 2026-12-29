@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Combined proof through the identifying evaluations](route/README.md)** includes all the following steps in one derivation. Run `bash cells/transfer/replay.sh route`. The hypotheses and remaining work are set out on that page.
+
 **[Isolating a good polynomial](isolate/README.md)** uses the actual correctness bits, agreement labels and a bounded search at each evaluation point. It gives the combinatorial isolation step used in both choice arguments. Run `bash cells/transfer/replay.sh isolate`.
 
 **[From merge witnesses to a biased choice](freed/README.md)** uses the paired seed comparisons and the two free-row sums to force a violation of one of the choice bounds. It includes the unmasked derivation. Run `bash cells/transfer/replay.sh freed`.

@@ -15,7 +15,9 @@ case "$case" in
     freed) audit=audit_freed.py ;;
     agreement) audit=audit_agreement.py ;;
     isolate) audit=audit_isolate.py ;;
-    *) echo "Use packing, digit_step, mask, endpoint, drift, freed, agreement or isolate" >&2; exit 2 ;;
+    slices) audit=audit_slices.py ;;
+    route) audit=audit_route.py ;;
+    *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
     out=$(mktemp -d)
@@ -32,6 +34,20 @@ for item in capacity frame; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
+# Optional native writer for the larger cases. Its output is untrusted.
+if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || ${FAST_WRITER:-0} == 1 ) ]] &&
+   command -v python3-config >/dev/null && python3 -c 'import sysconfig,os
+assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))'; then
+    export ORBIT_TOOLS=$out/objects
+    mkdir -p "$ORBIT_TOOLS"
+    src=$repo/lk/leanless
+    sed 's/4096/8192/g;s/j<12/j<13/g;s/j=11/j=12/g;s/n=128/n=256/g;s/128 words/256 words/' \
+        "$src/compact.hpp" >"$ORBIT_TOOLS/compact.hpp"
+    sed 's/,11,true/,12,true/g;s/\[128\]/[256]/g' \
+        "$src/fastwriter.cpp" >"$ORBIT_TOOLS/fastwriter.cpp"
+    c++ -std=c++17 -O2 -fPIC -shared $(python3-config --includes) \
+        "$ORBIT_TOOLS/fastwriter.cpp" -o "$ORBIT_TOOLS/_writer.so"
+fi
 c++ -O2 -std=c++17 "$repo/lk/leanless/orbit/linecheck.cpp" -o "$out/check"
 target="$here/$case/statement.goal"
 python3 "$here/$audit" "$target"
