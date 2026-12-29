@@ -106,7 +106,7 @@ class Recovery(Digits):
         return wrap_ex(inst(answer,i,li),[u0,s0,z0,b],got)
 
     def sole(self,k,lc,entries,j,lj,a,la,correct,cap):
-        c=self.slots.c
+        c=self.tape_var
         w=V(6503)
         lw=hyp(LT(w,self.C.codes))
         other=hyp(self.answer(k,c,j,w))
@@ -134,7 +134,7 @@ class Recovery(Digits):
         return intro_all([(w,self.C.codes)],intro(other.f,same))
 
     def long_decode(self,k,lk,tag,record,actual,fixed,cap):
-        c=self.slots.c
+        c=self.tape_var
         j,a=V(6501),V(6522)
         lj=hyp(LT(j,self.cols))
         def given_code(lc,tape):

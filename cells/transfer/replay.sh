@@ -22,6 +22,8 @@ case "$case" in
     through) audit=audit_through.py ;;
     whole) audit=audit_whole.py ;;
     conflict) audit=audit_conflict.py ;;
+    roots) audit=audit_roots.py ;;
+    division|factor_isolation|rank_roots) audit=audit_division.py ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -40,7 +42,7 @@ for item in capacity frame tape reader; do
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
 # Optional native writer for the larger cases. Its output is untrusted.
-if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || ${FAST_WRITER:-0} == 1 ) ]] &&
+if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
    command -v python3-config >/dev/null && python3 -c 'import sysconfig,os
 assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))'; then
     export ORBIT_TOOLS=$out/objects
@@ -55,7 +57,7 @@ assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))';
 fi
 c++ -O2 -std=c++17 "$repo/lk/leanless/orbit/linecheck.cpp" -o "$out/check"
 target="$here/$case/statement.goal"
-python3 "$here/$audit" "$target"
+python3 "$here/$audit" "$target" "$case"
 python3 "$here/$case.py" "$out/inputs" "$out/short/padded.lk"
 cmp "$target" "$out/short/padded.goal"
 "$out/check" "$target" "$out/short/padded.lk"

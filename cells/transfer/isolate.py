@@ -107,11 +107,20 @@ class Isolate(Agreement):
                 eq=self.unique(z,v,pick_j,chosen)
                 return rw(eq,lambda x:self.root(x,i),proj(proj(pick_i,0),1))
             same=get(dup,z,common)
-            slots=use(many(reps,(v,lv),(i,li)),same)
-            lab=intro_all([(i,self.p)],intro(dup.f,slots))
-            return self.labels.bound(self.roots_at(v),self.d,le_le(self.small,self.lp),self.p,
-                                     self.rep(j),self.repeats(j),lab)
+            return self.repetition(reps,v,lv,i,li,dup,same,j)
         return get(inst(self.winners,j,lj),v,choose0)
+
+    def repetition(self,reps,v,lv,i,li,dup,same,j):
+        slots=use(many(reps,(v,lv),(i,li)),same)
+        lab=intro_all([(i,self.p)],intro(dup.f,slots))
+        return self.labels.bound(self.roots_at(v),self.d,le_le(self.small,self.lp),self.p,
+                                 self.rep(j),self.repeats(j),lab)
+
+    def agreement_bound(self,available,t,raw,agree,v,w,i,j):
+        slots=use(inst(available,t,hyp(LT(t,self.n))),raw)
+        lab=intro_all([(t,self.n)],intro(agree.f,slots))
+        return self.labels.bound(self.agree_at(v,w),self.cut,self.lcut,self.n,
+                                 self.same(i,j),self.equal(i,j),lab)
 
     def apart(self,i,j,li,lj,h,labels):
         v,w,t=vs(6213,3)
@@ -131,10 +140,7 @@ class Isolate(Agreement):
                 to1=self.out(j,w,B,t,use(f,self.into(i,v,lv,A,t,x)))
                 to0=self.out(i,v,A,t,use(g,self.into(j,w,lw,B,t,y)))
                 raw=pair(intro(x.f,to1),intro(y.f,to0))
-                slots=use(inst(available,t,hyp(LT(t,self.n))),raw)
-                lab=intro_all([(t,self.n)],intro(agree.f,slots))
-                return self.labels.bound(self.agree_at(v,w),self.cut,self.lcut,self.n,
-                                         self.same(i,j),self.equal(i,j),lab)
+                return self.agreement_bound(available,t,raw,agree,v,w,i,j)
             return get(inst(self.winners,j,lj),w,second)
         return get(inst(self.winners,i,li),v,first)
 

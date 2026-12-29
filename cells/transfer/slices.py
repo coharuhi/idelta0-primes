@@ -36,13 +36,15 @@ def complementary(p,A,B):
 
 
 class Advice:
+    isolation_class=Isolate
+
     def prepare_advice(self):
         C=self.C
         self.start0,self.stride,self.r=vs(6300,3)
         self.slices_room=hyp(LE(mul(self.p,self.r),self.err))
         # The selected correctness matrix uses its own interpretation of R.
         # It shares the same tape parameters and arithmetic proofs.
-        I=self.isolation=Isolate(copy(C))
+        I=self.isolation=self.isolation_class(copy(C))
         self.raw_family=gen(I.o,I.present)
         self.read_score=C.family(self.raw_family)
         self.max_degree=I.d

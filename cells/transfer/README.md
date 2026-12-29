@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Divide out one root](division/README.md)** derives the degree estimates for both readers from the zero-degree and division conditions, and includes the resulting contradiction. Run `bash cells/transfer/replay.sh division`.
+
 **[From the local conditions to a contradiction](conflict/README.md)** uses the recovered words to contradict the first missed edit. The proof includes both readers. Run `bash cells/transfer/replay.sh conflict`.
 
 **[Combined proof through column recovery](through/README.md)** determines every long column separately or one short polynomial. Run `bash cells/transfer/replay.sh through`.

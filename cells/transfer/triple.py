@@ -53,6 +53,7 @@ class SlotLabels(Labels):
 class Digits:
     def init_digits(self):
         self.slots=SlotLabels(self)
+        self.tape_var=self.slots.c
         self.posp=self.C.high[2]
 
     def decode(self,c,i):

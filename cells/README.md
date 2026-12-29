@@ -19,6 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [Root bounds by division](transfer/division/README.md) | Both readers use a single division condition. The derivation counts exceptional points and divides out roots in order of rank. | Verify division and the remaining labels in the actual field. |
 | [Combined local contradiction](transfer/conflict/README.md) | The recovered word realizes a provably missed edit. Both table readers are in the same proof. | Construct the data from a collision-free pigeon relation and verify their local laws. |
 | [Combined recovery](transfer/through/README.md) | The same chain now includes packing and unique recovery of each coefficient column. | Interpret the tables. The preceding row covers the edit step. |
 | [Combined route](transfer/route/README.md) | One derivation goes from local data to a certified short target or more than $r$ certified long slices. | Construct the data and connect identifying evaluations to a missed edit. |
