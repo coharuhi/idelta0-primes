@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[One remaining hypothesis](irreducible_merge/README.md)** uses the [quotient field](residue_field/README.md) and its [binary representation](binary_field/README.md) to reduce both field conditions to existence of one irreducible. Run `bash cells/transfer/replay.sh irreducible_merge`.
+
 **[The collision proof under just the field conditions](short_assignment_merge/README.md)** constructs the [long bits](long_assignment_merge/README.md) first, then uses a [history](history/README.md) and its [signals](history_signal/README.md) to choose all short bits in order. Run `bash cells/transfer/replay.sh short_assignment_merge` for the combined proof. The two outstanding conditions are the field laws and binary addition.
 
 **[The signed tests in the collision proof](query_merge/README.md)** uses the [canonical references](word_merge/README.md), [competitor counts](competitor_merge/README.md), [hole colours](palette_merge/README.md) and [column interpolation](interpolation_merge/README.md). Run `bash cells/transfer/replay.sh query_merge` to check the combined proof. Four hypotheses remain, covering field arithmetic and the two bit assignments.

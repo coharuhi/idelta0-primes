@@ -30,7 +30,7 @@ class Audit(Previous):
         while part<0 and self.nodes[-part][0]=='E':part=self.body(part)
         for _ in range(self.remaining):part=self.tail(part)
         assert part==self.wphp
-        print(f'There are {self.remaining} field conditions before the exact free-relation collision matrix.')
+        print(f'Field conditions before the exact free-relation collision matrix = {self.remaining}')
 
 
 if __name__=='__main__':

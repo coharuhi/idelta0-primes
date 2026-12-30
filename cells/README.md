@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF, 25 pages)](Moving-digit/Moving-digit.pdf)** · [LaTeX source](Moving-digit/Moving-digit.tex) · [Short offline check](#short-offline-check)
 
-This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/short_assignment_merge/README.md) constructs the local merge, its numerical parameters, the sample and comparison rows, the edits of both readers and the polynomial prediction scores for each signed test. It constructs both bit assignments. Two hypotheses remain, the field laws and the digit law for addition. It extends the version in Sections 15.1–15.2. The [complete LK proof](../primitive/README.md) follows the earlier argument.
+This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/irreducible_merge/README.md) constructs the local merge, its numerical parameters, the sample and comparison rows, the edits of both readers and the polynomial prediction scores for each signed test. It constructs both bit assignments. The only remaining hypothesis is existence of an irreducible binary polynomial of the specified degree. It extends the version in Sections 15.1–15.2. The [complete LK proof](../primitive/README.md) follows the earlier argument.
 
 ## The idea
 
@@ -19,6 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [One irreducible](transfer/irreducible_merge/README.md) | Polynomial residues give both field conditions from one irreducible. |
 | [Short assignment](transfer/short_assignment_merge/README.md) | One bounded history realizes all the selected short edits. Only the two field conditions remain. |
 | [Long assignment](transfer/long_assignment_merge/README.md) | The packed slice codes determine the long bits independently of the short choices. |
 | [Signed tests and scores](transfer/query_merge/README.md) | The combined proof derives both score comparisons and both public score implications from the two bit equations. |
