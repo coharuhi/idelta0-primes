@@ -119,6 +119,3 @@ class LongAssignment:
         answer=cut(self.fixed_long(),proof)
         stats('derive the long bit equation at every packed slice')
         return answer
-
-
-
