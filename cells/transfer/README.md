@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[A merge with no local merge premise](scheduled_merge/README.md)** uses the [scheduled survivors](schedule/README.md) and both [window transitions](changes/README.md). Run `bash cells/transfer/replay.sh scheduled_merge`.
+
 **[The projected reading in the combined proof](projected_merge/README.md)** uses the [explicit fresh labels](product_labels/README.md) to discharge the regular coincidence assumption. Run `bash cells/transfer/replay.sh projected_merge`.
 
 **[Coincidences of two survivors](fibers/README.md)** uses the [explicit reading](shear/README.md) and [high-bit product labels](products/README.md) to isolate the exceptional field points. Run `bash cells/transfer/replay.sh fibers`.

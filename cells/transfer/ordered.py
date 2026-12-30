@@ -183,10 +183,12 @@ class OrderedMerge(Windowed):
         result=self.get_board(j,lj,u,lu,emit)
         return intro_all([(j,self.J),(u,self.P)],result)
 
+    def merge_inputs(self):return [self.merges()]
+
     def criteria(self):
         facts=super().criteria()
         facts.remove(self.rows0.assumptions()[3])
-        return [*facts,self.merges()]
+        return [*facts,*self.merge_inputs()]
 
     def complete(self,proof):
         proof=super().complete(proof)

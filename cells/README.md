@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF, 25 pages)](Moving-digit/Moving-digit.pdf)** · [LaTeX source](Moving-digit/Moving-digit.tex) · [Short offline check](#short-offline-check)
 
-This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/collision/README.md) now evaluates the cell test on the padded input and derives the collision formula, subject to local table and parameter hypotheses. It extends the version in Sections 15.1–15.2. The [complete LK proof](../primitive/README.md) follows the earlier argument.
+This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/scheduled_merge/README.md) now constructs the local merge and derives the collision formula under field, sampling, reader and size conditions. It extends the version in Sections 15.1–15.2. The [complete LK proof](../primitive/README.md) follows the earlier argument.
 
 ## The idea
 
@@ -19,6 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [The local merge](transfer/scheduled_merge/README.md) | The actual earlier readings, numbered representatives and field labels give the merge inside the collision proof. | Supply the field and polynomial laws, seed, test and reader interpretations, and numerical bounds. |
 | [Collision on the original relation](transfer/collision/README.md) | The WPHP matrix follows from the remaining local conditions in 2,237,956 trimmed strict steps. The projected strict tree is [2.72 TB](transfer/collision/local-paired-cost.txt). | Construct the intermediate tables and prove the merge, sampling, reader and parameter conditions. |
 | [First and last cells](transfer/cell_edges/README.md) | Both endpoint estimates follow from [padding](transfer/padded_rows/README.md) and [uniqueness in a dyadic block](transfer/survivors/README.md). The fully written proofs have [4,082,116 strict steps](transfer/cell_edges/strict.txt) and [102,297 set steps](transfer/cell_edges/literal-set.txt). | The interior merge needs the field readings and representatives. |
 | [Smaller inductions](transfer/applied/README.md) | The same final-digit statement with a 373,760-symbol maximum matrix and a checked one-use set tree. | Construct the local tables and prove the required bounds. |

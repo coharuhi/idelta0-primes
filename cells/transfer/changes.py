@@ -91,6 +91,7 @@ class Changes:
         pos=decide(LT(v,r),low,high)
         index=w.index(z,v,n,ln,pos)
         placed=inst(proj(order,0),v,lt)
+        self.bits.use_binary()
         shift=Append(C,self.q,r,a.f.top_q,self.bits,a.powers)
         seen=law(shift.lemma(w.n,w.w,w.top,self.s.bits),s,d,v,ld,ln)
         full=Places(C,w.n,w.w,w.top)

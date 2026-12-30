@@ -12,6 +12,7 @@ class Numbered:
         # The two inner prefixes occur in the incidence predicate itself.
         self.C,self.K,self.A=C,V(4000),V(4860)
         f=self.cells=self.make_cells()
+        self.prepare_selector(C,f)
         f.color_level=-5
         f.prepare()
         kh=hyp(LE(self.K,C.H))
@@ -23,6 +24,8 @@ class Numbered:
         C.edge=self.register.edge
         super().__init__(C)
         assert self.K==f.K and self.C.offset==self.register.addr and self.M==self.register.M
+
+    def prepare_selector(self,C,f):pass
 
     def prepare_cells(self):return self.cells
 
@@ -136,11 +139,18 @@ class Numbered:
 
     def further_laws(self,fn,branch_laws):pass
 
+    def local_conditions(self,j,lj,lt,lb,power,actual,parent,local):
+        _,b,t=self.args0
+        return apply(many(local,(t,lt),(b,lb)),power,actual,parent)
+
+    def sample_at(self,j,lj,u,lu,ready):
+        x=self.args0[0]
+        return wrap_ex(many(self.merges(),(j,lj),(u,lu)),[x,self.C.offset],ready)
+
     def get_board(self,j,lj,u,lu,emit):
         R=self.register
         x,b,t=self.args0
         T=V(8119)
-        off=self.C.offset
         self.prepare_matches()
         loc=Locations(self.windows,self.other,self.bits,self.J,self.cells.Q,self.top_cell,
                       self.last_digit,self.q_power,self.headroom)
@@ -163,7 +173,7 @@ class Numbered:
             def window(lt,lT,lb,info):
                 power,_,grow,room,parent,children,high=split(info,7)
                 actual=rw(grow,lambda z:LT(mul(b,z),self.cells.Q),room)
-                facts=apply(many(local,(t,lt),(b,lb)),power,actual,parent)
+                facts=self.local_conditions(j,lj,lt,lb,power,actual,parent,local)
                 high=rw(grow,lambda r:self.height_rule(j,x,r,b),high)
                 def numbered(lm,total):
                     A=(self.M,lm,total)
@@ -176,13 +186,13 @@ class Numbered:
                         last=self.after_merge(j,x,inj0,covers)
                         all0=[own0,freq0,cap,regular,*self.verified,first,last]
                         good=[cut(parts(power,[0,0]),cut(R.small,p)) for p in all0]
-                        params=[(x,lx),(b,lb),(t,lt),(off,lo),(self.M,under(R.small))]
+                        params=[(x,lx),(b,lb),(t,lt),(D.data(lo)[0],lo),(self.M,under(R.small))]
                         return cut(parts(power,[0,0]),emit(x,lx,word,params,good))
                     out=obtain(fn,inj,owns,freq,matches,branch_laws)
                     return cut(lm,cut(total,out))
                 return get(at(R.board.col.total,R.board.limit),self.M,numbered)
             return wrap_ex(at(inst(positions,j,lj),x),[t,T,b],window)
-        return wrap_ex(many(self.merges(),(j,lj),(u,lu)),[x,off],ready)
+        return self.sample_at(j,lj,u,lu,ready)
 
     def height_rule(self,j,x,T,b):
         y,z,r,h=vs(8007,4)
