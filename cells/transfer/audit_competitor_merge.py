@@ -24,19 +24,25 @@ class Audit(Previous):
             return self.every(u,self.P,self.both(valid(False),valid(True)))
         return self.every(i,t.steps,self.every(h,t.limit,self.both(side(False),side(True))))
 
+    def extra_templates(self):return []
+
     def retained(self,inputs):
         public,banks,scores=super().retained(inputs)
         assert banks==self.banks() and scores==self.short_scores(include_edit=False)
         # Pass one open request through all prior expansions, then use it
         # only to rebuild the competitor relation at an arbitrary offset.
-        return [public,self.short_points(),self.target(self.placeholder,self.candidate)]
+        return [public,self.short_points(),*self.extra_templates(),self.target(self.placeholder,self.candidate)]
 
     def transform(self,part):
         src=super().transform(part)
         *blocks,rest=self.unpair(src,8)
         hs=[]
-        for _ in range(self.remaining):
+        for _ in range(6):
             hs.append(-self.nodes[rest][1])
+            rest=self.tail(rest)
+        self.expanded=[]
+        for _ in self.extra_templates():
+            self.expanded.append(-self.nodes[rest][1])
             rest=self.tail(rest)
         assert self.tail(rest)==self.wphp
         template=-self.nodes[rest][1]
@@ -68,6 +74,7 @@ class Audit(Previous):
                     assert k==self.value(row,code,t,z)
                     return p.trial_value(code,t,z)
             return self.mk(op,*map(visit,args))
+        self.template=visit(template)
         result=visit(src)
         assert not self.free[abs(result)] & {3194,3195,6400}
         return result
