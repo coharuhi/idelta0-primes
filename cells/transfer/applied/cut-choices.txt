@@ -1,0 +1,30 @@
+parameters 1 16
+SET-TREE 1305642 steps 124089108327 sequent symbols 50541401861 argument symbols
+299 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 3732309163 steps 7434903590053 sequent symbols 3671029796319 argument symbols
+SET-TREE 1102342 steps 114056314251 sequent symbols 43105522507 argument symbols
+299 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 813494428 steps 1786993603819 sequent symbols 841063691448 argument symbols
+SET-TREE 1102342 steps 114056314251 sequent symbols 43105522507 argument symbols
+299 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 693544741 steps 1628541784519 sequent symbols 682544369738 argument symbols
+parameters 3 36
+SET-TREE 1423202 steps 106496629379 sequent symbols 43278598799 argument symbols
+299 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 4236530130 steps 8338585879112 sequent symbols 4133935610653 argument symbols
+SET-TREE 1163956 steps 86107616153 sequent symbols 34207142760 argument symbols
+299 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 681707522 steps 1496205988906 sequent symbols 712562730685 argument symbols
+SET-TREE 1163956 steps 86107616153 sequent symbols 34207142760 argument symbols
+299 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 581172495 steps 1361740047803 sequent symbols 578040099552 argument symbols
+parameters 5 90
+SET-TREE 1770946 steps 113409068258 sequent symbols 46756587921 argument symbols
+354 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 5221059842 steps 10531313029858 sequent symbols 5231455708385 argument symbols
+SET-TREE 1438724 steps 87051393116 sequent symbols 35366699847 argument symbols
+354 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 744364568 steps 1621907849370 sequent symbols 779021318563 argument symbols
+SET-TREE 1438724 steps 87051393116 sequent symbols 35366699847 argument symbols
+354 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 634637145 steps 1474526518681 sequent symbols 631578153848 argument symbols

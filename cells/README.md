@@ -66,7 +66,7 @@ Run from the repository root on 64-bit Linux with Bash, Python 3.10 or later, xz
 bash cells/check.sh
 bash cells/transfer/check.sh
 bash cells/transfer/check-tree.sh
-bash cells/transfer/replay.sh unshift
+bash cells/transfer/replay.sh applied
 python3 cells/Two-ranks/tools/look.py cells/Moving-digit/moved/target.bin --consequent
 ```
 

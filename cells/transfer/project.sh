@@ -13,6 +13,14 @@ case "$name" in
     terminal|compact_paths|applied) ;;
     *) echo "Choose terminal, compact_paths or applied" >&2; exit 2 ;;
 esac
+ratio=${3:-2}
+minimum=${4:-36}
+variant=0
+case "$name $ratio $minimum" in
+    *" 2 36") ;;
+    "applied 1 16"|"applied 3 36"|"applied 5 90") variant=1 ;;
+    *) echo "Unsupported cut parameters" >&2; exit 2 ;;
+esac
 g="$here/terminal/statement.goal"
 cmp "$g" "$proof/short/padded.goal"
 python3 "$here/audit_terminal.py" "$g"
@@ -25,10 +33,17 @@ if [[ -z ${ORBIT_TOOLS:-} ]]; then
     mkdir "$t"
     (
         cd "$repo/lk"
-        bash leanless/orbit/buildtools.sh "$t"
-        python3 -m leanless.orbit.setwise "$t"
+        # Build just the trimming utilities. No linking, attachment or
+        # certificate generation is needed to measure an existing replay.
+        sed 's/4096/8192/g;s/j<12/j<13/g;s/j=11/j=12/g;s/n=128/n=256/g;s/128 words/256 words/' \
+            leanless/compact.hpp > "$t/compact.hpp"
+        python3 -m leanless.blocks_check "$t/sources"
+        sed 's/4096/8192/g;s/Map=array<U,8>/Map=array<U,16>/' \
+            "$t/sources/strict.cpp" > "$t/strict.cpp"
+        for p in collector redirect setwise; do python3 -m leanless.orbit."$p" "$t"; done
+        cp leanless/orbit/{slice,linecheck}.cpp "$t/"
     )
-    for n in setwrite setslice setcheck; do
+    for n in reuse slice linecheck shrink setwrite setslice setcheck; do
         g++ -std=c++17 -O2 "$t/$n.cpp" -o "$t/$n"
     done
     for ed in set strict; do
@@ -49,7 +64,7 @@ f=$tmp/padded-set
 "$t/set-trace" "$g" "$f.lk" 3>"$f.trace"
 # Skip cyclic garbage collection while building a large temporary tree.
 python3 -c 'import gc,runpy,sys;gc.disable();sys.argv.pop(0);runpy.run_path(sys.argv[0],run_name="__main__")' \
-    "$base/tools/tree.py" "$f.trace" "$f.lk" "$tmp/tree.lk" 2 36
+    "$base/tools/tree.py" "$f.trace" "$f.lk" "$tmp/tree.lk" "$ratio" "$minimum"
 src=$repo/primitive/set/setcheck.cpp
 g++ -std=c++17 -O2 "$src" -o "$tmp/check"
 sed '/^int main(/,$d' "$src" > "$tmp/cost.cpp"
@@ -62,10 +77,16 @@ for which in tree reduced; do
     if [[ $which == reduced ]]; then "$tmp/reduce" "$g" "$tmp/tree.lk" "$tmp/reduced.lk"; fi
     "$tmp/check" "$g" "$tmp/$which.lk"
     "$tmp/cost" "$g" "$tmp/$which.lk" | tee "$tmp/$which-cost.txt"
-    cmp "$tmp/$which-cost.txt" "$here/$name/$which-cost.txt"
+    if (( !variant )); then cmp "$tmp/$which-cost.txt" "$here/$name/$which-cost.txt"; fi
 done
 if [[ -f $here/$name/paired-cost.txt ]]; then
     g++ -std=c++17 -O2 -DPAIR_FIRST "$tmp/cost.cpp" -o "$tmp/paired"
     "$tmp/paired" "$g" "$tmp/reduced.lk" | tee "$tmp/paired-cost.txt"
-    cmp "$tmp/paired-cost.txt" "$here/$name/paired-cost.txt"
+    if (( variant )); then
+        awk -v key="parameters $ratio $minimum" '/^parameters /{active=($0==key); next} active' \
+            "$here/$name/cut-choices.txt" > "$tmp/reference"
+        cat "$tmp/tree-cost.txt" "$tmp/reduced-cost.txt" "$tmp/paired-cost.txt" | cmp - "$tmp/reference"
+    else
+        cmp "$tmp/paired-cost.txt" "$here/$name/paired-cost.txt"
+    fi
 fi

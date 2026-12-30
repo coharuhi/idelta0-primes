@@ -41,3 +41,18 @@ To regenerate and retain the original checked proof, give `replay.sh` a fresh di
 bash cells/transfer/replay.sh applied /tmp/applied-proof
 bash cells/transfer/project.sh applied /tmp/applied-proof
 ```
+
+## When to introduce a lemma by cut
+
+[Tree construction](../../Two-ranks/tools/tree.py) · [Other measured choices](cut-choices.txt)
+
+The same reusable proof can give different one-use trees. The first parameter increases the cost charged for learning a lemma. The second sets a threshold on the number of repeated steps. The table uses one reduction pass and the shorter identity expansion throughout. All four set trees passed the checker before and after that pass. GB and TB count sequent and argument tokens without framing.
+
+| Parameters | Lemmas introduced | Set steps | Inductions | Set GB | Projected strict steps | Projected strict TB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 16 | 6,847 | 1,102,342 | 299 | 314.32 | 693,544,741 | 4.622 |
+| 2 36 | 4,039 | 1,090,069 | 299 | 247.07 | 579,646,473 | 3.905 |
+| 3 36 | 3,267 | 1,163,956 | 299 | 240.63 | 581,172,495 | 3.880 |
+| 5 90 | 2,003 | 1,438,724 | 354 | 244.84 | 634,637,145 | 4.212 |
+
+The default 2 36 gives the fewest projected steps here. The smallest symbol count uses 3 36. Neither is known to be optimal. To reproduce any row, append the two numbers to the command for `project.sh`, for example `bash cells/transfer/project.sh applied /tmp/applied-proof 3 36`. Use the same retained input for each comparison.
