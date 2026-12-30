@@ -80,6 +80,8 @@ class Cells:
 
     def args(self):return [self.n,self.Q,self.offset,self.tags]
 
+    def seed_positive(self):return at(D.zgt,sq(sq(self.C.X)))
+
     def tag(self,off,i,h):
         return R(add(self.tags,add(mul(off,self.K),i)),h)
 
