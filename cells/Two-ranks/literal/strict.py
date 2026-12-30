@@ -6,7 +6,7 @@ import io
 from functools import lru_cache
 
 
-def expand(P,write,out,tag,small,stats_only=False):
+def expand(P,write,out,tag,small,stats_only=False,pair_first=False):
     assert set(P.users[1:-1])=={1} and P.users[-1]==0
     tag={**tag,'w':small(ord('w')),'k':small(ord('k'))}
     chunks={}
@@ -41,6 +41,14 @@ def expand(P,write,out,tag,small,stats_only=False):
         if op=='|':
             identity(abs(x))
             step('w',[y],[x,-x,y])
+            if pair_first:
+                # The two premises have common context x,y. Form the
+                # negative conjunction there, then introduce the sum once.
+                identity(abs(y))
+                step('w',[x],[y,-y,x])
+                step('and',[-x,-y],[x,y,-f])
+                step('or',[x,y],[f,-f])
+                return
             step('or',[x,y],[f,-x])
             identity(abs(y))
             step('w',[x],[y,-y,x])

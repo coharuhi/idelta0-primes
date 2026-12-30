@@ -31,7 +31,7 @@ def external(P,src):
     raise ValueError('missing goal')
 
 
-def emit(P,target,dest,out,strict_mode=False):
+def emit(P,target,dest,out,strict_mode=False,pair_first=False):
     N=P.N-1
     assert P.users[-1]==0 and all(i==1 for i in P.users[1:-1])
     assert P.seq[-1]==(target,) and not P.free[abs(target)]
@@ -77,7 +77,7 @@ def emit(P,target,dest,out,strict_mode=False):
     with open(dest,'wb') as file:write(file,target)
     if strict_mode:
         import strict
-        return strict.expand(P,write,out,tag,small)
+        return strict.expand(P,write,out,tag,small,pair_first=pair_first)
     todo=[N]
     count=0
     symbols=0
@@ -115,9 +115,11 @@ if __name__=='__main__':
     a.add_argument('outgoal')
     a.add_argument('--strict',action='store_true')
     a.add_argument('--trim',action='store_true')
+    a.add_argument('--pair-first',action='store_true',help='introduce the negative conjunction first in strict identities')
     s=a.parse_args()
+    if s.pair_first and not s.strict:a.error('--pair-first requires --strict')
     with contextlib.redirect_stdout(sys.stderr):P=Proof(s.trace,s.proof)
     if s.trim:
         import trim
         trim.run(P)
-    emit(P,external(P,s.statement),s.outgoal,sys.stdout.buffer,s.strict)
+    emit(P,external(P,s.statement),s.outgoal,sys.stdout.buffer,s.strict,s.pair_first)

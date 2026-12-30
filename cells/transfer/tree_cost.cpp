@@ -25,9 +25,16 @@ void initialize(){
         auto step=[&](List a,List s){r.add({1,sum(s),sum(a)});};
         if(op=='|'){
             r.add(identities.at(x/2));r.add(identities.at(y/2));
-            step({y},{x,x^1,y});step({x,y},{f,x^1});
+            step({y},{x,x^1,y});
+#ifdef PAIR_FIRST
+            step({x},{y,y^1,x});
+            step({x^1,y^1},{x,y,f^1});
+            step({x,y},{f,f^1});
+#else
+            step({x,y},{f,x^1});
             step({x},{y,y^1,x});step({x,y},{f,y^1});
             step({x^1,y^1},{f,f^1});
+#endif
         }else if(op=='E'){
             r.add(identities.at(y/2));
             step({x,y,x},{f,y^1});step({x,y^1,x},{f,f^1});

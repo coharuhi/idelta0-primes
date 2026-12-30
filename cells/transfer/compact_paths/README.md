@@ -25,3 +25,5 @@ We also checked both one-use set trees before and after the [local reductions](.
 At two bytes per token, excluding framing, this gives 5.89 TB and 5.32 TB respectively. The compact reduced **set** tree would take 280.16 GB under the same convention. Its checked stream still shares syntax. Compare the costs before reduction for [final digit](../terminal/tree-cost.txt) and [compact paths](tree-cost.txt).
 
 To reproduce the measurement use the trimmed set stream and its trace, run [tree.py](../../Two-ranks/tools/tree.py) with parameters `2 36`, then use the measurement and reduction commands in [check-tree.sh](../check-tree.sh) with the corresponding goal and tree. The `tree_inferences` field in the trimmed reports instead describes naive duplication without lemma cuts.
+
+The [shorter identity expansion](../requests_lk/README.md) on the same reduced tree projects to [662,741,458 strict steps](paired-cost.txt), or 4.67 TB before framing. Compile the measurement program with `-DPAIR_FIRST` to obtain this figure. Use the same reduced tree in both measurements.

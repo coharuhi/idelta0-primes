@@ -28,3 +28,7 @@ The generator proves both implications at each layer and inserts cuts where a pa
 Run `bash cells/transfer/replay.sh requests_lk` to regenerate the proof. Its target is byte-identical to [the original reader goal](../inputs/reader.goal). The raw proof has 141,938 strict inferences, including 15 inductions. Trimming leaves [114,046 strict](padded-strict.txt) or [35,979 set](padded-set.txt) inferences with 14 inductions. The maximum trimmed induction matrix has 13,959 symbols and depth 26.
 
 Run `bash cells/transfer/requests_lk/literal.sh` to expand the [one-use set tree](tree.lk.xz) into the literal strict checker. The [checked result](strict.txt) has 1,039,034 inferences, 14 inductions, 478,265,608 sequent tokens and 196,757,314 argument tokens. This check covers the reader lemma in isolation.
+
+## A shorter literal replay
+
+Run `bash cells/transfer/requests_lk/literal.sh --pair-first`. The [second strict replay](paired.txt) uses the same tree and literal checker. It takes 896,330 steps, including the same 14 inductions. For the identity on $F=X\lor Y$, start from the two component identities and weaken each to contain both $X,Y$. Introduce $\neg X\land\neg Y$ while the common context is still $X,Y$. Finish with a single disjunction introduction. This saves one step per disjunction in each expanded identity and preserves multiplicities even when $X=Y$.

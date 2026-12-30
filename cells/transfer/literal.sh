@@ -10,6 +10,16 @@ case ${1:-} in
     *) echo "Choose seed_action, row_shift, layout, placement, last_digit, requests_lk or windows" >&2; exit 2 ;;
 esac
 dir=$here/$name
+expected=$dir/strict.txt
+flags=()
+if [[ $# -gt 1 ]]; then
+    [[ $# == 2 && $2 == --pair-first && -s $dir/paired.txt ]] || {
+        echo "No such literal replay for $name" >&2
+        exit 2
+    }
+    flags+=(--pair-first)
+    expected=$dir/paired.txt
+fi
 repo=$(realpath "$here/../..")
 base=$repo/cells/Two-ranks
 tmp=$(mktemp -d)
@@ -27,7 +37,7 @@ python3 "$repo/primitive/size/trace.py" "$repo/primitive/set/setcheck.cpp" > "$t
 "${CXX:-g++}" -std=c++17 -O2 "$tmp/trace.cpp" -o "$tmp/trace"
 "$tmp/trace" "$goal" "$tmp/tree.lk" 3>"$tmp/tree.trace"
 "${CXX:-g++}" -std=c++17 -O2 -DSTRICT_LK "$base/literal/flatcheck.cpp" -o "$tmp/flat"
-python3 "$base/literal/emit.py" --trim --strict "$tmp/tree.trace" "$tmp/tree.lk" \
+python3 "$base/literal/emit.py" --trim --strict "${flags[@]}" "$tmp/tree.trace" "$tmp/tree.lk" \
     "$goal" "$tmp/generated.bin" | "$tmp/flat" "$tmp/expected.bin" | tee "$tmp/result"
 cmp "$tmp/generated.bin" "$tmp/expected.bin"
-cmp "$tmp/result" "$dir/strict.txt"
+cmp "$tmp/result" "$expected"
