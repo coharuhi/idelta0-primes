@@ -102,7 +102,8 @@ class Avoid:
     """Bad events indexed by i < j < l and s < p. No choice of a
     sequence of exceptional polynomials is used at any point.
     """
-    def __init__(self,C,F,l,base):
+    def __init__(self,C,F,l,base,level=0):
+        self.level=level
         self.C,self.F,self.l,self.base=C,F,l,base
         self.p=F.p
 
@@ -126,9 +127,9 @@ class Avoid:
             return Unions(C,p,lambda b:first_rows(v,b),lambda i,s:self.bad(i,v,s))
         # The indicators only need the predicates, before the corresponding
         # prefix graphs have been constructed.
-        first_rows=C.family(C.sum('bad points for one index',[j,a],F.lp,row(j).bit(a)))
+        first_rows=C.family(C.sum('bad points for one index',[j,a],F.lp,row(j).bit(a),self.level))
         all_rows=Unions(C,p,lambda b:second_rows(b),lambda v,s:row(v).occupied(v,s),7771)
-        second_rows=C.family(C.sum('bad points for all indices',[a],F.lp,all_rows.bit(a)))
+        second_rows=C.family(C.sum('bad points for all indices',[a],F.lp,all_rows.bit(a),self.level))
         def total(v,lv,pay):
             one=row(v)
             def individual(i,li,done):

@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Child](child_row/README.md) and [parent](parent_row/README.md) comparisons** derive the two directions of the digit test from matching canonical representatives and preserving distinct surviving holes. Run `bash cells/transfer/replay.sh child_row` or `bash cells/transfer/replay.sh parent_row`.
+
 **[Direct numerical tests in the merge](counted_merge/README.md)** uses the [two incidence counts](count_tests/README.md) to discharge the links to the auxiliary binary rows. Run `bash cells/transfer/replay.sh counted_merge`.
 
 **[Occupied colors in the collision proof](ranked_cells/README.md)** uses the [padded-cell representatives](occupied_cells/README.md) at every stage. Run `bash cells/transfer/replay.sh ranked_cells` for the combined conditional proof.

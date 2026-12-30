@@ -99,7 +99,7 @@ class Selected(Labels):
     def __init__(self,C,F,palette,family,ranked,level=0):
         self.C,self.F,self.palette,self.family=C,F,palette,family
         self.p,self.N,self.ranked=palette.p,palette.N,ranked
-        self.events=Distinguish(C,F,palette,family)
+        self.events=Distinguish(C,F,palette,family,level)
         s,a=vs(7815,2)
         self.occ=C.family(C.sum('occupied colours in a proposed selection',
                                [s,a],F.lp,self.indicator(s,a),level))

@@ -75,8 +75,8 @@ class Family:
 
 
 class Distinguish(Avoid):
-    def __init__(self,C,F,palette,family):
-        super().__init__(C,F,family.l,None)
+    def __init__(self,C,F,palette,family,level=0):
+        super().__init__(C,F,family.l,None,level)
         self.palette,self.family=palette,family
 
     def bad(self,i,j,s):
