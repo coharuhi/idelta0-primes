@@ -8,7 +8,7 @@ class Capacity:
         self.g,self.b=g,g.b
 
 
-    def lemma(self,bounds=False):
+    def lemma(self,bounds=False,short_length=False):
         b,g=self.b,self.g
         h,H0,X,U=vs(2987,4)
         w=V(2991)
@@ -42,6 +42,7 @@ class Capacity:
         room=b.adj(mul_le(bits,slots),mul(brief,suc(h)),mul(num(4),mul(T,w)))
         positive=le_lt(pa(5,T),add_pos_left(T,at(D.zgt,twice(w))))
         positive=H(pa(3,T,suc(twice(w))),positive)
+        if short_length:return close([h,H0,X,U,w],gs,le_le(room,growth))
         short_room=le_lt(le_le(room,growth),slack)
         if bounds:
             facts=pack(long,positive_num(8),high,col_room,pl,positive,short_room,pa(12,num(8),H0))
