@@ -2,6 +2,10 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[A collision from local table properties](collision/README.md)** uses the padded input at every stage and derives the WPHP matrix with the original free relation. This is the latest conditional proof. Run `bash cells/transfer/replay.sh collision`.
+
+**[The first and last cells](cell_edges/README.md)** derives both endpoint estimates. Run `bash cells/transfer/replay.sh cell_edges`. The two shorter lemmas have fully expanded strict replays. Use `bash cells/transfer/padded_rows/literal.sh` for [padding](padded_rows/README.md) and `bash cells/transfer/survivors/literal.sh` for [uniqueness in each dyadic block](survivors/README.md).
+
 **[Placing a full mask](placement/README.md)** uses the [two position maps](layout/README.md) to choose one XOR shift for every mask on a fixed word. Run `bash cells/transfer/placement/literal.sh` for the fully expanded proof.
 
 **[Smaller inductions](applied/README.md)** uses one occurrence of the witness condition in each minimum argument and combines the two reads for products and agreements. Run `bash cells/transfer/replay.sh applied`.

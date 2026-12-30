@@ -184,13 +184,16 @@ class Lists(Seeded):
                 low,high,score,_=split(proj(menu,int(post)),4)
                 def adjust(p):
                     _,pos,test=W.expr[p.f]
-                    row=W.expr[-pos][1]
-                    return rw(flip(eq0(u)),lambda v:IF(R(row,v),test),p)
+                    # The row already includes any outer address translation.
+                    op,row,_=W.expr[-pos]
+                    assert op=='R'
+                    return rw(flip(eq0(u)),lambda v:IF(W.syntax(op,row,v),test),p)
                 left=adjust(proj(values[a],0))
                 p=proj(values[b],1)
                 _,neg,yes=W.expr[p.f]
-                row=W.expr[yes][1]
-                right=rw(flip(eq0(u)),lambda v:IF(-neg,R(row,v)),p)
+                op,row,_=W.expr[yes]
+                assert op=='R'
+                right=rw(flip(eq0(u)),lambda v:IF(-neg,W.syntax(op,row,v)),p)
                 cmp=proj(inst(choices,u,lu),int(post))
                 ok=self.sample.adapt(pair(left,right),cmp,inst(score,u,lu))
                 ledger=pack(low,high,intro_all([(u,self.P)],ok))

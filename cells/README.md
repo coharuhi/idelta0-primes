@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF, 25 pages)](Moving-digit/Moving-digit.pdf)** · [LaTeX source](Moving-digit/Moving-digit.tex) · [Short offline check](#short-offline-check)
 
-This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/applied/README.md) in Sections 15.1–15.2 instead needs an interpretation of its local tables in the original pigeon relation. The [complete LK proof](../primitive/README.md) follows the earlier argument.
+This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/collision/README.md) now evaluates the cell test on the padded input and derives the collision formula, subject to local table and parameter hypotheses. It extends the version in Sections 15.1–15.2. The [complete LK proof](../primitive/README.md) follows the earlier argument.
 
 ## The idea
 
@@ -19,6 +19,8 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [Collision on the original relation](transfer/collision/README.md) | The WPHP matrix follows from the remaining local conditions in 2,237,956 trimmed strict steps. | Construct the intermediate tables and prove the merge, sampling, reader and parameter conditions. |
+| [First and last cells](transfer/cell_edges/README.md) | Both endpoint estimates follow from [padding](transfer/padded_rows/README.md) and [uniqueness in a dyadic block](transfer/survivors/README.md). | The interior merge needs the field readings and representatives. |
 | [Smaller inductions](transfer/applied/README.md) | The same final-digit statement with a 373,760-symbol maximum matrix and a checked one-use set tree. | Construct the local tables and prove the required bounds. |
 | [Compact paths](transfer/compact_paths/README.md) | The same final-digit statement with a 438,938-symbol maximum induction matrix. | Construct the same local data from the pigeon relation. |
 | [Final digit](transfer/terminal/README.md) | The endpoint count follows from the actual digit and the quotient labels of a single accepted word. | Construct the quotient labels, the other local tables and the parameter bounds. |

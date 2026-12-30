@@ -10,8 +10,8 @@ repo=$(realpath "$here/../..")
 proof=$(realpath "$2")
 name=$1
 case "$name" in
-    terminal|compact_paths|applied) ;;
-    *) echo "Choose terminal, compact_paths or applied" >&2; exit 2 ;;
+    terminal|compact_paths|applied|collision) ;;
+    *) echo "Choose terminal, compact_paths, applied or collision" >&2; exit 2 ;;
 esac
 ratio=${3:-2}
 minimum=${4:-36}
@@ -21,9 +21,11 @@ case "$name $ratio $minimum" in
     "applied 1 16"|"applied 3 36"|"applied 5 90") variant=1 ;;
     *) echo "Unsupported cut parameters" >&2; exit 2 ;;
 esac
-g="$here/terminal/statement.goal"
+spec=terminal
+if [[ $name == collision ]]; then spec=collision; fi
+g="$here/$spec/statement.goal"
 cmp "$g" "$proof/short/padded.goal"
-python3 "$here/audit_terminal.py" "$g"
+python3 "$here/audit_$spec.py" "$g"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 base=$repo/cells/Two-ranks

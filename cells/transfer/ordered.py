@@ -9,9 +9,11 @@ from slices import *
 
 
 class OrderedMerge(Windowed):
+    def make_window(self,post):return Ordered(self.sample,self.L,post)
+
     def prepare_windows(self):
         s=self.sample
-        w,r=self.windows,self.other=[Ordered(s,self.L,b) for b in (False,True)]
+        w,r=self.windows,self.other=[self.make_window(b) for b in (False,True)]
         self.at_start,self.other_start=w.zero(),r.zero()
         self.window_step,self.other_step=Windows.lemma(w,self.stages),Windows.lemma(r,self.stages)
         self.shifts,self.exists_after=prepare([w,r],self.bits)

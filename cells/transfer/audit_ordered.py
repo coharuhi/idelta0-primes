@@ -31,7 +31,7 @@ class Audit(Previous):
     def numerical_test(self,post,j,x):
         w=self.window(post)
         a,y=self.variables(7504,2)
-        hit=self.rel(self.add(w.stages,self.inc(j) if post else j),y)
+        hit=w.stage(self.inc(j) if post else j,y)
         law=self.imp(self.rel(self.new,a),hit) if post else self.imp(hit,self.rel(self.old,a))
         test=self.imp(w.ordered(j,a,x,y),law)
         return self.every(a,self.L,self.every(y,self.X,test))

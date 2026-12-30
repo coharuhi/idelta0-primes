@@ -15,13 +15,15 @@ class Windows(Embedded):
 
     def mask_bit(self,r,t):return self.bit(self.n,r,t)
 
+    def stage(self,k,y):return self.a.rel(self.a.add(self.stages,k),y)
+
     def test_mask(self,j,k,t,r,z):
         a=self.a
         b,d,y=a.variables(7432,3)
         bit=a.some(b,t,a.both(a.eq(self.at(j,b),d),self.mask_bit(r,b)))
         xor=self.toggle(bit,self.bit(self.X,z,d))
         okay=a.every(d,self.H,self.iff(self.bit(self.X,y,d),xor))
-        hit=a.rel(a.add(self.stages,k),y)
+        hit=self.stage(k,y)
         return a.some(y,self.X,a.both(okay,hit))
 
     def flip(self,i,z,v):
