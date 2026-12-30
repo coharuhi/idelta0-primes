@@ -138,6 +138,7 @@ class Sums:
             ample,base,dy,rk,pos,one,limit,span,under=split(data,9)
             self.one,self.zero=one,lt_trans(pa(6),one)
             self.frame=ample,base,dy,rk,one
+            self.h_below_H=lh
             self.pos,self.limit,self.span=pos,limit,span
             self.hp=lt_le(pos,under)
             self.high=[self.hp]

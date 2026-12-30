@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[A point avoiding all exceptional pairs](avoid/README.md)** uses the root bound and two bounded inductions over unions to find one point working for all the pairs. Run `bash cells/transfer/replay.sh avoid`.
+
 **[Representatives of a padded cell](cell_slots/README.md)** uses [two bounded minima](slots/README.md) to choose distinct members and proves the digit test for the maximum attainable length. Run `bash cells/transfer/replay.sh cell_slots`.
 
 **[A collision from local table properties](collision/README.md)** uses the padded input at every stage and derives the WPHP matrix with the original free relation. The [local cuts](collision/README.md#leaving-hypotheses-in-context) reduce the projected strict tree from 3.94 to 2.72 TB. Run `bash cells/transfer/replay.sh collision` for the latest conditional proof.
