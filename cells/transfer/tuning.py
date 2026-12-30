@@ -107,6 +107,8 @@ class Tuning(Parameters):
                 def chosen(lj,lq,record):
                     stage=split(record,6)
                     def seed(ly,small):
+                        return self.choose_more(lambda:finish(small))
+                    def finish(small):
                         rows=self.assemble(*self.values,ratio,stage,small,pw)
                         assert len(rows)==self.count
                         numeric=intro_all([(self.B,X)],pack(*rows))
@@ -116,6 +118,8 @@ class Tuning(Parameters):
                 return wrap_ex(stages,[J,Q],chosen)
             return get(apply(self.ratio(),pl,two),A,padded)
         return close([m,t,e,H0,X],facts,get(plU,U,root))
+
+    def choose_more(self,fn):return fn()
 
     def assemble(self,drift,isolate,allowance,square,short,two_p,Hp,ph,pu,pt,fit,two,ratio,stage,seed,pw):
         b=self.b

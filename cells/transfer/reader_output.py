@@ -16,6 +16,8 @@ class Output(Writer):
     def width(self):
         return twice(twice(twice(W.O))) if self.is_long else self.b
 
+    def coverage(self):return EQ(self.b,mul(self.t.cols,self.width()))
+
     def position_in_word(self,j,i):
         return add(mul(self.t.cols,i),j) if self.is_long else i
 

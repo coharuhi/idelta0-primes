@@ -52,7 +52,7 @@ class EditedRows:
         long=self.long_edit.inputs()
         pl,positive,code,fit=self.short_edit.inputs()
         assert code.f==long[2].f
-        size=hyp(EQ(self.big.b,mul(self.cols,self.big.width())))
+        size=hyp(self.big.coverage())
         return [*super().guards(),*long,pl,positive,fit,size]
 
     def desired(self,j,a):return chosen_candidate(self.big,j,a)

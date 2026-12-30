@@ -40,10 +40,12 @@ class Audit(Previous):
         assert rest==self.wphp
         print(f'The final implication has {self.remaining} hypotheses before the exact free-relation collision matrix.')
 
+    def column_width(self):return self.double(self.double(self.double(self.one)))
+
     def project(self,t,h,j,a,x):
         i,p=self.variables(2941,2)
         pos=self.add(self.mul(self.cols,i),j) if t.big else i
-        width=self.double(self.double(self.double(self.one))) if t.big else t.b
+        width=self.column_width() if t.big else t.b
         addr=self.add(self.mul(width,p),i)
         bit=self.shared.bit(self.codes,a,addr)
         value=self.some(p,self.inc(h),self.both(self.sizing.place(p,h),bit))

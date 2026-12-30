@@ -77,8 +77,9 @@ class Edited(EditCode):
             low=r.position_in_word(self.j,i)
             fit=hyp(LT(low,r.b))
             pc=hyp(LT(W.Z,r.t.cols))
-            size=hyp(EQ(r.b,mul(r.t.cols,self.width)))
-            small=le_lt(D.in_sum(mul(r.t.cols,i),self.j),H(size,fit))
+            size=hyp(r.coverage())
+            limit=H(size,fit) if size.f>0 else lt_le(fit,size)
+            small=le_lt(D.in_sum(mul(r.t.cols,i),self.j),limit)
             bad=lt_le(small,D.times_l(pc,hyp(LE(self.width,i))))
             bound=prove_by_contra(LE(self.width,i),bad,pa(15,mul(r.t.cols,i)))
         else:bound=li
