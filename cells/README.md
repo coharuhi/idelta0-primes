@@ -2,7 +2,15 @@
 
 **[Read the paper (PDF, 25 pages)](Moving-digit/Moving-digit.pdf)** · [LaTeX source](Moving-digit/Moving-digit.tex) · [Short offline check](#short-offline-check)
 
-This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/irreducible_merge/README.md) constructs the local merge, its numerical parameters, the sample and comparison rows, the edits of both readers and the polynomial prediction scores for each signed test. It constructs both bit assignments. The only remaining hypothesis is existence of an irreducible binary polynomial of the specified degree. It extends the version in Sections 15.1–15.2. The [complete LK proof](../primitive/README.md) follows the earlier argument.
+**[The moving-digit proof is complete in strict LK](transfer/moving_wphp/README.md).** Its [goal](transfer/moving_wphp/statement.goal) is byte-identical to the [published free-relation WPHP statement](../lk/certs/wphp.goal). The checker accepted 18,370,463 inferences, including 3,860 bounded inductions. The numerical parameters, the field, both assignments and the local merge are all supplied in one derivation.
+
+Generate and verify the full proof from the repository root with
+
+```bash
+bash cells/transfer/replay.sh moving_wphp
+```
+
+The [earlier complete LK proof](../primitive/README.md) uses a different argument. The two shorter final-step derivations in the paper still give conditional statements in isolation.
 
 ## The idea
 
@@ -14,12 +22,25 @@ A single list of digits describes the whole calculation. At round $j$, the earli
 
 Sections 1–3 explain the estimate. Sections 4–11 construct a short sample and justify the bounded arithmetic. Sections 12–17 distinguish the proof obligations from the checked results. Appendix A considers smaller gaps. Appendix B gives a candidate for reducing the largest induction formula in the missed-edit argument.
 
-## Current formalization
+## Closing the field assumption
+
+| Checked result | Role in the proof |
+| --- | --- |
+| [One irreducible suffices](transfer/irreducible_merge/README.md) | The quotient construction gives field operations and the addition digits. |
+| [Polynomial incidence](transfer/primary_facts/README.md) | Removing a prime factor removes one translated block of marks. A supporting prime and degree determine a primary polynomial. |
+| [Row counts](transfer/primary_rows/README.md) | The number of marks equals the polynomial degree. |
+| [Monic bands](transfer/primary_bands/README.md) | Summing a band by columns gives its size times its degree. |
+| [Column counts](transfer/primary_columns/README.md) | Monic quotients and marked multiples correspond in both directions. |
+| [Adjacent bands](transfer/primary_mass/README.md) | At least $m$ primary labels belong to the band starting at $m$. |
+| [Existence](transfer/primary_prime/README.md) | Without an irreducible, the labels would inject into fewer than $m$ positions. |
+
+## Earlier stages and local proofs
+
+Each row describes a separate checkpoint. Any remaining work listed is relative to that checkpoint.
 
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
-| [One irreducible](transfer/irreducible_merge/README.md) | Polynomial residues give both field conditions from one irreducible. |
 | [Short assignment](transfer/short_assignment_merge/README.md) | One bounded history realizes all the selected short edits. Only the two field conditions remain. |
 | [Long assignment](transfer/long_assignment_merge/README.md) | The packed slice codes determine the long bits independently of the short choices. |
 | [Signed tests and scores](transfer/query_merge/README.md) | The combined proof derives both score comparisons and both public score implications from the two bit equations. |

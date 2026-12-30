@@ -4,13 +4,13 @@
 
 **[The relativized weak pigeonhole principle and unbounded primes (v2, PDF)](paper/idelta0-primes-v2.pdf)** · [LaTeX source](paper/idelta0-primes-v2.tex) · [Hexagon v1](https://hexagonmath.org/2612.01688v1)
 
-The 22-page revision gives the moving-digit proof for a free relation, including the quantitative bound, unbounded primes, four squares and the Frege consequences. Section 11 explains how the argument differs from the partial LK formalization.
+The 22-page revision gives the moving-digit proof for a free relation, including the quantitative bound, unbounded primes, four squares and the Frege consequences. Section 11 records the implementation differences and the state of the formalization at the revision’s pinned commit.
 
-**[The moving digit (technical companion, PDF)](cells/Moving-digit/Moving-digit.pdf)** · [LaTeX source](cells/Moving-digit/Moving-digit.tex) · [LK progress and short check](cells/README.md)
+**[The moving digit (technical companion, PDF)](cells/Moving-digit/Moving-digit.pdf)** · [LaTeX source](cells/Moving-digit/Moving-digit.tex) · [Moving-digit LK proof](cells/transfer/moving_wphp/README.md) · [Local checks](cells/README.md)
 
 **[One shear per section (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [LaTeX](lk/leanless/OneShear.tex) · [Two numbers for a fold (PDF)](two-numbers.pdf) · [Addendum source](lk/leanless/Label.tex)
 
-**[Replay the full LK proof](primitive/README.md)** · [Verification guide (PDF)](primitive/guide.pdf) · [Exact statement](lk/certs/wphp.goal) · [Lean project](lean/) · [Earlier paper with arithmetic applications](revision-17/idelta0-primes-proof.pdf)
+**[Replay the earlier LK proof](primitive/README.md)** · [Verification guide (PDF)](primitive/guide.pdf) · [Exact statement](lk/certs/wphp.goal) · [Lean project](lean/) · [Earlier paper with arithmetic applications](revision-17/idelta0-primes-proof.pdf)
 
 ## Doubling with a free relation
 
@@ -18,9 +18,13 @@ Assume every input below $2n$ is related to at least one output below $n$, with 
 
 The **cell argument** counts distinct holes in a block up to a cutoff $K$. If the count is $a$, a digit $x_j<K^2$ tests whether $(K-a)^2\le x_j$. At the next round that digit becomes a condition on the holes and the next digit takes over the test. Section 1 of the [revised paper](paper/idelta0-primes-v2.pdf) illustrates the transition with four digits. Sections 3 and 4 prove the merge estimate and use it to reduce doubling to the sampling lemma.
 
-**LK translation in progress.** The [combined moving-digit proof](cells/transfer/packed_merge/README.md) derives the exact collision formula under 12 remaining hypotheses about field operations, polynomials and predictions. It constructs the local merge, proves all 67 numerical conditions, evaluates the [sample and comparison rows](cells/transfer/comparison_merge/README.md), chooses both readers’ edits and packs each evaluated slice. Run `bash cells/transfer/replay.sh packed_merge` for the conditional proof with 10,447,084 untrimmed shared inferences. The [earlier conditional proof](cells/transfer/collision/README.md) includes size measurements for a version with more hypotheses.
+**[The moving-digit LK proof is complete](cells/transfer/moving_wphp/README.md).** The strict checker accepts the [original free-relation goal](lk/certs/wphp.goal) in 18,370,463 shared inferences, including 3,860 bounded inductions. The proof constructs both bit assignments, proves [existence of the required irreducible](cells/transfer/primary_prime/README.md) and eliminates all auxiliary parameters. It uses no summation rule. The checked implementation uses guarded readers and $p^2$ sample indices. To generate and check it from this checkout, run
 
-The **complete digital proof** follows the earlier argument with revised counting constructions. The [strict checker](lk/leanless/orbit/linecheck.cpp) replays 115,472,649 ordinary LK inferences, including 2,948 bounded inductions. A second [set-sequent proof](primitive/set/Calculus.md) uses 42,463,810 inferences. Neither relies on a summation rule. The [workflow](.github/workflows/primitive.yml) checks both streams from a pinned data commit against the published goal, independently of Lean. The large files live on the [certificate branch](https://github.com/coharuhi/idelta0-primes/tree/wphp-certificates/certificates).
+```bash
+bash cells/transfer/replay.sh moving_wphp
+```
+
+The **earlier digital proof** follows the one-shear argument with revised counting constructions. The [strict checker](lk/leanless/orbit/linecheck.cpp) replays 115,472,649 ordinary LK inferences, including 2,948 bounded inductions. A second [set-sequent proof](primitive/set/Calculus.md) uses 42,463,810 inferences. Neither relies on a summation rule. The [workflow](.github/workflows/primitive.yml) checks both streams from a pinned data commit against the published goal, independently of Lean. The large files live on the [certificate branch](https://github.com/coharuhi/idelta0-primes/tree/wphp-certificates/certificates).
 
 The inference counts use shared formula syntax and reusable sequents. The [expanded symbol counts](primitive/size/README.md) are enormous. A single formula in the set proof would occupy about $2.17\times10^{241}$ symbols without sharing.
 
