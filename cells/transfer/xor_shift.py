@@ -202,10 +202,10 @@ class Bits:
 
 class Transfer:
     """Compare F(a+s)-F(a) with G(b+s)-G(b) for arbitrary offsets."""
-    def __init__(self,C,bits,count):
+    def __init__(self,C,bits,count,limit=None):
         self.C,self.bits,self.count=C,bits,count
         self.n=V(7238)
-        self.fits=hyp(LE(self.n,C.below()))
+        self.fits=hyp(LE(self.n,C.below() if limit is None else limit))
         self.m,self.src,self.dst=vs(7221,3)
         self.F,self.G=count(self.src),count(self.dst)
         self.f=Indicator(C,lambda x:R(self.src,x))

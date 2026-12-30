@@ -10,13 +10,21 @@ class Windowed(Joined):
     def prepare_records(self):
         super().prepare_records()
         s=self.sample
-        w=self.windows=Windows(s,self.L)
-        self.at_start=w.zero()
-        self.window_step=w.lemma(self.stages)
+        self.prepare_windows()
+        w=self.window(False)
         self.headroom=hyp(LE(add(mul(self.J,w.pitch),self.w),s.h))
         self.capacity0=hyp(LE(mul(twice(suc(self.J)),suc(self.w)),self.p))
         self.first_stage=hyp(Ball(V(7450),s.X,w.stage(W.Z,V(7450))))
         self.views=given([self.description(False),self.description(True)])
+
+    def prepare_windows(self):
+        w=self.windows=Windows(self.sample,self.L)
+        self.at_start=w.zero()
+        self.window_step=w.lemma(self.stages)
+
+    def window(self,post):return self.windows
+    def prefix_move(self,post):return self.window_step
+    def empty_prefix(self,post):return self.at_start
 
     def all_args(self):
         return [*super().all_args(),self.windows.pitch,self.windows.base]
@@ -74,7 +82,7 @@ class Windowed(Joined):
 
     def description(self,post):
         j,t,a,z,u=vs(7452,5)
-        s,w=self.sample,self.windows
+        s,w=self.sample,self.window(post)
         stage=suc(j) if post else j
         slot=self.slot(j,t,post)
         f=self.test_key(slot,a)
@@ -120,7 +128,7 @@ class Windowed(Joined):
 
     def derive_tick(self,post):
         j,t,a=vs(6057,3)
-        w,s=self.windows,self.sample
+        w,s=self.window(post),self.sample
         lim=self.J if post else suc(self.J)
         lj,lt,la=given([LT(j,lim),LT(t,self.w),LT(a,self.L)])
         k=suc(j) if post else j
@@ -139,7 +147,7 @@ class Windowed(Joined):
         def same(off):
             z,u=V(7457),V(7451)
             lz,lu=given([LT(z,s.X),LT(u,self.P)])
-            raw=use(proj(at(self.window_step,j,k,t,a,z),0),off)
+            raw=use(proj(at(self.prefix_move(post),j,k,t,a,z),0),off)
             eq=together(together(inst(low,z,lz),raw),reverse(inst(high,z,lz)))
             each=intro_all([(z,s.X)],proj(eq,int(post)))
             passed=self.pass_test(f,g,u,each)
@@ -155,12 +163,12 @@ class Windowed(Joined):
             if post:
                 first=proj(inst(high,z,lz),0)
                 second=proj(inst(low,v,lv),1)
-                rule=use(proj(at(self.window_step,j,k,t,a,v),1),on)
+                rule=use(proj(at(self.prefix_move(post),j,k,t,a,v),1),on)
                 arrow=proj(law(rule,z,self.symmetric(i,z,v,cond)),1)
             else:
                 first=proj(inst(low,z,lz),0)
                 second=proj(inst(high,v,lv),1)
-                rule=use(proj(at(self.window_step,j,k,t,a,z),1),on)
+                rule=use(proj(at(self.prefix_move(post),j,k,t,a,z),1),on)
                 arrow=proj(law(rule,v,cond),0)
             link=intro_all([(z,s.X),(v,s.X)],intro(cond.f,self.chain_at(first,arrow,second)))
             u=V(7429)
@@ -215,7 +223,7 @@ class Windowed(Joined):
         g=self.test_key(self.start(k),zero)
         z=V(7463)
         lz=hyp(LT(z,s.X))
-        law1=together(inst(mask,z,lz),law(self.at_start,j,k,a,z,lz))
+        law1=together(inst(mask,z,lz),law(self.empty_prefix(post),j,k,a,z,lz))
         law2=together(inst(raw,z,lz),law(self.at_start,k,k,zero,z,lz))
         eq=together(law1,reverse(law2))
         guard=intro_all([(z,s.X)],proj(eq,0 if post else 1))

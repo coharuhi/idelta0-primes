@@ -19,8 +19,10 @@ class Audit(Previous):
         count=self.mul(self.double(self.inc(self.J)),self.inc(self.w))
         return [*super().inputs(),self.le(last,self.H),self.le(count,self.p)]
 
+    def window(self,post):return self.windows
+
     def description(self,post):
-        w=self.windows
+        w=self.window(post)
         j,t,r,z,u=self.variables(7452,5)
         stage=self.inc(j) if post else j
         slot=self.slot(j,t,post)

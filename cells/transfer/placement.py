@@ -79,12 +79,9 @@ class Ordered(Windows):
         outside=Ball(d,self.s.h,IF(-self.contains(j,d),iff(self.val(y,d),self.val(x,d))))
         return AND(inside,outside)
 
-    def filled(self,j,x,a,b,y,fit,placed,change):
-        t,d,c=vs(7481,3)
-        lt=hyp(LT(t,self.w))
-        start=mul(j,self.pitch)
+    def inside(self,j,x,a,y,t,lt,li,placed):
+        c=V(7483)
         i=self.at(j,t)
-        li=lt_le(D.add_l(start,lt),fit)
         on=self.active(j,self.w,a,i)
         def yes(_,data):
             same,hit=split(data)
@@ -93,7 +90,14 @@ class Ordered(Windows):
         flip0=give(on,t,lt,pair(refl(i),hyp(flag)))
         which=pair(intro(on,get(hyp(on),c,yes)),intro(flag,flip0))
         action=rearrange(which,reflect(-self.val(x,i)))
-        piece=together(inst(placed,i,li),together(action,inst(change,t,lt)))
+        return inst(placed,i,li),action
+
+    def filled(self,j,x,a,b,y,fit,placed,change):
+        t,d,c=vs(7481,3)
+        lt=hyp(LT(t,self.w))
+        li=lt_le(D.add_l(mul(j,self.pitch),lt),fit)
+        word,action=self.inside(j,x,a,y,t,lt,li,placed)
+        piece=together(word,together(action,inst(change,t,lt)))
         away=hyp(-self.contains(j,d))
         actual=self.active(j,self.w,a,d)
         def occurred(lc,data):return give(-away.f,c,lc,proj(data,0))
