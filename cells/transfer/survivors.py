@@ -37,8 +37,8 @@ class Survivors:
         skip=absurd(bad,pa(15,t),self.split_rule(y,h,t))
         return intro_all([(t,W.O)],intro(dy(t),skip))
 
-    def separate(self,bits):
-        Q=self.Q
+    def separate(self,bits,limit=None):
+        Q=self.Q if limit is None else limit
         y,x,z,c=vs(7652,4)
         scale,label=vs(7656,2)
         t,u,r=vs(7658,3)
