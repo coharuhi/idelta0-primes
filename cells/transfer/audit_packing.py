@@ -49,7 +49,7 @@ class Statement(Syntax):
     def bit(self,f,v):
         return self.both(self.imp(f,self.eq(v,self.one)),self.imp(-f,self.eq(v,self.zero)))
 
-    def counter(self,name,block,params,length,cap,weight):
+    def counter(self,name,block,params,length,cap,weight,*,extra=()):
         text=block
         for arg in params:
             assert self.var(text)==arg
@@ -65,6 +65,7 @@ class Statement(Syntax):
         assert len(set(names))==8 and all(5000<=self.nodes[r][1]<6200 for r in names)
         graph=self.after(body(a))
         allowed={1900,1901,1902,1903,1904,4000,4002,4006,*[self.nodes[r][1] for r in [t,v,*params]]}
+        allowed.update(self.nodes[v][1] for v in extra)
         if hasattr(self,"offset") and name=="row":allowed.add(4800)
         if name=="prediction score":allowed.add(6100)
         if name=="polynomial roots":allowed.add(6701)

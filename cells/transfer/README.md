@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Representatives and the converse bound](representatives/README.md)** constructs the count of occupied colors and proves that any bounded selection of distinct members fits under the cutoff count, assuming the stated algebraic conditions. Run `bash cells/transfer/replay.sh representatives`.
+
 **[A point avoiding all exceptional pairs](avoid/README.md)** uses the root bound and two bounded inductions over unions to find one point working for all the pairs. Run `bash cells/transfer/replay.sh avoid`.
 
 **[Representatives of a padded cell](cell_slots/README.md)** uses [two bounded minima](slots/README.md) to choose distinct members and proves the digit test for the maximum attainable length. Run `bash cells/transfer/replay.sh cell_slots`.
