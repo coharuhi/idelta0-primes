@@ -14,7 +14,7 @@ class DigitStep(Packing):
         k=V(4720)
         self.tests=self.build('digit tests',[k],self.ll,self.observed(k))
 
-    def observed(self,k):return Indicator(self.C,lambda i:R(k,i))
+    def observed(self,k):return Indicator(self.C,lambda i:probe(self.C,k,i))
 
     def digit_pred(self,post,i):return R(self.after if post else self.before,i)
     def digit_count(self,post):return self.tests(self.after if post else self.before)

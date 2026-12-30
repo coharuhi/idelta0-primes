@@ -5,6 +5,8 @@ import sys
 
 
 class Audit(Previous):
+    def transform(self,part):return part
+
     def expected(self,previous):
         root=self.body(self.body(previous))
         for _ in range(3):root=self.tail(root)
@@ -18,7 +20,7 @@ class Audit(Previous):
         for g in self.inputs():
             assert -self.nodes[part][1]==g
             part=self.tail(part)
-        other=self.close(rest,[],self.change(part,self.choices))
+        other=self.close(rest,[],self.change(self.transform(part),self.choices))
         core=self.conj(self.lt(self.one,self.B),self.conj(*self.numerical()),other)
         for x,n in [(self.m,self.inc(self.B)),(self.B,self.X),(self.h,self.H)]:
             core=self.some(x,n,core)

@@ -32,14 +32,14 @@ class Mask(DigitStep):
 
     def contents(self,k,u):return CopyRows(self.C,lambda a:self.col(k,a),self.P,u)
     def address(self,k,u):return add(twice(u),k)
-    def at_mask(self,k,a):return Indicator(self.C,lambda u:R(self.address(k,u),a))
+    def at_mask(self,k,a):return Indicator(self.C,lambda u:probe(self.C,self.address(k,u),a))
 
     def relabel(self,u):
         """One injection of hits at each side of the row comparison."""
         z=V(4804)
         def spec(tag,src,dst):
-            slots=new_labels(tag,self.L,self.L,lambda i:R(src,i))
-            target=Ball(z,self.L,IF(used(tag,self.L,z),R(dst,z)))
+            slots=new_labels(tag,self.L,self.L,lambda i:probe(self.C,src,i))
+            target=Ball(z,self.L,IF(used(tag,self.L,z),probe(self.C,dst,z)))
             return [slots,target]
         return given([*spec(self.tag0,self.address(self.early,u),self.before),
                       *spec(self.tag1,self.after,self.address(self.late,u))])
@@ -103,7 +103,7 @@ class Mask(DigitStep):
                     d=self.observed(self.address(k,u)).value(a,p)
                     e=col.step(u,lu,B,A,inc)
                     return done([A,B,d],same_le(e if k==self.early else flip(e)))
-                return decide(R(self.address(k,u),a),act,act)
+                return decide(probe(self.C,self.address(k,u),a),act,act)
             return read([(col,u,V(4830)),(col,suc(u),V(4831))],vals)
         cols=[self.grid(k,u),self.grid(k,suc(u)),self.tests(self.address(k,u))]
         if cutoff:

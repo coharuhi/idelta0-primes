@@ -67,8 +67,8 @@ class Lists(Seeded):
         two=twice(W.O)
         def entry(base,shift,extra):
             loc=add(base,two) if extra else base
-            return AND(IF(R(loc,u),t.test(i,f,shift,u,'last' if extra else 'plain')),
-                       IF(t.test(i,f,shift,u,'last' if extra else 'plain'),R(loc,u)))
+            return AND(IF(probe(self.C,loc,u),t.test(i,f,shift,u,'last' if extra else 'plain')),
+                       IF(t.test(i,f,shift,u,'last' if extra else 'plain'),probe(self.C,loc,u)))
         entries=conj(entry(g,y,False),entry(suc(g),z,False),entry(g,y,True),entry(suc(g),z,True))
         return every([(i,suc(t.T)),(y,t.Y),(z,t.Y),(f,t.L),(u,self.P)],entries)
 
@@ -78,7 +78,7 @@ class Lists(Seeded):
         def adjust(entry,second,extra):
             def hit(k):
                 base=suc(k) if second else k
-                return R(add(base,two) if extra else base,u)
+                return probe(self.C,add(base,two) if extra else base,u)
             x,y=split(entry)
             truth=W.expr[x.f][2]
             return rw(eq,lambda k:AND(IF(hit(k),truth),IF(truth,hit(k))),entry)
@@ -98,10 +98,10 @@ class Lists(Seeded):
         def unpack(y,ly,z,lz,f,lf,eq,tail):
             same=law(self.initial,y,z,ly,lz,tail)
             p,q,*_=self.values(i,at(D.zgt,self.T0),g,y,ly,z,lz,f,lf,eq,u,hyp(LT(u,self.P)))
-            value=use(proj(p,0),hyp(R(g,u)))
+            value=use(proj(p,0),hyp(probe(self.C,g,u)))
             changed=rw(same,lambda a:self.stages.test(i,f,a,u,'plain'),value)
             right=use(proj(q,1),changed)
-            return intro_all([(u,self.P)],intro(R(g,u),right))
+            return intro_all([(u,self.P)],intro(probe(self.C,g,u),right))
         body=self.get_pair(i,g,live,unpack)
         answer=intro_all([(g,self.C.codes)],intro(live.f,body))
         return check(self.rows0.structure()[0].f,answer)
@@ -182,18 +182,12 @@ class Lists(Seeded):
                 small,choices=split(law(self.choose_short,i,shift,f,local,lf))
                 menu=many(self.public_short,(i,li),(key,small))
                 low,high,score,_=split(proj(menu,int(post)),4)
-                def adjust(p):
-                    _,pos,test=W.expr[p.f]
-                    # The row already includes any outer address translation.
-                    op,row,_=W.expr[-pos]
-                    assert op=='R'
-                    return rw(flip(eq0(u)),lambda v:IF(W.syntax(op,row,v),test),p)
-                left=adjust(proj(values[a],0))
-                p=proj(values[b],1)
-                _,neg,yes=W.expr[p.f]
-                op,row,_=W.expr[yes]
-                assert op=='R'
-                right=rw(flip(eq0(u)),lambda v:IF(-neg,W.syntax(op,row,v)),p)
+                locations=[g,suc(g),add(g,twice(W.O)),add(suc(g),twice(W.O))]
+                forward,back=proj(values[a],0),proj(values[b],1)
+                _,_,test=W.expr[forward.f]
+                _,neg,_=W.expr[back.f]
+                left=rw(flip(eq0(u)),lambda v:IF(probe(self.C,locations[a],v),test),forward)
+                right=rw(flip(eq0(u)),lambda v:IF(-neg,probe(self.C,locations[b],v)),back)
                 cmp=proj(inst(choices,u,lu),int(post))
                 ok=self.sample.adapt(pair(left,right),cmp,inst(score,u,lu))
                 ledger=pack(low,high,intro_all([(u,self.P)],ok))

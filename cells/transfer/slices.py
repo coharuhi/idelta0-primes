@@ -88,7 +88,7 @@ class Advice:
     def predictions(self,l,r,start,o):
         t=V(6305)
         def pred(u):return R(add(o,u),W.Z)
-        return Ball(t,self.P,address_pair(R(l,add(start,t)),-R(r,add(start,t)),pred(t),pred(add(self.P,t))))
+        return Ball(t,self.P,address_pair(probe(self.C,l,add(start,t)),-probe(self.C,r,add(start,t)),pred(t),pred(add(self.P,t))))
 
     def ledger(self,l,r,start,o):
         return conj(*[W.sub(f,self.isolation.o,o) for f in self.claim_tables],

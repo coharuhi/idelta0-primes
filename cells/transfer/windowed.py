@@ -34,7 +34,7 @@ class Windowed(Joined):
 
     def direct_step(self,l,r,a):
         u=V(7451)
-        return Ball(u,self.P,IF(R(self.address(l,u),a),R(self.address(r,u),a)))
+        return Ball(u,self.P,IF(probe(self.C,self.address(l,u),a),probe(self.C,self.address(r,u),a)))
 
     def data(self,l,r,a):
         return OR(self.direct_step(l,r,a),Freed.data(self,l,r,a))
@@ -63,7 +63,7 @@ class Windowed(Joined):
 
     def test_key(self,slot,a):return add(mul(self.L,slot),a)
 
-    def room_for_key(self,j,t,a,post,lj,lt,la):
+    def room_for_slot(self,j,t,post,lj,lt):
         """The signed stage, the prefix length and the mask fit below p^4."""
         C=self.C
         lim=suc(self.J)
@@ -75,7 +75,11 @@ class Windowed(Joined):
         word=within(at(D.zgt,self.w),small,lt)
         eq=lift(pa(12,suc(self.w),sign),lambda v:add(v,t))
         whole=H(pa(12,suc(self.w),twice(lim)),L(eq,word))
-        slot=lt_le(whole,self.capacity0)
+        return lt_le(whole,self.capacity0)
+
+    def room_for_key(self,j,t,a,post,lj,lt,la):
+        C=self.C
+        slot=self.room_for_slot(j,t,post,lj,lt)
         key=within(self.lpos,slot,la)
         limit=C.adj(P.scale(self.p,self.ll),mul(self.L,self.p),self.sample.L)
         return lt_le(key,limit)
@@ -88,7 +92,7 @@ class Windowed(Joined):
         f=self.test_key(slot,a)
         menu=Ball(z,s.X,iff(s.accepts(f,z),w.ask(j,stage,t,a,z)))
         sampled=self.stages.test(self.T0,f,W.Z,u,'plain')
-        table=Ball(u,self.P,iff(R(self.address(slot,u),a),sampled))
+        table=Ball(u,self.P,iff(probe(self.C,self.address(slot,u),a),sampled))
         args=[(j,self.J if post else suc(self.J)),(t,suc(self.w)),(a,self.L)]
         return every(args,AND(menu,table))
 

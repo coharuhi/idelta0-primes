@@ -50,7 +50,7 @@ class Intervals:
 
     def test(self,x,o,u):
         def hit(j):return R(add(o,j),W.Z)
-        return address_pair(R(self.k,x),-R(add(self.k,self.P),x),hit(u),hit(add(self.P,u)))
+        return address_pair(probe(self.C,self.k,x),-probe(self.C,add(self.k,self.P),x),hit(u),hit(add(self.P,u)))
 
     def point(self,s,a,b):
         x,y,j=self.x,self.y,self.j
@@ -337,7 +337,7 @@ class SliceIntervals(Intervals):
         x,y,j=self.x,self.y,self.j
         slot=add(mul(j,self.P),y)
         o=self.t.long_offset(h,j)
-        pair0=address_pair(R(k,x),-R(add(k,self.P),x),R(add(o,y),W.Z),R(add(o,add(self.P,y)),W.Z))
+        pair0=address_pair(probe(self.C,k,x),-probe(self.C,add(k,self.P),x),R(add(o,y),W.Z),R(add(o,add(self.P,y)),W.Z))
         return every([(x,self.D),(j,self.p),(y,self.P)],IF(self.bits.xor(self.D,m,x,slot),pair0))
 
     def lemma(self):

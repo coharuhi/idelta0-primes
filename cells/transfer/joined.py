@@ -52,7 +52,7 @@ class Joined(Lists):
         c=self.column_pair(s.i,s.f)
         k=self.address(c,s.seed)
         def row(b):
-            hit=R(add(k,s.P) if b else k,x)
+            hit=probe(self.C,add(k,s.P) if b else k,x)
             return iff(hit,v.direct_test(s.f,x,b))
         args=[*[(a,s.d) for a in s.A],(s.f,s.L),(s.seed,s.P),(x,s.U)]
         return every(args,IF(s.inside.f,AND(row(False),row(True))))
@@ -94,8 +94,8 @@ class Joined(Lists):
         j,u=vs(7428,2)
         link=t.matches(j,f,g)
         def ordinary(h):return t.test(t.T,h,W.Z,u,'plain')
-        first=IF(R(self.address(l,u),a),ordinary(f))
-        last=IF(ordinary(g),R(self.address(r,u),a))
+        first=IF(probe(self.C,self.address(l,u),a),ordinary(f))
+        last=IF(ordinary(g),probe(self.C,self.address(r,u),a))
         samples=Ball(u,self.P,AND(first,last))
         return some([(j,s.h),(f,s.L),(g,s.L)],AND(link,samples))
 
@@ -160,8 +160,8 @@ class Joined(Lists):
                 second=combine(proj(short2,0),combine(proj(transfer,0),proj(value(long1),1)))
             else:
                 eq=self.C.norm(add(self.address(c,u),self.P),self.address(suc(c),u))
-                origin=R(self.address(suc(c),u),omega)
-                known=rw(flip(eq),lambda k:R(k,omega),hyp(origin))
+                origin=probe(self.C,self.address(suc(c),u),omega)
+                known=rw(flip(eq),lambda k:probe(self.C,k,omega),hyp(origin))
                 tested=use(proj(value(long2),0),known)
                 other=law(self.change_test,s.f,self.alt,u,omega,link,tested)
                 converted=use(proj(transfer,1),other)

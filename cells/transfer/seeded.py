@@ -16,8 +16,8 @@ class Seeded(Direct):
         s=self.action.raw
         x=V(7300)
         def ordered(swap):
-            left=IF(R(k,x),s.direct_test(s.f,x,swap))
-            right=IF(s.direct_test(s.f,x,not swap),R(add(k,self.P),x))
+            left=IF(probe(self.C,k,x),s.direct_test(s.f,x,swap))
+            right=IF(s.direct_test(s.f,x,not swap),probe(self.C,add(k,self.P),x))
             return Ball(x,self.D,AND(left,right))
         return OR(ordered(False),ordered(True))
 

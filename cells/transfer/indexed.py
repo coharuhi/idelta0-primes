@@ -51,8 +51,8 @@ class Indexed(Unshift):
         z=V(6842)
         n=self.D
         def injection(tag,src,dst):
-            slots=new_labels(tag,n,n,lambda i:R(src,i))
-            legal=Ball(z,n,IF(used(tag,n,z),R(dst,z)))
+            slots=new_labels(tag,n,n,lambda i:probe(self.C,src,i))
+            legal=Ball(z,n,IF(used(tag,n,z),probe(self.C,dst,z)))
             return slots,legal
         return [*injection(a,k,g),*injection(add(a,n),add(g,self.P),add(k,self.P))]
 

@@ -8,6 +8,11 @@ from leanless.scale import mul_le, squares
 from arithmetic import next_gt
 
 
+def probe(C,k,x):
+    """The operational test on row k. Earlier proofs use a table atom."""
+    return getattr(C,'probe',R)(k,x)
+
+
 def sq(t):return mul(t,t)
 
 

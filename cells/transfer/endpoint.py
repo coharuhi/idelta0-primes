@@ -28,7 +28,7 @@ class End(Mask):
         slots=Ball(s,l,fresh(v,A,s))
         good=some([(r,K),(l,suc(K)),(v,self.C.X)],
                   conj(LE(sq(r),d),LE(K,add(l,r)),slots))
-        flags=new_labels(off,q,q,lambda a:R(self.address(k,u),a))
+        flags=new_labels(off,q,q,lambda a:probe(self.C,self.address(k,u),a))
         allowed=Ball(d,q,IF(used(off,q,d),good))
         return hyp(Ball(u,self.P,Bex(off,self.C.X,AND(flags,allowed))))
 

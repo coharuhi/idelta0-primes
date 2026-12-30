@@ -217,9 +217,9 @@ class Transfer:
         self.box=vs(7232,2)
 
     def origin(self,src):return self.count(src)
-    def source(self,src,x):return R(src,x)
+    def source(self,src,x):return probe(self.C,src,x)
     def target(self,dst):return self.count(dst)
-    def reached(self,dst,x):return R(dst,x)
+    def reached(self,dst,x):return probe(self.C,dst,x)
     def move_target(self,eq,value):return move_index(self.G,eq,value)
 
     def hypothesis(self,s,a,b):

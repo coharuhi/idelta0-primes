@@ -114,7 +114,7 @@ class OrderedMerge(Windowed):
         pair0=self.bits.xor(self.L,mask,left,right)
         move=use(many(shift,(a,la),(b,lb)),hyp(pair0))
         slot=self.slot(j,self.w,post)
-        row=R(self.address(slot,u),a)
+        row=probe(self.C,self.address(slot,u),a)
         f=self.test_key(slot,a)
         stage=suc(j) if post else j
         bound=lj if post else lt_trans(lj,next_gt(self.J))

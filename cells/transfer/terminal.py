@@ -30,7 +30,7 @@ class Terminal(OrderedMerge):
         u,m,a,d=vs(7529,4)
         src=self.address(k,u)
         pair0=self.bits.xor(self.q,m,a,d)
-        hits=chain(pair0,R(src,a),test(self.K,self.A,d))
+        hits=chain(pair0,probe(self.C,src,a),test(self.K,self.A,d))
         law=every([(a,self.q),(d,self.q)],hits)
         return hyp(Ball(u,self.P,Bex(m,self.q,law)))
 
@@ -43,7 +43,7 @@ class Terminal(OrderedMerge):
             def gap(h,e):
                 # K=A+h. Every successful d satisfies h^2 <= d.
                 la,ld=given([LT(a,q),LT(d,q)])
-                hit=hyp(R(src,a))
+                hit=hyp(probe(self.C,src,a))
                 match=hyp(self.bits.xor(q,m,a,d))
                 ok=apply(many(trials,(a,la),(d,ld)),match,hit)
                 def choose(_,data):
@@ -86,7 +86,7 @@ class Terminal(OrderedMerge):
         j=self.J
         mask=self.bits.xor(self.q,m,a,d)
         src=self.address(self.slot(j,self.w),u)
-        row=R(src,a)
+        row=probe(self.C,src,a)
         rule=every([(a,self.q),(d,self.q)],chain(mask,row,test(self.K,self.A,d)))
         goal=Bex(m,self.q,rule)
         fit=le_le(D.plus_l(mul(j,w.pitch),self.last_digit.low),self.headroom)

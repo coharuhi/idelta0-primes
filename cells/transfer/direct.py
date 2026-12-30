@@ -26,8 +26,8 @@ class Direct(Indexed):
         s=self.sample
         x,z=vs(7300,2)
         def ordered(swap):
-            left=IF(R(k,x),s.direct_test(s.f,z,swap))
-            right=IF(s.direct_test(s.f,z,not swap),R(add(k,self.P),x))
+            left=IF(probe(self.C,k,x),s.direct_test(s.f,z,swap))
+            right=IF(s.direct_test(s.f,z,not swap),probe(self.C,add(k,self.P),x))
             same=self.bits.xor(self.D,m,x,z)
             return every([(x,self.D),(z,self.D)],IF(same,AND(left,right)))
         return OR(ordered(False),ordered(True))

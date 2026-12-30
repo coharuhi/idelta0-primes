@@ -23,12 +23,12 @@ class Drift(End):
 
     def unmasked(self,j):return self.col(self.start(j),W.Z)
 
-    def at0(self,j,u):return R(self.address(self.start(j),u),W.Z)
+    def at0(self,j,u):return probe(self.C,self.address(self.start(j),u),W.Z)
 
     def assumptions(self):
         j,u,a=vs(4905,3)
         P,L,J=self.P,self.L,self.J
-        def at_side(post):return R(self.address(self.slot(j,W.Z,post),u),a)
+        def at_side(post):return probe(self.C,self.address(self.slot(j,W.Z,post),u),a)
         start=Ball(u,P,self.at0(W.Z,u))
         left0=Ball(j,suc(J),Ball(a,L,Ball(u,P,IF(self.at0(j,u),at_side(False)))))
         right0=Ball(j,J,Ball(a,L,Ball(u,P,IF(at_side(True),self.at0(suc(j),u)))))

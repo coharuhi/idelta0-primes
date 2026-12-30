@@ -17,10 +17,10 @@ class Freed(Paired,Drift):
         # Entries of a connection are two count columns on the sample.
         # Move the first into the left member and the right into the second.
         u,g=vs(6052,2)
-        f=R(self.address(one[0],u),one[1])
-        h=R(self.address(two[0],u),two[1])
-        left=Ball(u,self.P,IF(f,R(g,u)))
-        right=Ball(u,self.P,IF(R(suc(g),u),h))
+        f=probe(self.C,self.address(one[0],u),one[1])
+        h=probe(self.C,self.address(two[0],u),two[1])
+        left=Ball(u,self.P,IF(f,probe(self.C,g,u)))
+        right=Ball(u,self.P,IF(probe(self.C,suc(g),u),h))
         return Ball(omega,self.D,Bex(g,self.C.codes,conj(self.seen(self.T0,g),left,right)))
 
     def data(self,l,r,a):
@@ -49,7 +49,7 @@ class Freed(Paired,Drift):
                     d=self.observed(self.address(k,u)).value(a,p)
                     e=col.step(u,lu,B,A,inc)
                     return done([A,B,d],same_le(e if first else flip(e)))
-                return decide(R(self.address(k,u),a),act,act)
+                return decide(probe(self.C,self.address(k,u),a),act,act)
             return read([(col,u,V(6060)),(col,suc(u),V(6061))],vals)
         cols=[self.axis(k,u),self.axis(k,suc(u)),self.plain(self.address(k,u))]
         return linear(self.C,self.D,cols,terms,local)

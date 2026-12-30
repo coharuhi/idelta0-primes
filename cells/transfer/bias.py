@@ -48,9 +48,9 @@ class Paired:
     def structure(self):
         i,g,r,s,u=vs(6010,5)
         Z,X,P=W.Z,self.C.codes,self.P
-        low=Ball(g,X,IF(self.seen(Z,g),Ball(u,P,IF(R(g,u),R(suc(g),u)))))
+        low=Ball(g,X,IF(self.seen(Z,g),Ball(u,P,IF(probe(self.C,g,u),probe(self.C,suc(g),u)))))
         def pol(a,b,c,d):
-            return Ball(u,P,address_pair(R(a,u),R(b,u),R(c,u),R(d,u)))
+            return Ball(u,P,address_pair(probe(self.C,a,u),probe(self.C,b,u),probe(self.C,c,u),probe(self.C,d,u)))
         v=twice(W.O)
         plus=pol(g,add(g,v),r,s)
         minus=pol(suc(r),suc(s),suc(g),add(suc(g),v))
@@ -167,7 +167,7 @@ class PairTest(Paired):
         self.laws=[]
         self.init_pairs()
 
-    def observed(self,k):return Indicator(self.C,lambda i:R(k,i))
+    def observed(self,k):return Indicator(self.C,lambda i:probe(self.C,k,i))
     def build(self,*args):
         p=self.C.sum(*args)
         self.laws.append(p)
