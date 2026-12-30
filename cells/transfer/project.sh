@@ -103,6 +103,7 @@ if [[ -f $here/$name/${prefix}paired-cost.txt ]]; then
 fi
 
 if [[ $name == cell_edges ]]; then
+    xz -dc "$here/$name/tree.lk.xz" | cmp - "$tmp/reduced.lk"
     PYTHONPATH=$base/tools python3 - "$g" "$tmp/reference.bin" <<'PY'
 from audit_binary import expand
 from pathlib import Path

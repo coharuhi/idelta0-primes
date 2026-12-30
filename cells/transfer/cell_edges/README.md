@@ -33,9 +33,11 @@ Run `bash cells/transfer/replay.sh cell_edges`. The raw check uses 430,712 infer
 
 The [local cut construction](../collision/README.md#leaving-hypotheses-in-context) gives a [one-use tree](local-tree-cost.txt) of 124,081 steps. After [reduction](local-reduced-cost.txt), the [literal set checker](literal-set.txt) accepted **102,297 steps and 31 inductions**. It read 400,262,705 sequent tokens and 155,713,863 argument tokens, with every occurrence written in full. This is about 1.11 GB before framing.
 
-The [strict projection](local-paired-cost.txt) of that reduced tree with shorter identities is 4,082,116 inferences and 12.76 GB before framing. The strict stream has no completed literal check here. The strict and set counts differ because the former includes explicit structural rules and expands compound identities into atomic identities.
+The [literal strict checker](strict.txt) accepted **4,082,116 steps and 31 inductions**, exactly matching the [projection](local-paired-cost.txt) with shorter identities. The strict stream includes explicit structural rules and expands compound identities down to atoms. It contains 4,500,037,111 sequent tokens and 1,878,841,035 rule argument tokens, about 12.76 GB before framing.
 
-To regenerate and stream the literal set proof, use a fresh directory and run
+Run `bash cells/transfer/cell_edges/literal.sh` to check the strict proof from the [compressed input](tree.lk.xz). The converter streams the full proof to the checker, so it needs no 13 GB file. The timed check took 56 seconds here with optimized compilation, large I/O buffers and the checker already built. Allow extra time for the script to build tools and for differences in buffering and machine speed.
+
+To regenerate the input, compare it with the archive and stream the literal set proof, use a fresh directory and run
 
 ```bash
 bash cells/transfer/replay.sh cell_edges /tmp/cell-proof

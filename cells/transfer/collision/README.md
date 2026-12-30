@@ -69,7 +69,7 @@ With the same 4,094 selected cuts, the [new set tree](local-tree-cost.txt) uses 
 | [Strict projection](local-reduced-cost.txt) | 472,499,648 | 1,054,543,702,759 | 494,828,176,863 | 3.10 TB |
 | [Shorter strict identities](local-paired-cost.txt) | 402,799,359 | 959,216,698,756 | 399,461,773,162 | 2.72 TB |
 
-For the same statement and the same shorter identity expansion, this saves 182,297,995 strict inferences and about 1.22 TB (31%) compared with the calculation below. The strict tree costs are projections. On the reduced tree, the [literal writer](../../Two-ranks/literal/strict.py) in counting mode and the [C++ counter](../tree_cost.cpp) agreed on all three counts for the shorter identity expansion. The [two-endpoint lemma](../cell_edges/README.md) has also passed a literal set replay with the local construction.
+For the same statement and the same shorter identity expansion, this saves 182,297,995 strict inferences and about 1.22 TB (31%) compared with the calculation below. The strict tree costs are projections. On the reduced tree, the [literal writer](../../Two-ranks/literal/strict.py) in counting mode and the [C++ counter](../tree_cost.cpp) agreed on all three counts for the shorter identity expansion. The [two-endpoint lemma](../cell_edges/README.md) has passed literal strict and set replays with the local construction. Its 4,082,116 strict steps agree with the corresponding projection.
 
 ## Comparison with full universal closure
 
