@@ -19,6 +19,25 @@ class Audit(Previous):
         assert long==self.big.separated() and short==self.little.separated()
         return [edit,public,banks,scores]
 
+    def verify(self,path):
+        super().verify(path)
+        # Count on the actual statement, independently of the list of
+        # hypotheses used above to reconstruct the expected theorem.
+        from audit_packing import Statement
+        body=self.body(Statement.read(self,path))
+        for _ in self.chosen:
+            assert body>0 and self.nodes[body][0]=='E'
+            body=self.nodes[body][2]
+        for _ in self.footprint():body=self.pair(body)[1]
+        for _ in range(3):body=self.after(body)
+        _,numbers,part=self.unpair(body,3)
+        assert numbers==self.conj(*self.numerical())
+        while part<0 and self.nodes[-part][0]=='E':part=self.body(part)
+        rest=self.unpair(part,8)[-1]
+        for _ in range(15):rest=self.tail(rest)
+        assert rest==self.wphp
+        print('The final implication has 15 hypotheses before the exact free-relation collision matrix.')
+
     def project(self,t,h,j,a,x):
         i,p=self.variables(2941,2)
         pos=self.add(self.mul(self.cols,i),j) if t.big else i
