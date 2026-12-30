@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[One parent for the whole window](located/README.md)** constructs the widths and the unique parent and identifies all child indices. Run `bash cells/transfer/replay.sh located`.
+
 **[The merge from matches of representatives](matched_merge/README.md)** uses the [two mask digits](mask_digit/README.md) and the two row lemmas to derive both numerical comparisons and the child cap. Run `bash cells/transfer/replay.sh matched_merge` for the combined conditional proof.
 
 **[Child](child_row/README.md) and [parent](parent_row/README.md) comparisons** derive the two directions of the digit test from matching canonical representatives and preserving distinct surviving holes. Run `bash cells/transfer/replay.sh child_row` or `bash cells/transfer/replay.sh parent_row`.
