@@ -1,0 +1,824 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[bookmarksopen=false,colorlinks=true]{hyperref}
+\definecolor{blueink}{HTML}{153D56}
+\definecolor{linkink}{HTML}{075D65}
+\hypersetup{linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+  pdftitle={The relativized weak pigeonhole principle and unbounded primes},
+  pdfauthor={coharuhi},pdfsubject={Bounded arithmetic and proof theory}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The relativized weak pigeonhole principle}
+\fancyhead[R]{\small coharuhi}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.6pt plus .6pt minus .3pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\I}{I\Delta_0(R)}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bits}[1]{\{0,1\}^{#1}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\av}{\mathop{\rm Av}\nolimits}
+\newcommand{\lgf}[1]{\lfloor\log_2 #1\rfloor}
+\newcommand{\test}{\mathcal T}
+\newcommand{\bit}{\lambda}
+\newcommand{\Reader}{\mathcal D}
+\newcommand{\repo}{\href{https://github.com/coharuhi/idelta0-primes/tree/7a34dddab29354994b44d95c550d4e99e67baf9c}{\texttt{coharuhi/idelta0-primes}}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\title{\vspace{-2.4em}\color{blueink}\bfseries
+  The relativized weak pigeonhole principle\\[2pt]
+  and unbounded primes}
+\author{coharuhi}
+\date{\small Version 2\quad\textperiodcentered\quad 30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a new proof in \(I\Delta_0(R)\) that for \(n>0\) a total relation from \(2n\) pigeons to \(n\) holes must have a collision. The proof counts the holes reached from a block of pigeons up to a cutoff \(K\). When \(K^2\) blocks merge, a second-moment estimate bounds the increase in the mean squared shortfall from \(K\). One digit of a word first tests this shortfall and then selects the holes kept at the next stage. This reduces the global comparison to stability under a change of one bit. We construct a short sample with this property using a missing edit of a row of words and interpolation over a binary field. The same proof treats gaps of inverse polylogarithmic relative size. In \(I\Delta_0\) we derive the four-square theorem and the existence of a prime in \((x,x^{11}]\) for every \(x\ge6\). The Paris--Wilkie translation gives polynomial-size constant-depth Frege proofs of the weak pigeonhole principle. We describe which parts of the new argument have been formalized.
+\end{abstract}
+
+\section{The theorems and the idea}\label{intro}
+Write \([m]=\{0,\ldots,m-1\}\). We work in first-order arithmetic with \(0,1,+,\cdot,<\) and a binary predicate \(R\). In \(\I\), induction is available for bounded formulas in this language, with parameters. There is no assumption that the predicate is arithmetically definable. Put
+\[
+\begin{aligned}
+ T(m,n)&\ \equiv\ \forall x<m\ \exists y<n\ R(x,y),\\
+ C(m,n)&\ \equiv\ \exists x,z<m\ \exists y<n\
+           (x\ne z\land R(x,y)\land R(z,y)).
+\end{aligned}
+\]
+A single pigeon may have several holes. A block reaches a hole if some pigeon in the block is related to it. We never assume functionality.
+
+\begin{theorem}[Doubling]\label{doubling}
+The theory \(\I\) proves
+\[
+              \forall n>0\ \bigl(T(2n,n)\longrightarrow C(2n,n)\bigr). \tag{D}
+\]
+\end{theorem}
+
+We prove the following more general statement. The parameter \(X\) can be chosen independently of the two interval lengths. Choosing an exponentially large \(X\) would itself require an existence argument in the theory.
+\begin{theorem}[Quantitative bound]\label{quantitative}
+Fix a nonnegative integer \(a\) and put \(D=(\lgf X)^a\). Then \(\I\) proves the universal closure of
+\[
+ X\ge 2\ \land\ T(m,n)\ \land\ \neg C(m,n)
+       \quad\longrightarrow\quad Dm\le (D+1)n . \tag{A}
+\]
+For \(n>0\) the inequality can be made strict.
+\end{theorem}
+
+The exponent \(a\) specifies a fixed product. When \(n=0\), totality gives \(m=0\). We prove the strict form for \(n>0\), which at \(a=0\) gives Theorem~\ref{doubling}. Substitution of any bounded arithmetic formula with parameters for \(R\) gives the corresponding schema in \(I\Delta_0\), since every substituted induction instance is still bounded.
+
+\begin{theorem}[Arithmetic applications]\label{applied}
+The theory \(I\Delta_0\) proves that for every \(x\ge6\) there is a prime \(p\) with \(x<p\le x^{11}\). In particular there are unboundedly many primes. It also proves that every natural number is a sum of four squares.
+\end{theorem}
+
+\heading{Why a cutoff helps}
+Suppose every pigeon has a hole and different pigeons have disjoint sets of holes. A block of \(K\) pigeons then reaches at least \(K\) holes. Now join \(q\) such blocks, give each hole one of \(q\) readings, and keep only holes with one prescribed reading. We would like to repeat this operation until a single block remains. Its surviving holes will have distinct labels in an interval shorter than \(K\).
+
+At each step we only need up to \(K\) witnesses per block. There is a price for stopping a count at \(K\). With two buckets and cutoff \(4\), loads \(2,6\) have mean \(4\), yet their clipped mean is \(3\). A surplus in a full bucket cannot repair a deficit elsewhere. Our measure of loss for a clipped count \(b\) is
+\[
+                         (K-b)^2.
+\]
+It is quadratic, so its average can be controlled by counting pairs of representatives which get the same reading. It is also an integer between \(0\) and \(K^2\). Put \(q=K^2\). For a digit \(d\in[q]\) the test \((K-b)^2\le d\) fails on exactly \((K-b)^2\) choices of \(d\).
+
+The same digit will next specify the reading to keep. In the example below, the digits of a word are ordered from low to high. The other coordinates of the word control how readings are assigned.
+\begin{center}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+Stage & Readings already required & Test digit & Digits selecting the block\\
+\midrule
+0 & none          & \(x_0\) & \(x_1,x_2,x_3\)\\
+1 & \(x_0\)       & \(x_1\) & \(x_2,x_3\)\\
+2 & \(x_0,x_1\)   & \(x_2\) & \(x_3\)\\
+3 & \(x_0,x_1,x_2\) & \(x_3\) & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+From stage 1 to 2, the old test digit \(x_1\) chooses the new reading, and the old child index \(x_2\) becomes the test digit. Only these two digits and one pair of field elements have to be averaged to compare the stages. This local average is short enough to compute exactly. The difficulty is to make the comparisons add up without taking an average over all words.
+
+Here is why a short sample can suffice. Imagine changing the bits of a sampled word, one at a time, until all the coordinates used in the local comparison have been replaced. If each flip changes the fraction of passing tests by very little, we can transfer that comparison to the original sample. The same sample then gives a sequence of ordinary small counts, one per stage. The first test always passes. The last must fail too often for the accumulated errors to explain the loss.
+
+\heading{Relation to earlier work}
+Woods~\cite{Woods} studied pigeonhole arguments in elementary number theory. Paris, Wilkie and Woods~\cite[Problem~1, Corollary~8]{PWW} asked about unbounded primes in \(I\Delta_0\) and obtained a result conditional on the existence of a large power. Atserias~\cite{Atserias} weakened the growth assumption. Woods and Cornaros~\cite{WC} used an assumption allowing certain sets of primes to be counted. Je\v{r}\'abek~\cite{JerDual,JerCount,JerHash} studied derandomization and approximate counting in bounded arithmetic.
+
+Version~1 of this paper~\cite{old} proves the relativized principle by projecting preimages of target intervals and estimating their densities with a mixing argument. Its quantitative version also yields Theorem~\ref{quantitative} by applying it at \(X^2\) with exponent \(a+1\), so that the precision parameter is strictly larger than \(D\). In this revision we replace that proof. We induct on blocks of pigeons, use a digit of the hole at each merge, and need stability only for a specified family of tests. No walk on pairs of words or induction on target intervals is required.
+
+We retain the missing-edit argument of~\cite[\S4]{old}. A row that a reader cannot describe supplies a bit which behaves nearly like a fair choice. We give one interpolation argument for both uses of this bit. We use the binary tree argument of~\cite{PWW}, the designs of Nisan and Wigderson~\cite{Nisan,NW} and the connection between prediction and polynomial recovery from hardness amplification~\cite{STV}. For designs in bounded arithmetic see~\cite[\S4.2]{JerThesis}.
+
+\heading{Order of proof}
+Sections~\ref{bounds}--\ref{digit} reduce the theorem to a sampling lemma. Section~\ref{sample} proves that lemma from a statement about pairs of tests. Sections~\ref{edit}--\ref{choose} prove the latter statement. Sections~\ref{primes} and~\ref{squares} give the arithmetic applications. Section~\ref{frege} discusses the propositional consequences and Section~\ref{lk} records the scope of the formal proofs. The appendices supply the remaining arithmetic details.
+
+\section{Arithmetic conventions and parameters}\label{bounds}
+
+We write the proof in an arbitrary model of \(\I\). A \emph{bounded rule} is a fixed bounded formula defining a unique value within a specified term bound. It may have numerical parameters. A use of the rule in a formula abbreviates a bounded existential quantifier for the value together with the graph condition. Totality and uniqueness justify this elimination even under negation. A family of such rules uses the same formula with an extra numerical index. All assertions about rules in what follows are schemes for fixed formulas. We never quantify over formulas. Bounded induction gives minimization and maximization on bounded nonempty sets.
+
+\subsection{Strings and short sums}
+Let \(\ell(u)=\lgf u\) for \(u>0\). We use the bounded graph of binary exponentiation on its available domain. Appendix~\ref{power} recalls a proof of the required facts. If \(2^H\le Y\), then strings of at most \(cH\) bits, for fixed \(c\), have codes below \(Y^c\). Each specified bit can be read by division with remainder. A bounded rule for the next bit gives the whole code by induction on the length constructed. This also applies to fixed-width fields in a string. Leading zeros are allowed.
+
+Throughout the short-sum argument assume an ambient \(Y\) with \(2^H\le Y\). Every string code is bounded by a fixed power of \(Y\). We call a range \emph{short} if its length is at most \(H^c\) for some fixed \(c\). Longer searches, such as a search through all \(H\)-bit codes, use a bounded quantifier and do not require counting the candidates. We take \(H=2^h\) with \(6\mid h\) and \(h\) sufficiently large. Constants can depend on the fixed exponent \(a\).
+\begin{lemma}[Short sums]\label{sum}
+For a bounded rule on a short interval with nonnegative integer values bounded by a fixed power of \(H\), the prefix sums are given by a bounded rule satisfying the zero and successor equations. A fixed number of such sums can be nested and their order interchanged.
+\end{lemma}
+\begin{proof}
+Suppose the length is at most \(H^c\) and the weights at most \(H^e\). Take \(b=2^{h/2}\) and pad by zeros to length \(b^{2c}\). For a block of \(b\) entries, all \(b+1\) successive partial sums fit in one string of at most
+\[
+                   (b+1)((c+e)h+1)\le H
+\]
+bits, on taking \(h\) large enough. Induct on the number of partial sums written. The bound at step \(i\) is \(i\) times the weight bound. A second induction gives uniqueness.
+
+Repeat with the sums of \(b\) blocks, and so on through \(2c\) levels. This is a fixed number of formula constructions. A tape at one level checks each increment by a separate use of the formula at the preceding level. Lower tapes need never be stored together. The same size bound holds since any subtotal is at most \(H^{c+e}\).
+
+For a prefix, set all weights beyond its end to zero. Increasing its length by one changes one block total at each level by the new weight. This follows by comparing consecutive partial sums in that block. Addition and monotonicity now follow by induction on prefix length. For interchange, induct on the number of rows, adding the last row in the two orders by additivity.
+\end{proof}
+Thus a sum of indicators counts a short definable set. For example, if a bounded rule injects one such set into another, summing its graph by rows and by columns proves the size inequality. We use \(\av\) for an exact uniform average over a nonempty short domain. All rational inequalities can be cleared of denominators, and signed sums can be treated as differences. In particular squaring deviations from a mean uses only these operations. There is no sum over all \(H\)-bit words.
+
+\subsection{The choice of sizes}
+Fix the parameters of Theorem~\ref{quantitative} with \(X\ge2\) and \(n>0\). Suppose
+\[
+                T(m,n),\qquad \neg C(m,n),\qquad Dm\ge(D+1)n .
+\]
+In particular \(m>0\). Let \(U=4(X+m+n)\), let \(Y=U^{2^s}\) for a sufficiently large \emph{standard} \(s=s(a)\), and let \(H\) be the largest power of \(64\) at most \(\ell(Y)\), meaning the largest dyadic in that range with index divisible by six. In particular \(2^H\le Y\), \(6\mid h\) for \(h=\ell(H)\), and \(D\le H^a\). This padding uses only a fixed number of squarings. Take
+\begin{equation}\label{scale}
+ \begin{aligned}
+ K&=H^{2a+2}=2^k, & k&=(2a+2)h, & q&=K^2,\\
+ p&=K^6=2^v,     & v&=6k,      & w&=3v .
+ \end{aligned}
+\end{equation}
+The field \(\F\) has \(p\) elements and a specified binary basis. Its addition is bitwise exclusive-or, written \(\xor\). Appendix~\ref{field} constructs the field and verifies polynomial evaluation and the root bound. Both \(p\) and \(K\) are short.
+
+Let \(J\) be the least positive integer with \(A=Kq^J\ge4(D+1)m\). We will use
+\begin{equation}\label{room}
+   2k(J+1)+2vJ < H,\qquad J\le H,\qquad A<2^H .
+\end{equation}
+Indeed, put \(L=\ell(4(D+1)m)+1\). Since \(4(D+1)m\le U^{a+2}\) and \(2^s\ell(U)<64H\), choosing \(2^s\ge8192(a+2)\) gives
+\[
+          L\le (a+2)(\ell(U)+1)\le 2(a+2)\ell(U)\le H/64 .
+\]
+Enlarge \(s\) if needed so that \(2k\le H/64\). Taking the least positive \(j\) with \(2kj\ge L\) gives \(2kj\le L+2k\). The power \(Kq^j\) therefore exists, and \(J\le j\). The left side of the first inequality in~\eqref{room} is \(7(2kJ)+2k\), which is less than \(H\).
+
+\heading{Padding the pigeons}
+For \(mi+x<A\) with \(x<m\) give the pigeon \(mi+x\) all holes \(ni+y\) with \(y<n\) and \(R(x,y)\). Uniqueness of quotient and remainder shows that distinct pigeons still have disjoint sets of holes. Every new pigeon has a hole. Each such hole is below
+\begin{equation}\label{padded}
+ \frac{An}{m}+n\ \le\ A\left(1-\frac{3}{4(D+1)}\right),
+\end{equation}
+since \(n/m\le D/(D+1)\) and \(n\le m\le A/(4(D+1))\).
+We use this padded relation until the contradiction.
+
+\section{Counting in a cell}\label{cells}
+
+A cell consists of the holes reached from a specified block of pigeons and satisfying given restrictions. Its membership test is bounded, even when the block has length close to \(A\). We want a clipped count up to \(K\). The difficulty is that \(K\) whole holes can require far more than \(H\) bits.
+
+\subsection{Representatives without a list of holes}
+Read \(y<2^H\) as \(\lceil H/v\rceil\) field coefficients, padding its high bits by zeros. Let \(P_y\) be the polynomial with those coefficients, low block first. Different numbers give different polynomials of degree less than \(H\). At \(s\in\F\) call \(P_y(s)\) the color of \(y\). For a bounded cell \(E\subseteq [A]\) put
+\[
+ b(E)=\min\left(K,\ \max_{s\in\F}
+       \sum_{z\in\F}{\bf1}\{\exists y<A\ (y\in E\land P_y(s)=z)\}\right).
+\]
+Here and below field elements are ordered by their binary codes when an order is needed. The sum has length \(p\). It is only the existential quantifier that ranges over all holes.
+
+\begin{lemma}[Representatives]\label{rep}
+There is a bounded rule selecting \(b(E)\) distinct members of \(E\), indexed by \([b(E)]\). Conversely, any bounded rule selecting \(l\le K\) distinct members of \(E\) gives \(l\le b(E)\).
+\end{lemma}
+\begin{proof}
+At the least maximizing \(s\), use the first \(b(E)\) occupied colors. For rank \(i<b(E)\), take the first color at which the prefix count exceeds \(i\), then the least hole of that color. The successor equation gives distinct colors at distinct ranks.
+
+Conversely, for each pair of distinct indices the difference of the two polynomials has fewer than \(H\) roots. Fewer than \(K^2 H<p\) points are excluded by all pairs together, by summing the indicators of coincidences. At a remaining point the \(l\) colors are distinct. Counting by color gives at least \(l\) occupied colors.
+\end{proof}
+
+\subsection{How a digit is read}
+At stage \(j\) the blocks have length \(Kq^j\), with left endpoints multiples of this length. At each earlier position \(i<j\) one reading of the hole has been prescribed. For the next reading write
+\[
+        y=q^{j+1}z+q^j e+u,\qquad e<q,\quad u<q^j .
+\]
+For \(b,c\in\F\) define
+\begin{equation}\label{read}
+       L_j(y;b,c)=e\xor\pi(cP_z(b)),
+\end{equation}
+where \(\pi\) takes the low \(2k\) coordinates. A reading \(d<q\) keeps precisely those holes for which \(L_j(y;b,c)=d\). Throughout a merge the earlier field pairs and prescribed readings are common to all the children.
+
+\begin{lemma}[Separation]\label{sep}
+Among holes satisfying the first \(j\) prescriptions, the quotient by \(q^j\) determines the hole. For two distinct such holes \(y,y'\),
+\[
+ \av_{b,c\in\F}{\bf1}\{L_j(y;b,c)=L_j(y';b,c)\}
+                 \ \le\ \frac{1}{q}+\frac{H}{p}.
+\]
+\end{lemma}
+\begin{proof}
+Knowing the quotient at level \(i+1\) and the reading at \(i\) determines the digit at \(i\) by~\eqref{read}. Descending through the earlier positions gives the first assertion by bounded induction.
+
+If the two higher parts \(z,z'\) agree, the next digits must differ. Otherwise \(P_z(b)=P_{z'}(b)\) for fewer than \(H\) points \(b\). At any other point equality of the readings is equivalent, in characteristic two, to
+\[
+               \pi\bigl(c(P_z(b)-P_{z'}(b))\bigr)= e\xor e'.
+\]
+Multiplication by \(P_z(b)-P_{z'}(b)\) permutes the field. Exactly \(p/q\) products have the required low coordinates, since the higher coordinates can be chosen freely. Count the graph of this permutation in both orders and allow all \(p\) multipliers at exceptional points.
+\end{proof}
+
+\subsection{The cost of one merge}
+Fix the first \(j\) prescriptions and the parent block with index \(t\) at stage \(j+1\). Its children have indices \(qt+i\) for \(i<q\) at stage \(j\). Let \(a_i\) be the clipped count in child \(i<q\), and let \(a'_{b,c,d}\) be the clipped count in the parent after imposing reading \(d\) at \(j\) with field pair \(b,c\). Put
+\[
+                         \rho(u)=2Ku-u^2=K^2-(K-u)^2 .
+\]
+\begin{proposition}[Merge]\label{merge}
+\[
+       \av_{b,c,d}\frac{\rho(a'_{b,c,d})}{K^2}
+       \ \ge\ \av_{i<q}\frac{\rho(a_i)}{K^2}-\frac2K .
+\]
+\end{proposition}
+\begin{proof}
+Use the representatives from Lemma~\ref{rep} in every child. They are distinct across children by disjointness of the sets of holes. They are indexed by pairs \((i,s)\) with \(i<q\) and \(s<a_i\). Equivalently, sum over a \(q\) by \(K\) rectangle with unused positions contributing zero. Put \(M=\sum_i a_i\le qK\). For fixed \(b,c\), let \(m_d\) count the representatives of reading \(d\).
+
+The first \(\min(m_d,K)\) hits in the order of the pairs form a bounded family, by taking successive ranks of the indicator as in Lemma~\ref{rep}. Hence \(a'_{b,c,d}\ge\min(m_d,K)\). The function \(\rho\) is increasing up to \(K\) and attains its maximum there. Thus
+\[
+                          \rho(a'_{b,c,d})\ge\rho(m_d)
+\]
+also for \(m_d>K\). When \(m_d>2K\) the right side is negative. Move the subtracted squares to opposite sides to express the comparison in arithmetic.
+
+Expanding \(m_d^2\) as a sum of products of two indicators and summing over \(d\) counts the ordered pairs of representatives with equal readings. The diagonal contributes \(M\), and Lemma~\ref{sep} bounds the contribution from each other pair. Therefore
+\begin{align}
+ \av_{b,c}\sum_{d<q}m_d^2
+    &\le M+\left(\frac1q+\frac Hp\right)M^2
+       \le \sum_{i<q}a_i^2+2qK .                       \label{pairbound}
+\end{align}
+For the second inequality use \(M^2\le q\sum_i a_i^2\), obtained by summing \((qa_i-M)^2\ge0\), and
+\[
+                  \frac Hp M^2\le \frac{HqK}{p}\,qK\le qK .
+\]
+The two error terms are the diagonal and the exceptional field points. Since \(\sum_d m_d=M\), subtracting~\eqref{pairbound} from \(2KM\) and dividing by \(qK^2\) gives the result.
+\end{proof}
+
+\section{The moving digit}\label{digit}
+
+By~\eqref{room} an \(H\)-bit word \(x\) has space for \(J+1\) successive base-\(q\) digits \(x_0,\dots,x_J\), followed by \(J\) pairs \((b_i,c_i)\in\F^2\). Read low positions first and ignore unused bits. At stage \(j\le J\), use the block of length \(Kq^j\) with index
+\[
+  \left\lfloor\frac{x\bmod q^{J+1}}{q^{j+1}}\right\rfloor.
+\]
+Its cell consists of all holes reached from the block that satisfy
+\(L_i(y;b_i,c_i)=x_i\) for \(i<j\). Denote its clipped count by \(a_j(x)\). Define a Boolean test by
+\[
+               F_j(x)={\bf1}\{(K-a_j(x))^2\le x_j\}.
+\]
+The cell itself is independent of \(x_j\). Exactly \(\rho(a_j(x))\) digits pass the test. For instance, for \(K=4\) and count \(3\) all digits except zero pass. With count zero no digit passes.
+
+For \(j<J\) let \(B_j\) consist of all bit positions of \(x_j,x_{j+1},b_j,c_j\). Let \(B_J\) consist of the positions of \(x_J\) alone. Write \(\alpha\subseteq B_j\) for an XOR mask supported there. Each set has at most \(4k+2v\le w\) positions. Thus the number of masks is at most \(2^w=p^3\).
+
+\begin{lemma}\label{local}
+For every word \(x\) we have
+\begin{align}
+  F_0(x)&=1, \label{first}\\
+  \av_{\alpha\subseteq B_j}F_{j+1}(x\xor\alpha)
+    &\ge\av_{\alpha\subseteq B_j}F_j(x\xor\alpha)-2/K
+                                                  &&(j<J),\label{localmean}\\
+  \av_{\alpha\subseteq B_J}F_J(x\xor\alpha)
+    &\le 1-\frac{1}{4(D+1)^2}.                        \label{last}
+\end{align}
+\end{lemma}
+\begin{proof}
+For~\eqref{first}, choose the least hole for each pigeon in the initial block. The choices are distinct. Lemma~\ref{rep} gives count \(K\).
+
+For~\eqref{localmean}, fix all coordinates outside \(B_j\). The parent block and the first \(j\) prescriptions are fixed. Before the merge, \(x_{j+1}\) selects child \(i\) and \(x_j\) tests its count. The mean is \(\av_i\rho(a_i)/K^2\), in the notation of Proposition~\ref{merge}. After the merge \(x_j\) specifies the reading \(d\) and \(x_{j+1}\) tests the new count. The mean becomes \(\av_{b,c,d}\rho(a'_{b,c,d})/K^2\). Each assignment to the four coordinates occurs exactly once as the mask varies. Apply the proposition.
+
+For~\eqref{last}, all surviving representatives have distinct quotients by \(q^J\), by Lemma~\ref{sep}. From~\eqref{padded} the number of possible quotients is at most
+\[
+       K\left(1-\frac{3}{4(D+1)}\right)+1
+        \le K\left(1-\frac{1}{2(D+1)}\right)
+\]
+since \(K\ge4(D+1)\). This bounds the clipped count by a short comparison. The fraction of failing digits is the square of the relative deficit.
+\end{proof}
+
+\subsection{The precise sampling requirement}
+For each \(j\) include in a family \(\test\) the tests \(F_j(\,\cdot\,\xor\alpha)\) for \(\alpha\subseteq B_j\) and also, when \(j>0\), for \(\alpha\subseteq B_{j-1}\). The stage, the choice of side and the mask fit in \(4v\) bits, since \(j\le H\) and \(h+2\le v\). Invalid codes can name the constant zero test. Including both sides is important. At a merge we compare two stages using masks on the same positions.
+
+\begin{lemma}[Stability under one bit]\label{sampling}
+For a bounded family of Boolean tests on \(H\)-bit words indexed by \(4v\) bits there is a boundedly described sample \(W(u)\), \(u\in\F^3\). Write \(\nu F=\av_u F(W(u))\). Whenever \(F\) and \(F(\,\cdot\,\xor e_i)\) belong to the family, with \(e_i\) the unit mask at bit \(i\),
+\[
+             \big|\nu F-\nu(F(\,\cdot\,\xor e_i))\big|\le\frac{1}{2wK}.
+\]
+\end{lemma}
+The sample may have repetitions. All its entries are computed from common numerical parameters of total bit length bounded by a fixed multiple of \(H\), in addition to the parameters of the family. We prove the lemma below.
+
+\begin{proof}[Proof of Theorem~\ref{quantitative} from Lemma~\ref{sampling}]
+Use a single sample for \(\test\). Average~\eqref{localmean} over it and interchange the two short sums. For each mask remove its bits one at a time. Every intermediate test belongs to \(\test\). For example, for every \(\alpha\subseteq B_j\),
+\[
+ \left|\nu(F_{j+1}(\,\cdot\,\xor\alpha))-\nu F_{j+1}\right|
+                \le |\alpha|/(2wK)\le 1/(2K).
+\]
+Here \(|\alpha|\) is the number of bits toggled. The other side has the same bound. Apply the same argument to~\eqref{last}. It follows that
+\[
+ \nu F_0=1,\qquad
+ \nu F_{j+1}\ge\nu F_j-3/K,\qquad
+ \nu F_J\le 1-\frac{1}{4(D+1)^2}+\frac1K .
+\]
+In particular the induction concerns only the unmasked counts. With \(Z_j=\sum_u F_j(W(u))\) its invariant is
+\[
+                  Kp^3\le K Z_j+3j p^3 .
+\]
+The rule for \(Z_j\) is bounded uniformly in \(j\), with the sample parameters fixed. Combining the invariant at \(J\) with the endpoint gives
+\[
+ \frac{1}{4(D+1)^2}\le\frac{3J+1}{K}
+   \le \frac{4H}{H^{2a+2}}
+   <\frac1{16H^{2a}}\le\frac1{4(D+1)^2},
+\]
+a contradiction. The strict comparison uses \(H>64\).
+\end{proof}
+
+\section{Constructing the sample}\label{sample}
+In this section \(\test\) is any family as in Lemma~\ref{sampling}. The basic problem is to choose between two tests of the same input. A truly independent fair bit would give the average of the two answers. We need one deterministic bit which nearly achieves this for every pair in a specified family.
+
+\subsection{One choice lemma at two lengths}
+Put
+\[
+  \Omega=\F^3,\quad \eta=K^{-2},\quad d_0=2^{h/3},\quad
+  t=d_0w^3,\quad B_{\rm L}=v\lceil 8H/v\rceil,\quad B_{\rm S}=2t .
+\]
+We will use the same choice lemma twice. First it turns a seed into a word. Then it builds a short list of seeds, one bit position at a time.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & What it measures\\
+\midrule
+\(H\) & bits of the word tested by \(F\in\test\)\\
+\(t\) & bits of the seed used to generate the word\\
+\(w=3v\) & bits of the seed read for one output bit\\
+\(|\Omega|=p^3\) & sample size, with repetitions\\
+\(B_{\rm L}\) & bits per state for the common output rule\\
+\(B_{\rm S}\) & bits per state for each of the \(t\) seed rules\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both lengths \(B\) are multiples of \(v\). Write \(r_B=\lceil\log_2(B+1)\rceil\) and \(l_B=B-3(r_B+1)v\).
+
+\begin{lemma}[Choice]\label{choice}
+Let \(B\) be either length. Fix a bounded predicate \(A(\iota,b,\omega)\) with \(\iota<2^{l_B}\), \(b<2\), \(\omega\in\Omega\). For each index \(\iota\) write \(A_b(\omega)=A(\iota,b,\omega)\). There is a boundedly described bit \(\beta\) on \(\Omega\) such that for every indexed pair
+\begin{equation}\label{gain}
+  \av_{\omega\in\Omega} A_{\beta(\omega)}(\omega)
+   < \av_{\omega\in\Omega}\frac{A_0(\omega)+A_1(\omega)}2+\eta .
+\end{equation}
+The bit is computed from a row of \(r_B+1\) words of \(B\) bits. The row can be read one word at a time from two \(B\)-bit words, a slot number and the given family. At the short length we can store the entire row. Given that row, evaluation of the bit no longer needs the family.
+\end{lemma}
+
+Reversing the pair negates the deviation from the fair mean. When both orders occur, the absolute deviation is therefore less than \(\eta\). The family may inspect \(\omega\) and use auxiliary parameters, but it has to be fixed before \(\beta\) is chosen. We give the proof of Lemma~\ref{choice} in Section~\ref{choose}.
+
+Here are the size inequalities used in this section.
+\begin{equation}\label{resources}
+\begin{gathered}
+ r_B\le h+4,\qquad 2(h+5)t^2\le H,\qquad (3h+21)v\le t/2,\\
+  2w\le H,\qquad 4t+2\le H,\qquad 2w(4t+2)\eta\le 1/K .
+\end{gathered}
+\end{equation}
+Indeed \(v=12(a+1)h\) and \(t=2^{h/3}(3v)^3\). For the second inequality it suffices that \(2(h+5)(3v)^6\le2^{h/3}\). This holds for sufficiently large multiples of six, since increasing \(h\) by six multiplies the right side by four and the left side by at most \((1+6/h)^7<4\). The same comparison proves the other polynomial versus power bounds. These are bounded inductions up to the chosen \(h\), with all required powers available. We may enlarge the fixed padding constant in Section~\ref{bounds} to cover the initial values. We have \(B\le9H\), proving the bound on \(r_B\), and the last inequality follows from \(K\ge H^2\).
+
+\subsection{A free row of the seed}
+A seed has \(t\) bits at positions in \([w]\times[d_0w^2]\). For each \(i<H=d_0^3\) write \(i=i_0+d_0i_1+d_0^2 i_2\) in base \(d_0\). Its row consists of the \(w\) positions
+\[
+                  (b,i_0+i_1b+i_2b^2),\qquad b<w .
+\]
+These positions fit because \(1+b+b^2\le(1+b)^2\le w^2\). Two distinct rows meet in at most two positions. Indeed, equality at \(b\ne c\) of two such polynomials at both arguments gives equality of \(i_1+(b+c)i_2\) for the two triples by subtracting and cancelling. A third agreement forces the quadratic coefficients equal, then the linear and constant coefficients. This calculation uses ordinary integer arithmetic.
+
+Reading the seed at those positions in increasing order of \(b\) gives a \(w\)-bit word. Identify it with an element of \(\Omega\) by splitting it into three consecutive \(v\)-bit blocks. We want to apply a common bit rule to every row, giving a word \(G(s)\) of \(H\) bits from a seed \(s\). If the seed outside row \(i\) is fixed, each other output depends on at most two bits of the free row. Its dependence can therefore be described by a four-bit truth table.
+
+\heading{Specifying the tests first}
+Build a single family of pairs. An index specifies \(F\in\test\), \(i<H\), a choice of orientation, and \emph{arbitrary} four-bit tables for all outputs other than \(i\). The positions of the arguments are specified by the two rows, in increasing order of intersection, padding with constant zero arguments if needed. On input \(\omega\in\Omega\) use the tables to form all outputs except \(i\). For \(b=0,1\), put \(b\) at \(i\) and apply \(F\), obtaining \(A_b(\omega)\). The orientation tells us whether to interchange \(A_0\) and \(A_1\). The index uses at most
+\[
+                 4H+4v+h+1\le l_{B_{\rm L}}
+\]
+bits by~\eqref{resources}. Pad shorter indices with zeros and let invalid indices name the zero pair. This family makes no use of the bit rule to be chosen.
+
+Apply Lemma~\ref{choice} once at length \(B_{\rm L}\). Use the resulting bit \(\beta_{\rm L}\) for every test and every row, setting
+\[
+           G(s)_i=\beta_{\rm L}(\operatorname{row}_i(s))\qquad (i<H).
+\]
+Now fix \(F,i\) and the seed outside row \(i\). Then the actual outputs other than \(i\) give particular tables in the family. For each other output separately, assign its intersection bits according to the pattern and set all remaining bits of the free row to zero. Leave the seed outside the free row unchanged. Compute the output for each of the four patterns. Unattainable patterns may be assigned zero. Equal patterns give the same output since the entire other row agrees. The \(4H\) table bits fit in one bounded code.
+
+Write \(s[i\gets\omega]\) for replacing row \(i\) of \(s\) by \(\omega\). The two orientations of the pair read \(F\) on the generated word and on its flip at \(i\). Their means differ by less than \(2\eta\). Thus, at every fixed seed \(s\),
+\begin{equation}\label{rowfree}
+ \left|\av_\omega F(G(s[i\gets\omega]))
+       -\av_\omega F(G(s[i\gets\omega])\xor e_i)\right|\le 2\eta .
+\end{equation}
+
+\subsection{A short list stable under all seed shifts}
+Fix this \(G\). For \(V=F\circ G\), \(F\in\test\), we construct the same list \(S(u)\in\bits t\), \(u\in\Omega\), for all the tests, with
+\begin{equation}\label{shift}
+ \left|\av_u V(y\xor S(u))-\av_u V(S(u))\right|\le2t\eta
+                                  \qquad(y\in\bits t).
+\end{equation}
+Start with zero seeds \(S_0(u)\). When the first \(j\) bits have been chosen, leave the rest zero and put \(M_j(y)=\av_u V(y\xor S_j(u))\). Apply Lemma~\ref{choice} at length \(B_{\rm S}\) simultaneously to all pairs
+\[
+                 V(y\xor S_j(u)),\qquad V(y\xor S_j(u)\xor e_j)
+\]
+as \(F\) and \(y\) vary, in both orders. The shift, test index and orientation need \(t+4v+1\le l_{B_{\rm S}}\) bits. With the resulting rule \(\beta_j\), set \(S_{j+1}(u)=S_j(u)\xor\beta_j(u)e_j\). Then
+\begin{equation}\label{iterate}
+ \left|M_{j+1}(y)-\tfrac12\big(M_j(y)+M_j(y\xor e_j)\big)\right|
+                       \le\eta .
+\end{equation}
+If two shifts differ only in the first \(j\) bits, their \(M_j\) values differ by at most \(2j\eta\). This holds at zero. At the next step pair the two summands in~\eqref{iterate} by the value of bit \(j\), interchanging them if necessary. The matched shifts now differ only in earlier bits. The two errors cost at most \(2\eta\) together, proving the induction. Taking \(j=t\) and comparing with the zero shift gives~\eqref{shift}.
+
+For this induction store the successive short rows in slot order. All \(t\) rows together take at most \(2t^2(h+5)\le H\) bits. At a successor the earlier rows are parameters. The formula for \(S_j(u)\) reads each of its first \(j\) bits directly from the corresponding stored row. It need not reconstruct any previous choice. More precisely, the induction assertion is that some \(c<2^H\) codes \(j\) such rows and satisfies
+\[
+ \forall F\in\test\ \forall y,y'\in\bits t\quad
+ \bigl[(\forall i\in[j,t)\ y_i=y_i')\ \longrightarrow\
+       |M_j(y)-M_j(y')|\le 2j\eta\bigr].
+\]
+Here \(F\) ranges over indices, and both means use the same rows from \(c\). Append the new row by bounded induction over its slots. The formula has fixed depth.
+
+\begin{proof}[Proof of Lemma~\ref{sampling} from Lemma~\ref{choice}]
+Use \(W(u)=G(S_t(u))\). For a mask \(z\in\bits w\) let \(y_i(z)\) be the \(t\)-bit shift placing \(z\) in row \(i\) and zero outside. By~\eqref{shift}, averaging over this shift costs at most \(2t\eta\) for each of the two tests \(F\) and \(F(\,\cdot\,\xor e_i)\).
+
+The indices \(u\) and \(z\) range independently over \(\Omega\). Interchange their averages. At fixed \(u\), if the original contents of row \(i\) are \(s_i\), the free row is now \(s_i\xor z\). This is a permutation of \(\Omega\) for each \(u\), although the permutation may depend on \(u\). Apply~\eqref{rowfree} and average back. The total difference is at most \((4t+2)\eta\le1/(2wK)\) by~\eqref{resources}. Both averages range over \(p^3\) indices.
+\end{proof}
+
+\newpage
+\section{An edit that a reader misses}\label{edit}
+Fix a word length \(B\) from Section~\ref{sample}. A state is a \(B\)-bit word. A \emph{reader} with \(k+1\) slots numbered \(0,\ldots,k\) is a total bounded rule \(\Reader(c,i)\) returning a state in slot \(i\) of the row described by state \(c\). Here \(k\) is a local parameter for the last slot. Say that the reader allows all edits if for any \(c\), \(i\le k\) and state \(z\) there is a state \(c'\) such that
+\[
+           \Reader(c',i)=z,\qquad \Reader(c',j)=\Reader(c,j)\quad(j\le k,\ j\ne i).
+\]
+If all edits were possible, one could prescribe the slots successively. A counting argument would now compare the number of rows with the number of states, appealing to the very kind of principle we seek. Instead we use a diagonal argument from version~1~\cite[\S4]{old}. It uses the slots in two ways. Slots zero and one specify the two possible moves from each state. All the slots together record the states visited along one path.
+
+\begin{lemma}[Missed edit]\label{miss}
+A reader with slots \(0,\ldots,r_B\) misses some edit.
+\end{lemma}
+\begin{proof}
+First suppose a reader \(\Reader\) with slots \(0,\ldots,k\), \(1\le k\le B\), allows all edits. Starting at \(u\), read a binary path \(\sigma\) of length \(j\le k\), moving from a state \(z\) to \(\Reader(z,b)\) on reading bit \(b\). A record \(c\) satisfies
+\[
+       \Reader(c,0)=u,\qquad
+       \Reader(c,i+1)=\Reader(\Reader(c,i),\sigma_i) \quad (i<j).
+\]
+Set the initial slot by an edit and then fill the other slots successively by edits. Bounded induction on the number filled gives a record coded by a single state. Two records agree at all filled positions by induction on position. Write \(T_j^{\Reader}(u,\sigma)\) for their common final value. Its graph at \(z\) says that some \(c<2^B\) satisfies the displayed conditions and \(\Reader(c,j)=z\). Comparing the slots of two records one position apart gives
+\begin{equation}\label{walk}
+ T_{j+1}^{\Reader}(u,b\sigma)=T_j^{\Reader}(\Reader(u,b),\sigma).
+\end{equation}
+
+For any fixed total bounded rule \(g\) on \(k\)-bit paths with values in the states, some \(u\) realizes \(g\) on every path. More explicitly, prove by induction on \(j\le k\) that
+\[
+ \forall \pi\in\bits{k-j}\ \exists u\in\bits B\
+       \forall \sigma\in\bits j\quad T_j^{\Reader}(u,\sigma)=g(\pi\sigma).
+\]
+At zero use \(g(\pi)\). Given a prefix \(\pi\) of length \(k-j-1\), obtain states for \(\pi0\) and \(\pi1\). Place these states in slots zero and one of a single state using two edits. Equation~\eqref{walk} proves the step.
+
+Now suppose the reader in the lemma allows all edits. Take \(k=r_B\), so \(2^k\ge B+1\), and define another reader \(\Reader'\) with slots \(0,\ldots,B\) by setting \(\Reader'(u,i)=T_k^{\Reader}(u,\mathrm{bin}_k(i))\), where \(\mathrm{bin}_k(i)\) is the \(k\)-bit representation of \(i\). This reader also allows all edits. Indeed, apply the realization result for \(\Reader\) to the rule on paths that gives the prescribed replacement at its slot, reads the old \(\Reader'\)-row at the other slots, and returns zero beyond \(B\).
+
+Apply the realization result a second time, now to \(\Reader'\) with path length \(B\), and use
+\[
+                     g(x)=(T_B^{\Reader'}(x,x)+1)\bmod 2^B.
+\]
+We have identified a state with its \(B\)-bit path. Evaluating at the realizing state itself gives a state equal to its successor modulo \(2^B>1\), a contradiction. Both \(\Reader'\) and this last \(g\) are fixed bounded formulas under the edit assumption. The two applications require only the two specified instances of the realization argument.
+\end{proof}
+
+The edited row can still be read. Store the old state, the slot and the replacement. Read that replacement at its slot and use the old reader elsewhere. The next step is to choose a reader for which any substantial advantage in~\eqref{gain} would describe precisely this row.
+
+\section{Recovering the edited row}\label{choose}
+We now design the reader used in the choice lemma. If a pair of tests distinguishes our bit from a fair bit, it helps predict one binary coordinate of a field product. For each of several polynomials, these predictions and one well-chosen evaluation identify the polynomial uniquely. Interpolation then gives the entire edited row.
+
+The same construction works for the long and short choices. Fix \(B\), put \(r=r_B\), \(d=B/v-1\), and identify a \(B\)-bit word with a polynomial of degree at most \(d\) over \(\F\) by using all \(d+1\) coefficient slots, including leading zeros. From \(B\le9H\) and~\eqref{resources} we have
+\begin{equation}\label{degree}
+                   d<H,\qquad 2d/p<\eta^2,\qquad r/p<\eta .
+\end{equation}
+Indeed \(p=K^6\), \(\eta=K^{-2}\) and \(2H<K^2\).
+
+\subsection{One evaluation isolates a good polynomial}
+Write \(\bit\) for the low binary coordinate on \(\F\). Fix any bounded rule giving two predictions in \(\{0,1\}\) at each \((x,u)\in\F^2\). The score of a polynomial \(Q\) is the fraction of these \(2p^2\) predictions equal to \(\bit(uQ(x))\). Call \(Q\) good if its score is at least \(1/2+\eta/2\), that is, if at least \(p^2+p^2/K^2\) predictions are correct. To evaluate \(Q\) by Horner's rule the \(d+2\) successive field elements, including the initial zero, take \(B+v\) bits.
+
+\begin{lemma}[Isolation]\label{isolation}
+Every good polynomial \(Q\) of degree at most \(d\) has an \(s\in\F\) such that no other good polynomial of degree at most \(d\) takes the value \(Q(s)\) at \(s\).
+\end{lemma}
+\begin{proof}
+Suppose otherwise. For each \(s\) let \(U_s\) be the least code of a different good polynomial agreeing with \(Q\) there. This is a bounded search for a word of \(B\) bits. The rule \(s\mapsto U_s\) is enough to do all the following counts. We never store its list of values.
+
+For fixed \(s\), at most \(d\) indices \(s'\) can have \(U_{s'}=U_s\). Each such \(s'\) is a root of \(U_s-Q\). Two distinct polynomials in the list give the same bit on at most a fraction \(1/2+d/(2p)\) of the pairs \((x,u)\). At a nonroot of their difference the product of that difference with \(u\) runs through the field, and exactly half the products have low coordinate zero. At a root all bits agree. Including repetitions, the mean agreement of an ordered pair of list entries is at most
+\[
+          \frac12+\frac{d}{2p}+\frac{d}{p}\cdot\frac12
+                        =\frac12+\frac dp .
+\]
+
+At a coordinate \(\xi=(x,u,\text{prediction number})\), let \(a_\xi\) be the fraction of list entries agreeing with that prediction. The fraction of ordered pairs giving the same bit there is \(a_\xi^2+(1-a_\xi)^2\). Also \(\bar a=\av_\xi a_\xi\ge1/2+\eta/2\), by interchanging the averages and using the goodness of every list entry. Nonnegativity of \(\av_\xi(a_\xi-\bar a)^2\) gives
+\[
+ \frac12+\frac{\eta^2}{2}\le\frac12+2(\bar a-\tfrac12)^2
+ \le\av_\xi\big(a_\xi^2+(1-a_\xi)^2\big)\le\frac12+\frac dp .
+\]
+This contradicts~\eqref{degree}.
+\end{proof}
+
+\subsection{Define the reader}
+Take an indexed family of pairs as in Lemma~\ref{choice}. On a fixed slice \(y\in\F\), each pair gives two predictions for each \((x,u)\). The predictions are
+\[
+                  1-A_0(x,y,u),\qquad A_1(x,y,u).
+\]
+For a bit \(b\), the fraction of these predictions equal to \(b\) is
+\[
+         \frac{1+A_b-A_{1-b}}{2}=\frac12+A_b-\frac{A_0+A_1}{2}.
+\]
+Hence a bit gaining at least \(\eta\) over the fair mean gives prediction accuracy at least \(1/2+\eta\) over all slices.
+
+Parse a state of \(B\) bits as a test index of \(l_B\) bits followed by \(r+1\) triples
+\[
+                           (y_i,s_i,z_i)\in\F^3,\qquad 0\le i\le r .
+\]
+These data occupy exactly \(B\) bits. They specify the following reader independently of any proposed row.
+
+\begin{enumerate}
+\item Require distinct \(y_i\). For the predictions on each slice \(y_i\), require a unique good polynomial \(U_i\) of degree at most \(d\) with \(U_i(s_i)=z_i\).
+\item For each coefficient position \(j\le d\), require a unique vector
+\((a_0,\dots,a_r)\in\F^{r+1}\) satisfying
+\[
+             \sum_{\ell=0}^r a_\ell y_i^\ell=[Z^j]U_i(Z)
+                                    \qquad(0\le i\le r).
+\]
+Here \([Z^j]\) denotes coefficient extraction.
+\item To answer slot \(\ell\), assemble the word with coefficient \(a_\ell\) at each position \(j\), using the vector for that position. If a requirement fails, return the zero word in every slot.
+\end{enumerate}
+
+In the second step, a bounded universal quantifier over \(i\) is followed by a separate bounded existential for its \(U_i\). The first step ensures that the polynomial is the same at every use of a given triple. The codes for one vector and one polynomial are bounded respectively by \(2^{(r+1)v}\) and \(2^B\), with strict inequalities. The reader needs neither a tuple of polynomials nor an array of all the vectors. A single answer can be assembled by bounded induction on the coefficient position. Thus the rule is total and bounded, including on malformed advice.
+
+\subsection{Use the missed edit}
+\begin{proof}[Proof of Lemma~\ref{choice}]
+Apply Lemma~\ref{miss} to this reader, choosing the least missing edit in lexicographic order. Read its edited words as polynomials \(V_0,\ldots,V_r\). Define
+\begin{equation}\label{choicebit}
+   Q_y(Z)=\sum_{i=0}^r y^iV_i(Z),\qquad
+   \beta(x,y,u)=\bit(uQ_y(x)).
+\end{equation}
+For each \(y\), obtain \(Q_y\) one coefficient at a time from the edited row. The edit specifies the entire rule. When the row fits, copy its words into consecutive fields of a string and use~\eqref{choicebit} directly.
+
+If~\eqref{gain} fails for a pair, the mean prediction accuracy is at least \(1/2+\eta\). There must be more than \(r\) values of \(y\) for which \(Q_y\) is good on slice \(y\). If there were at most \(r\) such slices, the mean would be at most
+\[
+                \frac12+\frac{\eta}{2}+\frac{r}{2p}<\frac12+\eta .
+\]
+Take the first \(r+1\) good slices by rank. Their indices must be distinct, but their polynomials need not be. On each choose the least isolating point from Lemma~\ref{isolation}. Put the test index and the triples \((y_i,s_i,Q_{y_i}(s_i))\) into one state.
+
+The reader recovers \(Q_{y_i}\) uniquely from every triple. At position \(j\) the vector of the coefficients \([Z^j]V_\ell\), \(0\le\ell\le r\), satisfies all its equations by~\eqref{choicebit}. A second vector would give a nonzero polynomial of degree at most \(r\) vanishing at \(r+1\) distinct \(y_i\), contrary to the root bound. Every slot of the reader therefore gives the corresponding edited word. This contradicts the choice of the edit, proving~\eqref{gain}.
+\end{proof}
+
+\heading{Dependence of the formulas}
+For the long choice the reader uses the supplied truth tables, the row index, the orientation and the indexed test \(F\) (a masked cell test in our application). Once its edit is fixed, \(G\) is available in the short tests. At step \(j\) of the short construction the reader sees \(G\) and a code of the previously chosen short rows. The new short row is then copied into that code. In particular a short reader never calls itself. The final sample is evaluated from the long edit and the completed short code. All coefficient scans, position scans and score comparisons have fixed bounded definitions, uniformly in the level. This completes the proof of Theorems~\ref{doubling} and~\ref{quantitative}.
+
+\section{A prime in a bounded interval}\label{primes}
+
+We now work in \(I\Delta_0\). For any bounded arithmetic relation, the schema obtained from (A) rules out a total collision-free relation from \([9b]\) into \([8b]\) when \(b>0\). Indeed, the precision exponent \(1\) and \(X=2^9\) would give \(81b\le80b\). We show how a prime gap would produce exactly such a relation. This is the compression argument of Paris, Wilkie and Woods~\cite[Theorem~11]{PWW}, with the slot assignment of~\cite{old}.
+
+Suppose \(a\ge6\) and there is no prime in \((a,a^{11}]\). Here \(a\) is the gap endpoint. Put \(H_a=\ell(a)\). Our \(a\) rows are the numbers
+\[
+                       y_i=a^{10}+i,\qquad i<a .
+\]
+They are at most \(a^{11}\) and have \(\ell(y_i)\ge9H_a\). Every prime divisor of every row is at most \(a\). Give row \(i\) the input slots \(j<9H_a\). For each prime we will distinguish one row containing the highest power of that prime seen in any row. Slots on all other rows can be transferred to small differences of indices.
+
+\subsection{Divisors and logarithmic slots}
+The least divisor greater than one of an integer greater than one is prime. For Euclid's lemma suppose \(p\) is prime and \(p\nmid x\). Consider the least positive multiplier \(m\) such that \(p\mid mx\). We can search up to \(p\), since \(p\) itself works. If \(p\mid yx\), write \(y=qm+r\) with \(r<m\). Then \(p\mid rx\), so minimality forces \(r=0\). Thus \(m\) divides every multiplier that works. In particular \(m\mid p\), and \(m\ne1\), so \(m=p\). This proves \(p\mid y\).
+
+Call \(v\) a \(p\)-power if it is positive and each of its prime divisors equals \(p\). This bounded condition includes one. Each divisor of such a \(v\) is a \(p\)-power. If \(v>1\), write \(v=pt\) with \(t<v\) by taking a prime divisor. Conversely \(pt\) is a \(p\)-power for any \(p\)-power \(t\), by Euclid's lemma. We need two consequences.
+
+\begin{enumerate}
+\item For \(p\)-powers \(u\le v\), we have \(u\mid v\). If \(1<u\), strip a factor \(p\) from both numbers and use induction on \(u\). If \(u<v\), the quotient is a nontrivial \(p\)-power and \(pu\le v\).
+\item If \(u\) is a \(p\)-power, \(p\nmid x\) and \(u\mid xy\), then \(u\mid y\). Again use induction on \(u\). When \(u>1\), Euclid's lemma gives \(p\mid y\), and one can cancel \(p\).
+\end{enumerate}
+
+Both arguments use strong bounded induction on \(u\). In the first, quantify the second power only up to the original \(v\), and in the second quantify the last factor only up to the original \(y\).
+
+\heading{Assigning slots without a factorization list} For \(y>0\), let \(M_y(p)\) be the largest divisor of \(y\) all of whose prime divisors are strictly less than \(p\). The number one is eligible. If \(u\) is a \(p\)-power dividing \(y\), then \(M_y(p)u\mid y\) by the second consequence above. For a prime \(p\) and a \(p\)-power \(v\) with \(pv\mid y\), put \(M=M_y(p)\) and use the interval
+\[
+                     [\ell(Mv),\ell(Mpv)).
+\]
+For fixed \(p\) these intervals are ordered by \(v\) since \(v<v'\) implies \(pv\le v'\). If \(p<q\), every prime divisor of \(Mpv\) is below \(q\), so \(Mpv\le M_y(q)\). Hence intervals belonging to different primes are ordered as well.
+
+To cover a position \(j<\ell(y)\), take the least \(p\le y\) such that some \(z\mid y\) with \(\ell(z)>j\) has all prime divisors at most \(p\). The choice \(p=y\) is available. Since \(z>1\), minimality forces \(p\) to be a prime divisor of \(z\) and \(\ell(M_y(p))\le j\). Take the largest \(p\)-power \(u\mid z\). The quotient \(z/u\) has no prime divisor equal to \(p\), since otherwise \(pu\mid z\). Hence \(z/u\le M_y(p)\), giving \(\ell(M_y(p)u)>j\). Now choose the least \(p\)-power \(u'\mid y\) with \(\ell(M_y(p)u')>j\). We have \(u'=pv\) and \(\ell(M_y(p)v)\le j\). This proves the coverage using only bounded extrema.
+
+Write \(j=\ell(Mv)+h\). The inequalities
+\[
+                 \ell(s)+\ell(t)\le\ell(st)\le\ell(s)+\ell(t)+1
+\]
+for positive \(s,t\) give \(0\le h\le\ell(p)\). To carry this triple \((p,v,h)\) to \emph{any} positive \(d\) divisible by \(pv\), assign it the output slot
+\[
+                     2\ell(M_d(p)v)+h .
+\]
+This lies below \(2\ell(M_d(p)pv)\) since \(h\le\ell(p)<2\ell(p)\). The doubled intervals are disjoint by the same ordering argument. Thus for each \(d\) the slot recovers the triple and is below \(2\ell(d)\). This is the reason for doubling. Changing the preceding divisor can change the width of the logarithmic interval by one.
+
+\subsection{Routing the rows}
+ For each prime \(p\le a\), take the least index \(k_p<a\) such that \(u\mid y_{k_p}\) whenever \(u\) is a \(p\)-power dividing some \(y_i\). Such a row exists by maximizing \(u\le a^{10}+a\) over these divisors and using the divisibility ordering. A row is marked if it equals some \(k_p\).
+
+\heading{Marked rows} For a marked row allow every prime \(p\) witnessing \(i=k_p\). Relate each input position to the same position in the block of length \(9H_a\) indexed by that prime. This may give several outputs for one input. Give the prime 2 index zero, and give each odd prime \(2c+1\) index \(c\). These indices are distinct and at most \(\lfloor a/2\rfloor\). The index recovers the prime, which recovers the row.
+
+\heading{Unmarked rows} In an unmarked row \(i\), use the triple \((p,v,h)\) for its input slot. Write \(u=pv\) and \(k=k_p\). Both \(y_i\) and \(y_k\) are divisible by \(u\), and \(i\ne k\). Put \(T=u(\lfloor a/u\rfloor+1)>a\) and take
+\[
+        d=\begin{cases}
+            i-k & i>k,\\
+            T+i-k & i<k .
+           \end{cases}
+\]
+  In both cases \(d\) is a positive multiple of \(u\) and \(d\le a\). In the second case \(k-i\ge u\), so \(d\le T-u\le a\). Use the separate block indexed by \(d-1\) of width \(2H_a\) and the transported slot for \(d\). From this output recover \((p,v,h)\), hence \(u,k,T\). The sum \(k+d\) is either \(i<a\) or \(T+i>a\), recovering \(i\) uniquely. The original position is then \(\ell(M_{y_i}(p)v)+h\).
+
+The target length is at most
+\[
+       (\lfloor a/2\rfloor+1)9H_a+a(2H_a)\le 8aH_a ,
+\]
+where the last inequality uses \(a\ge6\). Numbering the blocks consecutively gives a bounded total relation with no collision. This contradicts the instance \(b=aH_a\) above. For an arbitrary \(x\), applying the interval conclusion at \(x+6\) gives a prime above \(x\).
+
+Even (D) alone would suffice for the last step. Take the coordinatewise eighth power of a putative collision-free relation from \([9b]\) into \([8b]\). Coding eight-tuples in the respective bases gives a bounded relation from \([(9b)^8]\) into \([(8b)^8]\). Restrict to the first \(2(8b)^8\) pigeons, using \(9^8>2\cdot8^8\). Only a fixed number of divisions with remainder are required.
+
+\section{Four squares}\label{squares}
+Berarducci and Intrigila~\cite{BI} proved the four-square theorem over bounded induction with a weak pigeonhole principle. We give the reduction used here to make the required instance of (A) explicit. Work in an arbitrary model of \(I\Delta_0\). Let \(S(n)\) say that \(n\) is a sum of four squares with each coordinate at most \(n\). This bound is automatic since \(u\le u^2\).
+
+\subsection{The modular step}
+For a nonzero residue \(u\) modulo a prime \(p\), a multiplicative inverse exists by bounded search. Indeed, take the least positive remainder \(b\) of \(ku\) for \(k<p\). If \(b\equiv ku\) and \(p=qb+r\), then \(r\equiv(-qk)u\bmod p\). Reducing the multiplier modulo \(p\) puts it back in the search range. Since \(r<b\), minimality forces \(r=0\). Thus \(b\mid p\), and \(0<b<p\) implies \(b=1\).
+
+ For an odd prime \(p\), suppose \(x^2+y^2+1\equiv0\pmod p\) has no solution. Then \(-1\) is a nonsquare, and \(t=x^2+1\) is nonzero and never the negative of a square. Use representatives in \([p]\). Set \(h(x)=0\) for \(2x<p\) and \(h(x)=1\) otherwise. Within either half, \(x^2\) determines \(x\), since roots of the same square are equal or opposite.
+
+Route six rows of length \(p\) into five rows of length \(p\), indexed from zero. All column calculations are modulo \(p\). In the first four rows preserve the row and send \(x\) to \(x^2\) in the lower half and to \(-x^2\) in the upper half. A collision across halves would make \(-1\) a square, since the upper root is nonzero.
+
+For input row \(4+i\), \(i=0,1\), use the following rule.
+
+\begin{enumerate}
+\item If \(t\) is a square, let \(y^2=t\) with \(h(y)=i\). Both halves have a root since \(t\ne0\). Use row \(4\) and column \(z=x+y\). Now \(z^2=2xz+1\), so \(z\ne0\) and \(2z\) is invertible. Thus \(z\) determines \(x\), then \(y\) and \(i\).
+\item Otherwise use row \(2i+h(x)\) and column \(t\). The first four rows cannot use this column. The output row determines \(i\) and \(h(x)\), and \(t\) determines \(x^2\), hence \(x\).
+\end{enumerate}
+
+This bounded relation is total and collision-free. Taking \(X=2^6\) and \(a=1\) gives \(36p\le35p\), a contradiction.
+
+\subsection{Descent and multiplication}
+ Replace the solution coordinates by their distances \(r,s\) to the nearest multiples of \(p\). Then \(0<r^2+s^2+1=mp<p^2\). Choose the least \(m>0\) with \(S(mp)\), using this witness as an upper bound. Write \(N(A)=mp\) for the sum of squares of \(A=(a,b,c,d)\). Suppose \(1<m<p\). Round \(A/m\) coordinatewise to the nearest integers \(X=(x,y,z,w)\), breaking ties down. The sum \(E\) of the four squared distances between \(A\) and \(mX\) is at most \(m^2\). Equality requires all distances to be \(m/2\). In that case \(m\) is even and each squared coordinate has the form
+\[
+             (mk+m/2)^2=m^2k(k+1)+(m/2)^2.
+\]
+The four copies of \((m/2)^2\) add to \(m^2\), giving \(m^2\mid mp\). The same divisibility holds if \(E=0\). Both contradict \(1<m<p\).
+
+Put \(D=A\cdot X\). Let \(n\) be the sum of squares of
+\[
+ |D-p|,\quad |ay+cw-bx-dz|,\quad |az+dy-cx-bw|,\quad |aw+bz-dx-cy|.
+\]
+Expanding gives
+\[
+ n+2pD=mpN(X)+p^2,\qquad E+2mD=mp+m^2N(X).
+\]
+Hence \(mn=pE\). Since \(p\) is prime and \(m<p\), we have \(n=kp\) and \(mk=E\). This gives \(S(kp)\) with \(0<k<m\), a contradiction. All absolute differences are expressible by adding the two truncated differences.
+
+Thus \(S(p)\) holds for every odd prime, and \(S(2)\) is immediate. Replacing \(|D-p|\) in the displayed four coordinates by \(D\) gives Euler's identity for arbitrary \(A,X\), with sum of squares \(N(A)N(X)\). Thus representations multiply. A least counterexample to \(S\) would exceed one. It has a prime divisor and a smaller quotient. If the counterexample were prime it would already be represented. Hence both factors are smaller and represented. This last bounded minimization avoids any list of prime factors.
+
+
+This completes the proof of Theorem~\ref{applied}.
+
+\section{Propositional consequences and proof depth}\label{frege}
+This section applies the Paris--Wilkie translation externally. We use the form stated by Pudl\'ak~\cite[Theorem~10.2.2]{Pudlak}, following~\cite{PW}. A fixed proof in \(\I\) of the universal closure of a bounded formula gives constant-depth Frege proofs of the propositional translations, of size polynomial in the numerical inputs. Bounded quantifiers expand to finite conjunctions and disjunctions. Each atom \(R(i,j)\) becomes a propositional variable \(p_{ij}\), with the same variable at every occurrence of the same pair.
+
+For every \(n>0\), simplifying the numerical conditions in the translation of (D) gives polynomial-size bounded-depth proofs of
+\begin{equation}\label{php}
+   \left(\bigwedge_{i<2n}\ \bigvee_{j<n}p_{ij}\right)
+   \longrightarrow
+     \bigvee_{\substack{i,i'<2n\\i\ne i'}}\ \bigvee_{j<n}
+                     (p_{ij}\land p_{i'j}).
+\end{equation}
+There are no row uniqueness clauses. The free predicate in the theorem matters here. Separate proofs for each fixed arithmetic definition of the relation would give no such supply of independent propositional variables.
+
+Paris, Wilkie and Woods~\cite{PWW} gave the argument underlying the quasipolynomial bound. See Kraj\'i\v{c}ek~\cite{Kraj} and the alternative proof of Maciel, Pitassi and Woods~\cite{MPW}. Atserias~\cite{Atserias} obtained size \(n^{O(d(\log n)^{2/d})}\) at depth \(O(d)\). The conclusion from (D) fixes one depth and one polynomial. We do not obtain a useful numerical value for that depth.
+
+The lower bound of Alekseev et al.~\cite[\S7]{AGR} concerns the more restrictive system \(\mathrm{Res}(\log)\). For another application of the Frege bound, Arteche~\cite{Arteche} relates the weak pigeonhole principle with \(n^2\) pigeons to proofs of Resolution lower bounds. For \(n\ge2\) the \(n^2\)-pigeon formula follows from~\eqref{php} by using only the first \(2n\) rows of the antecedent and enlarging the disjunction in the consequent.
+
+\heading{Smaller surpluses}
+For a fixed positive integer \(c\) and \(n\ge2\) take
+\[
+ m=n+\left\lceil\frac{n}{(\log_2 n)^c}\right\rceil,\qquad
+ X=2n,\qquad a=c .
+\]
+Then \(\ell(2n)>\log_2 n\), so \(D(m-n)>n\). Apply (A) to obtain the analogue of~\eqref{php} with \(m\) in place of \(2n\). The arithmetic inputs are polynomial in \(n\). The bounded logarithm graph with closed numerical inputs can be evaluated from the leaves upwards by constant-depth proofs of polynomial size, leaving the pigeonhole formula. The same conclusion holds with the floor for all sufficiently large \(n\), by taking \(X=n^2\). Indeed \(\ell(n^2)/\log_2 n\) tends to two, while \(n/(\log_2 n)^c\) tends to infinity and rounding loses less than one.
+
+The order of the quantifiers is significant. For each fixed \(c\) we get a depth and a polynomial, both allowed to depend on \(c\). Buresh-Oppenheim et al.~\cite[Corollary~5.18]{BBPRS} fix the depth and the exponent \(s\) first, and then choose a surplus exponent excluding proofs of that depth even at size \(2^{(\log_2 n)^s}\). In the present argument the exponents in the short sums grow with \(c\), and with them the number of levels in Lemma~\ref{sum}.
+
+There is also a direct obstruction to uniform depth in the summation method. For fixed \(k\), take \(Y=2^H\) and consider the parity of the sum of \(N=H^k\) independent bits \(R(i,0)\). A bounded sum formula with numerical parameters independent of the bits and bounded by fixed powers of \(Y\) gives, after testing oddness, expanding and fixing all other oracle atoms to constants, an unbounded-fan-in AND/OR circuit with negations at the inputs. Its size is \(2^{O_k(N^{1/k})}\). At depth \(d\ge2\), H{\aa}stad's parity lower bound~\cite{Hastad} requires size \(2^{\Omega_d(N^{1/(d-1)})}\). Taking \(k>d-1\) excludes a fixed depth for all these parity tests. This argument gives no depth lower bound for the doubling family itself.
+
+\section{Formal proofs and the status of this revision}\label{lk}
+The first-order theorems, the particular mathematical argument proving them, and the lengths of individual derivations are three separate issues. The following records refer to the public repository \repo, revision \texttt{7a34ddd}. The proofs above are independent of these computations.
+
+\subsection{The earlier formalization}
+The Lean development uses Lean~4, Mathlib and the Foundation library~\cite{Lean,Mathlib,Foundation}. It follows the earlier argument by intervals and projections. It formalizes the expanded first-order language, induction with the new predicate and the interpretation of that predicate by bounded arithmetic formulas. Its statements of provability use the first-order proof relation of Foundation. The proofs use completeness. The principal declarations are listed below, with namespace prefixes omitted.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Conclusion & Declaration\\
+\midrule
+Free-relation doubling (D) & \texttt{doubling\_provable}\\
+Quantitative bound (A) & \texttt{quantitative\_provable}\\
+Arithmetic specialization & \texttt{pigeon\_idelta0}\\
+Unbounded primes & \texttt{unbounded\_primes\_idelta0}\\
+Prime in \((x,x^{11}]\) for \(x\ge6\) & \texttt{prime\_bound\_idelta0}\\
+Four squares & \texttt{four\_squares\_idelta0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Nanoda~\cite{Nanoda} independently checked the exported Lean declarations for the ten principal conclusions and their dependencies. Both kernel checks allow propositional extensionality, classical choice and quotient soundness in the Lean metatheory. For definitions and the verification record see the \href{https://github.com/coharuhi/idelta0-primes/tree/7a34dddab29354994b44d95c550d4e99e67baf9c/lean}{Lean directory}. The recorded checks concern (A) with the non-strict inequality and the other first-order conclusions. The Frege argument in Section~\ref{frege} is outside this formalization.
+
+There is also a complete \href{https://github.com/coharuhi/idelta0-primes/tree/7a34dddab29354994b44d95c550d4e99e67baf9c/primitive}{first-order certificate} for (D) by the earlier route. Its strict LK edition has \(115\,472\,649\) inferences and its set-sequent edition has \(42\,463\,810\). Both use \(2\,948\) bounded inductions, shared formula syntax and reusable sequents. The checkers have no summation rule.
+
+\subsection{Which part of the cell argument has been checked?}
+The \href{https://github.com/coharuhi/idelta0-primes/tree/7a34dddab29354994b44d95c550d4e99e67baf9c/cells/transfer/unshift}{combined cell derivation} proves a conditional contradiction. Its binary predicate indexes entries of tables on bounded domains. The hypotheses constrain the incidence of representatives, field readings and exceptional points, changes of masks, seed comparisons, evaluations and the output of coefficient vectors at each slot. From these local conditions and numerical bounds it derives \(0<0\). The proof includes the counting argument, the occurrence of a biased test, isolation, recovery and the contradiction with a missed edit. To complete this route to (D) one must define that table predicate by a single bounded formula in \(R\), prove the local conditions from totality and absence of collision, and substitute the definition throughout the derivation, including its induction formulas.
+
+There are differences of implementation. The checked calculation for doubling uses \(p^2\) sample indices and a single polynomial for the short choice. It uses guarded partial readers and requires preservation of earlier defined slots. Here we use \(p^3\) sample indices, the same interpolation lemma twice and total readers. We count occupied colors to treat all precisions with one construction. These changes simplify the exposition. They are not covered by an end-to-end LK replay.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Conditional derivation & Inferences & Bounded inductions\\
+\midrule
+Strict LK, with premise reuse & \(2\,062\,382\) & 289\\
+Set sequents, with premise reuse & \(577\,391\) & 289\\
+Set sequents, tree after reduction & \(931\,213\) & 289\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two counts are after trimming to the premises used. In the \href{https://github.com/coharuhi/idelta0-primes/blob/7a34dddab29354994b44d95c550d4e99e67baf9c/cells/transfer/unshift/reduced-cost.txt}{reduced set tree} each nonfinal inference is used once, but formulas still share syntax. Counting each occurrence in full gives \(95\,475\,475\,778\) sequent symbols and \(39\,444\,209\,871\) rule argument symbols. The counts were computed from the shared syntax without generating the expanded text. They give no bound on a completed cell proof of (D). The checkers are executable programs whose correctness has not itself been formally proved.
+
+\heading{Provenance}
+The human contributor selected the problem, directed the research, requested a simpler argument and guided the revision. OpenAI's ChatGPT generated the mathematical arguments, exposition and proof software under that direction. Earlier stages received feedback from Claude and Gemini. The computational checks described here concern the specified artifacts. The revised mathematical proof calls for independent review.
+
+\appendix
+\section{Binary powers within a bound}\label{power}
+The bounded graph of exponentiation is classical. See Bennett~\cite{Bennett}, Gaifman and Dimitracopoulos~\cite{GD} and the discussion in Buss~\cite[\S1.3.1]{Buss}. We give details for indexing all powers of two \emph{already below a given bound}. No totality axiom for exponentiation is used.
+
+Call a positive number dyadic if it has no odd divisor greater than one. A dyadic above one is even and its half is dyadic. Conversely doubling preserves the property. Dyadics are closed under products and exact quotients, and two dyadics are ordered by divisibility. These are also the \(p=2\) facts proved by bounded division and cancellation in Section~\ref{primes}, before any use there of logarithmic slots. For a dyadic \(B\ge2\) write \(P_B(U)\) for the condition that \(U\) is dyadic and \(B-1\) divides \(U-1\). Any such \(U>1\) is at least \(B\), hence divisible by \(B\). Its quotient passes the same test. Multiplying by \(B\) preserves the test.
+
+\subsection{Align two adjacent bases}
+For dyadic \(v\le B\) let \(C_B(v)\) be the least \(U\) with \(P_B(U)\) and \(P_{2B}(Uv)\), whenever a witness is available. Being the least witness is a bounded condition on \(B,v,U\). We have \(C_B(1)=1\). In the next recurrence either minimum exists if the other does, and then
+\[
+ C_B(2v)=B C_B(v)\qquad(2v\le B).
+\]
+Indeed a witness at \(2v\) must exceed one since \(1<2v\le B<2B\). Dividing that witness by \(B\) divides its product with \(2v\) by \(2B\), giving a witness at \(v\). The converse multiplies by \(B\). With \(D_B=C_B(B)\) available, all the earlier minima are bounded by \(D_B\), since a largest exception below \(B\) would have a double with a witness. The same recurrence gives \(C_{2B}(v)=vC_B(v)\) for \(v\le B\), by induction on the dyadics in that range with witnesses bounded by \(BD_B\). One further step gives \(D_{2B}=2B^2D_B\).
+
+Given \(X\ge1\), take the largest dyadic \(B\ge2\) with \(B,D_B\le X+2\), starting from \(D_2=2\). Double this base. For the new base, again called \(B\), we have \(B\ge4\) and \(X<D_B\le2(X+2)^3\), since \(D_B\ge B\) and otherwise the doubled base would also qualify.
+
+\subsection{Read an index}
+For \(P_B(U)\) take the remainder \(i(U)\) of \((U-1)/(B-1)\) modulo \(B-1\). It advances by one modulo \(B-1\) on multiplication by \(B\). For \(U=C_B(v)\) it starts at zero and stays below \(v\), with no wrap since the next index is at most \(v\le B/2<B-1\) when \(v\) doubles. Every \(P_B\) value through \(D_B\) occurs in this way, as none lies strictly between \(U\) and \(BU\) for such a \(U\). Indeed the dyadic quotient of two such values passes the same divisibility test. Take the last \(v\le B\) with \(C_B(v)\le U\) to see that \(C_B(v)=U\).
+
+Factor a dyadic \(d\le X\) as \(Uv\) using the largest \(P_B(U)\) with \(U\le d\). Then \(v<B\). Each successive factor \(B\) accounts for \(i(D_B)\) doublings, and the factor \(v\) accounts for \(i(C_B(v))\) more. Assign \(d\) the index
+\[
+                       i(D_B)i(U)+i(C_B(v)).
+\]
+This starts at zero and increases by one on doubling. When \(2v<B\), the largest factor satisfying \(P_B\) stays \(U\), since the next one is \(BU\). Only the second summand increases. When \(2v=B\), the new factors are \(BU,1\) and we have \(i(BU)=i(U)+1\) and \(i(C_B(v))+1=i(D_B)\). For general positive \(x\le X\) take the largest dyadic \(d\le x\). The index of \(d\) gives \(\lfloor\log_2 x\rfloor\). All searches used a bound polynomial in \(X+2\). Bounded induction by halving gives agreement between any two ambient bounds on their common domain. The indices on dyadics form an initial segment with no repetitions, by the successor law and the fact that consecutive dyadics differ by doubling. Thus a dyadic of index \(j\) gives the graph of \(2^j\) up to \(X\). The successor law gives addition of indices under products by induction on one factor, with the product as ambient bound. Finally, if \(d,e\) are the largest dyadics at most \(s,t\) respectively, then \(de\le st<4de\). Taking indices gives the two product inequalities for \(\ell\) used in Section~\ref{primes}.
+
+\section{The field and the root bound}\label{field}
+Here we supply the operations on \(\F\) used in Sections~\ref{cells}--\ref{choose}. The two relevant size estimates are different. Building the field involves binary polynomials of degree at most \(v\), where \(v\) is a fixed multiple of \(h\). Evaluating a polynomial over the resulting field can involve many more coefficients.
+
+\subsection{An irreducible of the required degree}
+For \(1\le j\le v\) let \(I_j\) be the number of monic irreducible polynomials of degree \(j\) over the two-element field. There are \(2^j\le p\) candidate monic polynomials of degree \(j\), one per string of lower coefficients. For \(1\le l\le v\) we claim
+\[
+           l\,2^l=\sum_{1\le j\le l}jI_j
+                     \sum_{b=1}^{\lfloor l/j\rfloor} 2^{l-bj}.
+\]
+Sum the degrees of the monic polynomials \(f\) of degree \(l\). On the right, sum the indicators of \(P^b\mid f\), weighted by \(j\), over the same \(f\), monic irreducibles \(P\) of degree \(j\), and \(1\le b\le\lfloor l/j\rfloor\). These are short ranges. Form each \(P^b\) by at most \(v\) multiplications with intermediate degree at most \(v\). A monic irreducible of degree \(j\) contributes \(j\) once for each positive power dividing such a polynomial. Its \(b\)-th power has \(2^{l-bj}\) monic multiples of degree \(l\), parametrized without repetitions by the monic quotient. This last assertion is a short count by Lemma~\ref{sum}.
+
+To justify the degree identity, apply the polynomial Euclidean algorithm to inputs of degree at most \(v\). Put the input of larger degree first and stop if the second input is zero. At most \(v+1\) divisions are needed since nonzero remainder degrees strictly decrease. At each step of the extended algorithm the degrees of the multipliers increase by at most \(v\), so \((v+1)^2\) suffices as a bound. The histories use a fixed polynomial in \(v\) bits, less than \(H\) for the chosen padding. The B\'ezout identity implies that an irreducible dividing a product divides a factor. For a fixed irreducible, strip its maximal power from each factor. Their remaining product is indivisible by it, proving additivity of multiplicity. Induct on the degree of the monic polynomial, splitting a reducible polynomial into factors of smaller degree. This gives its degree as the sum of the degrees weighted by multiplicities, with no simultaneous list of factors.
+
+Subtract twice the identity at \(l-1\), using zero at \(l=0\). The terms left give
+\[
+                          2^l=\sum_{j\mid l}jI_j .
+\]
+Hence \(jI_j\le 2^j\). At \(l=v\) the proper divisors contribute at most \(\sum_{j=1}^{\lfloor v/2\rfloor}2^j<2^v\). Take the least monic irreducible of degree \(v\). Reduction modulo this polynomial gives a field on the \(v\)-bit strings, with the residue classes of successive monomials as basis. Inverses of nonzero elements follow from the same B\'ezout computation.
+
+\subsection{Longer polynomials over the field}
+For a polynomial with \(l\) coefficient slots, Horner evaluation uses \(l+1\) field states. We use only ranges with \((l+1)v\) bounded by a fixed multiple of \(H\). Thus the entire scan fits, and bounded induction proves existence and uniqueness of its output. For \(P(Z)=\sum_{j<l}a_jZ^j\), put \(r_0=0\) and \(r_{i+1}=a_{l-1-i}+s r_i\) for \(i<l\). Cancellation gives
+\[
+           P(Z)=(Z-s)\sum_{i=1}^{l-1}r_i Z^{l-1-i}+r_l.
+\]
+Thus the same scan supplies the quotient, which fits the original bound after zero padding, and the remainder \(r_l=P(s)\). If a nonzero polynomial vanishes there, the quotient is nonzero and every other root is a root of the quotient.
+
+Induct on the degree bound \(e\), universally bounding the coefficient code by the available word bound and requiring all coefficients above \(e\) to vanish. A nonzero constant has no root. At a positive degree either there is no root or the preceding division and the induction hypothesis bound the number of roots by \(1+(e-1)\). Roots are counted over the short field by Lemma~\ref{sum}. This proves the bound for all the differences used in the paper.
+
+\clearpage
+\begingroup
+\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2.4pt plus .4pt minus .3pt}
+\bibitem{old} coharuhi. \href{https://hexagonmath.org/2612.01688v1}{The relativized weak pigeonhole principle and unbounded primes}. Hexagon 2612.01688v1, 13 December 2026.
+\bibitem{Woods} A.~R. Woods. \href{https://web.stanford.edu/group/cslipublications/cslipublications/site/9781575867236.shtml}{Some problems in logic and number theory and their connections}. Ph.D. thesis, University of Manchester, 1981.
+\bibitem{PWW} J.~B. Paris, A.~J. Wilkie and A.~R. Woods. \href{https://doi.org/10.2307/2274618}{Provability of the pigeonhole principle and the existence of infinitely many primes}. \emph{Journal of Symbolic Logic} 53 (1988), 1235--1244.
+\bibitem{Atserias} A. Atserias. \href{https://doi.org/10.1016/S0304-3975(02)00394-8}{Improved bounds on the Weak Pigeonhole Principle and infinitely many primes from weaker axioms}. \emph{Theoretical Computer Science} 295 (2003), 27--39.
+\bibitem{WC} A.~R. Woods and Ch. Cornaros. \href{https://doi.org/10.2178/jsl/1243948322}{On bounded arithmetic augmented by the ability to count certain sets of primes}. \emph{Journal of Symbolic Logic} 74 (2009), 455--473.
+\bibitem{JerDual} E. Je\v{r}\'abek. \href{https://doi.org/10.1016/j.apal.2003.12.003}{Dual weak pigeonhole principle, Boolean complexity, and derandomization}. \emph{Annals of Pure and Applied Logic} 129 (2004), 1--37.
+\bibitem{JerCount} E. Je\v{r}\'abek. \href{https://doi.org/10.2178/jsl/1191333850}{Approximate counting in bounded arithmetic}. \emph{Journal of Symbolic Logic} 72 (2007), 959--993.
+\bibitem{JerHash} E. Je\v{r}\'abek. \href{https://doi.org/10.2178/jsl/1245158087}{Approximate counting by hashing in bounded arithmetic}. \emph{Journal of Symbolic Logic} 74 (2009), 829--860.
+\bibitem{Nisan} N. Nisan. \href{https://doi.org/10.1007/BF01375474}{Pseudorandom bits for constant depth circuits}. \emph{Combinatorica} 11 (1991), 63--70.
+\bibitem{NW} N. Nisan and A. Wigderson. \href{https://doi.org/10.1016/S0022-0000(05)80043-1}{Hardness vs randomness}. \emph{Journal of Computer and System Sciences} 49 (1994), 149--167.
+\bibitem{STV} M. Sudan, L. Trevisan and S. Vadhan. \href{https://doi.org/10.1006/jcss.2000.1730}{Pseudorandom generators without the XOR lemma}. \emph{Journal of Computer and System Sciences} 62 (2001), 236--266.
+\bibitem{JerThesis} E. Je\v{r}\'abek. \href{https://users.math.cas.cz/~jerabek/papers/phd.pdf}{Weak pigeonhole principle, and randomized computation}. Doctoral thesis, Charles University, 2005.
+\bibitem{BI} A. Berarducci and B. Intrigila. \href{https://doi.org/10.1016/0168-0072(91)90096-5}{Combinatorial principles in elementary number theory}. \emph{Annals of Pure and Applied Logic} 55 (1991), 35--50.
+\bibitem{PW} J. Paris and A. Wilkie. \href{https://doi.org/10.1007/BFb0075316}{Counting problems in bounded arithmetic}. In \emph{Methods in Mathematical Logic}, Lecture Notes in Mathematics 1130 (1985), 317--340.
+\bibitem{Pudlak} P. Pudl\'ak. \href{https://users.math.cas.cz/~pudlak/length.pdf}{The lengths of proofs}. In \emph{Handbook of Proof Theory} (1998), 547--637.
+\bibitem{Kraj} J. Kraj\'i\v{c}ek. \href{https://doi.org/10.1017/CBO9780511529948}{Bounded Arithmetic, Propositional Logic, and Complexity Theory}. Cambridge University Press, 1995.
+\bibitem{MPW} A. Maciel, T. Pitassi and A.~R. Woods. \href{https://doi.org/10.1006/jcss.2002.1830}{A new proof of the weak pigeonhole principle}. \emph{Journal of Computer and System Sciences} 64 (2002), 843--872.
+\bibitem{AGR} Y. Alekseev, S. Gryaznov, D. Itsykson, T. Pitassi, R. Robere and I. Tzameret. \href{https://eccc.weizmann.ac.il/report/2026/316/}{Hard instances for strong semantic proof systems: CNFs for depth-four PC and deep instances for \(\mathrm{AC}^0[2]\)-Frege}. ECCC TR26-316 (2026).
+\bibitem{Arteche} N. Arteche. \href{https://arxiv.org/abs/2612.22676}{Resolution lower bounds versus the weak pigeonhole principle}. arXiv:2612.22676 (2026).
+\bibitem{BBPRS} J. Buresh-Oppenheim, P. Beame, T. Pitassi, R. Raz and A. Sabharwal. \href{https://homes.cs.washington.edu/~beame/papers/wphp.pdf}{Bounded-depth Frege lower bounds for weaker pigeonhole principles}. \emph{SIAM Journal on Computing} 34 (2004), 261--276.
+\bibitem{Hastad} J. H{\aa}stad. \href{https://doi.org/10.1145/12130.12132}{Almost optimal lower bounds for small depth circuits}. In \emph{Proceedings of STOC} (1986), 6--20.
+\bibitem{Lean} L. de Moura and S. Ullrich. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover and programming language}. CADE 28, Lecture Notes in Computer Science 12699 (2021).
+\bibitem{Mathlib} The mathlib Community. \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}. In \emph{Certified Programs and Proofs} (2020).
+\bibitem{Foundation} S. Saitou and M. Noguchi. \href{https://github.com/FormalizedFormalLogic/Foundation/tree/14119ba5988abb0b18853362c94f7cde76673b50}{Formalized Formal Logic}. Foundation, Lean library, revision \texttt{14119ba5}.
+\bibitem{Nanoda} C. Bailey. \href{https://github.com/ammkrn/nanoda_lib}{Nanoda}. External kernel for Lean~4, Rust implementation.
+\bibitem{Bennett} J.~H. Bennett. \emph{On spectra}. Ph.D. thesis, Princeton University, 1962.
+\bibitem{GD} H. Gaifman and C. Dimitracopoulos. Fragments of Peano's arithmetic and the MRDP theorem. In \emph{Logic and Algorithmic}, Monographies de l'Enseignement Math\'ematique 30 (1982), 187--206.
+\bibitem{Buss} S.~R. Buss. \href{https://mathweb.ucsd.edu/~sbuss/ResearchWeb/handbookII/ChapterII.pdf}{First-order proof theory of arithmetic}. In \emph{Handbook of Proof Theory} (1998), Chapter II.
+\end{thebibliography}
+\endgroup
+\end{document}

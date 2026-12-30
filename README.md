@@ -2,7 +2,11 @@
 
 [![Primitive WPHP](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml/badge.svg)](https://github.com/coharuhi/idelta0-primes/actions/workflows/primitive.yml)
 
-**[The moving digit (PDF)](cells/Moving-digit/Moving-digit.pdf)** · [LaTeX source](cells/Moving-digit/Moving-digit.tex) · [LK progress and short check](cells/README.md)
+**[The relativized weak pigeonhole principle and unbounded primes (v2, PDF)](paper/idelta0-primes-v2.pdf)** · [LaTeX source](paper/idelta0-primes-v2.tex) · [Hexagon v1](https://hexagonmath.org/2612.01688v1)
+
+The 22-page revision gives the moving-digit proof for a free relation, including the quantitative bound, unbounded primes, four squares and the Frege consequences. Section 11 explains how the argument differs from the partial LK formalization.
+
+**[The moving digit (technical companion, PDF)](cells/Moving-digit/Moving-digit.pdf)** · [LaTeX source](cells/Moving-digit/Moving-digit.tex) · [LK progress and short check](cells/README.md)
 
 **[One shear per section (PDF)](idelta0-primes-proof.pdf)** · [Markdown](idelta0-primes-proof.md) · [LaTeX](lk/leanless/OneShear.tex) · [Two numbers for a fold (PDF)](two-numbers.pdf) · [Addendum source](lk/leanless/Label.tex)
 
@@ -12,7 +16,7 @@
 
 Assume every input below $2n$ is related to at least one output below $n$, with $n>0$. Two distinct inputs share an output. The relation $R$ can be many-valued and can occur in bounded induction.
 
-The **cell argument** counts distinct holes in a block up to a cutoff $K$. If the count is $a$, a digit $x_j<K^2$ tests whether $(K-a)^2\le x_j$. At the next round that digit becomes a condition on the holes and the next digit takes over the test. The [paper](cells/Moving-digit/Moving-digit.pdf) follows this digit through the proof, starting with a four-digit example.
+The **cell argument** counts distinct holes in a block up to a cutoff $K$. If the count is $a$, a digit $x_j<K^2$ tests whether $(K-a)^2\le x_j$. At the next round that digit becomes a condition on the holes and the next digit takes over the test. Section 1 of the [revised paper](paper/idelta0-primes-v2.pdf) illustrates the transition with four digits. Sections 3 and 4 prove the merge estimate and use it to reduce doubling to the sampling lemma.
 
 **LK translation in progress.** The new argument has [checked components](cells/README.md), including the [moving-digit decoder's missed edit](cells/Moving-digit/reader/README.md). Its final induction proves WPHP from an explicit hypothesis. A [second conditional proof](cells/transfer/unshift/README.md) goes from local table conditions to a contradiction in 2,062,382 trimmed strict inferences. It remains to construct these tables from the original pigeon relation and prove their conditions. Run `bash cells/transfer/replay.sh unshift` for this proof or `bash cells/check.sh` for the earlier offline checks.
 
