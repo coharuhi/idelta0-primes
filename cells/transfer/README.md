@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Combined proof with public long tests](indexed/README.md)** uses the [slice assignment](ledger/README.md) and an explicit numerical key range. Run `bash cells/transfer/replay.sh indexed`.
+
 **[Combined proof in field order](unshift/README.md)** uses two directed injections per seed to pass from the XOR mask to the actual free row. Run `bash cells/transfer/replay.sh unshift` for the whole local contradiction.
 
 **[Combined proof with separate menu indices](menu/README.md)** uses division in the merge, isolation and recovery. Each comparison can refer to an independently indexed test. Run `bash cells/transfer/replay.sh menu` to check the full local contradiction.

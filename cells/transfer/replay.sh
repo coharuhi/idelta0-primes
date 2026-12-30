@@ -28,6 +28,8 @@ case "$case" in
     menu) audit=audit_menu.py ;;
     unshift) audit=audit_unshift.py ;;
     long_tests) audit=audit_long_tests.py ;;
+    ledger) audit=audit_ledger.py ;;
+    indexed) audit=audit_indexed.py ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -42,16 +44,16 @@ export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH=$repo/lk
 export WPHP_WORK=$out/objects
 inputs=(capacity frame tape reader)
-if [[ $case == long_tests ]]; then inputs=(capacity); fi
+if [[ $case == long_tests || $case == ledger ]]; then inputs=(capacity); fi
 for item in "${inputs[@]}"; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
-if [[ $case == long_tests ]]; then
+if [[ $case == long_tests || $case == ledger || $case == indexed ]]; then
     python3 "$here/design.py" "$out/inputs/design.lk"
 fi
 # Optional native writer for the larger cases. Its output is untrusted.
-if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
+if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == indexed || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
    command -v python3-config >/dev/null && python3 -c 'import sysconfig,os
 assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))'; then
     export ORBIT_TOOLS=$out/objects
