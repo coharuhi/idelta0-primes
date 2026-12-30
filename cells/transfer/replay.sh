@@ -32,6 +32,7 @@ case "$case" in
     indexed) audit=audit_indexed.py ;;
     xor_shift) audit=audit_xor_shift.py ;;
     shifted) audit=audit_shifted.py ;;
+    direct) audit=audit_direct.py ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -52,11 +53,11 @@ for item in "${inputs[@]}"; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
-if [[ $case == long_tests || $case == ledger || $case == indexed || $case == shifted ]]; then
+if [[ $case == long_tests || $case == ledger || $case == indexed || $case == shifted || $case == direct ]]; then
     python3 "$here/design.py" "$out/inputs/design.lk"
 fi
 # Optional native writer for the larger cases. Its output is untrusted.
-if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == indexed || $case == shifted || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
+if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == indexed || $case == shifted || $case == direct || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
    command -v python3-config >/dev/null && python3 -c 'import sysconfig,os
 assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))'; then
     export ORBIT_TOOLS=$out/objects

@@ -10,7 +10,7 @@ from slices import *
 class Indexed(Unshift):
     def __init__(self,C):
         s=self.sample=SliceTests(C.kit)
-        self.slice_assignment=s.prove_slices()
+        self.slice_assignment=self.prepare_assignment(s)
         stats('long predictions from the public menu')
         super().__init__(C)
         assert s.p==self.p and s.U==self.D and s.P==self.P
@@ -21,6 +21,8 @@ class Indexed(Unshift):
         self.banks=hyp(self.polynomials())
         self.prepare_records()
         self.material=hyp(self.records())
+
+    def prepare_assignment(self,s):return s.prove_slices()
 
     def prepare_records(self):pass
 
