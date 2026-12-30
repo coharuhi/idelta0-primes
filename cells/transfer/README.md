@@ -4,6 +4,8 @@
 
 **[Placing a full mask](placement/README.md)** uses the [two position maps](layout/README.md) to choose one XOR shift for every mask on a fixed word. Run `bash cells/transfer/placement/literal.sh` for the fully expanded proof.
 
+**[The final digit](terminal/README.md)** uses the [actual digit](last_digit/README.md) and a [numerical interval](tail_shift/README.md) to remove the endpoint mask matching. Run `bash cells/transfer/replay.sh terminal`.
+
 **[The two mask orders](ordered/README.md)** uses the window of the generated word to derive both count comparisons in a merge. Run `bash cells/transfer/replay.sh ordered`.
 
 **[Overlapping windows](windowed/README.md)** uses the [prefix lemma](windows/README.md) to prove all directed steps, including the unchanged case. Run `bash cells/transfer/replay.sh windowed`.

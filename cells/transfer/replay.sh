@@ -44,6 +44,9 @@ case "$case" in
     layout) audit=audit_layout.py ;;
     placement) audit=audit_placement.py ;;
     ordered) audit=audit_ordered.py ;;
+    last_digit) audit=audit_last_digit.py ;;
+    tail_shift) audit=audit_tail_shift.py ;;
+    terminal) audit=audit_terminal.py ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -58,18 +61,18 @@ export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH=$repo/lk
 export WPHP_WORK=$out/objects
 inputs=(capacity frame tape reader)
-if [[ $case == long_tests || $case == ledger || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action ]]; then inputs=(capacity); fi
-if [[ $case == xor_shift ]]; then inputs=(capacity frame); fi
+if [[ $case == long_tests || $case == ledger || $case == last_digit || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action ]]; then inputs=(capacity); fi
+if [[ $case == xor_shift || $case == tail_shift ]]; then inputs=(capacity frame); fi
 if [[ $case == layout ]]; then inputs=(); fi
 for item in "${inputs[@]}"; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
-if [[ $case == long_tests || $case == ledger || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action || $case == indexed || $case == shifted || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct ]]; then
+if [[ $case == long_tests || $case == ledger || $case == last_digit || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action || $case == indexed || $case == shifted || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct ]]; then
     python3 "$here/design.py" "$out/inputs/design.lk"
 fi
 # Optional native writer for the larger cases. Its output is untrusted.
-if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == indexed || $case == shifted || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
+if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == indexed || $case == shifted || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
    command -v python3-config >/dev/null && python3 -c 'import sysconfig,os
 assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))'; then
     export ORBIT_TOOLS=$out/objects

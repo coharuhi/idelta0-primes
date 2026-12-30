@@ -207,23 +207,27 @@ class Transfer:
         self.n=V(7238)
         self.fits=hyp(LE(self.n,C.below() if limit is None else limit))
         self.m,self.src,self.dst=vs(7221,3)
-        self.F,self.G=count(self.src),count(self.dst)
+        self.F,self.G=count(self.src),self.target(self.dst)
         self.f=Indicator(C,lambda x:R(self.src,x))
-        self.g=Indicator(C,lambda x:R(self.dst,x))
+        self.g=Indicator(C,lambda x:self.reached(self.dst,x))
         self.blocks=bits.blocks()
         self.a,self.b=vs(7224,2)
         self.x,self.y=vs(7226,2)
         self.values=vs(7228,4)
         self.box=vs(7232,2)
 
+    def target(self,dst):return self.count(dst)
+    def reached(self,dst,x):return R(dst,x)
+    def move_target(self,eq,value):return move_index(self.G,eq,value)
+
     def hypothesis(self,s,a,b):
         x,y=self.x,self.y
         sides=[self.bits.xor(s,self.m,x,y),R(self.src,add(a,x))]
-        return every([(x,s),(y,s)],chain(*sides,R(self.dst,add(b,y))))
+        return every([(x,s),(y,s)],chain(*sides,self.reached(self.dst,add(b,y))))
 
     def points(self,n,m,src,dst):
         x,y=self.x,self.y
-        return every([(x,n),(y,n)],chain(self.bits.xor(n,m,x,y),R(src,x),R(dst,y)))
+        return every([(x,n),(y,n)],chain(self.bits.xor(n,m,x,y),R(src,x),self.reached(dst,y)))
 
     def readings(self,s):
         a,b=self.a,self.b
@@ -259,7 +263,7 @@ class Transfer:
                                  same_le(lhs),same_le(flip(rhs)),le)
         def hit(p):
             first=rw(flip(pa(1,a)),lambda j:R(self.src,j),p)
-            second=rw(pa(1,b),lambda j:R(self.dst,j),use(h,first))
+            second=rw(pa(1,b),lambda j:self.reached(self.dst,j),use(h,first))
             return steps(self.f.value(a,p),self.g.value(b,second),pa(15,W.O))
         def miss(p):
             return self.g.pick(b,lambda q:steps(self.f.value(a,p),q,pa(5,q[0])))
@@ -289,7 +293,7 @@ class Transfer:
         low_l,high_l,ea=bounds(a,la)
         low_r,high_r,eb=bounds(b,lb)
         end_l=move_index(self.F,flip(ea),U)
-        end_r=move_index(self.G,flip(eb),V)
+        end_r=self.move_target(flip(eb),V)
         def both(X,Y):
             def direction(left,right,mask):
                 # Translate local indices into the two parent intervals.
@@ -300,7 +304,7 @@ class Transfer:
                 src=R(self.src,add(aa,x))
                 item=rw(pa(2,a,r,x),lambda t:R(self.src,t),hyp(src)) if left else hyp(src)
                 out=use(test,item)
-                if right:out=rw(flip(pa(2,b,r,y)),lambda t:R(self.dst,t),out)
+                if right:out=rw(flip(pa(2,b,r,y)),lambda t:self.reached(self.dst,t),out)
                 valid=intro_all([(x,r),(y,r)],intros([matched.f,src],out))
                 before=D.bounded_succ(low_l) if left else hyp(LT(a,suc(n)))
                 after=D.bounded_succ(low_r) if right else hyp(LT(b,suc(n)))
@@ -350,7 +354,7 @@ class Transfer:
         lx,ly,matched,p=given([LT(x,n),LT(y,n),self.bits.xor(n,m,x,y),R(src,add(zero,x))])
         raw=rw(eq0(x),lambda t:R(src,t),p)
         hit=apply(many(point,(x,lx),(y,ly)),matched,raw)
-        adjusted=rw(flip(eq0(y)),lambda t:R(dst,t),hit)
+        adjusted=rw(flip(eq0(y)),lambda t:self.reached(dst,t),hit)
         valid=intro_all([(x,n),(y,n)],intros([matched.f,p.f],adjusted))
         below=at(D.zgt,n)
         fits=left(flip(eq0(n)),pa(15,n))
@@ -358,7 +362,7 @@ class Transfer:
         a,u,b,v=self.values
         U,V=self.F.given(n,u),self.G.given(n,v)
         def result(A,B):
-            le=take(at_zero,A,move_index(self.F,flip(eq0(n)),U),B,move_index(self.G,flip(eq0(n)),V))
+            le=take(at_zero,A,move_index(self.F,flip(eq0(n)),U),B,self.move_target(flip(eq0(n)),V))
             return self.C.derive(u,v,le,same_le(self.F.zero(A)),same_le(flip(self.G.zero(B))))
         le=read([(self.F,zero,a),(self.G,zero,b)],result)
         return close([n,m,src,dst],[self.fits,dy(n),point],claim([U,V],le))
