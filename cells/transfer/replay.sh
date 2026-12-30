@@ -49,7 +49,7 @@ case "$case" in
     terminal) audit=audit_terminal.py ;;
     requests_lk) audit=audit_requests_lk.py ;;
     compact_paths|applied) audit=audit_terminal.py ;;
-    padded_rows|survivors|cell_edges|collision|slots|cell_slots|avoid|representatives) audit="audit_$case.py" ;;
+    padded_rows|survivors|cell_edges|collision|slots|cell_slots|avoid|representatives|occupied_cells|ranked_cells) audit="audit_$case.py" ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -65,22 +65,22 @@ export PYTHONPATH=$repo/lk
 export WPHP_WORK=$out/objects
 inputs=(capacity frame tape reader)
 if [[ $case == long_tests || $case == ledger || $case == last_digit || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action ]]; then inputs=(capacity); fi
-if [[ $case == avoid || $case == representatives || $case == cell_edges || $case == xor_shift || $case == tail_shift ]]; then inputs=(capacity frame); fi
+if [[ $case == avoid || $case == representatives || $case == occupied_cells || $case == cell_edges || $case == xor_shift || $case == tail_shift ]]; then inputs=(capacity frame); fi
 if [[ $case == layout || $case == slots || $case == cell_slots || $case == cell_slots || $case == padded_rows || $case == survivors ]]; then inputs=(); fi
 if [[ $case == requests_lk ]]; then inputs=(reader); fi
 for item in "${inputs[@]}"; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
-if [[ $case == long_tests || $case == ledger || $case == last_digit || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action || $case == indexed || $case == shifted || $case == collision || $case == applied || $case == compact_paths || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct ]]; then
+if [[ $case == long_tests || $case == ledger || $case == last_digit || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action || $case == indexed || $case == shifted || $case == ranked_cells || $case == collision || $case == applied || $case == compact_paths || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct ]]; then
     python3 "$here/design.py" "$out/inputs/design.lk"
 fi
-if [[ $case == collision || $case == applied || $case == compact_paths ]]; then
+if [[ $case == ranked_cells || $case == collision || $case == applied || $case == compact_paths ]]; then
     python3 "$here/requests_lk.py" "$out/inputs" "$out/inputs/requests_lk.lk"
     cmp "$out/inputs/reader.goal" "$out/inputs/requests_lk.goal"
 fi
 # Optional native writer for the larger cases. Its output is untrusted.
-if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == indexed || $case == shifted || $case == collision || $case == applied || $case == compact_paths || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
+if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == indexed || $case == shifted || $case == ranked_cells || $case == collision || $case == applied || $case == compact_paths || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
    command -v python3-config >/dev/null && python3 -c 'import sysconfig,os
 assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))'; then
     export ORBIT_TOOLS=$out/objects

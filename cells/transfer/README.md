@@ -2,13 +2,15 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Occupied colors in the collision proof](ranked_cells/README.md)** uses the [padded-cell representatives](occupied_cells/README.md) at every stage. Run `bash cells/transfer/replay.sh ranked_cells` for the combined conditional proof.
+
 **[Representatives and the converse bound](representatives/README.md)** constructs the count of occupied colors and proves that any bounded selection of distinct members fits under the cutoff count, assuming the stated algebraic conditions. Run `bash cells/transfer/replay.sh representatives`.
 
 **[A point avoiding all exceptional pairs](avoid/README.md)** uses the root bound and two bounded inductions over unions to find one point working for all the pairs. Run `bash cells/transfer/replay.sh avoid`.
 
 **[Representatives of a padded cell](cell_slots/README.md)** uses [two bounded minima](slots/README.md) to choose distinct members and proves the digit test for the maximum attainable length. Run `bash cells/transfer/replay.sh cell_slots`.
 
-**[A collision from local table properties](collision/README.md)** uses the padded input at every stage and derives the WPHP matrix with the original free relation. The [local cuts](collision/README.md#leaving-hypotheses-in-context) reduce the projected strict tree from 3.94 to 2.72 TB. Run `bash cells/transfer/replay.sh collision` for the latest conditional proof.
+**[A collision from local table properties](collision/README.md)** uses the padded input at every stage and derives the WPHP matrix with the original free relation. The [local cuts](collision/README.md#leaving-hypotheses-in-context) reduce the projected strict tree from 3.94 to 2.72 TB. Run `bash cells/transfer/replay.sh collision` for that conditional proof.
 
 **[The first and last cells](cell_edges/README.md)** includes [literal strict](cell_edges/strict.txt) and [set](cell_edges/literal-set.txt) replays. Run `bash cells/transfer/cell_edges/literal.sh` to stream all 4,082,116 strict steps or `bash cells/transfer/replay.sh cell_edges` for the shared proof. The two shorter lemmas have fully expanded strict replays. Use `bash cells/transfer/padded_rows/literal.sh` for [padding](padded_rows/README.md) and `bash cells/transfer/survivors/literal.sh` for [uniqueness in each dyadic block](survivors/README.md).
 

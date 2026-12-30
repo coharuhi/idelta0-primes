@@ -6,7 +6,7 @@ import sys
 import write as W
 
 
-def main(directory,path):
+def main(directory,path,extend=None):
     raw=W.R
     def table(t,h):
         n=W.V(7663)
@@ -27,7 +27,9 @@ def main(directory,path):
         def discharge(self,fn):
             return gen(V(7663),super().discharge(fn))
 
-    class Direct(Actual):
+    parent=extend(Actual) if extend else Actual
+
+    class Direct(parent):
         def make_cells(self):
             f=super().make_cells()
             f.pad=Pigeons(self.C,f.n,f.M,f.N)

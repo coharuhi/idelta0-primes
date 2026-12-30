@@ -17,7 +17,7 @@ class Quotients(Labels):
         self.cell,self.C=cell,cell.C
         self.word,off,a=vs(7670,3)
         laws=self.C.sum('occupied high quotients',[self.word,off,a],pa(15,self.C.below()),
-                        self.indicator(off,a))
+                        self.indicator(off,a),cell.tag_level)
         self.occupied=self.C.family(laws)
 
     def occ(self,off,a):return self.occupied(self.word,off,a)
@@ -25,7 +25,7 @@ class Quotients(Labels):
     def source(self,off,i,c):
         f=self.cell
         h=V(7673)
-        return Bex(h,f.N,conj(f.tag(off,i,h),f.select.kept(self.word,h,f.Q),interval(h,f.Q,c)))
+        return Bex(h,f.N,conj(f.cell_tag(self.word,W.Z,f.Q,off,i,h),f.select.kept(self.word,h,f.Q),interval(h,f.Q,c)))
 
     def used(self,off,a,c):
         i=V(7674)
@@ -54,7 +54,7 @@ class Quotients(Labels):
                     def other(_,data):
                         old,also,there=split(data,3)
                         equal=law(unique,w,k,h,c,f.power,also,kept,there,inside)
-                        at_h=rw(equal,lambda t:f.tag(off,j,t),old)
+                        at_h=rw(equal,lambda t:f.cell_tag(w,W.Z,Q,off,j,t),old)
                         return give(-absent.f,j,lj,at_h)
                     return get(previous,k,other)
                 used=self.used(off,i,c)
@@ -67,6 +67,10 @@ class Quotients(Labels):
 
 
 class Cells:
+    tag_level=0
+
+    def prepare(self):pass
+
     def __init__(self,C,K,A,base):
         self.C,self.K,self.A=C,K,A
         self.n,self.Q,self.offset,self.tags=vs(7663,4)
@@ -85,6 +89,8 @@ class Cells:
     def tag(self,off,i,h):
         return R(add(self.tags,add(mul(off,self.K),i)),h)
 
+    def cell_tag(self,y,b,t,off,i,h):return self.tag(off,i,h)
+
     def pigeon(self,b,i,h):
         return self.pad.reaches(add(mul(self.K,b),i),h)
 
@@ -99,7 +105,7 @@ class Cells:
 
     def slot(self,y,b,t,off,i,h):
         bottom=self.fresh(i,lambda a:self.pigeon(b,a,h))
-        later=self.fresh(i,lambda a:self.tag(off,a,h))
+        later=self.fresh(i,lambda a:self.cell_tag(y,b,t,off,a,h))
         return conj(self.select.kept(y,h,t),self.member(b,t,h),
                     IF(EQ(t,W.O),bottom),IF(LT(W.O,t),later))
 
@@ -133,7 +139,7 @@ class Cells:
             contradiction=get(hyp(prior),j,before)
             no=prove_by_contra(prior,contradiction,pa(15,i))
             base=intro(EQ(W.O,W.O),pair(edge,no))
-            high=self.fresh(i,lambda a:self.tag(W.Z,a,h))
+            high=self.fresh(i,lambda a:self.cell_tag(y,b,W.O,W.Z,a,h))
             impossible=absurd(hyp(LT(W.O,W.O)),pa(15,W.O),high)
             later=intro(LT(W.O,W.O),impossible)
             return give(chosen,h,lh,pack(kept,exists,base,later))
@@ -142,7 +148,7 @@ class Cells:
         small=left(flip(pa(9,W.Z)),pa(5,d))
         large=right(flip(pa(1,K)),pa(15,K))
         result=put(self.passes(y,b,W.O,d),[(W.Z,self.positive),(K,next_gt(K)),
-                  (W.Z,at(D.zgt,sq(sq(self.C.X))))],pack(small,large,slots))
+                  (W.Z,self.seed_positive())],pack(small,large,slots))
         return gens([y,b,d],intro(lb.f,result))
 
     def final(self,capacity,bits):
