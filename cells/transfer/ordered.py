@@ -19,12 +19,17 @@ class OrderedMerge(Windowed):
         self.shifts,self.exists_after=prepare([w,r],self.bits)
         self.separator=s.bits.separate(s.X,s.h,s.topX)
         self.bits.use_binary()
-        self.pair_masks=Transfer(self.C,self.bits,self.tests,self.L)
-        self.by_mask=self.pair_masks.lemma()
+        self.prepare_masks()
         self.mask_power=law(Powers(s.b).least(),self.w,self.L,w.top)
         for key in ('pair_masks','by_mask','mask_power'):
             setattr(self.rows0,key,getattr(self,key))
         stats('two mask orders and a single translation for each sample')
+
+    def prepare_masks(self):
+        same=Transfer(self.C,self.bits,self.tests,self.L)
+        rule=same.lemma()
+        self.pair_masks=[same,same]
+        self.by_mask=[rule,rule]
 
     def window(self,post):return self.other if post else self.windows
     def empty_prefix(self,post):return self.other_start if post else self.at_start
@@ -38,9 +43,8 @@ class OrderedMerge(Windowed):
 
     def orders(self,pre,post,u):
         m,r=vs(7502,2)
-        point=self.pair_masks.points
-        low=point(self.L,m,self.address(pre,u),self.before)
-        high=point(self.L,r,self.after,self.address(post,u))
+        low=self.pair_masks[0].points(self.L,m,self.address(pre,u),self.before)
+        high=self.pair_masks[1].points(self.L,r,self.after,self.address(post,u))
         return some([(m,self.L),(r,self.L)],AND(low,high))
 
     def relabel(self,u):return [hyp(self.orders(self.early,self.late,u))]
@@ -55,16 +59,16 @@ class OrderedMerge(Windowed):
             *conditions,perm=split(body,7)
             small=D.from_succ(self.M,self.C.below(),lm)
             mid=apply(self.array_bound(),*conditions)
-            def compare(mask,a,b,point):
-                return law(self.by_mask,self.L,mask,a,b,pa(15,self.L),self.mask_power,point)
+            def compare(post,mask,a,b,point):
+                return law(self.by_mask[post],self.L,mask,a,b,pa(15,self.L),self.mask_power,point)
             def shifts(_,__,matches):
-                low=compare(m,src,self.before,proj(matches,0))
-                high=compare(r,self.after,dst,proj(matches,1))
+                low=compare(False,m,src,self.before,proj(matches,0))
+                high=compare(True,r,self.after,dst,proj(matches,1))
                 def combine0(A,B):
                     start=P.scale(self.K,take(low,X,A))
                     end=D.add_r(P.scale(self.K,take(high,B,Y)),twice(self.L))
                     return le_le(start,le_le(take(mid,A,B),end))
-                return read([(self.tests(self.before),self.L,v),(self.tests(self.after),self.L,w)],combine0)
+                return read([(self.digit_count(False),self.L,v),(self.digit_count(True),self.L,w)],combine0)
             return cut(small,wrap_ex(perm,[m,r],shifts))
         return claim([X,Y],wrap_ex(inst(assumption,u,lu),[self.C.offset,self.M],ready))
 
@@ -72,16 +76,21 @@ class OrderedMerge(Windowed):
         w=self.window(post)
         a,y=vs(7504,2)
         hit=w.stage(suc(j) if post else j,y)
-        rule=IF(R(self.after,a),hit) if post else IF(hit,R(self.before,a))
+        rule=IF(self.digit_pred(True,a),hit) if post else IF(hit,self.digit_pred(False,a))
         return every([(a,self.L),(y,self.sample.X)],IF(w.ordered(j,a,x,y),rule))
+
+    def merge_facts(self,j,x):
+        return [*[h.f for h in [*self.requirements(),*self.links()]],
+                self.numerical_test(False,j,x),self.numerical_test(True,j,x)]
+
+    def recover_merge(self,j,lj,x,lx,lm,body):
+        return split(body,8)
 
     def merges(self):
         j,u,x=vs(7506,3)
         s=self.sample
         sample=self.stages.grid(self.T0,W.Z,'plain')
-        facts=[h.f for h in [*self.requirements(),*self.links()]]
-        body=conj(sample.generated(u,x,False),*facts,self.numerical_test(False,j,x),
-                  self.numerical_test(True,j,x))
+        body=conj(sample.generated(u,x,False),*self.merge_facts(j,x))
         row=some([(x,s.X),(self.C.offset,self.C.X),(self.M,suc(self.C.below()))],body)
         return hyp(every([(j,self.J),(u,self.P)],row))
 
@@ -116,7 +125,7 @@ class OrderedMerge(Windowed):
             placement=use(inst(move,y,ly),placed)
             return use(many(link,(b,lb),(y,ly)),placement)
         if post:
-            start=R(self.after,b)
+            start=self.digit_pred(True,b)
             def got(ly,placed):
                 yes=use(ordered(ly,placed),hyp(start))
                 ask=give(w.ask(j,stage,self.w,a,x),y,ly,pair(placed,yes))
@@ -152,7 +161,8 @@ class OrderedMerge(Windowed):
         core=conj(*[f.f for f in [*self.requirements(),*self.links()]],orders)
         target=some([(offset,self.C.X),(M,suc(self.C.below()))],core)
         def ready(lx,lo,lm,body):
-            word,*conditions,first,last=split(body,9)
+            word,rest=split(body)
+            *conditions,first,last=self.recover_merge(j,lj,x,lx,lm,rest)
             low,high=[law(rule,j,x,fit) for rule in self.shifts]
             def before(bm,shift):
                 lower=self.numerical_points(j,lj,u,lu,x,lx,word,False,m,shift,first)

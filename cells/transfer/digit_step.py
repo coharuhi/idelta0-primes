@@ -16,6 +16,10 @@ class DigitStep(Packing):
 
     def observed(self,k):return Indicator(self.C,lambda i:R(k,i))
 
+    def digit_pred(self,post,i):return R(self.after if post else self.before,i)
+    def digit_count(self,post):return self.tests(self.after if post else self.before)
+    def digit_bit(self,post):return Indicator(self.C,lambda i:self.digit_pred(post,i))
+
     def old_index(self,b,t):return mul(add(mul(b,self.q),t),self.q)
 
     def old_base(self,b):return prod(b,self.q,self.q)
@@ -23,8 +27,8 @@ class DigitStep(Packing):
     def links(self):
         b,t,a,d=vs(4721,4)
         q,K,M=self.q,self.K,self.M
-        before=R(self.before,add(self.old_index(b,t),d))
-        after=R(self.after,add(mul(t,q),d))
+        before=self.digit_pred(False,add(self.old_index(b,t),d))
+        after=self.digit_pred(True,add(mul(t,q),d))
         good=test(K,a,d)
         old=schema([self.child(t).given(M,a)],Ball(d,q,IF(before,good)))
         new=schema([self.row(t).given(M,a)],Ball(d,q,IF(good,after)))
@@ -34,7 +38,7 @@ class DigitStep(Packing):
         """For fixed field pair b, the child array gains at most V."""
         t=V(4730)
         C,q,M=self.C,self.q,self.M
-        obs=self.tests(self.before)
+        obs=self.digit_count(False)
         base=self.old_base(b)
         def terms(i,x,y):return x,add(A[0],y)
         def first(xs):
@@ -54,7 +58,7 @@ class DigitStep(Packing):
             def ready(B):
                 align=take(many(link,(b,lb),(t,lt)),B)
                 def pay(U):
-                    cmp=digits(C,self.pay,obs,self.observed(self.before),self.L,start,bound,
+                    cmp=digits(C,self.pay,obs,self.digit_bit(False),self.L,start,bound,
                                old[0],y,B[0],U,True,lambda d,ld:inst(align,d,ld))
                     inc=RowReward(C,self.child,self.pay,M).value(t,B,U)
                     e=self.childpay.step(t,lt,now[1],old[1],inc)
@@ -70,7 +74,7 @@ class DigitStep(Packing):
     def old_count(self,link,Vpay):
         b=V(4740)
         C,q,v=self.C,self.q,Vpay[0]
-        obs=self.tests(self.before)
+        obs=self.digit_count(False)
         def terms(u,x):return x,mul(u,v)
         def first(xs):
             e=obs.zero(move_index(obs,C.norm(self.old_base(W.Z),W.Z),xs[0]))
@@ -83,7 +87,7 @@ class DigitStep(Packing):
     def new_count(self,link):
         s=V(4750)
         C,q,M=self.C,self.q,self.M
-        obs=self.tests(self.after)
+        obs=self.digit_count(True)
         score=self.score(M)
         def first(xs):
             A,B=xs
@@ -97,7 +101,7 @@ class DigitStep(Packing):
             def ready(B):
                 align=take(inst(link,s,ls),B)
                 def pay(U):
-                    cmp=digits(C,self.pay,obs,self.observed(self.after),self.L,start,bound,
+                    cmp=digits(C,self.pay,obs,self.digit_bit(True),self.L,start,bound,
                                old[1],y,B[0],U,False,lambda d,ld:inst(align,d,ld))
                     inc=self.reward(M).value(s,B,U)
                     e=score.step(s,ls,now[0],old[0],inc)
@@ -115,8 +119,8 @@ class DigitStep(Packing):
         parent=self.new_count(new)
         stats('parent digits')
         x,y,v,w=vs(4760,4)
-        X=self.tests(self.before).given(L,x)
-        Y=self.tests(self.after).given(L,y)
+        X=self.digit_count(False).given(L,x)
+        Y=self.digit_count(True).given(L,y)
         def ready(Vpay,Wpay):
             lower=take(self.old_count(old,Vpay),X)
             upper=take(parent,Wpay,Y)

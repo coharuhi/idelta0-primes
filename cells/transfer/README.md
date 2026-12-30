@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Direct numerical tests in the merge](counted_merge/README.md)** uses the [two incidence counts](count_tests/README.md) to discharge the links to the auxiliary binary rows. Run `bash cells/transfer/replay.sh counted_merge`.
+
 **[Occupied colors in the collision proof](ranked_cells/README.md)** uses the [padded-cell representatives](occupied_cells/README.md) at every stage. Run `bash cells/transfer/replay.sh ranked_cells` for the combined conditional proof.
 
 **[Representatives and the converse bound](representatives/README.md)** constructs the count of occupied colors and proves that any bounded selection of distinct members fits under the cutoff count, assuming the stated algebraic conditions. Run `bash cells/transfer/replay.sh representatives`.
