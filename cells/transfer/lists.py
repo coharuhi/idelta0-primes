@@ -160,7 +160,7 @@ class Lists(Seeded):
             o=self.short_offset(i,h,post)
             def valid(second):
                 col=add(self.P,u) if second else u
-                return IF(t.correct(i,h,u,post,second),R(add(o,col),W.Z))
+                return IF(t.correct(i,h,u,post,second),reference_bit(self,o,col))
             point=Ball(u,self.P,AND(valid(False),valid(True)))
             tables=[W.sub(f,self.isolation.o,o) for f in self.claim_tables]
             if not include_edit:return conj(*tables,point)

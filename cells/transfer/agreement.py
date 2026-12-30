@@ -93,7 +93,9 @@ class Agreement:
         self.mass=self.build('total correct',[i],self.ln,CopyRows(C,self.row,self.p,i),1)
         self.gate=self.build('restricted total',[i,j],self.ln,self.gated(i,j),1)
         self.moment=self.build('product of row counts',[i],self.ln,self.product(i),1)
-        self.labels=Labels(C,self.build)
+        self.labels=self.make_labels(C)
+
+    def make_labels(self,C):return Labels(C,self.build)
 
     def prepare(self):pass
 

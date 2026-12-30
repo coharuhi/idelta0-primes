@@ -35,6 +35,11 @@ def complementary(p,A,B):
     return decide(W.expr[p.f][1],yes,no)
 
 
+def reference_bit(reader,o,t):
+    if hasattr(reader,'reference_hit'):return reader.reference_hit(o,t)
+    return R(add(o,t),W.Z)
+
+
 class Advice:
     isolation_class=Isolate
 
@@ -46,7 +51,7 @@ class Advice:
         # It shares the same tape parameters and arithmetic proofs.
         I=self.isolation=self.isolation_class(copy(C))
         self.raw_family=gen(I.o,I.present)
-        self.read_score=C.family(self.raw_family)
+        self.read_score=self.score_reader(I)
         self.max_degree=I.d
         self.gap=hyp(LT(twice(prod(self.p,self.P,I.d)),sq(self.err)))
         self.n=twice(self.P)
@@ -60,6 +65,8 @@ class Advice:
                                 le_le(D.factor(C.high[2],self.p),D.factor(C.high[2],self.P)),
                                 self.certificate_bit(k),1)
         self.certified_laws=self.laws[-1]
+
+    def score_reader(self,I):return self.C.family(self.raw_family)
 
     def extra(self):
         I=self.isolation
@@ -87,7 +94,7 @@ class Advice:
 
     def predictions(self,l,r,start,o):
         t=V(6305)
-        def pred(u):return R(add(o,u),W.Z)
+        def pred(u):return reference_bit(self,o,u)
         return Ball(t,self.P,address_pair(probe(self.C,l,add(start,t)),-probe(self.C,r,add(start,t)),pred(t),pred(add(self.P,t))))
 
     def ledger(self,l,r,start,o):
@@ -123,7 +130,7 @@ class Advice:
         f,g=self.plain(l),self.plain(r)
         score=self.read_score(o,W.Z)
         t=V(6310)
-        raw_bit=Indicator(C,lambda u:R(add(o,u),W.Z))
+        raw_bit=Indicator(C,lambda u:reference_bit(self,o,u))
         def with_mid(M):
             def terms(j,x,y,a,b):
                 return add(add(x,j),add(B[0],M[0])),add(add(y,A[0]),add(a,b))

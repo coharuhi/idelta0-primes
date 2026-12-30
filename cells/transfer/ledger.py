@@ -2,7 +2,7 @@
 This is the input order and the exact predicate of Advice.predictions.
 """
 from long_tests import *
-from slices import Advice
+from slices import Advice,reference_bit
 from types import SimpleNamespace
 
 
@@ -48,7 +48,7 @@ class SliceTests(Tests):
         o=self.long_offset(h,y)
         def implication(second):
             i=add(self.P,t) if second else t
-            return IF(self.correct(h,x,second),R(add(o,i),W.Z))
+            return IF(self.correct(h,x,second),reference_bit(self,o,i))
         return Ball(t,self.P,AND(implication(False),implication(True)))
 
     def public_scores(self):

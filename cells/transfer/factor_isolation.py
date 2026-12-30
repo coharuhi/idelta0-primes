@@ -15,6 +15,8 @@ class Geometric(Isolate):
 
     def paid(self,off):return Indicator(self.C,lambda t:fresh(off,self.P,t))
 
+    def tag(self,v,w,t):return fresh(self.agree_at(v,w),self.P,t)
+
     def requirements(self):
         p,P0,U=self.p,self.P,self.C.codes
         v,w,f,x,t,u=vs(6726,6)
@@ -22,7 +24,7 @@ class Geometric(Isolate):
         deg=F.at_degree(f,self.d)
         cover=Ball(x,p,IF(self.root(v,x),F.zero(f,x)))
         roots=Ball(v,U,Bex(f,U,AND(deg,cover)))
-        def charge(a):return IF(matches(self.bit(v,a),self.bit(w,a)),fresh(self.agree_at(v,w),P0,a))
+        def charge(a):return IF(matches(self.bit(v,a),self.bit(w,a)),self.tag(v,w,a))
         first=Ball(t,P0,charge(t))
         second=Ball(x,p,IF(-F.zero(f,x),Ball(u,p,charge(add(P0,add(mul(x,p),u))))))
         pair0=Bex(f,U,conj(deg,first,second))

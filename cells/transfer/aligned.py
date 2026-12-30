@@ -49,7 +49,7 @@ class Intervals:
         return add(add(add(F,g),s),add(v,w)),add(add(f,G),add(V0,W0))
 
     def test(self,x,o,u):
-        def hit(j):return R(add(o,j),W.Z)
+        def hit(j):return reference_bit(self.t,o,j)
         return address_pair(probe(self.C,self.k,x),-probe(self.C,add(self.k,self.P),x),hit(u),hit(add(self.P,u)))
 
     def point(self,s,a,b):
@@ -227,7 +227,7 @@ class ScoreIntervals(Intervals):
         lx=lt_le(next_gt(a),la)
         last=move_index(self.S,flip(pa(2,self.P,b,W.O)),B[3])
         keys=[self.k,add(self.k,self.P)]
-        raw=Indicator(self.C,lambda i:R(add(self.h,i),W.Z))
+        raw=Indicator(self.C,lambda i:reference_bit(self.t,self.h,i))
         inds=[*[self.t.observed(k) for k in keys],raw,raw]
         valid=[lx,lx,lt_le(lp,D.in_sum(self.P,self.P)),D.add_l(self.P,lp)]
         idx=self.positions(a,b)
@@ -337,7 +337,7 @@ class SliceIntervals(Intervals):
         x,y,j=self.x,self.y,self.j
         slot=add(mul(j,self.P),y)
         o=self.t.long_offset(h,j)
-        pair0=address_pair(probe(self.C,k,x),-probe(self.C,add(k,self.P),x),R(add(o,y),W.Z),R(add(o,add(self.P,y)),W.Z))
+        pair0=address_pair(probe(self.C,k,x),-probe(self.C,add(k,self.P),x),reference_bit(self.t,o,y),reference_bit(self.t,o,add(self.P,y)))
         return every([(x,self.D),(j,self.p),(y,self.P)],IF(self.bits.xor(self.D,m,x,slot),pair0))
 
     def lemma(self):
