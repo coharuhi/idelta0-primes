@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF, 25 pages)](Moving-digit/Moving-digit.pdf)** · [LaTeX source](Moving-digit/Moving-digit.tex) · [Short offline check](#short-offline-check)
 
-This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/lists/README.md) in Sections 15.1–15.2 instead needs an interpretation of its local tables in the original pigeon relation. The [complete LK proof](../primitive/README.md) follows the earlier argument.
+This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/joined/README.md) in Sections 15.1–15.2 instead needs an interpretation of its local tables in the original pigeon relation. The [complete LK proof](../primitive/README.md) follows the earlier argument.
 
 ## The idea
 
@@ -19,6 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [One seed array](transfer/joined/README.md) | The [common shift](transfer/row_shift/README.md) gives both comparisons with the last short list. Its fully expanded proof has 1,371,077 strict steps. | Supply the single-bit changes of test and the underlying table and field interpretations. |
 | [Short list and arithmetic keys](transfer/lists/README.md) | The [paired shifts](transfer/sample_steps/README.md) give the preceding pairs and the public tests inside the combined proof. | Identify the final short list with the seed grid and prove the remaining table conditions. |
 | [Long comparisons on the seed grid](transfer/seeded/README.md) | The [seed lemma](transfer/seed_action/README.md) derives the XOR mask. Its fully expanded proof has 1,972,509 strict inferences. | Connect the short list and cell tables to these grid tests and realize the reader hypotheses. |
 | [Direct long comparison](transfer/direct/README.md) | Two interval inductions compare the original hits with the public scores. The auxiliary rows in field order are gone. | Construct the mask and identify the operational hits from the seed and test data. |

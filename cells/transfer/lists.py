@@ -5,8 +5,10 @@ from slices import *
 
 
 class Lists(Seeded):
+    sample_model=Samples
+
     def prepare_assignment(self,s):
-        self.stages=t=Samples(s)
+        self.stages=t=self.sample_model(s)
         self.list_origin=V(7380)
         self.four=twice(twice(W.O))
         self.pos4=twice_pos(at(D.zgt,W.O))
@@ -227,7 +229,9 @@ class Lists(Seeded):
         proof=self.blocked(self.decoded())
         for rule in [*pair_rules,self.full_assignment(),self.reader_room(),self.C.hp]:
             proof=cut(rule,proof)
-        return close([],self.criteria(),proof)
+        return close([],self.criteria(),self.complete(proof))
+
+    def complete(self,proof):return proof
 
 
 def prove(C):

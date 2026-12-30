@@ -8,8 +8,10 @@ from slices import *
 
 
 class Indexed(Unshift):
+    sample_class=SliceTests
+
     def __init__(self,C):
-        s=self.sample=SliceTests(C.kit)
+        s=self.sample=self.sample_class(C.kit)
         self.slice_assignment=self.prepare_assignment(s)
         stats('long predictions from the public menu')
         super().__init__(C)
