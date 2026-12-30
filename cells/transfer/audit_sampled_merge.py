@@ -17,6 +17,8 @@ class Audit(Previous):
 
     def probe(self,k,x):return self.either(self.lower(k,x),self.upper(k,x))
 
+    def residual(self,row):return self.needs(row)
+
     def retained(self,inputs):return inputs[:-4]
 
     def transform(self,part):
@@ -25,7 +27,7 @@ class Audit(Previous):
         assert old==rest
         inputs=self.word_inputs(score)
         assert inputs[-4:-2]==[self.description(p) for p in (False,True)]
-        goal=self.close([],[*self.needs(row),*self.retained(inputs)],self.wphp)
+        goal=self.close([],[*self.residual(row),*self.retained(inputs)],self.wphp)
         @lru_cache(None)
         def expand(k,all_rows):
             if k<0:return -expand(-k,all_rows)

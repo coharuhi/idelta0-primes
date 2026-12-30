@@ -45,6 +45,7 @@ class Tuning(Parameters):
         self.zones=zones
         if outputs:self.mapping[6480]=self.H0
         self.count=(53 if zones else 51)+(3 if outputs else 0)
+        self.reader_count=self.count-32
         self.b=b
         self.g=Growth(b)
         self.heights=Heights(self.g)
@@ -93,6 +94,7 @@ class Tuning(Parameters):
         plU=law(self.sixth.statement(*vs(2843,2)),e,H0,large,pl)
         def root(lu,result):
             at_u,match,paid,wide=split(result,4)
+            self.wide=wide
             self.footprint=[large,pl,at_u,match,paid,threshold,top]
             costs=law(self.costs,H0,U,w,pw,match,paid,wide)
             self.values=split(costs,12)
@@ -125,7 +127,7 @@ class Tuning(Parameters):
         scale,above,cover,stages,window,count=stage
         lb=hyp(LT(self.B,X))
         reader=law(self.read,h,H0,X,w,T,Y,self.B,pl,top,refl(w),seed,lb,two,fit,pt,pw)
-        readings=split(reader,self.count-32)
+        readings=split(reader,self.reader_count)
         *numeric,domain,space,bank,tables,tests,brief,grid=readings[:19]
         assert len(numeric)==12
         digit=law(self.g.product,h,H0,pl,h,H0,pl)

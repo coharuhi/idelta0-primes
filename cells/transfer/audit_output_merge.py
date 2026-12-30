@@ -5,6 +5,8 @@ import sys
 
 
 class Audit(Previous):
+    remaining=15
+
     def __init__(self):
         super().__init__()
         self.choices[self.cols]=self.H
@@ -34,9 +36,9 @@ class Audit(Previous):
         assert numbers==self.conj(*self.numerical())
         while part<0 and self.nodes[-part][0]=='E':part=self.body(part)
         rest=self.unpair(part,8)[-1]
-        for _ in range(15):rest=self.tail(rest)
+        for _ in range(self.remaining):rest=self.tail(rest)
         assert rest==self.wphp
-        print('The final implication has 15 hypotheses before the exact free-relation collision matrix.')
+        print(f'The final implication has {self.remaining} hypotheses before the exact free-relation collision matrix.')
 
     def project(self,t,h,j,a,x):
         i,p=self.variables(2941,2)

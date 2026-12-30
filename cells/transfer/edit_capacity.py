@@ -6,9 +6,9 @@ from edit_code import EditCode
 class Capacity:
     def __init__(self,g):
         self.g,self.b=g,g.b
-        self.store=EditCode(g).theorem()
 
-    def lemma(self):
+
+    def lemma(self,bounds=False):
         b,g=self.b,self.g
         h,H0,X,U=vs(2987,4)
         w=V(2991)
@@ -30,7 +30,7 @@ class Capacity:
                       P.scale(num(720),pa(5,h)))
         space=b.derive(suc(H0),d,one_le(pH),P.scale(num(14),pa(5,H0)))
         slack=lt_le(next_gt(H0),space)
-        column=law(self.store,n,d,num(8),d,codes,long,positive_num(8),high,le_lt(last,slack))
+        col_room=le_lt(last,slack)
         # w >= h+1 and T >= w, so b*(h+1) <= 4*T*w <= U^3 <= H.
         enough=b.derive(mul(num(4),fourth(w)),U,paid,P.scale(num(4092),pa(5,fourth(w))))
         pu=lt_le(product(positive_num(4),product(product(pw,pw),product(pw,pw))),enough)
@@ -42,7 +42,13 @@ class Capacity:
         room=b.adj(mul_le(bits,slots),mul(brief,suc(h)),mul(num(4),mul(T,w)))
         positive=le_lt(pa(5,T),add_pos_left(T,at(D.zgt,twice(w))))
         positive=H(pa(3,T,suc(twice(w))),positive)
-        short=law(self.store,h,H0,brief,d,codes,pl,positive,high,le_lt(le_le(room,growth),slack))
+        short_room=le_lt(le_le(room,growth),slack)
+        if bounds:
+            facts=pack(long,positive_num(8),high,col_room,pl,positive,short_room,pa(12,num(8),H0))
+            return close([h,H0,X,U,w],gs,facts)
+        store=EditCode(g).theorem()
+        column=law(store,n,d,num(8),d,codes,long,positive_num(8),high,col_room)
+        short=law(store,h,H0,brief,d,codes,pl,positive,high,short_room)
         return close([h,H0,X,U,w],gs,pair(column,short))
 
 
