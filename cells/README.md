@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF, 25 pages)](Moving-digit/Moving-digit.pdf)** · [LaTeX source](Moving-digit/Moving-digit.tex) · [Short offline check](#short-offline-check)
 
-This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/terminal/README.md) in Sections 15.1–15.2 instead needs an interpretation of its local tables in the original pigeon relation. The [complete LK proof](../primitive/README.md) follows the earlier argument.
+This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/compact_paths/README.md) in Sections 15.1–15.2 instead needs an interpretation of its local tables in the original pigeon relation. The [complete LK proof](../primitive/README.md) follows the earlier argument.
 
 ## The idea
 
@@ -19,6 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [Compact paths](transfer/compact_paths/README.md) | The same final-digit statement with a 438,938-symbol maximum induction matrix. | Construct the same local data from the pigeon relation. |
 | [Final digit](transfer/terminal/README.md) | The endpoint count follows from the actual digit and the quotient labels of a single accepted word. | Construct the quotient labels, the other local tables and the parameter bounds. |
 | [Numerical mask orders](transfer/ordered/README.md) | The [placement lemma](transfer/placement/README.md) and dyadic interval induction replace both mask matchings in a merge. | Supply the endpoint matching, the local table interpretations and the parameter bounds. |
 | [Overlapping windows](transfer/windowed/README.md) | The [mask prefix](transfer/windows/README.md) gives the initial sample, empty-mask links and both cases at every step. | Supply the two mask orders in the merge, the last stage and the underlying tables. |

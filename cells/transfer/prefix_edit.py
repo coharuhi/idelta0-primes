@@ -71,7 +71,8 @@ class Decoder:
         return some([(c,self.N),(h,self.top)],AND(dy(h),request))
 
     def missed(self):
-        raw=specialize.copy('reader',self.graph,directory=self.t.C.kit)
+        source=getattr(self.t,'reader_proof','reader')
+        raw=specialize.copy(source,self.graph,directory=self.t.C.kit)
         stats('substitute '+('long' if self.is_long else 'short')+' reader')
         self.numeric,th=open_n(at(raw,self.N,self.L,self.b),6)
         c,h,x,y=vs(402,4)

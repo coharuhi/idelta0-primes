@@ -6,8 +6,8 @@ unset PYTHONOPTIMIZE
 export PYTHONDONTWRITEBYTECODE=1
 here=$(cd "$(dirname "$0")" && pwd)
 case ${1:-} in
-    seed_action|row_shift|layout|placement|last_digit|windows) name=$1 ;;
-    *) echo "Choose seed_action, row_shift, layout, placement, last_digit or windows" >&2; exit 2 ;;
+    seed_action|row_shift|layout|placement|last_digit|requests_lk|windows) name=$1 ;;
+    *) echo "Choose seed_action, row_shift, layout, placement, last_digit, requests_lk or windows" >&2; exit 2 ;;
 esac
 dir=$here/$name
 repo=$(realpath "$here/../..")
