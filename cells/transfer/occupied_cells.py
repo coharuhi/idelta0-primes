@@ -24,7 +24,7 @@ class OccupiedCells(Cells):
 
     def prepare(self):
         C=self.C
-        self.palette=Palette(C,self.N,self.tags)
+        self.palette=getattr(self,"palette_type",Palette)(C,self.N,self.tags)
         self.tag_limit=p=self.palette.p
         lp=le_le(D.factor(C.high[2],p),D.factor(C.high[2],sq(p)))
         y,b,t,s=vs(7831,4)

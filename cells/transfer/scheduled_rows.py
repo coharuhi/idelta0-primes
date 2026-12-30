@@ -11,7 +11,7 @@ class Scheduled:
         p,q,r=sq(sq(C.H)),sq(f.K),V(7470)
         cls=getattr(self,"products_type",Products)
         products=cls(s,p,q,r,B,k,field,hyp(s.b.place(r,q)),hyp(s.b.place(k,B)))
-        palette=Palette(C,f.N,f.tags)
+        palette=getattr(f,"palette_type",Palette)(C,f.N,f.tags)
         a=f.select=Schedule(C,s,f.N,f.Q,V(4902),f.select.base,palette,products,V(7430))
         a.initialize(Bits(C))
         a.apart_rule=a.apart()
