@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Long comparisons on the seed grid](seeded/README.md)** uses the [seed action](seed_action/README.md) to obtain the XOR mask. Run `bash cells/transfer/replay.sh seeded` or `bash cells/transfer/seed_action/literal.sh` for the fully expanded seed lemma alone.
+
 **[Direct long comparison](direct/README.md)** uses two interval inductions to remove the auxiliary rows in field order. Run `bash cells/transfer/replay.sh direct`.
 
 **[Long comparisons through an XOR shift](shifted/README.md)** uses the [dyadic interval proof](xor_shift/README.md) to remove both long label tables. Run `bash cells/transfer/replay.sh shifted`.
