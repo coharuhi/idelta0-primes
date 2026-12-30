@@ -9,9 +9,11 @@ def prepare(folder):
     import build
     folder=Path(folder).resolve()/'poly'
     folder.mkdir()
-    _,chapters=build.read_theories()
+    lemmas,chapters=build.read_theories()
     names=['binaryring','leading','adddegree','muldegree','factorbound','domainlaws',
            'divisionpoly','uniqueqr']
+    if '--primary' in sys.argv:
+        names=['divisorblock',*(k.split('/')[1] for k in lemmas['binary/divisorblock'].inputs)]
     build.build(['binary/'+k for k in names],folder,jobs=2)
     imports=folder/'imports'
     imports.mkdir()
