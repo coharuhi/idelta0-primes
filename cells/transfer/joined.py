@@ -171,14 +171,8 @@ class Joined(Lists):
             return give(W.expr[-W.expr[-dest][2]][2],g,lg0,data)
         return check(dest,intro_all([(omega,self.D)],get(embedded,y,got)))
 
-    def build_bridge(self,post):
+    def through_change(self,l,r,a,rule):
         s=self.sample
-        j,t,a=vs(6057,3)
-        limit=self.J if post else suc(self.J)
-        l,r=self.slot(j,t,post),self.slot(j,suc(t),post)
-        if post:l,r=r,l
-        lj,lt,la=given([LT(j,limit),LT(t,self.w),LT(a,self.L)])
-        rule=many(self.ticks[int(post)],(j,lj),(t,lt),(a,la))
         i=V(7428)
         def ready(li,lf,lg,data):
             changed,points=split(data)
@@ -190,9 +184,18 @@ class Joined(Lists):
                 lc,marked=self.mark_column(bounds,inside,lf)
                 def do(side):return self.make_links(l,r,a,bounds,inside,lf,lg,link,points,side)
                 c=self.column_pair(s.i,s.f)
-                return give(self.rows0.data(l,r,a),c,lc,pack(marked,do(False),do(True)))
+                return give(Freed.data(self.rows0,l,r,a),c,lc,pack(marked,do(False),do(True)))
             return wrap_ex(triple,s.A,at_row)
-        out=wrap_ex(rule,[i,s.f,self.alt],ready)
+        return wrap_ex(rule,[i,s.f,self.alt],ready)
+
+    def build_bridge(self,post):
+        j,t,a=vs(6057,3)
+        limit=self.J if post else suc(self.J)
+        l,r=self.slot(j,t,post),self.slot(j,suc(t),post)
+        if post:l,r=r,l
+        lj,lt,la=given([LT(j,limit),LT(t,self.w),LT(a,self.L)])
+        rule=many(self.ticks[int(post)],(j,lj),(t,lt),(a,la))
+        out=self.through_change(l,r,a,rule)
         fixed=intro_all([(j,limit),(t,self.w),(a,self.L)],out)
         return check(self.rows0.bridges()[int(post)].f,fixed)
 

@@ -117,7 +117,7 @@ class Freed(Paired,Drift):
         C,n,D=self.C,self.P,self.D
         src=self.col(l,a).given(n,x)
         dst=self.col(r,a).given(n,y)
-        data=hyp(self.data(l,r,a))
+        data=hyp(Freed.data(self,l,r,a))
         def opening(_,record):
             marked,pre,post=split(record,3)
             whole=self.long_bound(c,marked,no)

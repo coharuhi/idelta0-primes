@@ -45,7 +45,12 @@ class Bits:
         bl.tmp,bl.x=V(7201),V(7202)
         bl.B,D.pb=self.two,self.pos
 
-    def bit(self,x,p):return bl.slot(x,p,W.O)
+    def bit(self,x,p):
+        # The table generator also constructs radix-16 reads. Freeze both
+        # the base and the binder here when building a comparison formula.
+        q=V(7201)
+        odd=add(mul(self.two,q),W.O)
+        return Bex(q,suc(x),AND(LE(mul(p,odd),x),LT(x,mul(p,suc(odd)))))
 
     def condition(self,m,x,y,p):
         return iff(iff(self.bit(x,p),self.bit(y,p)),-self.bit(m,p))

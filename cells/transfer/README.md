@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Overlapping windows](windowed/README.md)** uses the [prefix lemma](windows/README.md) to prove all directed steps, including the unchanged case. Run `bash cells/transfer/replay.sh windowed`.
+
 **[One seed array for both branches](joined/README.md)** uses the [common row shift](row_shift/README.md) to prove both comparisons with the short list. Run `bash cells/transfer/replay.sh joined` or `bash cells/transfer/row_shift/literal.sh` for the fully expanded row-shift lemma.
 
 **[The short list in the combined proof](lists/README.md)** uses the [two previous pairs](sample_steps/README.md), arithmetic keys and a common room bound. Run `bash cells/transfer/replay.sh lists`.
