@@ -52,4 +52,4 @@ The first generates and checks the raw strict proof against the external stateme
 
 The literal tree has another 1,618,635,821 symbols in rule arguments. The trimmed strict proof has maximum quantifier depth 37. Its largest induction matrix has 141,200 symbols and depth 33. With `ORBIT_TOOLS` set as in the [upstream rebuild](../../Two-ranks/README.md#rebuild-from-the-arithmetic-project), run `bash cells/transfer/neighbours/check.sh --rebuild` to regenerate both trimmed editions and compare the tree byte for byte.
 
-This is a local lemma of the moving-digit proof. The remaining interpretation in the [combined contradiction](../unshift/README.md) includes the encoding of the test, free row and orientation, the field predictions and the cell predicates in the original pigeon relation.
+The [whole-word proof](../row_pair/README.md) now uses this lemma to verify the generated word and its flip. The remaining interpretation in the [combined contradiction](../unshift/README.md) includes the encoding of the test, free row and orientation, the field predictions and the cell predicates in the original pigeon relation.

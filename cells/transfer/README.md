@@ -26,6 +26,10 @@
 
 **[Merge from incidence and fresh labels](packing/README.md)** proves the score estimate without assuming any counting tables. Run `bash cells/transfer/replay.sh packing` for the shared strict proof. The smaller calculation below uses explicit table hypotheses and has a fully expanded proof.
 
+## Both words in the free-row test
+
+[The whole-word theorem](row_pair/README.md) constructs the word for every candidate code. One code gives exactly the generated word and its flip as the free input varies. Run `bash cells/transfer/neighbours/check.sh --pair` for the shared strict proof. Add `--size` to count the literal strict expansion or `--literal` to check it in full.
+
 ## One code for all other outputs
 
 [The joint lookup theorem](neighbours/README.md) constructs each patched row as a unique integer and packs the truth tables into one number. The reader uses arithmetic alone. Run `bash cells/transfer/neighbours/check.sh` for the shared strict proof or add `--literal` to stream all 4,979,942 strict inferences with no sharing.

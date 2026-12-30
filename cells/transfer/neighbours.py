@@ -50,12 +50,20 @@ class Neighbours:
         # The number representing the patched neighbour really exists
         # and is unique. Both the free inputs and neighbour are bit codes.
         x,t,u,v,p=vs(1920,5)
+        data=self.encode(self.U,self.w,self.top,self.separate,
+                         lambda t:self.patch(self.B,x,t),t,u,v,p)
+        return intro_all([(k,self.d) for k in self.B]+[(x,self.U)],data)
+
+    def encode(self,U,w,top,separate,target,t,u,v,p):
+        """One word below U=2^w realizing target, unique among all words."""
         j=V(7088)  # Binder of the bit agreement in Radix.separate.
-        U,w,B=self.U,self.w,self.B
-        pu,log=split(proj(self.top,0))
-        def valid(t,p):return iff(EQ(p,W.O),self.patch(B,x,t))
+        def match(y):
+            i=V(1915)
+            return Ball(i,w,iff(self.bits.bit(U,y,i),target(i)))
+        pu,log=split(proj(top,0))
+        def valid(t,p):return iff(EQ(p,W.O),target(t))
         def exists(t):return Bex(p,self.bits.rad,valid(t,p))
-        g=self.patch(B,x,t)
+        g=target(t)
         def yes(hit):
             eq=refl(W.O)
             return give(exists(t),W.O,next_gt(W.O),pair(intro(eq.f,hit),intro(g,eq)))
@@ -66,24 +74,24 @@ class Neighbours:
             return give(exists(t),W.Z,self.bits.pos,pair(intro(eq,never),intro(g,false)))
         each=intro_all([(t,w)],decide(g,yes,no))
         code=self.bits.collect(U,w,pu,log,valid,each)
-        def unique(u):return Ball(v,U,IF(self.match(B,x,v),EQ(u,v)))
-        result=Bex(u,U,AND(self.match(B,x,u),unique(u)))
+        def unique(u):return Ball(v,U,IF(match(v),EQ(u,v)))
+        result=Bex(u,U,AND(match(u),unique(u)))
         def witness(lu,all_digits):
             t=V(1915)
             lt=hyp(LT(t,w))
             def decode(lp,piece):
                 read,known=split(piece)
-                val=self.entry(u,t)
+                val=self.bits.bit(U,u,t)
                 digit=self.bits.only(U,u,t,W.O,p,next_gt(W.O),lp,hyp(val),read)
                 truth=rw(hyp(EQ(p,W.O)),lambda z:self.bits.read(U,u,t,z),read)
                 return together(pair(intro(val,flip(digit)),intro(EQ(p,W.O),truth)),known)
             corr=intro_all([(t,w)],get(inst(all_digits,t,lt),p,decode))
-            other=hyp(self.match(B,x,v))
+            other=hyp(match(v))
             lj=hyp(LT(j,w))
             agree=together(inst(corr,j,lj),reverse(inst(other,j,lj)))
-            same=use(many(self.separate,(u,lu),(v,hyp(LT(v,U)))),intro_all([(j,w)],agree))
+            same=use(many(separate,(u,lu),(v,hyp(LT(v,U)))),intro_all([(j,w)],agree))
             return give(result,u,lu,pair(corr,intro_all([(v,U)],intro(other.f,same))))
-        return intro_all([(k,self.d) for k in B]+[(x,U)],get(code,u,witness))
+        return get(code,u,witness)
 
     def local(self,B):
         x,y,t=vs(157,3)
@@ -345,7 +353,7 @@ class Neighbours:
             return intro_all([(x,self.U)],pair(forward,backward))
         return wrap_ex(use(valid,different),[*B,a,b],describe)
 
-    def build(self):
+    def packed(self):
         c,j,v=vs(1953,3)
         x=V(1973)
         formula=Ball(x,self.U,iff(self.lookup(c,j,x),self.direct(j,x)))
@@ -357,7 +365,10 @@ class Neighbours:
             table=get(inst(each,j,lj),v,row)
             result=intro_all([(j,self.h)],intro(ne.f,table))
             return give(goal,c,lc,result)
-        result=get(self.archive(),c,got)
+        return get(self.archive(),c,got)
+
+    def build(self):
+        result=self.packed()
         return close([self.X,self.h,self.U,self.w,self.d,*self.A],
                      [self.pX,self.log,self.top,self.pw,self.pd,self.height],pair(self.real,result))
 
