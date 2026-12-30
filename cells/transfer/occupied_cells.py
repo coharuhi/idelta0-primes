@@ -20,6 +20,7 @@ class Members:
 class OccupiedCells(Cells):
     # The outer quotient counter uses a separate range of bound variables.
     tag_level=1
+    color_level=0
 
     def prepare(self):
         C=self.C
@@ -28,7 +29,7 @@ class OccupiedCells(Cells):
         lp=le_le(D.factor(C.high[2],p),D.factor(C.high[2],sq(p)))
         y,b,t,s=vs(7831,4)
         weight=self.ranks(y,b,t).bit(s)
-        self.laws=C.sum('occupied colours of padded cells',[y,b,t,s],lp,weight)
+        self.laws=C.sum('occupied colours of padded cells',[y,b,t,s],lp,weight,self.color_level)
         self.columns=C.family(self.laws)
 
     def seed_positive(self):return self.C.high[2]

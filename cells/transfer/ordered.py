@@ -55,7 +55,8 @@ class OrderedMerge(Windowed):
         X=self.tests(src).given(self.L,x)
         Y=self.tests(dst).given(self.L,y)
         m,r=vs(7502,2)
-        def ready(_,lm,body):
+        def ready(*data):
+            lm,body=data[-2:]
             *conditions,perm=split(body,7)
             small=D.from_succ(self.M,self.C.below(),lm)
             mid=apply(self.array_bound(),*conditions)
@@ -70,7 +71,7 @@ class OrderedMerge(Windowed):
                     return le_le(start,le_le(take(mid,A,B),end))
                 return read([(self.digit_count(False),self.L,v),(self.digit_count(True),self.L,w)],combine0)
             return cut(small,wrap_ex(perm,[m,r],shifts))
-        return claim([X,Y],wrap_ex(inst(assumption,u,lu),[self.C.offset,self.M],ready))
+        return claim([X,Y],wrap_ex(inst(assumption,u,lu),[v for v,_ in self.word_witnesses()],ready))
 
     def numerical_test(self,post,j,x):
         w=self.window(post)
@@ -148,10 +149,18 @@ class OrderedMerge(Windowed):
             result=get(use(proj(actual,0),hyp(start)),z,got)
         return intro_all([(left,self.L),(right,self.L)],intros([pair0,start],result))
 
+    def get_board(self,j,lj,u,lu,emit):
+        x,offset,M=V(7508),self.C.offset,self.M
+        def ready(lx,lo,lm,body):
+            word,rest=split(body)
+            facts=self.recover_merge(j,lj,x,lx,lm,rest)
+            return emit(x,lx,word,[(offset,lo),(M,lm)],facts)
+        old=many(self.merges(),(j,lj),(u,lu))
+        return wrap_ex(old,[x,offset,M],ready)
+
     def reorder(self):
-        j,u,x=V(4905),V(4820),V(7508)
+        j,u=V(4905),V(4820)
         m,r=vs(7502,2)
-        offset,M=self.C.offset,self.M
         lj,lu=given([LT(j,self.J),LT(u,self.P)])
         pitch=self.windows.pitch
         limit=self.C.adj(P.scale(pitch,weak_lt(lj)),mul(j,pitch),mul(self.J,pitch))
@@ -159,10 +168,9 @@ class OrderedMerge(Windowed):
         pre,post=self.slot(j,self.w),self.slot(j,self.w,True)
         orders=self.orders(pre,post,u)
         core=conj(*[f.f for f in [*self.requirements(),*self.links()]],orders)
-        target=some([(offset,self.C.X),(M,suc(self.C.below()))],core)
-        def ready(lx,lo,lm,body):
-            word,rest=split(body)
-            *conditions,first,last=self.recover_merge(j,lj,x,lx,lm,rest)
+        target=some(self.word_witnesses(),core)
+        def emit(x,lx,word,witnesses,facts):
+            *conditions,first,last=facts
             low,high=[law(rule,j,x,fit) for rule in self.shifts]
             def before(bm,shift):
                 lower=self.numerical_points(j,lj,u,lu,x,lx,word,False,m,shift,first)
@@ -171,9 +179,8 @@ class OrderedMerge(Windowed):
                     return put(orders,[(m,bm),(r,br)],pair(lower,upper))
                 return get(high,r,after)
             data=pack(*conditions,get(low,m,before))
-            return put(target,[(offset,lo),(M,lm)],data)
-        old=many(self.merges(),(j,lj),(u,lu))
-        result=wrap_ex(old,[x,offset,M],ready)
+            return put(target,witnesses,data)
+        result=self.get_board(j,lj,u,lu,emit)
         return intro_all([(j,self.J),(u,self.P)],result)
 
     def criteria(self):

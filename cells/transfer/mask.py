@@ -62,11 +62,14 @@ class Mask(DigitStep):
         def end(A):return le_le(take(proof,X,A),take(smaller,A,Y))
         return claim([X,Y],read([(occupied,self.L,v)],end))
 
+    def word_witnesses(self):
+        return [(self.C.offset,self.C.X),(self.M,suc(self.C.below()))]
+
     def per_word(self):
         u=V(4820)
         facts=[*self.requirements(),*self.links(),*self.relabel(u)]
         body=conj(*[f.f for f in facts])
-        witnesses=some([(self.C.offset,self.C.X),(self.M,suc(self.C.below()))],body)
+        witnesses=some(self.word_witnesses(),body)
         return hyp(Ball(u,self.P,witnesses))
 
     def rate(self,u,lu,assumption):

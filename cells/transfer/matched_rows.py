@@ -120,8 +120,9 @@ class Matched:
                 eq=trans(e,lift(z,lambda k:add(mul(k,q),d)))
                 ordered=rw(eq,lambda i:w.ordered(j,i,x,y),word)
                 digit=law(self.read_pre,j,x,y,add(mul(u,q),c),d,ordered)
-                def cell(t,lt,b,lb,scale,valid,block,rows):
+                def cell(t,lt,b,lb,scale,valid,block,rows,stable=None):
                     ok=apply(many(passed,(t,lt),(b,lb),(d,ld)),scale,valid,block,digit)
+                    if stable is not None:ok=law(self.stable,x,y,b,t,d,stable,ok)
                     def count(A):
                         test=use(at(proj(take(rows,A),1),d),ok)
                         return put(self.digit_pred(False,a),[(u,lu),(c,lc),(d,ld),(v,A[1])],

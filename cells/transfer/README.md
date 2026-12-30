@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[A constructed incidence table](numbered_merge/README.md)** uses the [numbered entries](register/README.md), [fixed parent](located/README.md) and [cell transport](stable_cell/README.md) in the conditional collision proof. Run `bash cells/transfer/replay.sh numbered_merge`.
+
 **[Numbering the representatives](enumeration/README.md)** uses the [disjoint child blocks](branches/README.md) and a bounded prefix count to enumerate exactly the occupied positions. Run `bash cells/transfer/replay.sh enumeration`.
 
 **[One parent for the whole window](located/README.md)** constructs the widths and the unique parent and identifies all child indices. Run `bash cells/transfer/replay.sh located`.

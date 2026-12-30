@@ -54,9 +54,13 @@ class Actual(Joint):
     def make_cells(self):
         return Cells(self.C,self.K,self.A,V(7431))
 
-    def prepare_windows(self):
+    def prepare_cells(self):
         f=self.cells=self.make_cells()
         f.prepare()
+        return f
+
+    def prepare_windows(self):
+        f=self.prepare_cells()
         self.top_cell=hyp(self.scale(self.J,f.Q))
         super().prepare_windows()
         assert self.windows.base==f.select.base

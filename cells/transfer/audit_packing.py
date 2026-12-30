@@ -49,7 +49,7 @@ class Statement(Syntax):
     def bit(self,f,v):
         return self.both(self.imp(f,self.eq(v,self.one)),self.imp(-f,self.eq(v,self.zero)))
 
-    def counter(self,name,block,params,length,cap,weight,*,extra=()):
+    def counter(self,name,block,params,length,cap,weight,*,extra=(),region=(5000,6200)):
         text=block
         for arg in params:
             assert self.var(text)==arg
@@ -62,7 +62,7 @@ class Statement(Syntax):
         j=var(tail(cons(cons(e))))
         w=var(tail(cons(tail(cons(cons(e))))))
         names=[t,v,x,y,i,z,j,w]
-        assert len(set(names))==8 and all(5000<=self.nodes[r][1]<6200 for r in names)
+        assert len(set(names))==8 and all(region[0]<=self.nodes[r][1]<region[1] for r in names)
         graph=self.after(body(a))
         allowed={1900,1901,1902,1903,1904,4000,4002,4006,*[self.nodes[r][1] for r in [t,v,*params]]}
         allowed.update(self.nodes[v][1] for v in extra)
