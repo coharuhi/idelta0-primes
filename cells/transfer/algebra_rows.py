@@ -6,9 +6,11 @@ from short import *
 
 
 class Polynomials(Roots):
+    vector_type=Division
+
     def __init__(self,C,d,r):
         b=Book(C.kit/'capacity.lk')
-        self.vec=Division(b,Radix(b,0),V(6480),four0(V(8163)),V(6551),C.codes,sq(sq(C.H)))
+        self.vec=self.vector_type(b,Radix(b,0),V(6480),four0(V(8163)),V(6551),C.codes,sq(sq(C.H)))
         super().__init__(C,d,r)
 
     def at_degree(self,f,d):return self.vec.degree(f,d)
