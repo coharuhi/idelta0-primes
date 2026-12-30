@@ -15,12 +15,18 @@ class EditCode:
         self.m,self.limit,self.width,self.d,self.U=vs(2982,5)
         self.end=mul(self.width,suc(self.m))
 
+    def request(self,h,i):return R(h,i)
+
+    def inputs(self):
+        return given([self.b.place(self.m,self.limit),LT(W.Z,self.width),
+                      self.b.place(self.d,self.U),LT(self.end,self.d)])
+
     def addr(self,j,i):return add(mul(self.width,j),i)
 
     def contents(self,k):
         h,j,i=vs(2960,3)
         args=[(h,suc(self.limit)),(j,suc(self.m)),(i,self.width)]
-        cell=conj(self.b.place(j,h),EQ(k,self.addr(j,i)),R(h,i))
+        cell=conj(self.b.place(j,h),EQ(k,self.addr(j,i)),self.request(h,i))
         return OR(EQ(k,self.end),some(args,cell))
 
     def read_bit(self,h,a,i):
@@ -38,15 +44,15 @@ class EditCode:
             return get(slot,q,value)
         return get(marker,p,got)
 
-    def theorem(self):
-        m,L0,b,d,U=self.m,self.limit,self.width,self.d,self.U
-        top,pb,code,fit=gs=given([self.b.place(m,L0),LT(W.Z,b),self.b.place(d,U),LT(self.end,d)])
+    def realization(self):
+        L0,b,d,U=self.limit,self.width,self.d,self.U
+        top,pb,code,fit=self.inputs()
         sep=self.bits.separate(U,d,code)
         stored=Neighbours.encode(self,U,d,code,sep,self.contents,*vs(2965,4))
         h,i,a,j=vs(2969,4)
         lh,li,slot=given([LT(h,suc(L0)),LT(i,b),dy(h)])
         def result(a):
-            hit=iff(self.read_bit(h,a,i),R(h,i))
+            hit=iff(self.read_bit(h,a,i),self.request(h,i))
             rows=Ball(h,suc(L0),IF(dy(h),Ball(i,b,hit)))
             return AND(LT(W.Z,a),rows)
         goal=Bex(a,U,result(a))
@@ -60,7 +66,7 @@ class EditCode:
                 addr=self.addr(j,i)
                 bound=within(pb,lj,li)
                 bit=inst(table,addr,lt_trans(bound,fit))
-                data=pair(pl,pair(refl(addr),hyp(R(h,i))))
+                data=pair(pl,pair(refl(addr),hyp(self.request(h,i))))
                 row=put(W.expr[self.contents(addr)][2],[(h,lh),(j,lj),(i,li)],data)
                 yes=use(proj(bit,1),ors(row,EQ(addr,self.end),False))
                 target=self.read_bit(h,a,i)
@@ -72,22 +78,25 @@ class EditCode:
                     at_j=rw(same,lambda z:self.bits.bit(U,a,self.addr(z,i)),value)
                     cell=use(proj(bit,0),at_j)
                     _,left0,right0=W.expr[cell.f]
-                    blocked=absurd(H(flip(hyp(left0)),bound),pa(15,addr),R(h,i))
+                    blocked=absurd(H(flip(hyp(left0)),bound),pa(15,addr),self.request(h,i))
                     def decode(lr,ls,lt,info):
                         power,e,truth=split(info,3)
                         exponent,offset=split_digit(pb,j,s,i,t,li,lt,e)
                         fixed=rw(flip(exponent),lambda z:self.b.place(z,r),power)
                         same_h=first_unique(r,h,fixed,pl)
-                        ref=rw(same_h,lambda z:R(z,t),truth)
-                        return rw(flip(offset),lambda z:R(h,z),ref)
+                        ref=rw(same_h,lambda z:self.request(z,t),truth)
+                        return rw(flip(offset),lambda z:self.request(h,z),ref)
                     return cases(cell,blocked,wrap_ex(hyp(right0),[r,s,t],decode))
                 forward=get(hyp(target),u,extract)
-                return pair(intro(target,forward),intro(R(h,i),back))
-            located=law(self.places,m,L0,h,top,D.from_succ(h,L0,lh),slot)
+                return pair(intro(target,forward),intro(self.request(h,i),back))
+            located=law(self.places,self.m,L0,h,top,D.from_succ(h,L0,lh),slot)
             entry=get(located,j,locate)
             all_bits=intro_all([(h,suc(L0))],intro(slot.f,intro_all([(i,b)],entry)))
             return give(goal,a,la,pair(positive,all_bits))
-        return close([m,L0,b,d,U],gs,get(stored,a,built))
+        return get(stored,a,built)
+
+    def theorem(self):
+        return close([self.m,self.limit,self.width,self.d,self.U],self.inputs(),self.realization())
 
 
 def prove(directory,path):
