@@ -59,9 +59,9 @@ class RowPair(Neighbours):
         t=V(1915)
         eq=refl(evaluate(self.A,t))
         entry=self.entry(x,t)
-        read=reverse(selected(eq.f,entry,R(t,evaluate(self.A,t)),eq))
+        read=reverse(selected(eq.f,entry,self.background(t,evaluate(self.A,t)),eq))
         patch=intro_all([(t,self.w)],read)
-        beta=R(self.w,x)
+        beta=self.beta(x)
         out=self.direct(self.i,x)
         pos=give(self.output(self.A,x),x,lx,pair(patch,hyp(beta)))
         yes=put(out,list(zip(self.A,self.limits)),pair(refl(self.i),pos))
@@ -78,7 +78,7 @@ class RowPair(Neighbours):
                 lj=hyp(LT(j,self.w))
                 point=together(inst(match,j,lj),reverse(inst(patch,j,lj)))
                 equal=use(many(self.separate,(u,lu),(x,lx)),intro_all([(j,self.w)],point))
-                return rw(equal,lambda z:R(self.w,z),value)
+                return rw(equal,self.beta,value)
             return get(hit,u,on_word)
         back=wrap_ex(hyp(out),B,from_row)
         return pair(intro(beta,yes),intro(out,back))
@@ -98,7 +98,7 @@ class RowPair(Neighbours):
         D=self.direct(j,x)
         L=self.lookup(c,j,x)
         bit=EQ(b,W.O)
-        beta=R(self.w,x)
+        beta=self.beta(x)
         free=self.at_free_row(x,lx)
         goal=self.test_word(c,x,b,z)
         def one(flip_bit):
@@ -132,7 +132,7 @@ class RowPair(Neighbours):
         c,x,b,z=vs(2010,4)
         args=[(x,self.U),(b,self.two),(z,self.X)]
         def statements(flip_bit):
-            beta=R(self.w,x)
+            beta=self.beta(x)
             cmp=iff(EQ(b,W.O),-beta if flip_bit else beta)
             return IF(cmp,iff(self.test_word(c,x,b,z),self.generated(x,z,flip_bit)))
         agreement=every(args,AND(statements(False),statements(True)))

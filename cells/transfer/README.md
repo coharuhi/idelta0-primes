@@ -26,6 +26,10 @@
 
 **[Merge from incidence and fresh labels](packing/README.md)** proves the score estimate without assuming any counting tables. Run `bash cells/transfer/replay.sh packing` for the shared strict proof. The smaller calculation below uses explicit table hypotheses and has a fully expanded proof.
 
+## Public long tests
+
+[One index for an oriented test](long_tests/README.md) packs the row, the test and its orientation with the neighbouring tables. It proves both key bounds and the pointwise prediction condition for every input. Run `bash cells/transfer/replay.sh long_tests`.
+
 ## Both words in the free-row test
 
 [The whole-word theorem](row_pair/README.md) constructs the word for every candidate code. One code gives exactly the generated word and its flip as the free input varies. Run `bash cells/transfer/neighbours/check.sh --pair` for the shared strict proof. Add `--size` to count the literal strict expansion or `--literal` to check it in full.

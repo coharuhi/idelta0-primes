@@ -4,9 +4,9 @@ from pathlib import Path
 import sys
 
 
-def audit(file,pair=False):
+def audit(file,pair=False,syntax=None):
     if not __debug__:raise SystemExit('enable assertions')
-    a=Syntax()
+    a=Syntax() if syntax is None else syntax
     one,zero=a.one,a.zero
     two=a.double(one)
     sixteen=a.mul(two,a.mul(two,a.mul(two,two)))
@@ -131,6 +131,9 @@ def audit(file,pair=False):
         guards=[place(H,X),place(w,U),lt(zero,w),lt(zero,d),a.le(H,mul(d,a.sq(d))),
                 *[lt(q,d) for q in A],lt(val(A,d),H)]
         assert target==a.close([X,H,U,w,d,*A],guards,a.conj(real,total,packed)),'wrong pair statement'
+        # Expose only reconstructed formulas, after the exact comparison.
+        if syntax is not None:
+            return guards,real,total,build(z),word(z,actual),word(z,select(-actual,actual))
         print('Verified unique patched rows, total arithmetic word builder and both word equivalences.')
     print('Expanded goal:',(len(expand(file))-4)//2,'symbols')
 

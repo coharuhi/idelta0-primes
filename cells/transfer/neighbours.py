@@ -16,10 +16,13 @@ def reverse(p):return pair(proj(p,1),proj(p,0))
 
 
 class Neighbours:
-    def __init__(self,path,design):
-        self.b=Book(path)
+    def dimensions(self):
         self.X,self.h,self.U,self.w,self.d=vs(1900,5)
         self.A=vs(1905,3)
+
+    def __init__(self,path,design):
+        self.b=Book(path)
+        self.dimensions()
         self.B=vs(1910,3)
         self.bits=Radix(self.b,0)
         self.words=Radix(self.b,2)
@@ -34,9 +37,12 @@ class Neighbours:
     def meet(self,B,t):return EQ(evaluate(self.A,t),evaluate(B,t))
     def entry(self,x,t):return self.bits.bit(self.U,x,t)
 
+    def background(self,t,z):return R(t,z)
+    def beta(self,u):return R(self.w,u)
+
     def patch(self,B,x,t):
         same=self.meet(B,t)
-        return AND(IF(same,self.entry(x,t)),IF(-same,R(t,evaluate(B,t))))
+        return AND(IF(same,self.entry(x,t)),IF(-same,self.background(t,evaluate(B,t))))
 
     def match(self,B,x,u):
         t=V(1915)
@@ -44,7 +50,7 @@ class Neighbours:
 
     def output(self,B,x):
         u=V(1916)
-        return Bex(u,self.U,AND(self.match(B,x,u),R(self.w,u)))
+        return Bex(u,self.U,AND(self.match(B,x,u),self.beta(u)))
 
     def patched(self):
         # The number representing the patched neighbour really exists
