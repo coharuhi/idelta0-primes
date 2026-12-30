@@ -29,7 +29,7 @@ For every such decomposition and every $x<n$, let $i$ be the bit at $a$ plus twi
 
 It derives the two covering positions by the three-point argument inside this proof. For each of the four patterns take bit one if some assignment with that pattern has positive output. Otherwise take zero. Agreement on the two positions gives agreement on the entire neighbouring row, so one positive output suffices for every assignment having that pattern. Repeated positions and patterns that never occur cause no difficulty.
 
-The proof bounds the packed integer by 16 and uses uniqueness of quotient and remainder three times to handle arbitrary decodings. The positions are obtained before the four pattern tests. To complete the application one still has to define a uniform choice of positions, verify the local hypotheses for the actual seed construction, and pack the tables for all the other outputs in the menu.
+The proof bounds the packed integer by 16 and uses uniqueness of quotient and remainder three times to handle arbitrary decodings. The positions are obtained before the four pattern tests. The [joint proof](../neighbours/README.md) makes the choice of positions uniform, derives these hypotheses for the patched rows and packs all the neighbouring tables into one code.
 
 ## Replay
 

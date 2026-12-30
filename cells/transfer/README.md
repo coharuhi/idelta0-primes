@@ -26,6 +26,10 @@
 
 **[Merge from incidence and fresh labels](packing/README.md)** proves the score estimate without assuming any counting tables. Run `bash cells/transfer/replay.sh packing` for the shared strict proof. The smaller calculation below uses explicit table hypotheses and has a fully expanded proof.
 
+## One code for all other outputs
+
+[The joint lookup theorem](neighbours/README.md) constructs each patched row as a unique integer and packs the truth tables into one number. The reader uses arithmetic alone. Run `bash cells/transfer/neighbours/check.sh` for the shared strict proof or add `--literal` to stream all 4,979,942 strict inferences with no sharing.
+
 ## Four bits for each other output
 
 [The lookup theorem](lookup/README.md) applies the two-position covering argument inside a fully written proof. The result gives one number below 16 and verifies the answer for every decoding of it. Run `bash cells/transfer/check.sh` for all three literal trees.
@@ -36,7 +40,7 @@
 
 For positive $d,w$ every index below $d^3$ has three digits $a,b,c<d$. The row uses the seed coordinates $(t,a+bt+ct^2)$ for $t<w$. The second coordinate is below $dw^2$. Distinct row indices admit two positions $s_0,s_1<w$ covering every shared coordinate. The proof allows repeated positions if the rows meet at most once.
 
-Equality at $x,y$ with $x\ne y$ gives equality of $b+c(x+y)$ for the two rows. Three different points would give equal leading coefficients and then equal rows. This arithmetic argument has no field or root assumptions. The fully written strict proof has 14,860 inferences, two bounded inductions, 1,162,441 sequent symbols and 526,948 rule-argument symbols. It is checked alongside the numerical merge below. The application to the four-bit tables of the sample still needs a formal construction.
+Equality at $x,y$ with $x\ne y$ gives equality of $b+c(x+y)$ for the two rows. Three different points would give equal leading coefficients and then equal rows. This arithmetic argument has no field or root assumptions. The fully written strict proof has 14,860 inferences, two bounded inductions, 1,162,441 sequent symbols and 526,948 rule-argument symbols. It is checked alongside the numerical merge below. The [joint proof](neighbours/README.md) uses the covering positions to construct the tables.
 
 ## The merge at the new radix
 
