@@ -6,7 +6,7 @@ import sys
 import write as W
 
 
-def main(directory,path,extend=None):
+def main(directory,path,extend=None,finalize=None):
     raw=W.R
     def table(t,h):
         n=W.V(7663)
@@ -25,7 +25,8 @@ def main(directory,path,extend=None):
 
     class WithInput(Applied):
         def discharge(self,fn):
-            return gen(V(7663),super().discharge(fn))
+            result=gen(V(7663),super().discharge(fn))
+            return result if finalize is None else finalize(self,result)
 
     parent=extend(Actual) if extend else Actual
 

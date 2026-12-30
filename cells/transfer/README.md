@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[The collision proof with constructed parameters](tuned_merge/README.md)** uses the [simultaneous numerical choice](tuning/README.md). Run `bash cells/transfer/replay.sh tuned_merge` for the combined conditional proof or `bash cells/transfer/replay.sh tuning` for the unconditional numerical theorem.
+
 **[A merge with no local merge premise](scheduled_merge/README.md)** uses the [scheduled survivors](schedule/README.md) and both [window transitions](changes/README.md). Run `bash cells/transfer/replay.sh scheduled_merge`.
 
 **[The projected reading in the combined proof](projected_merge/README.md)** uses the [explicit fresh labels](product_labels/README.md) to discharge the regular coincidence assumption. Run `bash cells/transfer/replay.sh projected_merge`.
