@@ -49,7 +49,7 @@ case "$case" in
     terminal) audit=audit_terminal.py ;;
     requests_lk) audit=audit_requests_lk.py ;;
     compact_paths|applied) audit=audit_terminal.py ;;
-    padded_rows|survivors|cell_edges|collision|slots|cell_slots|avoid|representatives|occupied_cells|ranked_cells|count_tests|counted_merge|parent_row|child_row|mask_digit|matched_merge|place_products|index_word|place_shift|window_blocks|located) audit="audit_$case.py" ;;
+    padded_rows|survivors|cell_edges|collision|slots|cell_slots|avoid|representatives|occupied_cells|ranked_cells|count_tests|counted_merge|parent_row|child_row|mask_digit|matched_merge|place_products|index_word|place_shift|window_blocks|located|branches|enumeration) audit="audit_$case.py" ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -65,7 +65,7 @@ export PYTHONPATH=$repo/lk
 export WPHP_WORK=$out/objects
 inputs=(capacity frame tape reader)
 if [[ $case == long_tests || $case == ledger || $case == mask_digit || $case == index_word || $case == window_blocks || $case == located || $case == last_digit || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action ]]; then inputs=(capacity); fi
-if [[ $case == avoid || $case == representatives || $case == occupied_cells || $case == parent_row || $case == child_row || $case == place_products || $case == place_shift || $case == cell_edges || $case == xor_shift || $case == tail_shift ]]; then inputs=(capacity frame); fi
+if [[ $case == avoid || $case == representatives || $case == occupied_cells || $case == parent_row || $case == child_row || $case == place_products || $case == place_shift || $case == branches || $case == enumeration || $case == cell_edges || $case == xor_shift || $case == tail_shift ]]; then inputs=(capacity frame); fi
 if [[ $case == layout || $case == slots || $case == cell_slots || $case == cell_slots || $case == padded_rows || $case == survivors ]]; then inputs=(); fi
 if [[ $case == requests_lk ]]; then inputs=(reader); fi
 for item in "${inputs[@]}"; do

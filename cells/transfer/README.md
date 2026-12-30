@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Numbering the representatives](enumeration/README.md)** uses the [disjoint child blocks](branches/README.md) and a bounded prefix count to enumerate exactly the occupied positions. Run `bash cells/transfer/replay.sh enumeration`.
+
 **[One parent for the whole window](located/README.md)** constructs the widths and the unique parent and identifies all child indices. Run `bash cells/transfer/replay.sh located`.
 
 **[The merge from matches of representatives](matched_merge/README.md)** uses the [two mask digits](mask_digit/README.md) and the two row lemmas to derive both numerical comparisons and the child cap. Run `bash cells/transfer/replay.sh matched_merge` for the combined conditional proof.
