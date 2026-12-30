@@ -1,0 +1,1 @@
+OK STRICT LITERAL  6478 inferences, 1 inductions, 553726 sequent tokens, 191155 argument tokens

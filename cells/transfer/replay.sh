@@ -49,6 +49,7 @@ case "$case" in
     terminal) audit=audit_terminal.py ;;
     requests_lk) audit=audit_requests_lk.py ;;
     compact_paths|applied) audit=audit_terminal.py ;;
+    padded_rows|survivors) audit="audit_$case.py" ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -65,7 +66,7 @@ export WPHP_WORK=$out/objects
 inputs=(capacity frame tape reader)
 if [[ $case == long_tests || $case == ledger || $case == last_digit || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action ]]; then inputs=(capacity); fi
 if [[ $case == xor_shift || $case == tail_shift ]]; then inputs=(capacity frame); fi
-if [[ $case == layout ]]; then inputs=(); fi
+if [[ $case == layout || $case == padded_rows || $case == survivors ]]; then inputs=(); fi
 if [[ $case == requests_lk ]]; then inputs=(reader); fi
 for item in "${inputs[@]}"; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
