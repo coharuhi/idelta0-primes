@@ -40,6 +40,23 @@ cmp lk/certs/wphp.goal ../moving-lk/short/padded.goal
 ../moving-lk/check lk/certs/wphp.goal ../moving-lk/short/padded.lk
 ```
 
+## Independent check
+
+The separate [Python checker](../../../primitive/decoder/check.py) also accepted
+all 18,370,463 steps against the published goal. With the retained output
+directory above, run
+
+```bash
+ulimit -s 262144
+python3 lk/leanless/orbit/claim.py ../moving-lk/short/padded.goal
+python3 primitive/decoder/check.py lk/certs/wphp.goal ../moving-lk/short/padded.lk
+```
+
+This Python replay used about 3.8 GiB of resident memory. Two builds produced
+identical proof bytes. The SHA-256 digest of the stream checked here is
+`3dc4d7be72d6615329f1df7a344f9ffdfd1c2c48a28a5917ec7548650c46003d`.
+The digest identifies this build. The checkers verify the inferences directly.
+
 ## How the proof closes
 
 1. The [collision construction](../collision/README.md) keeps the original
