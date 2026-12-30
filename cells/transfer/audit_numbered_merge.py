@@ -38,7 +38,9 @@ class Audit(Register,Previous):
         assert a==self.close(args,[self.le(self.M,self.limit)],laws)
         weight=lambda i,v:self.bit(self.edge(self.s,i),v)
         return self.counter('row',laws,[self.s],self.M,self.one,weight,
-                            extra=[*self.args0,f.K,f.A,f.select.base,*f.args])
+                            extra=[*self.args0,f.K,f.A,f.select.base,*f.args,*self.row_params()])
+
+    def row_params(self):return []
 
     def pre_kept(self,j):
         x,b,t=self.args0
@@ -62,6 +64,8 @@ class Audit(Register,Previous):
         regular=self.every(self.M,self.B,self.imp(value,self.requirements()[3]))
         return [self.pre_kept(j),self.post_kept(j),regular]
 
+    def sample_data(self,word,data):return self.conj(word,self.readable(),data)
+
     def merges(self):
         j,u=self.variables(7506,2)
         x,b,t=self.args0
@@ -70,7 +74,7 @@ class Audit(Register,Previous):
         hs=[self.scale(j,t),self.lt(self.mul(b,self.mul(self.q,t)),Q),parent]
         local=self.close([],hs,self.conj(*self.conditions_at(j)))
         data=self.every(t,self.inc(Q),self.every(b,Q,local))
-        body=self.conj(self.generated(u,x),self.readable(),data)
+        body=self.sample_data(self.generated(u,x),data)
         row=self.some(x,self.X,self.some(self.offset,self.X,body))
         return self.every(j,self.J,self.every(u,self.P,row))
 

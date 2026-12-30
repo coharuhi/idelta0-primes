@@ -30,13 +30,17 @@ class Regular:
         self.low=hyp(LE(self.C.factors.d,self.C.H))
         self.inputs.extend([self.price,self.low])
 
+    def regular_space(self,i,j):return self.pair_space(i,j)
+
+    def regular_tag(self,i,j,s):return fresh(self.pair_space(i,j),self.N,s)
+
     def requirements(self):
         own,frequency,slots,_=super().requirements()
         F=self.C.factors
         i,j,f,x,u,t=vs(6780,6)
         b=add(mul(x,self.p),u)
         s=add(mul(b,self.q),t)
-        mark=IF(self.agree(i,j).pred(s),fresh(self.pair_space(i,j),self.N,s))
+        mark=IF(self.agree(i,j).pred(s),self.regular_tag(i,j,s))
         ordinary=Ball(x,self.p,IF(-F.zero(f,x),every([(u,self.p),(t,self.q)],mark)))
         cover=Bex(f,F.U,AND(F.at_degree(f,F.d),ordinary))
         return own,frequency,slots,hyp(Ball(j,self.M,Ball(i,j,cover)))
@@ -161,7 +165,7 @@ class Regular:
         f,b,r=vs(6805,3)
         li,lj=given([LT(i,j),LT(j,self.M)])
         choices=inst(self.frequency(),j,lj)
-        off=self.pair_space(i,j)
+        off=self.regular_space(i,j)
         A,B=self.pair(i,j),Occupied(self.labels,off,self.N)
         X=A.given(self.S,x)
         max_b=upper(self.N,B.col(self.S),self.labels.indicator(off,self.S),self.ln)

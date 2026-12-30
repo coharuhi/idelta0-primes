@@ -6,6 +6,8 @@ from short import *
 
 
 class Numbered:
+    register_type=Register
+
     def __init__(self,C):
         # The two inner prefixes occur in the incidence predicate itself.
         self.C,self.K,self.A=C,V(4000),V(4860)
@@ -17,7 +19,7 @@ class Numbered:
         self.args0=x,b,t=vs(8116,3)
         rows=Branches(f,x,b,t)
         board=Enumeration(rows,C.family(self.index_laws)(x,b,t))
-        self.register=Register(board,V(4002),V(4800))
+        self.register=self.register_type(board,V(4002),V(4800))
         C.edge=self.register.edge
         super().__init__(C)
         assert self.K==f.K and self.C.offset==self.register.addr and self.M==self.register.M
@@ -62,6 +64,10 @@ class Numbered:
         regular=schema([final],self.requirements()[3].f)
         return [self.pre_kept(j),self.post_kept(j),regular]
 
+    def sample_data(self,word,data):return conj(word,self.register.readable(),data)
+
+    def read_data(self,body):return split(body,3)
+
     def merges(self):
         j,u=vs(7506,2)
         x,b,t=self.args0
@@ -72,7 +78,7 @@ class Numbered:
         conditions=chain(self.scale(j,t),LT(mul(b,mul(self.q,t)),Q),parent,
                          conj(*self.conditions_at(j)))
         data=every([(t,suc(Q)),(b,Q)],conditions)
-        body=conj(sample.generated(u,x,False),self.register.readable(),data)
+        body=self.sample_data(sample.generated(u,x,False),data)
         row=some([(x,s.X),(self.C.offset,self.C.X)],body)
         return hyp(every([(j,self.J),(u,self.P)],row))
 
@@ -128,6 +134,8 @@ class Numbered:
         good=intro_all([(v,suc(f.Q)),(h,f.Q)],intros(data,there))
         return check(self.post_location(j,x),intro_all(args,intro(word.f,good)))
 
+    def further_laws(self,fn,branch_laws):pass
+
     def get_board(self,j,lj,u,lu,emit):
         R=self.register
         x,b,t=self.args0
@@ -147,9 +155,10 @@ class Numbered:
         view=self.view(False,x,add(mul(b,self.q),c),t,c)
         matches=intro_all([(c,self.q)],R.matching(c,hyp(LT(c,self.q)),view))
         branch_laws=R.rows.laws()
+        self.further_laws(fn,branch_laws)
         stats('numbered entries give the required map, ownership and correspondence')
         def ready(lx,lo,body):
-            word,readable,local=split(body,3)
+            word,readable,local=self.read_data(body)
             freq=R.frequency(readable)
             def window(lt,lT,lb,info):
                 power,_,grow,room,parent,children,high=split(info,7)
@@ -160,7 +169,7 @@ class Numbered:
                     A=(self.M,lm,total)
                     def obtain(fn0,inj0,own0,freq0,select0,rules):
                         cap=self.child_cap_from_matches(fn0,inj0,power,select0)
-                        pre,post,regular=self.extract_conditions(j,facts,A)
+                        pre,post,regular=self.extract_conditions(j,facts,A,power)
                         context=(word,lt,power,children,pre,select0)
                         first=self.before_merge(j,x,fn0,inj0,context)
                         covers=self.cover_parent(j,post,high,rules)
@@ -181,6 +190,6 @@ class Numbered:
                    AND(EQ(r,T),EQ(h,b)))
         return A(z,A(y,Ball(h,self.cells.Q,A(r,rule))))
 
-    def extract_conditions(self,j,facts,final):
+    def extract_conditions(self,j,facts,final,power):
         pre,post,regular=split(facts,3)
         return pre,post,take(regular,final)
