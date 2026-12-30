@@ -48,7 +48,7 @@ case "$case" in
     tail_shift) audit=audit_tail_shift.py ;;
     terminal) audit=audit_terminal.py ;;
     requests_lk) audit=audit_requests_lk.py ;;
-    compact_paths) audit=audit_terminal.py ;;
+    compact_paths|applied) audit=audit_terminal.py ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -71,15 +71,15 @@ for item in "${inputs[@]}"; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
-if [[ $case == long_tests || $case == ledger || $case == last_digit || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action || $case == indexed || $case == shifted || $case == compact_paths || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct ]]; then
+if [[ $case == long_tests || $case == ledger || $case == last_digit || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action || $case == indexed || $case == shifted || $case == applied || $case == compact_paths || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct ]]; then
     python3 "$here/design.py" "$out/inputs/design.lk"
 fi
-if [[ $case == compact_paths ]]; then
+if [[ $case == applied || $case == compact_paths ]]; then
     python3 "$here/requests_lk.py" "$out/inputs" "$out/inputs/requests_lk.lk"
     cmp "$out/inputs/reader.goal" "$out/inputs/requests_lk.goal"
 fi
 # Optional native writer for the larger cases. Its output is untrusted.
-if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == indexed || $case == shifted || $case == compact_paths || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
+if [[ -z ${ORBIT_TOOLS:-} && ( $case == route || $case == through || $case == conflict || $case == division || $case == geometry || $case == menu || $case == unshift || $case == indexed || $case == shifted || $case == applied || $case == compact_paths || $case == terminal || $case == ordered || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct || $case == factor_merge || $case == factor_isolation || ${FAST_WRITER:-0} == 1 ) ]] &&
    command -v python3-config >/dev/null && python3 -c 'import sysconfig,os
 assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))'; then
     export ORBIT_TOOLS=$out/objects
@@ -94,6 +94,7 @@ assert os.path.exists(os.path.join(sysconfig.get_path("include"), "Python.h"))';
 fi
 c++ -O2 -std=c++17 "$repo/lk/leanless/orbit/linecheck.cpp" -o "$out/check"
 target="$here/$case/statement.goal"
+if [[ $case == applied ]]; then target="$here/terminal/statement.goal"; fi
 python3 "$here/$audit" "$target" "$case"
 python3 "$here/$case.py" "$out/inputs" "$out/short/padded.lk"
 cmp "$target" "$out/short/padded.goal"

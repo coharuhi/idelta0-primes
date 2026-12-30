@@ -33,7 +33,7 @@ class ProductRows:
         return read([(self.row(t),self.p,V(6110)),(self.row(t),self.i,V(6111))],
                     lambda A,B:fn(self.value(t,A,B)))
 
-    def unpacked(self,A,offset,fn):
+    def unpacked(self,t,A,offset,fn):
         x,y=vs(offset,2)
         def get0(lx,ly,body):
             g,h,e=split(body,3)
@@ -41,7 +41,7 @@ class ProductRows:
         return wrap_ex(A[2],[x,y],get0)
 
     def bound(self,t,A):
-        return self.unpacked(A,6110,lambda X,Y,e:left(flip(e),self.small(t,X,Y)))
+        return self.unpacked(t,A,6110,lambda X,Y,e:left(flip(e),self.small(t,X,Y)))
 
     def same(self,t,A,B):
         col=self.row(t)
@@ -50,8 +50,8 @@ class ProductRows:
                 i=col.same(self.p,X,U)
                 j=col.same(self.i,Y,V0)
                 return combine(e,lift(i,lambda a:mul(a,Y[0])),lift(j,lambda b:mul(U[0],b)),flip(f))
-            return self.unpacked(B,6112,both)
-        return self.unpacked(A,6110,got)
+            return self.unpacked(t,B,6112,both)
+        return self.unpacked(t,A,6110,got)
 
 
 def matches(f,g):return AND(IF(f,g),IF(g,f))
@@ -106,6 +106,9 @@ class Agreement:
     def column(self,i):return Indicator(self.C,lambda t:self.C.edge(t,i))
     def equal(self,i,j):
         return Indicator(self.C,lambda t:matches(self.C.edge(t,i),self.C.edge(t,j)))
+    def compare_bits(self,t,i,j,p,q):
+        return matching(self.C.edge(t,i),self.C.edge(t,j),p,q)
+    def directions(self,t,i,j,agree):return split(agree)
     def duplicate(self,i,j):return self.C.edge(add(self.n,j),i)
     def repeats(self,j):return Indicator(self.C,lambda i:self.duplicate(i,j))
     def gated(self,i,j):return GatedRow(self.C,self.row,self.p,i,j)
@@ -144,7 +147,7 @@ class Agreement:
                     def given_j(q):
                         V0=self.gated(suc(i),j).value(t,q,B)
                         U=self.gated(i,j).value(t,q,A)
-                        a=self.equal(i,j).value(t,matching(f,g,p,q))
+                        a=self.equal(i,j).value(t,self.compare_bits(t,i,j,p,q))
                         c=self.column(j).value(t,q)
                         inc=[V0,U,A,B,a,c]
                         le=same_le(e if q.f==g else flip(e))

@@ -4,6 +4,8 @@
 
 **[Placing a full mask](placement/README.md)** uses the [two position maps](layout/README.md) to choose one XOR shift for every mask on a fixed word. Run `bash cells/transfer/placement/literal.sh` for the fully expanded proof.
 
+**[Smaller inductions](applied/README.md)** uses one occurrence of the witness condition in each minimum argument and combines the two reads for products and agreements. Run `bash cells/transfer/replay.sh applied`.
+
 **[Compact paths](compact_paths/README.md)** proves the same statement with smaller induction formulas. Run `bash cells/transfer/replay.sh compact_paths` for the combined proof or `bash cells/transfer/requests_lk/literal.sh` for the [literal reader proof](requests_lk/README.md).
 
 **[The final digit](terminal/README.md)** uses the [actual digit](last_digit/README.md) and a [numerical interval](tail_shift/README.md) to remove the endpoint mask matching. Run `bash cells/transfer/replay.sh terminal`.

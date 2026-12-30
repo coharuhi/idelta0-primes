@@ -53,6 +53,7 @@ def picked(D0,c,h,x):
 
 
 def first_edit(D0,miss):
+    select=getattr(D0.t,'choose_first',first)
     c,h,x=vs(6582,3)
     target=some([(c,D0.N),(h,D0.top),(x,D0.N)],picked(D0,c,h,x))
     def old(lc,choices,prior):
@@ -61,9 +62,9 @@ def first_edit(D0,miss):
             def got(lx,failure,lower):
                 data=pack(step,failure,prior,less,lower)
                 return put(target,[(c,lc),(h,lh),(x,lx)],data)
-            return first(replacements,x,got)
-        return first(choices,h,at_h)
-    result=first(miss,c,old)
+            return select(replacements,x,got)
+        return select(choices,h,at_h)
+    result=select(miss,c,old)
     stats('lexicographically least missed edit')
     return result
 

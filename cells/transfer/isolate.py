@@ -134,7 +134,7 @@ class Isolate(Agreement):
                 active1=give(self.active(w),j,lj,proj(proj(B,0),1))
                 available=apply(many(labels,(v,lv),(w,lw)),active0,active1,diff)
                 agree=hyp(self.equal(i,j).pred(t))
-                f,g=split(agree)
+                f,g=self.directions(t,i,j,agree)
                 x=hyp(self.bit(v,t))
                 y=hyp(self.bit(w,t))
                 to1=self.out(j,w,B,t,use(f,self.into(i,v,lv,A,t,x)))

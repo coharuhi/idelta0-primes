@@ -185,10 +185,14 @@ class Sums:
         bounded=gen(t,intro_all([(x,B)],intro(a[2].f,weight.bound(t,a))))
         single=gen(t,intro_all([(x,B),(y,B)],intros([a[2].f,b[2].f],weight.same(t,a,b))))
         source=specialize.copy('frame',weight.graph,ren,directory=self.kit)
-        made=apply(at(source,h,B,X,m,length,cap),*self.frame,total,bounded,single,
-                   self.pos,self.fit(cap),le_le(leng,self.span))
+        rule=self.specialize_frame(source,(h,B,X,m,length,cap))
+        made=rule(*self.frame,total,bounded,single,self.pos,self.fit(cap),le_le(leng,self.span))
         stats(label)
         return gens(params,made)
+
+    def specialize_frame(self,source,terms):
+        instance=at(source,*terms)
+        return lambda *guards:apply(instance,*guards)
 
     def family(self,facts):
         @cache
@@ -196,14 +200,14 @@ class Sums:
         return lookup
 
 
-def export(proof,kit,path):
+def export(proof,kit,path,*,sums=Sums):
     fast=bool(os.environ.get('ORBIT_TOOLS'))
     if fast:packed.install()
     setup(str(path))
     if fast:W.out.name=str(path)
     W.subst_lemma=cache(W.subst_lemma)
     P.init()
-    C=Sums(Path(kit))
+    C=sums(Path(kit))
     closed=C.discharge(lambda:proof(C))
     assert not W.masks[abs(closed.f)]
     finish(closed)
