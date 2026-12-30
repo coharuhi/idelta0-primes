@@ -180,7 +180,8 @@ class Sums:
         h,B,X,m=self.h,self.B,self.X,self.m
         def ren(i):
             if i in (240,241,242,280,281,282):return i
-            return 5000+400*level+self.ranks[i]
+            index=5000+400*level+self.ranks[i]
+            return getattr(self,'frame_renaming',{}).get(index,index)
         t,v,x,y=[V(ren(i)) for i in (1550,1560,1570,1571)]
         cap=weight.cap
         length=D.data(leng)[1]

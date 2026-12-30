@@ -8,6 +8,8 @@ import sys
 class Audit(Previous):
     remaining=4
 
+    def extra_menus(self,signed):return []
+
     def extra_templates(self):
         menu=QueryCell(self,self.base,self.stride,self.codes,self.steps,self.p)
         o,t=self.variables(3196,2)
@@ -17,7 +19,7 @@ class Audit(Previous):
                 return self.sample.special(self.sample.correct(a,x,post))
             return self.stages.answer(a,b,u,bool(k),post)
         def signed(*args):return -self.nodes[self.pair(correct(*args))[0]][1]
-        return [menu.read(o,t,fn) for fn in (correct,signed)]
+        return [menu.read(o,t,fn) for fn in (correct,signed,*self.extra_menus(signed))]
 
     def transform(self,part):
         src=super().transform(part)
@@ -39,6 +41,11 @@ class Audit(Previous):
         beta=self.rel(self.sample.rule,self.add(self.mul(y,self.P),t))
         laws=[exact(i,self.steps,short,self.stages.beta(i,t)),exact(y,self.p,long,beta)]
         src=self.conj(*blocks,self.close([],[*hs[:2],*laws],rest))
+        self.slice_template=long
+        self.stage_template=short
+        return self.with_queries(src,self.expanded[:2])
+
+    def with_queries(self,src,menus):
         origin,=self.variables(6100,1)
         x,z=self.variables(3196,2)
         @lru_cache(None)
@@ -51,7 +58,7 @@ class Audit(Previous):
                 _,o,t=self.nodes[loc]
                 if o==origin or self.nodes[o][:2]==('+',self.base):
                     assert k==self.cell(o,t,v) and v in (self.zero,self.one)
-                    return self.change(self.expanded[int(v==self.one)],{x:o,z:t})
+                    return self.change(menus[int(v==self.one)],{x:o,z:t})
             return self.mk(op,*map(replace,args))
         out=replace(src)
         assert not self.free[abs(out)] & {3194,3195,3196,3197,6400}
