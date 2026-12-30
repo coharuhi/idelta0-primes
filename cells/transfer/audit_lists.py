@@ -48,7 +48,7 @@ class Audit(Previous):
         return self.every(i,self.inc(t.steps),self.every(y,t.Y,self.every(z,t.Y,
                           self.every(f,t.tests,self.every(u,self.P,fields)))))
 
-    def short_scores(self):
+    def short_scores(self,include_edit=True):
         t=self.stages
         i,h,u=self.variables(7389,3)
         def side(post):
@@ -57,6 +57,7 @@ class Audit(Previous):
                 j=self.add(self.P,u) if second else u
                 return self.imp(t.answer(i,h,u,post,second),self.rel(self.add(o,j),self.zero))
             score=self.every(u,self.P,self.both(valid(False),valid(True)))
+            if not include_edit:return self.conj(*self.witnesses(o),score)
             return self.conj(*self.witnesses(o),score,self.change(self.little.aligned(o),{self.little.i:i}))
         return self.every(i,t.steps,self.every(h,t.limit,self.both(side(False),side(True))))
 

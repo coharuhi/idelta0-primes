@@ -153,7 +153,7 @@ class Lists(Seeded):
         second=way(hyp(right),d,c)
         return cases(point,ors(first,second.f),ors(second,first.f,False))
 
-    def scores(self):
+    def scores(self,include_edit=True):
         t=self.stages
         i,h,u=vs(7389,3)
         def side(post):
@@ -163,6 +163,7 @@ class Lists(Seeded):
                 return IF(t.correct(i,h,u,post,second),R(add(o,col),W.Z))
             point=Ball(u,self.P,AND(valid(False),valid(True)))
             tables=[W.sub(f,self.isolation.o,o) for f in self.claim_tables]
+            if not include_edit:return conj(*tables,point)
             return conj(*tables,point,W.sub(self.little.fits_edit(o),self.level,i))
         return every([(i,t.T),(h,t.M)],AND(side(False),side(True)))
 
