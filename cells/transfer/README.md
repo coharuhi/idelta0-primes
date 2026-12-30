@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[A code for each evaluated slice](packed_merge/README.md)** uses [field-width columns](width_merge/README.md), [canonical edit codes](canonical_edit/README.md) and [rectangular bit packing](field_blocks/README.md). The collision statement has 12 remaining hypotheses. Run `bash cells/transfer/replay.sh packed_merge`.
+
 **[Selected edits in the collision proof](stage_merge/README.md)** uses the [long columns](column_merge/README.md), the [unique stage of each short address](edit_address/README.md) and [codes for the selected edit](edit_realize/README.md). Run `bash cells/transfer/replay.sh stage_merge` for the combined conditional proof.
 
 **[Room for the requested words](edit_capacity/README.md)** uses the [slot test](edit_places/README.md) and [dyadic coding](edit_code/README.md) to fit a short row or a single long column into a positive candidate. Run `bash cells/transfer/replay.sh edit_capacity`.

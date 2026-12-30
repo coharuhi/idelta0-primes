@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF, 25 pages)](Moving-digit/Moving-digit.pdf)** · [LaTeX source](Moving-digit/Moving-digit.tex) · [Short offline check](#short-offline-check)
 
-This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/output_merge/README.md) constructs the local merge, its numerical parameters, the sample and comparison rows and the output tests of both readers. The collision formula still requires field, sampling and reader conditions. It extends the version in Sections 15.1–15.2. The [complete LK proof](../primitive/README.md) follows the earlier argument.
+This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/packed_merge/README.md) constructs the local merge, its numerical parameters, the sample and comparison rows, the edits of both readers and the code for each evaluated slice. The collision formula still requires field, sampling and reader conditions. It extends the version in Sections 15.1–15.2. The [complete LK proof](../primitive/README.md) follows the earlier argument.
 
 ## The idea
 
@@ -19,6 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [Edits and slice codes](transfer/packed_merge/README.md) | The combined proof constructs both readers' edits, fits all selected columns in one slice and proves 67 size facts. | Prove the 12 remaining hypotheses about field operations, polynomials and predictions. |
 | [Reader output bits](transfer/output_merge/README.md) | The combined proof derives separation of both readers and all 56 numerical conditions. | Supply the algebraic data and prove the prediction and edit conditions. |
 | [Comparison queries](transfer/comparison_merge/README.md) | The counters compute the [public tests](transfer/public_merge/README.md), [sample rows](transfer/sampled_merge/README.md) and both comparison menus. | Construct the underlying rules supplying the seed and prediction bits. |
 | [The parameter choice](transfer/tuning/README.md) | All 51 numerical conditions hold for a common choice for every input. The [combined proof](transfer/tuned_merge/README.md) uses these witnesses. | Construct the field, sampling and reader interpretations and prove the remaining table properties. |

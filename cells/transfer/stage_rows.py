@@ -32,11 +32,13 @@ class StageRows:
 
     def at_key(self,i,a):return chosen_candidate(self.at_stage(i),None,a)
 
+    def long_target(self,o,v):return super().target(o,v)
+
     def target(self,o,v):
         b=self.addresses
         i=V(8177)
         short=Ball(i,self.T0,IF(b.inside(o,i),self.at_key(i,v)))
-        return AND(short,IF(b.later(o),super().target(o,v)))
+        return AND(short,IF(b.later(o),self.long_target(o,v)))
 
     def guards(self):return [*super().guards(),self.addresses.pr]
 
@@ -51,7 +53,7 @@ class StageRows:
         at_j=rw(eq,lambda t:self.at_key(t,v),candidate)
         matching=intro_all([(j,self.T0)],intro(other.f,at_j))
         later=b.later(o)
-        impossible=absurd(b.below(i,li,where),hyp(later),super().target(o,v))
+        impossible=absurd(b.below(i,li,where),hyp(later),self.long_target(o,v))
         return check(self.target(o,v),pair(matching,intro(later,impossible)))
 
     def short_exists(self,i,li,g,lg,second):
