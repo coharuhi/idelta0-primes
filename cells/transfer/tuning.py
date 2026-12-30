@@ -40,17 +40,18 @@ class Parameters:
 
 
 class Tuning(Parameters):
-    def __init__(self,b,zones=False):
+    def __init__(self,b,zones=False,outputs=False):
         super().__init__()
         self.zones=zones
-        self.count=53 if zones else 51
+        if outputs:self.mapping[6480]=self.H0
+        self.count=(53 if zones else 51)+(3 if outputs else 0)
         self.b=b
         self.g=Growth(b)
         self.heights=Heights(self.g)
         self.sixth=Sixth(self.g)
         self.stages=Stages(self.g).lemma()
         self.costs=Budget(b).prove()
-        self.read=ReaderSizes(self.g).lemma(zones)
+        self.read=ReaderSizes(self.g).lemma(zones,outputs)
 
     def ratio(self):
         b=self.b

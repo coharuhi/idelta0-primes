@@ -3,11 +3,11 @@ from scheduled_merge import main,scheduled
 import sys
 
 
-def tune(C,source,zones=False):
+def tune(C,source,zones=False,outputs=False):
     from tuning import Book,Tuning,consume,existential
     from short import W,at,inst,gen,gens,split,pair,pack,law,apply,wrap_ex,put,some,stats,suc
     b=Book(C.kit/'capacity.lk')
-    f=Tuning(b,zones)
+    f=Tuning(b,zones,outputs)
     numeric=f.lemma()
     stats(f'one common solution of all {f.count} numerical conditions')
     X,H0,n=f.X,f.H0,f.n

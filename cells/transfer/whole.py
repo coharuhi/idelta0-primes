@@ -184,8 +184,9 @@ class Writer(Decoder):
 class EditProof:
     def prepare_edits(self):
         self.level=V(6558)
-        self.big=Writer(self)
-        self.little=Writer(self,self.level)
+        writer=getattr(self,'writer_type',Writer)
+        self.big=writer(self)
+        self.little=writer(self,self.level)
         self.chosen_long=first_edit(self.big,self.big.missed())
         self.chosen_short=gen(self.level,first_edit(self.little,self.little.missed()))
         self.numbers=[*self.big.numeric,*self.little.numeric]

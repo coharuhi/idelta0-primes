@@ -51,7 +51,7 @@ class ReaderSizes:
         same=trans(b.norm(add(ix,twice(ix)),mul(num(12),h)),flip(eq))
         return rw(same,lambda n:b.place(n,mul(p,sq(p))),high)
 
-    def lemma(self,zones=False):
+    def lemma(self,zones=False,outputs=False):
         h,H0,X,w,T,Y,B0=vs(2880,7)
         b,g=self.b,self.g
         p=fourth(H0)
@@ -144,6 +144,7 @@ class ReaderSizes:
             domain0=b.adj(before,mul(p,mul(p,p)),sq(X))
             enough=b.adj(D.factor(product(x2,px),sq(X)),sq(X),base)
             extra=[le_le(domain0,enough),le_le(plus_bounds(pa(15,base),room),twice_base)]
+        if outputs:extra.extend([full,short,ph])
         proof=pack(*first,*second,domain,size,bank,tables,fits,small_size,le_le(long_room,to_codes),*extra)
         return close([h,H0,X,w,T,Y,B0],gs,proof)
 

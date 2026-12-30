@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Reader outputs by bit position](output_merge/README.md)** uses the [arithmetic comparison rows](comparison_merge/README.md), [sample addresses](sampled_merge/README.md) and [public tests](public_merge/README.md). All 56 numerical facts are proved. The remaining conditions concern the algebra, predictions and compatible edits. Run `bash cells/transfer/replay.sh output_merge` for the combined conditional proof.
+
 **[The collision proof with constructed parameters](tuned_merge/README.md)** uses the [simultaneous numerical choice](tuning/README.md). Run `bash cells/transfer/replay.sh tuned_merge` for the combined conditional proof or `bash cells/transfer/replay.sh tuning` for the unconditional numerical theorem.
 
 **[A merge with no local merge premise](scheduled_merge/README.md)** uses the [scheduled survivors](schedule/README.md) and both [window transitions](changes/README.md). Run `bash cells/transfer/replay.sh scheduled_merge`.
