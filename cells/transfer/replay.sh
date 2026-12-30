@@ -41,6 +41,8 @@ case "$case" in
     joined) audit=audit_joined.py ;;
     windowed) audit=audit_windowed.py ;;
     windows) audit=audit_windows.py ;;
+    layout) audit=audit_layout.py ;;
+    placement) audit=audit_placement.py ;;
     *) echo "Unknown proof case" >&2; exit 2 ;;
 esac
 if [[ $# == 1 ]]; then
@@ -55,13 +57,14 @@ export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH=$repo/lk
 export WPHP_WORK=$out/objects
 inputs=(capacity frame tape reader)
-if [[ $case == long_tests || $case == ledger || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action ]]; then inputs=(capacity); fi
+if [[ $case == long_tests || $case == ledger || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action ]]; then inputs=(capacity); fi
 if [[ $case == xor_shift ]]; then inputs=(capacity frame); fi
+if [[ $case == layout ]]; then inputs=(); fi
 for item in "${inputs[@]}"; do
     cp "$here/inputs/$item.goal" "$out/inputs/"
     xz -dc "$here/inputs/$item.lk.xz" > "$out/inputs/$item.lk"
 done
-if [[ $case == long_tests || $case == ledger || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action || $case == indexed || $case == shifted || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct ]]; then
+if [[ $case == long_tests || $case == ledger || $case == placement || $case == windows || $case == row_shift || $case == sample_steps || $case == seed_action || $case == indexed || $case == shifted || $case == windowed || $case == joined || $case == lists || $case == seeded || $case == direct ]]; then
     python3 "$here/design.py" "$out/inputs/design.lk"
 fi
 # Optional native writer for the larger cases. Its output is untrusted.

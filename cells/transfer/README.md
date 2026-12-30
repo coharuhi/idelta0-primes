@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Placing a full mask](placement/README.md)** uses the [two position maps](layout/README.md) to choose one XOR shift for every mask on a fixed word. Run `bash cells/transfer/placement/literal.sh` for the fully expanded proof.
+
 **[Overlapping windows](windowed/README.md)** uses the [prefix lemma](windows/README.md) to prove all directed steps, including the unchanged case. Run `bash cells/transfer/replay.sh windowed`.
 
 **[One seed array for both branches](joined/README.md)** uses the [common row shift](row_shift/README.md) to prove both comparisons with the short list. Run `bash cells/transfer/replay.sh joined` or `bash cells/transfer/row_shift/literal.sh` for the fully expanded row-shift lemma.
