@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Compare checked one-use set trees and the two literal strict projections.
 # Start with a retained replay.sh directory. No strict tree is emitted.
+# For cell_edges also stream the reduced set proof in literal notation.
 set -euo pipefail
 ulimit -s 262144
 unset PYTHONOPTIMIZE
@@ -10,11 +11,17 @@ repo=$(realpath "$here/../..")
 proof=$(realpath "$2")
 name=$1
 case "$name" in
-    terminal|compact_paths|applied|collision) ;;
-    *) echo "Choose terminal, compact_paths, applied or collision" >&2; exit 2 ;;
+    terminal|compact_paths|applied|collision|cell_edges) ;;
+    *) echo "Choose terminal, compact_paths, applied, collision or cell_edges" >&2; exit 2 ;;
 esac
-ratio=${3:-2}
-minimum=${4:-36}
+shift 2
+prefix=
+if [[ $name == cell_edges || $name == collision && ${1:-} == --local ]]; then
+    prefix=local-
+    if [[ ${1:-} == --local ]]; then shift; fi
+fi
+ratio=${1:-2}
+minimum=${2:-36}
 variant=0
 case "$name $ratio $minimum" in
     *" 2 36") ;;
@@ -22,7 +29,7 @@ case "$name $ratio $minimum" in
     *) echo "Unsupported cut parameters" >&2; exit 2 ;;
 esac
 spec=terminal
-if [[ $name == collision ]]; then spec=collision; fi
+if [[ $name == collision || $name == cell_edges ]]; then spec=$name; fi
 g="$here/$spec/statement.goal"
 cmp "$g" "$proof/short/padded.goal"
 python3 "$here/audit_$spec.py" "$g"
@@ -64,9 +71,11 @@ bash "$base/lk/countsize.sh" "$tmp" padded
 for ed in set strict; do cmp "$tmp/padded-$ed.txt" "$here/$name/padded-$ed.txt"; done
 f=$tmp/padded-set
 "$t/set-trace" "$g" "$f.lk" 3>"$f.trace"
+writer=$base/tools/tree.py
+if [[ -n $prefix ]]; then writer=$here/open_cuts.py; fi
 # Skip cyclic garbage collection while building a large temporary tree.
 python3 -c 'import gc,runpy,sys;gc.disable();sys.argv.pop(0);runpy.run_path(sys.argv[0],run_name="__main__")' \
-    "$base/tools/tree.py" "$f.trace" "$f.lk" "$tmp/tree.lk" "$ratio" "$minimum"
+    "$writer" "$f.trace" "$f.lk" "$tmp/tree.lk" "$ratio" "$minimum"
 src=$repo/primitive/set/setcheck.cpp
 g++ -std=c++17 -O2 "$src" -o "$tmp/check"
 sed '/^int main(/,$d' "$src" > "$tmp/cost.cpp"
@@ -79,9 +88,9 @@ for which in tree reduced; do
     if [[ $which == reduced ]]; then "$tmp/reduce" "$g" "$tmp/tree.lk" "$tmp/reduced.lk"; fi
     "$tmp/check" "$g" "$tmp/$which.lk"
     "$tmp/cost" "$g" "$tmp/$which.lk" | tee "$tmp/$which-cost.txt"
-    if (( !variant )); then cmp "$tmp/$which-cost.txt" "$here/$name/$which-cost.txt"; fi
+    if (( !variant )); then cmp "$tmp/$which-cost.txt" "$here/$name/$prefix$which-cost.txt"; fi
 done
-if [[ -f $here/$name/paired-cost.txt ]]; then
+if [[ -f $here/$name/${prefix}paired-cost.txt ]]; then
     g++ -std=c++17 -O2 -DPAIR_FIRST "$tmp/cost.cpp" -o "$tmp/paired"
     "$tmp/paired" "$g" "$tmp/reduced.lk" | tee "$tmp/paired-cost.txt"
     if (( variant )); then
@@ -89,6 +98,21 @@ if [[ -f $here/$name/paired-cost.txt ]]; then
             "$here/$name/cut-choices.txt" > "$tmp/reference"
         cat "$tmp/tree-cost.txt" "$tmp/reduced-cost.txt" "$tmp/paired-cost.txt" | cmp - "$tmp/reference"
     else
-        cmp "$tmp/paired-cost.txt" "$here/$name/paired-cost.txt"
+        cmp "$tmp/paired-cost.txt" "$here/$name/${prefix}paired-cost.txt"
     fi
+fi
+
+if [[ $name == cell_edges ]]; then
+    PYTHONPATH=$base/tools python3 - "$g" "$tmp/reference.bin" <<'PY'
+from audit_binary import expand
+from pathlib import Path
+import sys
+Path(sys.argv[2]).write_bytes(expand(sys.argv[1]))
+PY
+    "$t/set-trace" "$g" "$tmp/reduced.lk" 3>"$tmp/reduced.trace"
+    g++ -std=c++17 -O2 "$base/literal/flatcheck.cpp" -o "$tmp/literal"
+    python3 "$base/literal/emit.py" "$tmp/reduced.trace" "$tmp/reduced.lk" \
+        "$g" "$tmp/generated.bin" | "$tmp/literal" "$tmp/reference.bin" | tee "$tmp/set.txt"
+    cmp "$tmp/reference.bin" "$tmp/generated.bin"
+    cmp "$tmp/set.txt" "$here/$name/literal-set.txt"
 fi

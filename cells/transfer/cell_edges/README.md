@@ -28,3 +28,16 @@ These implications hold for arbitrary dyadic choices and marks. Proving a lower 
 ## Replay
 
 Run `bash cells/transfer/replay.sh cell_edges`. The raw check uses 430,712 inferences and 76 bounded inductions. Trimming gives [215,189 strict inferences](padded-strict.txt) or [84,783 set inferences](padded-set.txt), both with 31 inductions. These counts allow shared syntax and reuse of earlier lines.
+
+## Removing reuse
+
+The [local cut construction](../collision/README.md#leaving-hypotheses-in-context) gives a [one-use tree](local-tree-cost.txt) of 124,081 steps. After [reduction](local-reduced-cost.txt), the [literal set checker](literal-set.txt) accepted **102,297 steps and 31 inductions**. It read 400,262,705 sequent tokens and 155,713,863 argument tokens, with every occurrence written in full. This is about 1.11 GB before framing.
+
+The [strict projection](local-paired-cost.txt) of that reduced tree with shorter identities is 4,082,116 inferences and 12.76 GB before framing. The strict stream has no completed literal check here. The strict and set counts differ because the former includes explicit structural rules and expands compound identities into atomic identities.
+
+To regenerate and stream the literal set proof, use a fresh directory and run
+
+```bash
+bash cells/transfer/replay.sh cell_edges /tmp/cell-proof
+bash cells/transfer/project.sh cell_edges /tmp/cell-proof
+```

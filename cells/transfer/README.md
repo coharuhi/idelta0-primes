@@ -2,9 +2,9 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
-**[A collision from local table properties](collision/README.md)** uses the padded input at every stage and derives the WPHP matrix with the original free relation. This is the latest conditional proof. Run `bash cells/transfer/replay.sh collision`.
+**[A collision from local table properties](collision/README.md)** uses the padded input at every stage and derives the WPHP matrix with the original free relation. The [local cuts](collision/README.md#leaving-hypotheses-in-context) reduce the projected strict tree from 3.94 to 2.72 TB. Run `bash cells/transfer/replay.sh collision` for the latest conditional proof.
 
-**[The first and last cells](cell_edges/README.md)** derives both endpoint estimates. Run `bash cells/transfer/replay.sh cell_edges`. The two shorter lemmas have fully expanded strict replays. Use `bash cells/transfer/padded_rows/literal.sh` for [padding](padded_rows/README.md) and `bash cells/transfer/survivors/literal.sh` for [uniqueness in each dyadic block](survivors/README.md).
+**[The first and last cells](cell_edges/README.md)** includes both endpoint estimates and a [literal set replay](cell_edges/literal-set.txt). Run `bash cells/transfer/replay.sh cell_edges`. The two shorter lemmas have fully expanded strict replays. Use `bash cells/transfer/padded_rows/literal.sh` for [padding](padded_rows/README.md) and `bash cells/transfer/survivors/literal.sh` for [uniqueness in each dyadic block](survivors/README.md).
 
 **[Placing a full mask](placement/README.md)** uses the [two position maps](layout/README.md) to choose one XOR shift for every mask on a fixed word. Run `bash cells/transfer/placement/literal.sh` for the fully expanded proof.
 

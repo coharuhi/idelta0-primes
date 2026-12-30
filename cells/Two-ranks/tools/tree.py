@@ -206,37 +206,40 @@ def unshare(P,cuts,local=True):
             conclusion.parent=old
     return root
 
-def setup(P,cuts):
+def setup(P,cuts,scopes=None):
     plans={}
     fresh=[i for i in range(8191,0,-1) if ('v',i) not in P.keys]
     width=int(len(cuts)**.5)+1
     assert 2*width<len(fresh)
     for k,i in enumerate(sorted(cuts)):
-        gamma=sorted(P.seq[i],key=lambda x:-P.value(x))
+        seq,mask=(P.seq[i],P.fv[i]) if scopes is None else scopes[i]
+        gamma=sorted(seq,key=P.value,reverse=scopes is None)
         f=gamma[0]
         join=[]
         for g in gamma[1:]:
             join.append((f,g))
             f=P.add(('|',f,g))
-        assert P.free[abs(f)]==P.fv[i]
+        if scopes is None:assert P.free[abs(f)]==P.fv[i]
+        assert P.free[abs(f)]&mask==mask
+        remaining=P.free[abs(f)]&~mask
         quant=[]
-        mask=P.fv[i]
         names=[]
         while mask:
             low=mask&-mask
             names.append(low.bit_length()-1)
             mask-=low
-        names.extend([fresh[k%width],fresh[width+k//width]])
+        if scopes is not None and len(cuts)<=len(fresh):names.append(fresh[k])
+        else:names.extend([fresh[k%width],fresh[width+k//width]])
         for num in names:
             x=P.add(('v',num))
             quant.append((x,f))
             f=-P.add(('E',x,-f))
-        assert P.free[abs(f)]==0
+        assert P.free[abs(f)]==remaining
         plans[i]=(gamma,join,quant,f)
     return plans
 
-def emit(P,tree,cuts,path):
-    plans=setup(P,cuts)
+def emit(P,tree,cuts,path,scopes=None):
+    plans=setup(P,cuts,scopes)
     with open(path,'w') as dst:
         for x in P.expr[1:]:print(*x,file=dst)
         count=0

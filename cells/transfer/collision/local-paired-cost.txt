@@ -1,0 +1,3 @@
+SET-TREE 925884 steps 43556690726 sequent symbols 15055963952 argument symbols
+305 bounded inductions, each nonfinal inference used once
+STRICT-PROJECTION 402799359 steps 959216698756 sequent symbols 399461773162 argument symbols
