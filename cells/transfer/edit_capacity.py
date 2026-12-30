@@ -8,7 +8,7 @@ class Capacity:
         self.g,self.b=g,g.b
 
 
-    def lemma(self,bounds=False,short_length=False):
+    def lemma(self,bounds=False,short_length=False,history=False):
         b,g=self.b,self.g
         h,H0,X,U=vs(2987,4)
         w=V(2991)
@@ -42,6 +42,13 @@ class Capacity:
         room=b.adj(mul_le(bits,slots),mul(brief,suc(h)),mul(num(4),mul(T,w)))
         positive=le_lt(pa(5,T),add_pos_left(T,at(D.zgt,twice(w))))
         positive=H(pa(3,T,suc(twice(w))),positive)
+        if history:
+            # There are at most U^3 stages, each needing at most U^3 bits.
+            big=mul(num(4),mul(T,w))
+            ceiling=b.adj(P.scale(sq(U),enough),big,cube(U))
+            count=b.adj(D.factor(product(positive_num(4),pw),T),T,big)
+            whole=mul_le(le_le(room,ceiling),le_le(count,ceiling))
+            return close([h,H0,X,U,w],gs,le_lt(right(match,whole),slack))
         if short_length:return close([h,H0,X,U,w],gs,le_le(room,growth))
         short_room=le_lt(le_le(room,growth),slack)
         if bounds:
