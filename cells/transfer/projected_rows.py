@@ -14,7 +14,8 @@ class Projected:
         p,q,r=sq(sq(C.H)),sq(self.K),V(7470)
         self.field_top=hyp(s.b.place(k,B))
         self.field_size=hyp(EQ(mul(q,B),p))
-        f=self.products=Products(s,p,q,r,B,k,field,hyp(s.b.place(r,q)),self.field_top)
+        cls=getattr(self,"products_type",Products)
+        f=self.products=cls(s,p,q,r,B,k,field,hyp(s.b.place(r,q)),self.field_top)
         self.register.shear=Fibers(C,self.cells.N,self.args0[2],self.cells.palette,f)
         return super().prepare_assignment(s)
 

@@ -64,6 +64,12 @@ class FieldProducts(Products):
         equal=[pool.match(timesF(c,d),e,proj(pr,0)) for (c,d,e),pr in zip(factors,actual)]
         same=hyp(Ball(i,field.v,iff(self.diff(x,y,i),self.diff(z,w,i))))
         identity=field.added(pool,x,y,z,w,same)
+        width=add(self.r,self.k)
+        if width!=field.v:
+            eq=hyp(EQ(width,field.v))
+            form=lambda h:Ball(i,h,iff(self.diff(x,y,i),self.diff(z,w,i)))
+            identity=cut(rw(eq,form,hyp(form(width))),identity)
+            same=hyp(form(width))
         combined=combine(pool.add(*equal[:2]),identity,flip(pool.add(*equal[2:])))
         total=plusF(a,b)
         nz=field.nonzero(pool,a,b,diff)

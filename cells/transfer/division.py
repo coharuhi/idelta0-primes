@@ -6,7 +6,7 @@ from rank_roots import *
 class Division(RankRoots,Combined):
     def __init__(self,C):
         C.codes=V(6409)
-        C.factors=Roots(C,V(6101),V(6302))
+        C.factors=getattr(self,"roots_type",Roots)(C,V(6101),V(6302))
         Combined.__init__(self,C)
 
     def criteria(self):
