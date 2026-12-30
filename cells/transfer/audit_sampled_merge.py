@@ -17,13 +17,15 @@ class Audit(Previous):
 
     def probe(self,k,x):return self.either(self.lower(k,x),self.upper(k,x))
 
+    def retained(self,inputs):return inputs[:-4]
+
     def transform(self,part):
         row,score,_,rest=self.public(part)
         index,colors,rows,mask,tests,scores,slices,old=self.unpair(part,8)
         assert old==rest
         inputs=self.word_inputs(score)
         assert inputs[-4:-2]==[self.description(p) for p in (False,True)]
-        goal=self.close([],[*self.needs(row),*inputs[:-4]],self.wphp)
+        goal=self.close([],[*self.needs(row),*self.retained(inputs)],self.wphp)
         @lru_cache(None)
         def expand(k,all_rows):
             if k<0:return -expand(-k,all_rows)

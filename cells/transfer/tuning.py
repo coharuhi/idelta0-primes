@@ -40,15 +40,17 @@ class Parameters:
 
 
 class Tuning(Parameters):
-    def __init__(self,b):
+    def __init__(self,b,zones=False):
         super().__init__()
+        self.zones=zones
+        self.count=53 if zones else 51
         self.b=b
         self.g=Growth(b)
         self.heights=Heights(self.g)
         self.sixth=Sixth(self.g)
         self.stages=Stages(self.g).lemma()
         self.costs=Budget(b).prove()
-        self.read=ReaderSizes(self.g).lemma()
+        self.read=ReaderSizes(self.g).lemma(zones)
 
     def ratio(self):
         b=self.b
@@ -103,7 +105,7 @@ class Tuning(Parameters):
                     stage=split(record,6)
                     def seed(ly,small):
                         rows=self.assemble(*self.values,ratio,stage,small,pw)
-                        assert len(rows)==51
+                        assert len(rows)==self.count
                         numeric=intro_all([(self.B,X)],pack(*rows))
                         proof=pack(*self.footprint,ratio,numeric)
                         return existential(self.witnesses,proof)
@@ -122,7 +124,8 @@ class Tuning(Parameters):
         scale,above,cover,stages,window,count=stage
         lb=hyp(LT(self.B,X))
         reader=law(self.read,h,H0,X,w,T,Y,self.B,pl,top,refl(w),seed,lb,two,fit,pt,pw)
-        *numeric,domain,space,bank,tables,tests,brief,grid=split(reader,19)
+        readings=split(reader,self.count-32)
+        *numeric,domain,space,bank,tables,tests,brief,grid=readings[:19]
         assert len(numeric)==12
         digit=law(self.g.product,h,H0,pl,h,H0,pl)
         limit=mul(p,mul(p,p))
@@ -142,7 +145,7 @@ class Tuning(Parameters):
         return [ph,pa(15,H0),bound,cost,pa(15,H0),same_le(ratio),drift,stages,pa(15,self.E0),
                 two_p,Hp,isolate,allowance,square,*numeric,top,domain,pw,product(pu,pu),design,
                 space,bank,seed,refl(T),tables,tests,brief,grid,window,count,trial,
-                b.norm(add(pitch,r),w),lower,digit,scale,above,room,digit,pq,refl(N)]
+                b.norm(add(pitch,r),w),lower,digit,scale,above,room,digit,pq,refl(N),*readings[19:]]
 
     def lemma(self):
         outer=self.heights.cover(self.n)

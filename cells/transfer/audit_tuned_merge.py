@@ -32,7 +32,7 @@ class Audit(Previous):
         expected=self.expected(self.read(origin))
         self.goal_path=Path(path)
         assert self.read(path)==expected
-        print('The constructed sizes and all 51 facts occur positively. The residual implication has the audited collision matrix.')
+        print(f'The constructed sizes and all {len(self.numerical())} facts occur positively. The residual implication has the audited collision matrix.')
 
 
 if __name__=='__main__':

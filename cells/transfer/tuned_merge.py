@@ -3,13 +3,13 @@ from scheduled_merge import main,scheduled
 import sys
 
 
-def tune(C,source):
+def tune(C,source,zones=False):
     from tuning import Book,Tuning,consume,existential
     from short import W,at,inst,gen,gens,split,pair,pack,law,apply,wrap_ex,put,some,stats,suc
     b=Book(C.kit/'capacity.lk')
-    f=Tuning(b)
+    f=Tuning(b,zones)
     numeric=f.lemma()
-    stats('one common solution of all 51 numerical conditions')
+    stats(f'one common solution of all {f.count} numerical conditions')
     X,H0,n=f.X,f.H0,f.n
     h,B,m=C.h,C.B,C.m
     def specialize(data):
@@ -30,7 +30,7 @@ def tune(C,source):
                 else:other.append(x)
                 current=at(current,f.mapping.get(number,x))
             assert used==set(f.mapping)
-            prove=apply(current,*split(numbers,51))
+            prove=apply(current,*split(numbers,f.count))
             with_tables=gens(other,prove)
             body=pack(above,numbers,with_tables)
             args=[(h,H0),(B,X),(m,suc(B))]

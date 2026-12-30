@@ -51,7 +51,7 @@ class ReaderSizes:
         same=trans(b.norm(add(ix,twice(ix)),mul(num(12),h)),flip(eq))
         return rw(same,lambda n:b.place(n,mul(p,sq(p))),high)
 
-    def lemma(self):
+    def lemma(self,zones=False):
         h,H0,X,w,T,Y,B0=vs(2880,7)
         b,g=self.b,self.g
         p=fourth(H0)
@@ -138,7 +138,13 @@ class ReaderSizes:
         actual=le_le(pair,le_le(fifth,to_grid))
         lanes=le_le(plus_bounds(pa(15,grid),actual),b.adj(P.scale(grid,xx),twice(grid),mul(grid,X)))
         long_room=b.adj(mul_le(field,lanes),mul(P0,add(grid,twice(mul(tests,H0)))),N)
-        proof=pack(*first,*second,domain,size,bank,tables,fits,small_size,le_le(long_room,to_codes))
+        extra=[]
+        if zones:
+            before=mul_le(le_le(self.tall[2],field),field)
+            domain0=b.adj(before,mul(p,mul(p,p)),sq(X))
+            enough=b.adj(D.factor(product(x2,px),sq(X)),sq(X),base)
+            extra=[le_le(domain0,enough),le_le(plus_bounds(pa(15,base),room),twice_base)]
+        proof=pack(*first,*second,domain,size,bank,tables,fits,small_size,le_le(long_room,to_codes),*extra)
         return close([h,H0,X,w,T,Y,B0],gs,proof)
 
 
