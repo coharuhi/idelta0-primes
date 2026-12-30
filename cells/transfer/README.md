@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[Long comparisons through an XOR shift](shifted/README.md)** uses the [dyadic interval proof](xor_shift/README.md) to remove both long label tables. Run `bash cells/transfer/replay.sh shifted`.
+
 **[Combined proof with public long tests](indexed/README.md)** uses the [slice assignment](ledger/README.md) and an explicit numerical key range. Run `bash cells/transfer/replay.sh indexed`.
 
 **[Combined proof in field order](unshift/README.md)** uses two directed injections per seed to pass from the XOR mask to the actual free row. Run `bash cells/transfer/replay.sh unshift` for the whole local contradiction.

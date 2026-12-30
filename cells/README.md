@@ -2,7 +2,7 @@
 
 **[Read the paper (PDF, 25 pages)](Moving-digit/Moving-digit.pdf)** · [LaTeX source](Moving-digit/Moving-digit.tex) · [Short offline check](#short-offline-check)
 
-This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/indexed/README.md) in Sections 15.1–15.2 instead needs an interpretation of its local tables in the original pigeon relation. The [complete LK proof](../primitive/README.md) follows the earlier argument.
+This research draft gives a cell argument for the weak pigeonhole principle with a free binary relation. **Both LK routes are conditional.** One uses the eight conditions in Section 13. The [combined proof](transfer/shifted/README.md) in Sections 15.1–15.2 instead needs an interpretation of its local tables in the original pigeon relation. The [complete LK proof](../primitive/README.md) follows the earlier argument.
 
 ## The idea
 
@@ -19,6 +19,7 @@ Sections 1–3 explain the estimate. Sections 4–11 construct a short sample an
 | Part | Checked result | Remaining work |
 | --- | --- | --- |
 | [Short counts and ordinary PHP](Two-ranks/README.md#the-theorems) | In particular, with $n\le (1+\lfloor\log_2(X+1)\rfloor)^{12}$, any total relation from $M>n$ pigeons to $n$ holes has a collision. | This does not supply an arbitrarily large $X$ in bounded arithmetic. |
+| [Long rows through an XOR shift](transfer/shifted/README.md) | The [interval comparison](transfer/xor_shift/README.md) removes both directed label tables. The combined contradiction has 2,118,403 trimmed strict steps. | Supply the direct rows and show how the original rows are obtained by shifting them. |
 | [Combined proof with public long tests](transfer/indexed/README.md) | The [slice assignment](transfer/ledger/README.md) gives one arithmetic key for every slice. The combined contradiction has 2,116,660 trimmed strict steps. | Construct the two directed relabellings, the operational rows and the public and field tables. |
 | [Combined proof in field order](transfer/unshift/README.md) | One primitive proof from the table conditions to a contradiction, including the change from the mask to the actual free row. After trimming it has 2,062,382 strict steps and 289 inductions. | Construct the data from a collision-free pigeon relation and prove the local conditions. |
 | [Combined proof with menu indices](transfer/menu/README.md) | The same degree argument also controls the merge. The reader can use a separate short description of each test. | Supply the interpretation in the original pigeon relation. |

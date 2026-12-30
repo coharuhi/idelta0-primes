@@ -19,7 +19,10 @@ class Indexed(Unshift):
         self.fits=hyp(LE(self.cap,C.codes))
         self.ample=hyp(LE(mul(self.big.unit,self.cap),self.big.N))
         self.banks=hyp(self.polynomials())
+        self.prepare_records()
         self.material=hyp(self.records())
+
+    def prepare_records(self):pass
 
     def long(self,k):
         if self.long_mark==V(6811):
@@ -69,7 +72,7 @@ class Indexed(Unshift):
             return AND(self.long(h),self.long_entry(k,h,y))
         covered=Bex(h,U,result(h))
         def unpack(lg,la,ls,l0,l1,l2,lf,data):
-            *labels,where,tests=split(data,6)
+            *labels,where,tests=split(data,2+len(self.injections(V(6841),k,s.g)))
             # Specialize the slice proof at the witnesses from this record.
             controls=self.slice_assignment
             for witness in [l0,l1,l2,where,lf,tests]:
