@@ -21,19 +21,21 @@ class Survivors:
     def choose(self,y,t,c):
         return R(add(self.base,add(mul(y,self.Q),t)),c)
 
-    def kept(self,y,h,limit):
-        t,c=vs(7650,2)
+    def split_rule(self,y,h,t):
+        c=V(7651)
         bit=self.choose(y,t,c)
         either=AND(IF(bit,interval(h,t,suc(twice(c)))),IF(-bit,interval(h,t,twice(c))))
-        rule=IF(interval(h,twice(t),c),either)
-        return Ball(t,limit,IF(dy(t),Ball(c,suc(h),rule)))
+        return Ball(c,suc(h),IF(interval(h,twice(t),c),either))
 
-    def empty(self,y,h):
+    def kept(self,y,h,limit):
         t=V(7650)
-        f=self.kept(y,h,W.O)
-        _,_,body=W.expr[-f]
-        no=absurd(hyp(LT(t,W.Z)),pa(5,t),W.expr[-body][2])
-        return check(f,intro_all([(t,W.Z)],no))
+        return Ball(t,limit,IF(dy(t),self.split_rule(y,h,t)))
+
+    def unit(self,y,h):
+        t=V(7650)
+        bad=lt_le(hyp(LT(t,W.O)),one_le(proj(hyp(dy(t)),0)))
+        skip=absurd(bad,pa(15,t),self.split_rule(y,h,t))
+        return intro_all([(t,W.O)],intro(dy(t),skip))
 
     def separate(self,bits):
         Q=self.Q
