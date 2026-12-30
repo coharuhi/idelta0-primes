@@ -31,7 +31,7 @@ class Horner(Vectors):
             times,plus=split(data)
             use0=timesF(x,b)
             eq=apply(many(pool.h['*u'],*pool.args(x,b,use0),(q,lq)),pool.graph(use0),times)
-            fixed=rw(flip(eq),lambda u:F.graph(self.p,'+',a,u,r),plus)
+            fixed=rw(flip(eq),lambda u:F.graph(self.p,'+',pool.val(a),u,r),plus)
             return pool.match(plusF(a,use0),r,fixed)
         # Bind the terms before unpacking the local multiplication witness.
         pool.val(plusF(a,timesF(x,b)))
