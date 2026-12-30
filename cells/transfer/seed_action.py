@@ -147,6 +147,7 @@ def lift_rows(s,x,t,z,proof):
                 match,yes=split(info)
                 each=inst(match,v,hyp(LT(v,s.w)))
                 cells=intro_all([(v,s.w)],together(each,step))
+                for guard in (l0,l1,l2):cells=cut(guard,cells)
                 new=give(dst.output(B,z),u,lu,pair(cells,yes))
                 return put(dest,list(zip(B,[l0,l1,l2])),pair(name,new))
             return get(hit,u,got)

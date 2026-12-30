@@ -2,6 +2,8 @@
 
 [The paper](../Moving-digit/Moving-digit.pdf) · [Proof status](../README.md) · [Literal LK rules](../Two-ranks/notes/Format.md)
 
+**[The short list in the combined proof](lists/README.md)** uses the [two previous pairs](sample_steps/README.md), arithmetic keys and a common room bound. Run `bash cells/transfer/replay.sh lists`.
+
 **[Long comparisons on the seed grid](seeded/README.md)** uses the [seed action](seed_action/README.md) to obtain the XOR mask. Run `bash cells/transfer/replay.sh seeded` or `bash cells/transfer/seed_action/literal.sh` for the fully expanded seed lemma alone.
 
 **[Direct long comparison](direct/README.md)** uses two interval inductions to remove the auxiliary rows in field order. Run `bash cells/transfer/replay.sh direct`.
